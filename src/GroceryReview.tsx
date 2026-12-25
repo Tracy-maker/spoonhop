@@ -1,0 +1,18 @@
+import React,{useId} from 'react';
+import type {Batch,Unit} from './model.ts';
+import type {ReceiptLine} from './receipt.ts';
+export type GroceryDraft=ReceiptLine&{storage?:Batch['storage'];label?:Batch['label'];date?:string;reminder?:string;original?:string};
+const options:Unit[]=['pcs','g','kg','ml','L','portion','pack'];
+const places=['Fridge','Freezer','Pantry'] as const;
+function Field({label,children}:{label:string;children:React.ReactElement}){const id=useId();return <div className="field"><label htmlFor={id}>{label}</label>{React.cloneElement(children,{id} as never)}</div>}
+export function canConfirmRows(rows:GroceryDraft[]){return rows.length>0&&rows.every(l=>l.name.trim()&&Number.isFinite(Number(l.qty))&&Number(l.qty)>0&&!!l.storage&&(l.label===undefined||l.label==='Unknown'||!!l.date)&&[l.price,l.original||''].every(p=>p===''||Number.isFinite(Number(p))&&Number(p)>=0))}
+export function GroceryReview({rows,onChange,label='Item',confidence=[],onRemove}:{rows:GroceryDraft[];onChange:(rows:GroceryDraft[])=>void;label?:string;confidence?:number[];onRemove?:(i:number)=>void}){
+ const patch=(i:number,value:Partial<GroceryDraft>)=>onChange(rows.map((r,j)=>j===i?{...r,...value}:r));
+ if(!rows.length)return null;
+ return <><div className="box"><p>Choose how each item will be stored. You can apply the same location to all, then adjust individual items.</p><Field label="Apply storage to all"><select value="" onChange={e=>{if(e.target.value)onChange(rows.map(r=>({...r,storage:e.target.value as Batch['storage']})))}}><option value="">Choose storage</option>{places.map(p=><option key={p}>{p}</option>)}</select></Field></div>
+ {rows.map((r,i)=><div className="box form" key={i}>{confidence[i]!==undefined&&<small>{Math.round(confidence[i]*100)}% model confidence · unconfirmed</small>}<Field label={label+' '+(i+1)}><input value={r.name} onChange={e=>patch(i,{name:e.target.value})}/></Field><div className="two"><Field label="Quantity"><input type="number" min=".001" step="any" value={r.qty} onChange={e=>patch(i,{qty:e.target.value})}/></Field><Field label="Unit"><select value={r.unit} onChange={e=>patch(i,{unit:e.target.value as Unit})}>{options.map(u=><option key={u}>{u}</option>)}</select></Field></div>
+ <Field label={'Storage for '+(r.name||label+' '+(i+1))}><select value={r.storage||''} onChange={e=>patch(i,{storage:(e.target.value||undefined) as Batch['storage']|undefined})}><option value="">Choose storage</option>{places.map(p=><option key={p}>{p}</option>)}</select></Field>
+ <Field label={label==='Food'?'Paid price (optional)':'Paid price'}><input type="number" min="0" step="any" value={r.price} onChange={e=>patch(i,{price:e.target.value})}/></Field>
+ <details><summary>Dates & original price (optional)</summary><div className="form"><Field label={'Label type for '+(r.name||i+1)}><select value={r.label||'Unknown'} onChange={e=>patch(i,{label:e.target.value as Batch['label'],date:e.target.value==='Unknown'?'':r.date})}>{['Unknown','Use by','Best before'].map(x=><option key={x}>{x}</option>)}</select></Field><Field label={'Label date for '+(r.name||i+1)}><input type="date" disabled={!r.label||r.label==='Unknown'} value={r.date||''} onChange={e=>patch(i,{date:e.target.value})}/></Field><Field label={'Check date for '+(r.name||i+1)}><input type="date" value={r.reminder||''} onChange={e=>patch(i,{reminder:e.target.value})}/></Field><Field label={'Original price for '+(r.name||i+1)}><input type="number" step="any" min="0" value={r.original||''} onChange={e=>patch(i,{original:e.target.value})}/></Field></div></details>
+ <button className="textbtn" onClick={()=>{onChange(rows.filter((_,j)=>j!==i));onRemove?.(i)}}>Remove row</button></div>)}</>
+}

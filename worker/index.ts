@@ -12,6 +12,15 @@ async function readBody(request:Request) {
  const all=new Uint8Array(length);let i=0;for(const c of chunks){all.set(c,i);i+=c.length}
  return JSON.parse(new TextDecoder().decode(all));
 }
+// Per-isolate burst guard: protects against accidental/abusive repeats before
+// D1 access. The host's Free plan is the account-level hard limit; this memory
+// guard is deliberately not described as a global distributed quota ledger.
+const bursts=new Map<string,{start:number;reads:number;writes:number}>();
+function admit(user:string,write:boolean){
+ const now=Date.now();for(const [id,v] of bursts)if(now-v.start>=60_000)bursts.delete(id);
+ let row=bursts.get(user);if(!row){if(bursts.size>=1024)return false;row={start:now,reads:0,writes:0};bursts.set(user,row)}
+ if(write){if(row.writes>=20)return false;row.writes++;}else{if(row.reads>=40)return false;row.reads++;}return true;
+}
 export async function kitchenApi(request:Request,env:Env):Promise<Response>{
  const url=new URL(request.url);
  if(url.pathname!='/api/kitchen')return safe({error:'Not found'},404);
@@ -19,6 +28,7 @@ export async function kitchenApi(request:Request,env:Env):Promise<Response>{
  if(!user||user.length>200)return safe({error:'Sign in required'},401);
  if(!env.DB)return safe({error:'Cloud sync not available'},503);
  if(request.method==='GET'){
+  if(!admit(user,false))return safe({error:'Sync requests temporarily limited. Try again in a minute.'},429);
   try{const row=await env.DB.prepare('SELECT revision, state, updated_at FROM kitchens WHERE user_id = ?').bind(user).first<Row>();
   if(!row)return safe({revision:0,state:null});
   const state=JSON.parse(row.state);if(!validState(state))return safe({error:'Saved kitchen requires recovery; no changes made'},409);
@@ -30,6 +40,7 @@ export async function kitchenApi(request:Request,env:Env):Promise<Response>{
  const size=Number(request.headers.get('content-length')||0);if(size>MAX_BYTES)return safe({error:'Kitchen is too large; export a backup'},413);
  let data;try{data=await readBody(request)}catch{return safe({error:'Invalid or oversize request'},400)}
  if(!data||!Number.isSafeInteger(data.expectedRevision)||data.expectedRevision<0||!validState(data.state))return safe({error:'Invalid kitchen data'},400);
+ if(!admit(user,true))return safe({error:'Sync writes temporarily limited. Keep your edits and retry later.'},429);
  try{
   const raw=JSON.stringify(data.state),now=Date.now(),expected=data.expectedRevision;
   // An atomic compare-and-swap prevents simultaneous browsers from silently overwriting data.

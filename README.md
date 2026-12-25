@@ -27,3 +27,20 @@ Hero: Declan Sun, [A colorful bowl of rice with cashews and vegetables](https://
 
 ## On-device recognition
 TensorFlow.js COCO-SSD lite MobileNet v2: [upstream Apache-2.0 project](https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd). Immutable model files are downloaded at build time from the official tfjs-models public model storage and SHA-256 checked in scripts/prepare-vision.mjs. The browser retrieves them from the app only when requested. Detection is limited to supported fruits/vegetables and a few common dishes; quantities are suggestions. No image uploads.
+
+## Product maturity iteration
+
+See [functional stabilisation and acceptance](docs/product-maturity-acceptance.md) for the business rules, architecture, free-resource limits, verification evidence and remaining gaps. The private preview continues to use the existing Cloudflare-hosted Site and D1 database.
+
+The main browser acceptance harness runs against a **disposable local SQLite database with synthetic users** and the same built Worker, not a production account. Install Chromium for the test runner only. Then run:
+
+```sh
+npm ci
+npm test
+npm run build
+node scripts/build-worker.mjs
+npx playwright install chromium
+npm run test:browser
+```
+
+The receipt tests use synthetic paper fixtures and device-local OCR. They do not validate a physical camera, every real grocery receipt format, or actual cross-device cloud writes. A real device acceptance is required before public launch.

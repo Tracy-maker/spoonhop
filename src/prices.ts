@@ -1,7 +1,8 @@
 import {key,dayOffset} from './model.ts';
+import {lookupGate,RateLimitError} from './publicLookup.ts';
 export const categories:Record<string,string>={tomato:'en:tomatoes',potato:'en:potatoes',egg:'en:eggs',carrot:'en:carrots',onion:'en:onions',broccoli:'en:broccoli',rice:'en:rice',chicken:'en:chicken',milk:'en:milk',pasta:'en:pasta',spinach:'en:spinach',tofu:'en:tofu',apple:'en:apples',banana:'en:bananas'};
 export type Observation={id:number;name:string;price:number;currency:string;date:string;unit:string;store:string;city:string};
-const cache=new Map<string,{time:number,rows:Observation[]}>();
+const gate=lookupGate<Observation[]>();
 export function normalizeObservations(data:unknown,code:string,currency:string):Observation[]{
   const d=data as {items?:unknown[]};if(!Array.isArray(d?.items))throw Error('Unexpected prices response.');
   return d.items.flatMap((value)=>{const x=value as {id:number;price:number;currency:string;date:string;price_per?:string;product_name?:string;category_tag?:string;product?:{product_name?:string};location?:{osm_address_country_code?:string;osm_brand?:string;osm_name?:string;osm_address_city?:string};duplicate_of?:number|null;kind?:string};
@@ -13,8 +14,9 @@ export async function lookupPrices(ingredient:string,code:string,currency:string
   const tag=categories[key(ingredient)];const barcode=/^\d{8,14}$/.test(ingredient.trim())?ingredient.trim():'';
   if(!tag&&!barcode)throw Error('Search a listed fresh-food category or enter an exact product barcode.');
   const query=new URLSearchParams({location__osm_address_country_code:code.toLowerCase(),currency,date__gte:dayOffset(-30),date__lte:dayOffset(0),size:'15',order_by:'-date',kind:'COMMUNITY',duplicate_of__isnull:'true'});if(tag)query.set('category_tag',tag);else query.set('product_code',barcode);
-  const id=query.toString(),old=cache.get(id);if(old&&Date.now()-old.time<15*60*1000)return old.rows;
+  const id=query.toString();return gate(id,async()=>{
   const res=await fetcher('https://prices.openfoodfacts.org/api/v1/prices?'+id,{signal:AbortSignal.timeout(8000)});
-  if(res.status===429)throw Error('Price source is rate limited. Try later.');if(!res.ok)throw Error('Price source unavailable. Your own receipts still work.');
-  const rows=normalizeObservations(await res.json(),code,currency);cache.set(id,{time:Date.now(),rows});return rows;
+  if(res.status===429)throw new RateLimitError('Price source is rate limited. Try later.');if(!res.ok)throw Error('Price source unavailable. Your own receipts still work.');
+  return normalizeObservations(await res.json(),code,currency);
+ });
 }

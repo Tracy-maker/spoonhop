@@ -15,3 +15,10 @@ test('ambiguous or mismatching quantities are not silently counted',()=>{
 test('simple OCR and decimal comma receipt lines retain original paid line totals',()=>{
  assert.deepEqual(parseReceipt('Carrot 2,30\nApples €3,00\nTOTAL 5,30'),[{name:'Carrot',price:'2.30',qty:'1',unit:'pcs'},{name:'Apples',price:'3.00',qty:'1',unit:'pcs'}]);
 });
+test('zero-decimal Japanese yen lines are read without forcing cents',()=>{
+ assert.deepEqual(parseReceipt('TOFU ¥198\nTOTAL ¥198','JPY'),[{name:'TOFU',price:'198',qty:'1',unit:'pcs'}]);
+});
+test('Chinese settlement line is not imported as an item',()=>{const rows=parseReceipt('西红柿 3.00\n洋葱 2.40\n合计 5.40','CNY');assert.equal(rows.length,2);assert.equal(rows[0].name,'西红柿');});
+test('stray OCR quote before Chinese price is treated as a separator, not part of amount',()=>{
+ assert.deepEqual(parseReceipt('西红柿 ”3.00\n洋葱 ”2.40\n合计 5.40','CNY').map(x=>[x.name,x.price]),[['西红柿','3.00'],['洋葱','2.40']]);
+});

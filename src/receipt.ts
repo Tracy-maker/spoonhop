@@ -1,15 +1,31 @@
 import type {Unit} from './model.ts';
 
 export type ReceiptLine={name:string;price:string;qty:string;unit:Unit};
-const ignored=/total|balance|change|visa|mastercard|gst|tax|subtotal|discount|savings|合计|总计/i;
+const ignored=/^(?:sub\s*total|grand\s*total|total|balance|change|visa|mastercard|gst|tax|discount|savings|cash|eftpos|card|合计|总计)(?:\b|\s|[：:]|$)/i;
 const amount=(x:string)=>Number(x.replace(',','.'));
-const countRate=/^(\d+(?:[.,]\d+)?)\s*[x×]\s*(?:[$¥€£]\s*)?(\d+(?:[.,]\d{2}))\s*$/i;
-const weightRate=/^(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\s*@\s*(?:[$¥€£]\s*)?(\d+(?:[.,]\d{2}))\s*\/\s*(kg|g|ml|l)\s*$/i;
+const countRate=/^(\d+(?:[.,]\d+)?)\s*[x×]\s*(?:[$¥€£]\s*)?(\d+(?:[.,]\d{1,3})?)\s*$/i;
+const weightRate=/^(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\s*@\s*(?:[$¥€£]\s*)?(\d+(?:[.,]\d{1,3})?)\s*\/\s*(kg|g|ml|l)\s*$/i;
 
 // Quantities on separate receipt lines are not purchases. Only attach an
 // explicit count or weight if its unit rate reconciles with the preceding
 // item's paid total to within one cent. Otherwise require manual quantity.
-export function parseReceipt(raw:string):ReceiptLine[]{
+export function receiptTotal(raw:string,currency='AUD'):number|null{
+ const places=new Intl.NumberFormat('en',{style:'currency',currency}).resolvedOptions().maximumFractionDigits??2;
+ const pattern=new RegExp('^(?:GRAND\\s+TOTAL|TOTAL|AMOUNT\\s+(?:PAID|DUE)|合计|总计)\\s*[:：]?\\s*(?:[$¥€£]\\s*)?(\\d+'+(places?'[.,]\\d{'+places+'}':'')+')\\s*$','i');
+ const totals=raw.split(/\r?\n/).flatMap(l=>{const m=pattern.exec(l.trim());return m?[amount(m[1])]:[]});
+ return totals.length&&totals.every(v=>v===totals[0])?totals[0]:null;
+}
+export function receiptMetadata(raw:string){
+ // Only explicitly labelled fields and unambiguous ISO dates are suggestions.
+ const store=raw.match(/^\s*(?:STORE|MERCHANT|商店)\s*[:：]\s*(.{1,100})$/im)?.[1]?.trim();
+ const date=raw.match(/^\s*(?:PURCHASE DATE|DATE|日期)\s*[:：]\s*(\d{4}-\d{2}-\d{2})\s*$/im)?.[1];
+ const verified=date&&!Number.isNaN(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date?date:undefined;
+ const currency=raw.match(/^\s*(?:CURRENCY|币种)\s*[:：]\s*([A-Z]{3})\s*$/im)?.[1]?.toUpperCase();
+ return {store,date:verified,currency};
+}
+export function parseReceipt(raw:string,currency='AUD'):ReceiptLine[]{
+ const places=new Intl.NumberFormat('en',{style:'currency',currency}).resolvedOptions().maximumFractionDigits??2;
+ const itemPrice=new RegExp('^(.+?)\\s+(?:[$¥€£“”]\\s*)?(\\d+'+(places?'[.,]\\d{'+places+'}':'')+')\\s*$');
  const rows:ReceiptLine[]=[];
  let previous:ReceiptLine|undefined;
  for(const source of raw.split(/\r?\n/)){
@@ -23,7 +39,7 @@ export function parseReceipt(raw:string):ReceiptLine[]{
     const rate=amount(weight?weight[3]:count![2]);
     const unit:Unit=weight?(weight[2].toLowerCase()==='l'?'L':weight[2].toLowerCase() as Unit):'pcs';
     previous.unit=unit;
-    previous.qty=sameUnit&&Number.isFinite(qty)&&qty>0&&Math.abs(qty*rate-amount(previous.price))<=.010001?String(qty):'';
+    previous.qty=sameUnit&&Number.isFinite(qty)&&qty>0&&Math.abs(qty*rate-amount(previous.price))<=(places===0?.500001:Math.pow(10,-places)+.000001)?String(qty):'';
    }
    previous=undefined;
    continue;
@@ -34,7 +50,7 @@ export function parseReceipt(raw:string):ReceiptLine[]{
    previous=undefined;
    continue;
   }
-  const m=line.match(/^(.+?)\s+(?:\$|¥|€|£)?([0-9]+[.,][0-9]{2})\s*$/);
+  const m=itemPrice.exec(line);
   if(!m||ignored.test(m[1])){previous=undefined;continue;}
   previous={name:m[1].trim(),price:m[2].replace(',','.'),qty:'1',unit:'pcs'};
   rows.push(previous);
