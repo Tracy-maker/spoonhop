@@ -8,12 +8,14 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "preview": "vite preview --host 0.0.0.0",
-    "prebuild": "node scripts/prepare-assets.mjs && python3 scripts/draw-food.py",
-    "predev": "node scripts/prepare-assets.mjs && python3 scripts/draw-food.py"
+    "prebuild": "node scripts/prepare-assets.mjs && python3 scripts/draw-food.py && node scripts/prepare-vision.mjs",
+    "predev": "node scripts/prepare-assets.mjs && python3 scripts/draw-food.py && node scripts/prepare-vision.mjs"
   },
   "dependencies": {
     "@fontsource/fraunces": "^6.0.0",
     "@fontsource/nunito": "^6.0.0",
+    "@tensorflow-models/coco-ssd": "2.2.3",
+    "@tensorflow/tfjs": "4.22.0",
     "@tesseract.js-data/chi_sim": "^1.0.0",
     "@tesseract.js-data/deu": "^1.0.0",
     "@tesseract.js-data/eng": "^1.0.0",

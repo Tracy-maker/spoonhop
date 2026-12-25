@@ -6,5 +6,7 @@ public/ocr/
 .wrangler/
 *.log
 
+public/vision/
+
 public/dishes/
 .openai/
