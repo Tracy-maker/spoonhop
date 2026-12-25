@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initial,addBatch,match,deduct,estimatedCost,expired,stock,localDate,dayOffset} from '../src/model.ts';
+import type {Batch,Need} from '../src/model.ts';
+const b=(name='potato',qty=1000,unit:Batch['unit']='g',paid=4):Batch=>({id:crypto.randomUUID(),name,qty,unit,storage:'Fridge',date:dayOffset(2),label:'Use by',paid,original:6,currency:'EUR',store:'Test',purchaseDate:localDate()});
+test('currency remains original and purchases idempotent',()=>{const item=b();const x=addBatch(initial(),item);assert.equal(x.logs[0].currency,'EUR');assert.equal(addBatch(x,item).logs.length,1);assert.equal(x.logs[0].savings,2)});
+test('mixed compatible units and aliases',()=>{const n:Need={name:'土豆',qty:.5,unit:'kg'};assert.equal(stock([b()],n),1000);const x=deduct([b()], [n]);assert.equal(x[0].qty,500);assert.equal(x[0].paid,2);assert.equal(estimatedCost(x,[{...n,qty:.25}]).totals.EUR,1)});
+test('expired use-by excluded, unknown price not zero',()=>{const item={...b(),date:dayOffset(-1)};assert.ok(expired(item));assert.equal(stock([item],{name:'potato',qty:1,unit:'g'}),0);assert.throws(()=>deduct([item],[{name:'potato',qty:1,unit:'g'}]));assert.equal(estimatedCost([{...b(),paid:null}],[{name:'potato',qty:20,unit:'g'}]).unknown,true)});
+test('insufficient stock does not mutate source',()=>{const items=[b()];assert.throws(()=>deduct(items,[{name:'potato',qty:1001,unit:'g'}]));assert.equal(items[0].qty,1000)});
+test('real cost remains separated by purchase currency',()=>{const a=b('potato',100,'g',1),c={...b('egg',2,'pcs',3),currency:'JPY'};const cost=estimatedCost([a,c],[{name:'potato',qty:100,unit:'g'},{name:'egg',qty:2,unit:'pcs'}]);assert.deepEqual(cost.totals,{EUR:1,JPY:3})});

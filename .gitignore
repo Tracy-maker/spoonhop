@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/ocr/
+.env
+.env.*
+.wrangler/
+*.log
+
+public/dishes/
+.openai/

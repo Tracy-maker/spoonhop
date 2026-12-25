@@ -1,0 +1,16 @@
+import ct from 'countries-and-timezones';
+import currenciesByCountry from 'country-to-currency';
+import {regions as starter} from './model.ts';
+const currencyMap=currenciesByCountry as Record<string,string>;
+const display=new Intl.DisplayNames(['en'],{type:'region'});
+const all=ct.getAllCountries() as Record<string,{name:string}>;
+export const regionOptions=Object.keys(currencyMap).flatMap(code=>{const name=display.of(code)||all[code]?.name;if(!name||!currencyMap[code])return [];const old=starter.find(x=>x[0]===name);return [{code,name,currency:currencyMap[code],language:old?.[2]||'English'}]}).sort((a,b)=>a.name.localeCompare(b.name));
+export const currencyOptions=[...new Set(Object.values(currencyMap).filter(c=>/^[A-Z]{3}$/.test(c)))].sort();
+export function suggestRegion(timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone,language=typeof navigator==='undefined'?'':navigator.language){
+  const zone=ct.getTimezone(timeZone);
+  let localeCode='';try{localeCode=new Intl.Locale(language).region||''}catch{}
+  const code=zone?.countries[0]||localeCode;
+  const result=regionOptions.find(r=>r.code===code);
+  return result?{...result,city:(zone?.countries as string[]|undefined)?.includes(code)?timeZone.split('/').at(-1)?.replaceAll('_',' ')||'':'',basis:(zone?.countries as string[]|undefined)?.includes(code)?'Device time zone':'Device language'}:null;
+}
+export function countryCode(name:string){return regionOptions.find(x=>x.name===name)?.code||''}

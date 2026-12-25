@@ -1,0 +1,38 @@
+{
+  "name": "spoonhop",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "preview": "vite preview --host 0.0.0.0",
+    "prebuild": "node scripts/prepare-assets.mjs && python3 scripts/draw-food.py",
+    "predev": "node scripts/prepare-assets.mjs && python3 scripts/draw-food.py"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^6.0.0",
+    "@fontsource/nunito": "^6.0.0",
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/deu": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/jpn": "^1.0.0",
+    "@zxing/browser": "0.1.5",
+    "countries-and-timezones": "^3.13.0",
+    "country-to-currency": "^3.0.2",
+    "lucide-react": "^1.96.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.5.6",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.9.3",
+    "vite": "6.1.0"
+  }
+}
