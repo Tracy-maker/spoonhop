@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseReceipt} from '../src/receipt.ts';
+test('Australian weight and count details reconcile to two line totals, not extra groceries',()=>{
+ const rows=parseReceipt('TOMATOES 3.00\n0.600 kg @ $5.00/kg\nONIONS 2.40\n2 x $1.20\nSUBTOTAL 5.40\nSAVINGS 1.00\nTOTAL 5.40');
+ assert.deepEqual(rows,[{name:'TOMATOES',price:'3.00',qty:'0.6',unit:'kg'},{name:'ONIONS',price:'2.40',qty:'2',unit:'pcs'}]);
+ assert.equal(rows.reduce((s,r)=>s+Number(r.price),0),5.4);
+});
+test('ambiguous or mismatching quantities are not silently counted',()=>{
+ assert.deepEqual(parseReceipt('CARROTS 2.00\n3 x $1.20\n2 x $1.20\nTOTAL 2.00'),[{name:'CARROTS',price:'2.00',qty:'',unit:'pcs'}]);
+ assert.deepEqual(parseReceipt('0.600 kg @ $5.00/kg\n2 x $1.20'),[]);
+ assert.equal(parseReceipt('POTATOES 4.50\n0.6 kg @ $5.00/kg')[0].qty,'');
+ assert.equal(parseReceipt('2L Milk 3.50')[0].name,'2L Milk');
+});
+test('simple OCR and decimal comma receipt lines retain original paid line totals',()=>{
+ assert.deepEqual(parseReceipt('Carrot 2,30\nApples €3,00\nTOTAL 5,30'),[{name:'Carrot',price:'2.30',qty:'1',unit:'pcs'},{name:'Apples',price:'3.00',qty:'1',unit:'pcs'}]);
+});
