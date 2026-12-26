@@ -1,5 +1,5 @@
 // The Sites dispatcher injects the authenticated visitor identity; never accept it from JSON.
-import { validState } from '../src/model.ts';
+import { validState, validWritableState } from '../src/model.ts';
 const MAX_BYTES = 600_000;
 type Row = { revision:number; state:string; updated_at:number };
 type Statement = {bind(...args:unknown[]):Statement; first<T>():Promise<T|null>; run():Promise<{meta:{changes:number}}>};
@@ -38,12 +38,12 @@ export async function kitchenApi(request:Request,env:Env):Promise<Response>{
  }
  if(request.method!=='PUT')return safe({error:'Method not allowed'},405);
  if(request.headers.get('origin')!==url.origin||request.headers.get('sec-fetch-site')==='cross-site')return safe({error:'Cross-site request rejected'},403);
- if(!request.headers.get('content-type')?.startsWith('application/json'))return safe({error:'Expected JSON'},415);
+ if(request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')return safe({error:'Expected JSON'},415);
  const size=Number(request.headers.get('content-length')||0);if(size>MAX_BYTES)return safe({error:'Kitchen is too large; export a backup'},413);
- let data;try{data=await readBody(request)}catch{return safe({error:'Invalid or oversize request'},400)}
- if(!data||!Number.isSafeInteger(data.expectedRevision)||data.expectedRevision<0||!validState(data.state))return safe({error:'Invalid kitchen data'},400);
- if(data.expectedScope!==undefined&&data.expectedScope!==scope)return safe({error:'Account changed; no kitchen records were modified'},409);
  if(!admit(user,true))return safe({error:'Sync writes temporarily limited. Keep your edits and retry later.'},429);
+ let data;try{data=await readBody(request)}catch{return safe({error:'Invalid or oversize request'},400)}
+ if(!data||!Number.isSafeInteger(data.expectedRevision)||data.expectedRevision<0||!validWritableState(data.state))return safe({error:'Invalid or unsupported kitchen data; keep your original backup and correct the dates or fields'},400);
+ if(typeof data.expectedScope!=='string'||data.expectedScope!==scope)return safe({error:'Account identity changed or could not be verified; no kitchen records were modified',code:'account_changed'},409);
  try{
   const raw=JSON.stringify(data.state),now=Date.now(),expected=data.expectedRevision;
   // An atomic compare-and-swap prevents simultaneous browsers from silently overwriting data.
@@ -51,7 +51,7 @@ export async function kitchenApi(request:Request,env:Env):Promise<Response>{
    await env.DB.prepare('INSERT INTO kitchens(user_id,revision,state,updated_at) VALUES(?,1,?,?) ON CONFLICT(user_id) DO NOTHING').bind(user,raw,now).run():
    await env.DB.prepare('UPDATE kitchens SET state=?, revision=revision+1, updated_at=? WHERE user_id=? AND revision=?').bind(raw,now,user,expected).run();
   if(!result.meta.changes)return safe({error:'This kitchen changed on another device. Review both copies before replacing anything.'},409);
-  return safe({revision:expected+1,updatedAt:now});
+  return safe({revision:expected+1,updatedAt:now,scope});
  }catch{return safe({error:'Cloud sync temporarily unavailable; keep or export your unsaved changes'},503)}
 }
 export default {async fetch(request:Request,env:Env){
@@ -60,6 +60,7 @@ export default {async fetch(request:Request,env:Env){
  if(!env.ASSETS)return new Response('Site assets unavailable',{status:503});
  const response=await env.ASSETS.fetch(request);
  const headers=new Headers(response.headers);
+ if(!headers.has('Content-Security-Policy'))headers.set('Content-Security-Policy',"base-uri 'self'; object-src 'none'");
  headers.set('X-Content-Type-Options','nosniff');headers.set('Referrer-Policy','strict-origin-when-cross-origin');headers.set('Permissions-Policy','camera=(self), microphone=(), geolocation=()');
  return new Response(response.body,{status:response.status,headers});
 }};

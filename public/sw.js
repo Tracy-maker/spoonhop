@@ -1,4 +1,5 @@
-const CACHE='spoonhop-shell-v13';
+const CACHE='spoonhop-shell-v14';
+const currentMatch=async request=>{try{return await (await caches.open(CACHE)).match(request)}catch{return undefined}};
 const shell=['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest'];
 const assetPath=p=>p.startsWith('/assets/')||p.startsWith('/art/')||p.startsWith('/vision/')||p.startsWith('/ocr/')||['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest','/photo-credits.html'].includes(p);
 const appAssets=html=>html.includes('<title>SpoonHop | Little kitchen, big world</title>')&&html.includes('id="root"')?[...new Set([...html.matchAll(/(?:src|href)="(\/assets\/index-[A-Za-z0-9_-]+\.(?:js|css))"/g)].map(m=>m[1]))]:[];
@@ -18,8 +19,8 @@ self.addEventListener('fetch',e=>{
  // Only verified app HTML and static assets. Never cache authentication pages,
  // private API responses, cross-origin requests, or arbitrary same-origin data.
  if(e.request.mode==='navigate'&&u.pathname==='/'){
-  e.respondWith(fetch(e.request).then(async r=>{if(r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html')){const html=await r.clone().text(),assets=appAssets(html);if(assets.length>=2){const cache=await caches.open(CACHE);try{await cache.addAll(assets);await cache.put('/',r.clone())}catch{}}}return r}).catch(async()=>await caches.match('/')||Response.error()));return;
+  e.respondWith(fetch(e.request).then(async r=>{if(r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html')){const html=await r.clone().text(),assets=appAssets(html);if(assets.length>=2){const cache=await caches.open(CACHE);try{await cache.addAll(assets);await cache.put('/',r.clone())}catch{}}}return r}).catch(async()=>await currentMatch('/')||Response.error()));return;
  }
  if(!assetPath(u.pathname))return;
- e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{if(r.ok&&!r.redirected&&r.type!=='opaque'&&!r.headers.get('content-type')?.includes('text/html'))caches.open(CACHE).then(cache=>cache.put(e.request,r.clone()));return r})));
+ e.respondWith(currentMatch(e.request).then(c=>c||fetch(e.request).then(r=>{if(r.ok&&!r.redirected&&r.type!=='opaque'&&!r.headers.get('content-type')?.includes('text/html'))caches.open(CACHE).then(cache=>cache.put(e.request,r.clone())).catch(()=>{});return r})));
 });

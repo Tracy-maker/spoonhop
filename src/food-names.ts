@@ -1,7 +1,7 @@
 import {chinese} from './i18n.ts';
-import {key,type Batch,type Need} from './model.ts';
+import {key,ownValue,type Batch,type Need} from './model.ts';
 const cn:Record<string,string>={egg:'鸡蛋',apple:'苹果',banana:'香蕉',orange:'橙子',milk:'牛奶',tomato:'番茄',potato:'土豆',onion:'洋葱',carrot:'胡萝卜',broccoli:'西兰花',spinach:'菠菜',chicken:'鸡肉',pork:'猪肉',beef:'牛肉',lamb:'羊肉',fish:'鱼',seafood:'海鲜',shrimp:'虾',tofu:'豆腐',rice:'米饭',noodles:'面条',garlic:'大蒜',ginger:'姜',mushroom:'蘑菇',cabbage:'卷心菜','bok choy':'小白菜',zucchini:'西葫芦',eggplant:'茄子',cucumber:'黄瓜','bell pepper':'甜椒',cauliflower:'花菜',kale:'羽衣甘蓝',scallion:'葱',pasta:'意大利面',lentils:'扁豆',chickpeas:'鹰嘴豆',beans:'豆类',bread:'面包',cheese:'奶酪',yogurt:'酸奶',butter:'黄油',cream:'奶油',oats:'燕麦',flour:'面粉',dumplings:'饺子','frozen dumplings':'速冻饺子',wontons:'馄饨',tangyuan:'汤圆','steamed bun':'馒头','red bean bun':'豆包',baozi:'包子','flower roll':'花卷','siu mai':'烧卖','spring roll':'春卷','instant noodles':'方便面','frozen pizza':'速冻披萨','chicken nuggets':'鸡块','canned fish':'鱼罐头','luncheon meat':'午餐肉','cooking oil':'食用油',coffee:'咖啡',tea:'茶',juice:'果汁',kimchi:'泡菜',biscuit:'饼干',chocolate:'巧克力',chips:'薯片',nuts:'坚果',candy:'糖果','plant milk':'植物奶','plant meat':'植物肉'};
 const en=Object.fromEntries(Object.entries(cn).map(([n,v])=>[v,n]));
-export function genericFoodName(lang:string,name:string){const k=key(name);return chinese(lang)?cn[k]||name:en[name]||(/^\p{Script=Han}+$/u.test(name)&&k!==name?k:name)}
+export function genericFoodName(lang:string,name:string){const k=key(name);return chinese(lang)?ownValue(cn,k)||name:ownValue(en,name)||(/^\p{Script=Han}+$/u.test(name)&&k!==name?k:name)}
 export function batchDisplayName(lang:string,b:Batch){return b.food?.barcode||b.food?.brand?b.name:genericFoodName(lang,b.name)}
 export function needDisplayName(lang:string,n:Need){return n.productKey?n.name:genericFoodName(lang,n.name)}

@@ -19,7 +19,8 @@ export const localDate=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).p
 export const dayOffset=(n:number)=>{const d=new Date();d.setDate(d.getDate()+n);return localDate(d)};
 export const normalize=(s:string)=>s.trim().toLocaleLowerCase().replace(/\s+/g,' ');
 const synonyms:Record<string,string>={'tomatoes':'tomato','番茄':'tomato','西红柿':'tomato','eggs':'egg','鸡蛋':'egg','potatoes':'potato','土豆':'potato','马铃薯':'potato','洋葱':'onion','onions':'onion','胡萝卜':'carrot','carrots':'carrot','大米':'rice','米饭':'rice','鸡肉':'chicken','豆腐':'tofu','菠菜':'spinach','西兰花':'broccoli','大蒜':'garlic','面条':'noodles','姜':'ginger','蘑菇':'mushroom','mushrooms':'mushroom'};
-export const key=(s:string)=>synonyms[normalize(s)]||normalize(s);
+export function ownValue<T>(record:Record<string,T>,name:string):T|undefined{return Object.hasOwn(record,name)?record[name]:undefined;}
+export const key=(s:string)=>{const n=normalize(s);return ownValue(synonyms,n)||n};
 // Explicit product identity for package-driven meals. Unclassified legacy stock
 // continues to match ordinary recipes by name and dimensional unit.
 export function foodProductKey(b:{name:string;food?:FoodProfile}):string|undefined{
@@ -87,4 +88,27 @@ export function validState(v:unknown):v is State{
  if(v.products!==undefined&&(!list(v.products,1000,p=>obj(p)&&text(p.key,600)&&text(p.name)&&foodValid(p.food)&&['Fridge','Freezer','Pantry'].includes(String(p.storage))&&unit(p.unit)&&date(p.confirmedAt))||new Set((v.products as ProductEntry[]).map(p=>p.key)).size!==(v.products as ProductEntry[]).length))return false;
  const s=v as unknown as State;
  return [s.batches,s.logs,s.meals,s.shopping,s.customRecipes].every(distinct);
+}
+
+// Keep the legacy reader tolerant so existing saved kitchens can be opened and
+// exported. New imports and cloud writes must meet the explicit v1 schema.
+// No unknown fields or invalid dates are silently dropped from historical data.
+export const validCalendarDate=(v:unknown):v is string=>typeof v==='string'&&(v===''||(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v));
+const only=(v:object,keys:string)=>Object.keys(v).every(k=>keys.split(' ').includes(k));
+const needFields=(n:Need)=>only(n,'name qty unit productKey');
+const foodFields=(f:FoodProfile)=>only(f,'category tags processing source priceSource barcode brand packLabel package country storageNote stockLevel preparation reference')&&
+ (!f.package||only(f.package,'kind count perPack unit'))&&
+ (!f.preparation||only(f.preparation,'method instructions confirmed'))&&
+ (!f.reference||only(f.reference,'low high count currency country checkedAt newest source basis spec productKey')&&validCalendarDate(f.reference.checkedAt)&&validCalendarDate(f.reference.newest));
+export function validWritableState(v:unknown):v is State{
+ if(!validState(v)||!only(v,'version batches logs meals shopping favorites customRecipes settings demo products')||
+ !only(v.settings,'country city currency language household cuisine customCuisine allergens groceryBudget')||
+ (v.settings.groceryBudget&&!only(v.settings.groceryBudget,'currency amount')))return false;
+ const dates=(...values:(string|undefined)[])=>values.every(x=>x===undefined||validCalendarDate(x));
+ return v.batches.every(b=>only(b,'id name qty unit storage date label paid original currency store purchaseDate receipt reminder openedDate frozenDate preparedDate food')&&dates(b.date,b.purchaseDate,b.reminder,b.openedDate,b.frozenDate,b.preparedDate)&&(!b.food||foodFields(b.food)))&&
+ v.logs.every(l=>only(l,'id date type name amount currency items savings receipt store reason costs costUnknown servings mealId cookId recipeId feedback food quickMeal')&&dates(l.date)&&(!l.items||l.items.every(needFields))&&(!l.food||foodFields(l.food))&&(!l.feedback||only(l.feedback,'like again difficulty minutes')))&&
+ v.meals.every(m=>only(m,'id date slot recipeId servings completedAt cookId')&&dates(m.date,m.completedAt))&&
+ v.shopping.every(m=>only(m,'id name qty unit bought source purchasedQty productKey'))&&
+ v.customRecipes.every(r=>only(r,'id name region time servings ingredients steps emoji quick')&&r.ingredients.every(needFields)&&(!r.quick||only(r.quick,'method instructions source')))&&
+ (!v.products||v.products.every(p=>only(p,'key name food storage unit confirmedAt')&&dates(p.confirmedAt)&&foodFields(p.food)));
 }
