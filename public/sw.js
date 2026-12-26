@@ -1,6 +1,6 @@
-const CACHE='spoonhop-shell-v8';
-const shell=['/','/spoon.svg','/manifest.webmanifest'];
-const assetPath=p=>p.startsWith('/assets/')||p.startsWith('/art/')||p.startsWith('/vision/')||p.startsWith('/ocr/')||['/spoon.svg','/manifest.webmanifest','/photo-credits.html'].includes(p);
+const CACHE='spoonhop-shell-v9';
+const shell=['/','/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest'];
+const assetPath=p=>p.startsWith('/assets/')||p.startsWith('/art/')||p.startsWith('/vision/')||p.startsWith('/ocr/')||['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest','/photo-credits.html'].includes(p);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(xs=>Promise.all(xs.filter(x=>x.startsWith('spoonhop-shell-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

@@ -3,6 +3,8 @@ import {BookOpen,Globe,Heart,Utensils,X,ChevronRight} from 'lucide-react';
 import {chinese,recipeName} from './i18n.ts';
 import {dayOffset,localDate,money,key,type CookingFeedback,type Recipe,type State,type Log} from './model.ts';
 import {passport} from './companion.ts';
+import {sceneIllustration} from './visualAssets.ts';
+import {FoodIllustration} from './FoodIllustration.tsx';
 import './companion.css';
 
 type Props={s:State;recipes:Recipe[];onRecipe:(recipe:Recipe,servings:number)=>void;imageFor?:(recipe:Recipe)=>string;onClearFeedback?:()=>void;onFeedback?:(id:string,feedback:CookingFeedback|undefined)=>void;preferencesOpen?:boolean;onPreferencesClose?:()=>void};
@@ -53,7 +55,7 @@ export default function KitchenStory({s,recipes,onRecipe,imageFor,onClearFeedbac
  return <section className="kitchen-story" aria-label={t('My kitchen story and food passport','我的厨房故事与美食护照')}>
   <div className="story-pass-layout">
    <button type="button" className="story-pass-cover" onClick={()=>setSheet('passport')} aria-haspopup="dialog" aria-label={t('Open food passport','打开美食护照')}>
-    <Globe aria-hidden="true"/><span className="story-pass-title">{t('Food Passport','全球美食护照')}</span><small>{t(`${story.stamps.length} culinary tradition${story.stamps.length===1?'':'s'} explored · Open`,`已探索 ${story.stamps.length} 个菜系或地区 · 打开`)}</small>
+    {sceneIllustration('food-passport-cover')?<FoodIllustration asset={sceneIllustration('food-passport-cover')} className="passport-cover-art" decorative/>:<Globe aria-hidden="true"/>}<span className="story-pass-title">{t('Food Passport','全球美食护照')}</span><small>{t(`${story.stamps.length} culinary tradition${story.stamps.length===1?'':'s'} explored · Open`,`已探索 ${story.stamps.length} 个菜系或地区 · 打开`)}</small>
    </button>
    <section className="story-passport" aria-label={t('Your latest stamps','最近的美食印记')}><h3>{t('Your latest stamps','最近的美食印记')}</h3>
     {story.stamps.length>0?<div className="passport-stamps">{story.stamps.slice(0,2).map(stampArt)}</div>:<div className="passport-blank"><BookOpen size={27} aria-hidden="true"/><span>{t('Your first stamp awaits.','等待你的第一枚印记。')}</span></div>}

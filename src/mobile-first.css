@@ -1,0 +1,88 @@
+/* Touch-first enhancements. Desktop layout and business state stay intact. */
+.batch-name-action{display:block;text-align:left;padding:0;min-height:30px;max-width:100%;overflow-wrap:anywhere}
+.mobile-quick-batch{display:grid;gap:12px}
+.quick-batch-summary{display:flex;align-items:center;gap:12px;padding:4px 0 10px;border-bottom:1px solid #deddd4}
+.quick-batch-summary img{width:56px;height:56px;object-fit:contain}
+.quick-batch-summary small{display:block;margin-top:4px}
+.mobile-quick-batch .fridge-quick-editor{display:grid;gap:8px}
+.mobile-quick-batch .fridge-quantity-label{font-weight:700}
+.mobile-quick-batch .fridge-quantity-control{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:10px;padding:8px 0}
+.mobile-quick-batch .fridge-quantity-control button{border:0;border-radius:50%;background:#e6ecdf;color:#254e3c;display:grid;place-items:center;width:52px;height:52px}
+.mobile-quick-batch .fridge-quantity-control>div{display:flex;justify-content:center;align-items:center;gap:6px}
+.mobile-quick-batch .fridge-quantity-control input{width:98px;text-align:center;font-size:22px;font-weight:700;padding:5px;min-height:52px}
+.mobile-quick-batch .fridge-quick-editor>label{font-weight:700;color:#536c59}
+.mobile-quick-batch .fridge-more-details{justify-content:center}
+.mobile-quick-batch .quick-use{border-top:1px solid #deddd4;padding-top:8px}
+.mobile-quick-batch .quick-use summary{padding:10px 0;min-height:44px;font-weight:700;color:#254e3c}
+.mobile-quick-batch .fridge-quantity-error{color:#9c493b}
+.fridge-scene-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.64}
+.redesign-fridge .virtual-shelves{position:relative;z-index:1}
+@media(max-width:760px){
+ html:has(dialog[open]){overflow:hidden;overscroll-behavior:contain}
+ .redesign-app .topbar{padding-top:max(14px,env(safe-area-inset-top));padding-left:max(19px,env(safe-area-inset-left));padding-right:max(19px,env(safe-area-inset-right))}
+ .redesign-app .nav{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ .redesign-app .shell{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .redesign-app .regionbtn,.redesign-app .small-icon,.redesign-app .iconbtn,.redesign-app .recipe-filter-strip button,.redesign-app .recipe-reason .small-icon,.redesign-app .mealrow .iconbtn,.redesign-app .shopping-overview .foodrow .secondary,.redesign-app .fresh-head>.primary,.redesign-app .fresh-head>.secondary{min-height:44px}
+ .redesign-app .small-icon,.redesign-app .iconbtn,.redesign-app .recipe-reason .small-icon,.redesign-app .mealrow .iconbtn{width:44px;min-width:44px}
+ .redesign-app .redesign-fridge .virtual-door-btn{min-height:44px}
+ .redesign-app .redesign-fridge .fridge-selection{display:none}
+ .redesign-app .redesign-fridge .fridge-scene-footnote{font-size:.84rem}
+ .redesign-app .batch-name-action{min-height:44px}
+ .redesign-app dialog.dialog{position:fixed;inset:auto 0 var(--keyboard-offset,0px);max-height:min(94dvh,var(--visible-height,94dvh));overflow:auto;overscroll-behavior:contain;padding:0 18px max(18px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;scroll-padding:62px 0 85px}
+ .redesign-app .dialoghead{position:sticky;top:0;z-index:4;padding:13px 0 10px;margin:0 0 10px;background:#faf8f3;border-bottom:1px solid #e3e4db;min-height:57px}
+ .redesign-app .dialoghead h2{overflow-wrap:anywhere;max-width:calc(100% - 54px)}
+ .redesign-app .dialog input:not([type=checkbox]),.redesign-app .dialog select,.redesign-app .dialog textarea,.redesign-app .recipe-search input,.redesign-app .shelf-search input,.redesign-app .shopform input,.redesign-app .shopform select{font-size:16px;min-height:44px}
+ .redesign-app .dialog input[type=file]{max-width:100%;min-height:50px;padding:7px;background:#f1f2e9;border:1px solid #d7ddd0;border-radius:11px}
+ .redesign-app .dialog input[type=file]::file-selector-button{font:inherit;min-height:34px;padding:6px 10px;color:#254e3c;background:white;border:1px solid #c6d3c6;border-radius:7px}
+ .redesign-app .grocery-flow{gap:10px}
+ .redesign-app .grocery-flow .modegrid{gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .redesign-app .grocery-flow .modegrid button{font-size:.75rem;min-height:61px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;white-space:normal}
+ .redesign-app .grocery-flow .modegrid svg{width:21px;height:21px}
+ .redesign-app .grocery-flow .field{margin:0}
+ .redesign-app .grocery-flow .calm-disclosure{margin:4px 0;padding:6px 0}
+ .redesign-app .grocery-flow .calm-disclosure summary{min-height:44px;padding:10px 0}
+ .redesign-app .grocery-flow .grocery-review-row,.redesign-app .grocery-flow .grocery-review-all{border:0;border-top:1px solid #d8ded7;border-radius:0;padding:9px 0;background:transparent;box-shadow:none;margin:0;gap:7px}
+ .redesign-app .grocery-flow .grocery-review-row .two{gap:7px}
+ .redesign-app .grocery-flow .receipt-preview,.redesign-app .grocery-flow .uploaded{max-height:200px;object-fit:contain}
+ .redesign-app .grocery-flow .capture-intro{font-size:.9rem;line-height:1.4;margin:0}
+ .redesign-app .batch-confirm-action,.redesign-app .grocery-save-action,.redesign-app .start-cooking-action{position:sticky;bottom:0;z-index:2;box-shadow:0 -5px 10px #faf8f3b8}
+ .redesign-app .cooking-sheet{min-height:min(580px,85dvh,var(--visible-height,85dvh));}
+ .redesign-app .cook-session .session-navigation,.redesign-app .cook-session .session-confirm{position:sticky;bottom:0;background:#faf8f3;padding:9px 0 max(5px,env(safe-area-inset-bottom));z-index:2}
+ .redesign-app .cook-session .session-navigation button,.redesign-app .cook-session .session-confirm>.primary{min-height:54px}
+ .redesign-app .cook-session .session-timer{gap:5px;padding:9px 12px}
+ .redesign-app .cook-session .session-timer-custom{gap:6px}
+ .redesign-app .cook-session .session-timer-display strong{font-size:1.8rem}
+ .redesign-app .shopping-overview{scroll-margin-top:12px}
+ .redesign-app .shopping-overview .foodrow{padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+ .redesign-app .shopping-overview .foodrow .checklabel{min-width:0;display:flex;gap:9px;align-items:center;min-height:44px}
+ .redesign-app .shopping-overview .foodrow .checklabel input{width:24px;height:24px;flex:none}
+ .redesign-app .shopping-overview .foodrow .spacer{display:none}
+ .redesign-app .shopping-overview .foodrow .ingredient-thumbnail{grid-row:1;grid-column:1;display:none}
+ .redesign-app .shopping-overview .foodrow .secondary{padding:6px 8px;font-size:.76rem}
+ .redesign-app .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){.redesign-app dialog.dialog{padding-inline:12px}.redesign-app .shopping-overview .foodrow{grid-template-columns:minmax(0,1fr) auto}.redesign-app .shopping-overview .foodrow .checklabel{grid-column:1/-1}.redesign-app .shopping-overview .foodrow .secondary{justify-self:start}}
+@media(hover:none){.redesign-app .shelf-batch:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.redesign-app *{scroll-behavior:auto!important}}
+.step-process-art{width:100%;max-height:140px;object-fit:contain;border-radius:12px}
+@media(max-width:760px){.redesign-app .receipt-review-meta{display:grid;gap:7px}.redesign-app .grocery-flow .receipt-review-meta:has(input:placeholder-shown){gap:7px}}
+@media(max-width:760px){
+ .redesign-app .shopping-overview .foodrow:has(.ingredient-thumbnail){grid-template-columns:36px minmax(0,1fr) auto}
+ .redesign-app .shopping-overview .foodrow .ingredient-thumbnail{display:block;grid-column:1;grid-row:1}
+ .redesign-app .shopping-overview .foodrow:has(.ingredient-thumbnail) .checklabel{grid-column:2/-1}
+ .redesign-app .shopping-overview .foodrow:has(.ingredient-thumbnail) .secondary{grid-column:2;justify-self:start}
+ .redesign-app .shopping-overview .foodrow:has(.ingredient-thumbnail) .iconbtn{grid-column:3}
+}
+.quick-batch-hint{font-size:.82rem;line-height:1.4;margin:0}
+.capture-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.capture-field{position:relative;min-width:0}
+.capture-field input{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0;overflow:hidden;clip-path:inset(50%)}
+.capture-field label{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;min-height:86px;border:1px solid #d0dacd;background:#fffdf8;border-radius:12px;padding:9px;text-align:center;cursor:pointer;color:#254e3c;font-weight:700;line-height:1.25;font-size:.89rem}
+.capture-field:first-child label{background:#254e3c;color:white;border-color:#254e3c}
+.capture-field input:focus-visible+label{outline:3px solid #ac8055;outline-offset:2px}
+.capture-field input:disabled+label{opacity:.5;cursor:not-allowed}
+.shopping-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.shopping-overview .shopform input,.shopping-overview .shopform select{width:100%;max-width:none}
+@media(max-width:760px){.redesign-app .grocery-flow[data-entry-mode=Receipt] .batch-confirm-action:disabled{position:static;box-shadow:none}.redesign-app .grocery-flow .grocery-save-action{bottom:0}.redesign-app .grocery-flow .field:only-child{width:100%}.redesign-app .shopping-actions .textbtn{font-size:.82rem}.redesign-app .dialog .capture-field input{min-height:0!important}.redesign-app .grocery-flow .modegrid{margin-bottom:2px}}
+.story-pass-cover .passport-cover-art{width:76px;height:76px;object-fit:contain;flex:none}
+@media(max-width:760px){.redesign-app .grocery-flow .two>.field:only-child{grid-column:1/-1}}
