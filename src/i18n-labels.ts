@@ -1,5 +1,6 @@
 // Local reviewed UI copy. User records, provider values, recipe IDs and prices are not translated.
 export const additionalLabels:Record<string,string>={
+ 'Cloud is your primary storage. Sign in with the same account on each device. An encrypted offline copy is optional.':'云端是主要存储位置。请在不同设备上登录同一账号。加密离线副本可选。',
  'Expired':'已过期','Opening your kitchen…':'正在打开厨房…','Sample kitchen · demonstration data, not current store prices.':'示例厨房 · 演示数据，非当前商店价格。',
  'SPOON’S PICK':'SPOON 推荐','A LITTLE INSPIRATION':'今日灵感','YOUR KITCHEN':'你的厨房','Make something delicious':'做点美味的',
  'You have the ingredients in stock. Check labels and storage before cooking.':'已有所需食材，烹饪前请检查标签及储存状态。','Add groceries to find recipes that match your kitchen.':'录入食材，寻找适合你的菜谱。',
