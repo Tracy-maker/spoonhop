@@ -1,3 +1,5 @@
+> **Historical record only (superseded for visual decisions 26 Dec 2026).** Use [UI/UX Design System](ui-ux-design-system.md) as the current design authority; recorded past acceptance results are not current visual approval. Earlier photo, color, font and layout directions are retired.
+
 # SpoonHop: approved calm UI/UX redesign
 
 Rita approved the independently reviewed five-page design on 26 Dec 2026 (11:35 Melbourne). This is a UI/workflow redesign on the existing unified PR, not a new application, not a public release. The live private preview at v8 is the baseline; its data model, D1 Worker, account identity, CAS snapshot, recipe catalogue, recommendation and inventory/finance rules remain unchanged.

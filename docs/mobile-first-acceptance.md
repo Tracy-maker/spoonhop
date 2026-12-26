@@ -1,3 +1,5 @@
+> **Historical record only (superseded for visual decisions 26 Dec 2026).** Use [UI/UX Design System](ui-ux-design-system.md) as the current design authority; recorded past acceptance results are not current visual approval. Earlier photo, color, font and layout directions are retired.
+
 # SpoonHop Mobile First (preview only)
 - Priority: mobile, then tablet and desktop; existing five navigation destinations and backend unchanged.
 - Native bottom sheet opens from the virtual fridge ingredient and text-first list name, with 44–52px targets. Quantity/position correction and actual Use/Waste/Adjust remain distinct business transactions; old detailed edit stays available.

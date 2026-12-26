@@ -4,7 +4,6 @@ import {scaled,type Recipe,type Need,type CookingFeedback} from './model.ts';
 import {substitutes} from './substitutions.ts';
 import {chinese} from './i18n.ts';
 import {CookingStep,stepAction} from './CookingStep.tsx';
-import './cook-session.css';
 
 export type CookSessionProps={r:Recipe;servings:number;avoid:string;language:string;onFinish:(n:Need[],leftovers:number,feedback?:CookingFeedback)=>void};
 

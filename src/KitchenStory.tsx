@@ -5,7 +5,6 @@ import {dayOffset,localDate,money,key,type CookingFeedback,type Recipe,type Stat
 import {passport} from './companion.ts';
 import {sceneIllustration} from './visualAssets.ts';
 import {FoodIllustration} from './FoodIllustration.tsx';
-import './companion.css';
 
 type Props={s:State;recipes:Recipe[];onRecipe:(recipe:Recipe,servings:number)=>void;imageFor?:(recipe:Recipe)=>string;onClearFeedback?:()=>void;onFeedback?:(id:string,feedback:CookingFeedback|undefined)=>void;preferencesOpen?:boolean;onPreferencesClose?:()=>void};
 type Sheet='passport'|'memories'|'preferences';

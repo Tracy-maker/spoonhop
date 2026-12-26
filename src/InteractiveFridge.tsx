@@ -4,7 +4,6 @@ import {expired,soon,overdue,key,type Batch} from './model.ts';
 import {batchDisplayName} from './food-names.ts';
 import {foodSearch} from './food.ts';
 import {chinese} from './i18n.ts';
-import './fridge-redesign.css';
 import {ingredientIllustration,sceneIllustration} from './visualAssets.ts';
 import {IngredientIllustration,FoodIllustration} from './FoodIllustration.tsx';
 

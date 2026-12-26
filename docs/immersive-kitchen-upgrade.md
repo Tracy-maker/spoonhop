@@ -1,3 +1,5 @@
+> **Historical record only (superseded for visual decisions 26 Dec 2026).** Use [UI/UX Design System](ui-ux-design-system.md) as the current design authority; recorded past acceptance results are not current visual approval. Earlier photo, color, font and layout directions are retired.
+
 # Immersive Kitchen & Interactive Experience
 Baseline: GitHub main d5548f5; unified PR #2 ae8f60e; private preview v7 / source 8aeaec0. This iteration stays in the same PR and private preview. No new external service, AI endpoint, paid dependency or database migration.
 

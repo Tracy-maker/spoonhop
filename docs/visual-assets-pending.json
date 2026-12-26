@@ -1934,5 +1934,14 @@
       "target": "/art/processes/plate-dish.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
     }
-  ]
+  ],
+  "brandDirection": "Modern Culinary Studio — Tomato & Porcelain",
+  "palette": {
+    "tomato": "#B8332D",
+    "porcelain": "#3556A6",
+    "yolk": "#F4C86A",
+    "milk": "#FFFDF9",
+    "peach": "#FCE9E4",
+    "cocoa": "#302522"
+  }
 }

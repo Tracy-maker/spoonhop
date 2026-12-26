@@ -13,7 +13,7 @@
 |---|---|---|
 | Sites identity/session | Private preview + same-account server identity | P0 external limitation; no online sign-in guarantee in China |
 | Cloudflare D1/Worker | Versioned source-of-truth account snapshot | Offline encrypted local copy with explicit unlock; reconnect requires same server identity + CAS |
-| React/TypeScript, local Nunito/Fraunces, Lucide icons | Bundled, no external font CDN | Cached app assets; future fonts/illustrations bundled locally |
+| React/TypeScript, native system sans-serif, Lucide icons | Bundled, no external font CDN | Cached app assets; future fonts/illustrations bundled locally |
 | Service Worker/Cache API | Shell and approved static assets only | Initialized app offline reload when shell cached; platform outer auth may still restrict access |
 | COCO-SSD, TensorFlow, Tesseract (English, Chinese, Japanese, German) | Same-origin packaged resources, lazy-load on demand | Cache if already loaded; if model cannot load use manual/receipt text; face/food photo stays local |
 | ZXing barcode | Bundled; selected photo decoded locally | Works once code chunk cached; otherwise manual digits/name |

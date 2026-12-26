@@ -3,7 +3,6 @@ import {ArrowUpRight,BookOpen,CalendarDays,ChefHat,Clock,Globe2,Heart,Leaf,Shopp
 import {localDate,money,type Meal,type Recipe,type State} from './model.ts';
 import {chinese,recipeName} from './i18n.ts';
 import {companionSuggestions,currentBudget,proactiveNeeds,replacementChanges,type CompanionMode} from './companion.ts';
-import './companion.css';
 
 type Page='Today'|'Fridge'|'Cook'|'Plan'|'Kitchen';
 type Props={s:State;recipes:Recipe[];onRecipe:(recipe:Recipe,servings:number)=>void;onNavigate:(tab:Exclude<Page,'Today'>)=>void;page?:Page;selectedMeal?:Meal;onReplaceMeal?:(meal:Meal,recipe:Recipe)=>void};

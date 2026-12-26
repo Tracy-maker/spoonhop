@@ -1,3 +1,5 @@
+> Current brand and review gate: [UI/UX Design System](ui-ux-design-system.md). Use the exact palette; preserve natural food colors and only reviewed semi-realistic illustrations.
+
 # SpoonHop unified illustration library — pending generation
 
 User approved 26 Dec 2026, 11:46 AEDT. Default photography retired. Current assets approved: 0. Do not publish unreviewed art. User photographs and receipts are separate from defaults.

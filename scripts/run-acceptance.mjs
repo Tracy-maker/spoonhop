@@ -5,5 +5,5 @@ const run=file=>new Promise((resolve,reject)=>{const child=spawn(process.execPat
 try{
  let ready=false;for(let i=0;i<30;i++){try{ready=(await fetch(local)).ok}catch{}if(ready)break;await new Promise(r=>setTimeout(r,250))}
  if(!ready)throw Error('Local built acceptance server unavailable.');
- for(const file of (process.env.SPOON_MOBILE_WEBKIT==='1'?['mobile-first.cjs']:['business.cjs','week.cjs','receipt.cjs','sync.cjs','offline.cjs','pwa-offline.cjs','offline-vault.cjs','immersive-scene.cjs','immersive-flow.cjs','visual-policy.cjs','mobile-first.cjs','language.cjs','household-mobile.cjs','household-sync.cjs','responsive.cjs']))await run('tests/browser/'+file);
+ for(const file of (process.env.SPOON_MOBILE_WEBKIT==='1'?['mobile-first.cjs']:['business.cjs','week.cjs','receipt.cjs','sync.cjs','offline.cjs','pwa-offline.cjs','offline-vault.cjs','immersive-scene.cjs','immersive-flow.cjs','visual-policy.cjs','mobile-first.cjs','language.cjs','household-mobile.cjs','household-sync.cjs','responsive.cjs','design-preview.cjs']))await run('tests/browser/'+file);
 }finally{server.kill()}

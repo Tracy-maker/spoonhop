@@ -1,4 +1,4 @@
-const CACHE='spoonhop-shell-v12';
+const CACHE='spoonhop-shell-v13';
 const shell=['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest'];
 const assetPath=p=>p.startsWith('/assets/')||p.startsWith('/art/')||p.startsWith('/vision/')||p.startsWith('/ocr/')||['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest','/photo-credits.html'].includes(p);
 const appAssets=html=>html.includes('<title>SpoonHop | Little kitchen, big world</title>')&&html.includes('id="root"')?[...new Set([...html.matchAll(/(?:src|href)="(\/assets\/index-[A-Za-z0-9_-]+\.(?:js|css))"/g)].map(m=>m[1]))]:[];

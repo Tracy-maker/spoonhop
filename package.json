@@ -13,8 +13,6 @@
     "test:browser": "node scripts/run-acceptance.mjs"
   },
   "dependencies": {
-    "@fontsource/fraunces": "^6.0.0",
-    "@fontsource/nunito": "^6.0.0",
     "@tensorflow-models/coco-ssd": "2.2.3",
     "@tensorflow/tfjs": "4.22.0",
     "@tesseract.js-data/chi_sim": "^1.0.0",
