@@ -1,0 +1,12 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{}),args:['--no-sandbox']});
+try{const p=await browser.newPage({viewport:{width:390,height:844},timezoneId:'Australia/Melbourne',locale:'en-AU'});
+ const external=[];await p.route('**/*',r=>{if(new URL(r.request().url()).origin!=='http://127.0.0.1:4184'){external.push(r.request().url());return r.abort()}return r.continue()});
+ await p.goto('http://127.0.0.1:4184');
+ const fixture=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=1000;c.height=650;const x=c.getContext('2d');x.fillStyle='white';x.fillRect(0,0,c.width,c.height);x.fillStyle='black';x.font='42px monospace';['TEST GROCERY','TOMATOES 3.00','0.600 kg @ $5.00/kg','ONIONS 2.40','2 x $1.20','TOTAL 5.40'].forEach((l,i)=>x.fillText(l,40,65+i*90));return c.toDataURL('image/png').split(',')[1]});
+ await p.getByRole('button',{name:'Add groceries',exact:true}).first().click();await p.getByRole('button',{name:'Receipt',exact:true}).click();
+ const m=p.locator('dialog[open]');await m.getByLabel('Upload existing receipt image').setInputFiles({name:'synthetic-receipt.png',mimeType:'image/png',buffer:Buffer.from(fixture,'base64')});await m.getByRole('button',{name:'Read receipt'}).click();await m.getByRole('button',{name:'Confirm 2 items'}).waitFor({timeout:60000});
+ assert.equal(await m.getByLabel('Item 1',{exact:true}).inputValue(),'TOMATOES');assert.deepEqual(await m.getByLabel('Quantity',{exact:true}).evaluateAll(e=>e.map(x=>x.value)),['0.6','2']);assert.equal(await m.getByLabel('Paid receipt total (optional)').inputValue(),'5.4');assert(await m.getByRole('button',{name:'Confirm 2 items'}).isDisabled());
+ await m.getByLabel('Apply storage to all').selectOption('Fridge');await m.getByRole('button',{name:'Confirm 2 items'}).click();
+ await p.getByRole('button',{name:'Kitchen',exact:true}).click();await p.getByRole('button',{name:'Spending & budget',exact:true}).click();assert((await p.locator('body').innerText()).includes('5.40 AUD'));assert.deepEqual(external,[]);console.log('PASS: local OCR, two confirmed rows, correct AUD 5.40 purchase total; no external calls');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

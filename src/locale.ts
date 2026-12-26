@@ -1,6 +1,7 @@
 import ct from 'countries-and-timezones';
 import currenciesByCountry from 'country-to-currency';
 import {regions as starter} from './model.ts';
+import {deviceLanguage} from './i18n.ts';
 const currencyMap=currenciesByCountry as Record<string,string>;
 const display=new Intl.DisplayNames(['en'],{type:'region'});
 const all=ct.getAllCountries() as Record<string,{name:string}>;
@@ -11,6 +12,6 @@ export function suggestRegion(timeZone=Intl.DateTimeFormat().resolvedOptions().t
   let localeCode='';try{localeCode=new Intl.Locale(language).region||''}catch{}
   const code=zone?.countries[0]||localeCode;
   const result=regionOptions.find(r=>r.code===code);
-  return result?{...result,city:(zone?.countries as string[]|undefined)?.includes(code)?timeZone.split('/').at(-1)?.replaceAll('_',' ')||'':'',basis:(zone?.countries as string[]|undefined)?.includes(code)?'Device time zone':'Device language'}:null;
+  return result?{...result,language:deviceLanguage([language]),city:(zone?.countries as string[]|undefined)?.includes(code)?timeZone.split('/').at(-1)?.replaceAll('_',' ')||'':'',basis:(zone?.countries as string[]|undefined)?.includes(code)?'Device time zone':'Device language'}:null;
 }
 export function countryCode(name:string){return regionOptions.find(x=>x.name===name)?.code||''}
