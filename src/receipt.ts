@@ -2,16 +2,17 @@ import type {Unit} from './model.ts';
 
 export type ReceiptLine={name:string;price:string;qty:string;unit:Unit};
 const ignored=/^(?:sub\s*total|grand\s*total|total|balance|change|visa|mastercard|gst|tax|discount|savings|cash|eftpos|card|合计|总计)(?:\b|\s|[：:]|$)/i;
+const localSummary=/^(?:SUMME|ZWISCHENSUMME|GESAMT|GESAMTBETRAG|RABATT|MWST|UST|BAR|RÜCKGELD|小計|合計|お釣り|現金|消費税|値引|お預り|税込合計|税抜合計)(?:[\s:：]|$)/i;
 const amount=(x:string)=>Number(x.replace(',','.'));
-const countRate=/^(\d+(?:[.,]\d+)?)\s*[x×]\s*(?:[$¥€£]\s*)?(\d+(?:[.,]\d{1,3})?)\s*$/i;
-const weightRate=/^(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\s*@\s*(?:[$¥€£]\s*)?(\d+(?:[.,]\d{1,3})?)\s*\/\s*(kg|g|ml|l)\s*$/i;
+const countRate=/^(\d+(?:[.,]\d+)?)\s*[x×]\s*(?:[$¥￥€£]\s*)?(\d+(?:[.,]\d{1,3})?)\s*$/i;
+const weightRate=/^(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\s*@\s*(?:[$¥￥€£]\s*)?(\d+(?:[.,]\d{1,3})?)\s*\/\s*(kg|g|ml|l)\s*$/i;
 
 // Quantities on separate receipt lines are not purchases. Only attach an
 // explicit count or weight if its unit rate reconciles with the preceding
 // item's paid total to within one cent. Otherwise require manual quantity.
 export function receiptTotal(raw:string,currency='AUD'):number|null{
  const places=new Intl.NumberFormat('en',{style:'currency',currency}).resolvedOptions().maximumFractionDigits??2;
- const pattern=new RegExp('^(?:GRAND\\s+TOTAL|TOTAL|AMOUNT\\s+(?:PAID|DUE)|合计|总计)\\s*[:：]?\\s*(?:[$¥€£]\\s*)?(\\d+'+(places?'[.,]\\d{'+places+'}':'')+')\\s*$','i');
+ const pattern=new RegExp('^(?:GRAND\\s+TOTAL|TOTAL|AMOUNT\\s+(?:PAID|DUE)|GESAMT(?:BETRAG)?|SUMME|合计|总计|合計|税込合計)\\s*[:：]?\\s*(?:[$¥￥€£]\\s*)?(\\d+'+(places?'[.,]\\d{'+places+'}':'')+')\\s*(?:円|€)?\\s*$','i');
  const totals=raw.split(/\r?\n/).flatMap(l=>{const m=pattern.exec(l.trim());return m?[amount(m[1])]:[]});
  return totals.length&&totals.every(v=>v===totals[0])?totals[0]:null;
 }
@@ -25,7 +26,7 @@ export function receiptMetadata(raw:string){
 }
 export function parseReceipt(raw:string,currency='AUD'):ReceiptLine[]{
  const places=new Intl.NumberFormat('en',{style:'currency',currency}).resolvedOptions().maximumFractionDigits??2;
- const itemPrice=new RegExp('^(.+?)\\s+(?:[$¥€£“”]\\s*)?(\\d+'+(places?'[.,]\\d{'+places+'}':'')+')\\s*$');
+ const itemPrice=new RegExp('^(.+?)\\s+(?:[$¥￥€£“”]\\s*)?(\\d+'+(places?'[.,]\\d{'+places+'}':'')+')\\s*(?:円|€)?\\s*$');
  const rows:ReceiptLine[]=[];
  let previous:ReceiptLine|undefined;
  for(const source of raw.split(/\r?\n/)){
@@ -51,7 +52,7 @@ export function parseReceipt(raw:string,currency='AUD'):ReceiptLine[]{
    continue;
   }
   const m=itemPrice.exec(line);
-  if(!m||ignored.test(m[1])){previous=undefined;continue;}
+  if(!m||ignored.test(m[1])||localSummary.test(m[1])){previous=undefined;continue;}
   previous={name:m[1].trim(),price:m[2].replace(',','.'),qty:'1',unit:'pcs'};
   rows.push(previous);
  }

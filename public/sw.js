@@ -1,4 +1,4 @@
-const CACHE='spoonhop-shell-v5';
+const CACHE='spoonhop-shell-v6';
 const shell=['/','/spoon.svg','/manifest.webmanifest'];
 const assetPath=p=>p.startsWith('/assets/')||p.startsWith('/dish-photos/')||p.startsWith('/dishes/')||p.startsWith('/vision/')||p.startsWith('/ocr/')||['/spoon.svg','/manifest.webmanifest','/kitchen-table-v3.jpg','/photo-credits.html'].includes(p);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));

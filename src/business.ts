@@ -1,4 +1,4 @@
-import {addBatch,base,compatible,dimension,expired,fromBase,key,localDate,scaled,uid,deduct,estimatedCost,type Batch,type Log,type Meal,type Need,type Recipe,type Shop,type State} from './model.ts';
+import {addBatch,base,compatible,dimension,expired,fromBase,key,localDate,scaled,uid,deduct,estimatedCost,type Batch,type Log,type CookingFeedback,type Meal,type Need,type Recipe,type Shop,type State} from './model.ts';
 
 const EPS=0.00001;
 const round=(v:number)=>Math.round(v*100000)/100000;
@@ -96,7 +96,7 @@ export function adjustBatch(s:State,id:string,qty:number,reason:string,recipes:R
  return reconcileShopping({...s,batches,logs:[...s.logs,log]},recipes);
 }
 export function discardBatch(s:State,id:string,qty:number,reason:string,recipes:Recipe[]):State{return adjustBatch(s,id,qty,reason,recipes,'Waste');}
-export function finishMeal(s:State,recipe:Recipe,used:Need[],leftovers:number,cookId:string,servings:number,recipes:Recipe[],mealId?:string):State{
+export function finishMeal(s:State,recipe:Recipe,used:Need[],leftovers:number,cookId:string,servings:number,recipes:Recipe[],mealId?:string,feedback?:CookingFeedback):State{
  if(s.logs.some(l=>l.cookId===cookId))return s;
  if(!Number.isInteger(leftovers)||leftovers<0||leftovers>100)throw Error('Enter a whole number of leftover portions.');
  const meal=mealId?s.meals.find(m=>m.id===mealId):undefined;
@@ -106,7 +106,7 @@ export function finishMeal(s:State,recipe:Recipe,used:Need[],leftovers:number,co
  const costs=estimatedCost(s.batches,quantities);
  const batches=deduct(s.batches,quantities);
  const totals=Object.entries(costs.totals);
- const log:Log={id:cookId,cookId,date:localDate(),type:'Cook',name:recipe.name,amount:totals.length===1&&!costs.unknown?totals[0][1]:null,currency:totals.length===1?totals[0][0]:s.settings.currency,items:quantities,costs:costs.totals,costUnknown:costs.unknown,servings,mealId};
+ const log:Log={id:cookId,cookId,date:localDate(),type:'Cook',name:recipe.name,amount:totals.length===1&&!costs.unknown?totals[0][1]:null,currency:totals.length===1?totals[0][0]:s.settings.currency,items:quantities,costs:costs.totals,costUnknown:costs.unknown,servings,mealId,recipeId:recipe.id,feedback};
  if(leftovers)batches.push({id:uid(),name:recipe.name,qty:leftovers,unit:'portion',storage:'Fridge',date:'',label:'Unknown',paid:null,original:null,currency:s.settings.currency,store:'',purchaseDate:localDate(),preparedDate:localDate()});
  return reconcileShopping({...s,batches,logs:[...s.logs,log],meals:s.meals.map(m=>m.id===mealId?{...m,completedAt:localDate(),cookId}:m)},recipes);
 }
