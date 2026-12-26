@@ -132,3 +132,21 @@
 .redesign-fridge .fridge-quantity-error{color:#9c493b;font-size:.77rem}
 .redesign-fridge .fridge-full-editor.mobile-only{display:none}
 @media(max-width:760px){.redesign-fridge .fridge-quick-editor{display:none}.redesign-fridge .fridge-full-editor.mobile-only{display:inline-flex}}
+/* Text-first mode is intentional while no approved ingredient art exists. No placeholder box or empty shelf. */
+.redesign-fridge.text-shelves .virtual-fridge-shell{max-width:none;padding:12px 14px;background:#edf1e8;border:1px solid #dce2d6;border-radius:15px;box-shadow:none}
+.redesign-fridge.text-shelves .virtual-interior{padding:0;background:transparent;border:0;box-shadow:none;border-radius:0}
+.redesign-fridge.text-shelves .fridge-light-strip{display:none}
+.redesign-fridge.text-shelves .virtual-shelves{max-height:330px;padding:0;min-height:0}
+.redesign-fridge.text-shelves .virtual-shelf{height:auto;min-height:0;background:none;box-shadow:none;border:0;border-bottom:1px solid #cdd8ce;padding:4px 0;gap:7px;margin:0}
+.redesign-fridge.text-shelves .virtual-shelf:after{display:none}
+.redesign-fridge .shelf-batch.no-art{height:auto;min-height:52px;max-width:none;align-self:center;background:#fffdf8;color:#36523e;border:1px solid #dae0d4;padding:9px 13px;box-shadow:none;border-radius:9px;overflow:visible;display:flex;align-items:center;justify-content:center}
+.redesign-fridge .shelf-batch.no-art.is-selected{border-color:#829984;background:#f6f8f2}
+.redesign-fridge .shelf-batch.no-art .fridge-batch-name{position:static;transform:none;white-space:normal;overflow:visible;text-overflow:clip;background:none;font-size:.83rem;padding:0;line-height:1.35}
+.redesign-fridge .shelf-batch.no-art .fridge-status-dot{top:5px;right:5px;width:9px;height:9px}
+.redesign-fridge.text-shelves .virtual-shelf.fridge-crisper{height:auto;background:none;box-shadow:none;border:0;margin:0;padding:4px 0}
+.redesign-fridge.text-shelves .fridge-empty-shelves{position:static;padding:20px 8px;background:none;min-height:0}
+.redesign-fridge.text-shelves .fridge-closed-panel{height:auto;min-height:110px;border:0;background:transparent;box-shadow:none}
+.redesign-fridge.text-shelves .fridge-closed-inset i,.redesign-fridge.text-shelves .fridge-handle-bar{display:none}
+.redesign-fridge.text-shelves .virtual-door-btn{min-height:36px;padding:3px;margin-top:3px}
+.redesign-fridge.text-shelves .fridge-selection{padding:16px}
+@media(max-width:760px){.redesign-fridge.text-shelves .fridge-selection{grid-template-columns:1fr;padding:12px 0;border-radius:0}.redesign-fridge.text-shelves .virtual-shelves{max-height:280px}}

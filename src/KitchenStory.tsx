@@ -41,8 +41,8 @@ export default function KitchenStory({s,recipes,onRecipe,imageFor,onClearFeedbac
   const record=stampRecord(stamp),[tradition,...sub]=stamp.region.split(' · ');
   return <div className="passport-stamp" key={stamp.region} title={stamp.region}><small>{t('COOKED','已烹饪')}</small><strong>{tradition}</strong>{sub.length>0&&<small>{sub.join(' · ')}</small>}<small>{record?.recipe?titleOf(record.recipe):record?.log.name}</small></div>
  };
- const memory=({log,recipe}:Cooked,full=false)=><article className="story-entry" key={log.id}>
-  {recipe&&imageFor?.(recipe)?<img src={imageFor(recipe)} loading="lazy" alt={t('Recipe serving suggestion (not your own photo)','食谱示意图（非用户实拍）')}/>:<div className="story-icon" aria-hidden="true"><Utensils size={22}/></div>}
+ const memory=({log,recipe}:Cooked,full=false)=><article className={'story-entry'+(recipe&&imageFor?.(recipe)?'':' no-art')} key={log.id}>
+  {recipe&&imageFor?.(recipe)?<img src={imageFor(recipe)} loading="lazy" alt={t('Recipe serving suggestion (not your own photo)','食谱示意图（非用户实拍）')}/>:null}
   <div className="story-entry-info"><h4>{recipe?titleOf(recipe):log.name}</h4><small>{dateOf(log.date)}{knownRegion(recipe)?' · '+recipe!.region:''}{log.servings?' · '+log.servings+' '+t('servings','份'):''}</small>
    {full&&!!log.costs&&Object.entries(log.costs).map(([c,v])=><small key={c}>{t('Ingredient cost estimate: ','食材成本估算：')}{money(v,c)}</small>)}
    {full&&log.costUnknown&&<small>{t('Some costs unknown','部分成本未知')}</small>}

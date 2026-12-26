@@ -5,5 +5,5 @@ const run=file=>new Promise((resolve,reject)=>{const child=spawn(process.execPat
 try{
  let ready=false;for(let i=0;i<30;i++){try{ready=(await fetch(local)).ok}catch{}if(ready)break;await new Promise(r=>setTimeout(r,250))}
  if(!ready)throw Error('Local built acceptance server unavailable.');
- for(const file of ['business.cjs','week.cjs','receipt.cjs','sync.cjs','offline.cjs','immersive-scene.cjs','immersive-flow.cjs','responsive.cjs'])await run('tests/browser/'+file);
+ for(const file of ['business.cjs','week.cjs','receipt.cjs','sync.cjs','offline.cjs','immersive-scene.cjs','immersive-flow.cjs','visual-policy.cjs','responsive.cjs'])await run('tests/browser/'+file);
 }finally{server.kill()}

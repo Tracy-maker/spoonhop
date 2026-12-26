@@ -8,8 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "preview": "vite preview --host 0.0.0.0",
-    "prebuild": "node scripts/prepare-assets.mjs && python3 scripts/draw-food.py && node scripts/prepare-vision.mjs",
-    "predev": "node scripts/prepare-assets.mjs && python3 scripts/draw-food.py && node scripts/prepare-vision.mjs",
+    "prebuild": "node scripts/prepare-assets.mjs && node scripts/prepare-vision.mjs",
+    "predev": "node scripts/prepare-assets.mjs && node scripts/prepare-vision.mjs",
     "test:browser": "node scripts/run-acceptance.mjs"
   },
   "dependencies": {

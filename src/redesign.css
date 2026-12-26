@@ -116,3 +116,13 @@
 .attention-art img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(1px 2px 2px #0002)}
 .status-danger,.status-soon{font-size:.77rem;font-weight:700}.status-danger{color:#a33d31}.status-soon{color:#9b5e31}
 @media(max-width:760px){.today-attention{min-height:52px;gap:9px;padding:8px 0}.attention-art{width:44px;height:44px}.attention-art img{width:36px;height:36px}.today-attention .grow b{font-size:.94rem}}
+/* Artwork-aware presentation. Missing images do not reserve space. */
+.ingredient-thumbnail{width:44px;height:44px;object-fit:contain;flex:none;border-radius:8px;display:block}
+.redesign-app .editorial-hero:not(.has-photo){min-height:0}
+.redesign-app .editorial-hero:not(.has-photo) .feature-copy{padding:22px 26px;gap:8px}
+.redesign-app .editorial-recipe.text-recipe{min-height:0;padding:8px 0;gap:0}
+.redesign-app .editorial-recipe.text-recipe .recipe-body{padding:3px 0 0}
+.redesign-app .editorial-recipe.text-recipe .recipe-reason{min-height:36px}
+.redesign-app .story-entry.no-art{grid-template-columns:minmax(0,1fr) auto}
+.redesign-app .detailhero:not(:has(img)){display:block;background:transparent;border:0;min-height:0;padding:6px 0}
+@media(max-width:760px){.redesign-app .editorial-hero:not(.has-photo) .feature-copy{padding:17px 18px}.redesign-app .editorial-recipe.text-recipe{padding:7px 0}.ingredient-thumbnail{width:36px;height:36px}}

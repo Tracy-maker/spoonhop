@@ -3,6 +3,8 @@ import {Refrigerator,Utensils,ChefHat,ShoppingBasket,BookOpen,Sunrise,Sun,Sunset
 import {expired,soon,localDate,type State} from './model.ts';
 import {chinese} from './i18n.ts';
 import './immersive-scene.css';
+import {sceneIllustration} from './visualAssets.ts';
+import {FoodIllustration} from './FoodIllustration.tsx';
 
 type Room='Fridge'|'Plan'|'Cook'|'Kitchen';
 type Atmosphere='dawn'|'day'|'dusk'|'night';
@@ -37,7 +39,7 @@ export function LivingKitchen({state,onNavigate,onShopping,language=state.settin
       <div className="living-appliance"><span/><span/></div>
       <div className="living-stove"><i/><i/><i/><i/></div>
       <div className="living-floor"/>
-      <div className="living-dining"><img src="/kitchen-table-v3.jpg" alt="" loading="lazy"/><span>Declan Sun / Unsplash</span></div>
+      <div className="living-dining"><FoodIllustration asset={sceneIllustration('dining-table')} decorative/></div>
       <div className="living-basket"/><div className="living-journal"/>
     </div>
     <div className="living-room-links">{actions.map(({id,Icon,title,hint,open})=><button key={id} className={'living-hotspot spot-'+id} onClick={open} type="button"><span className="living-hotspot-icon"><Icon size={20} strokeWidth={1.8} aria-hidden="true"/></span><span className="living-hotspot-label"><b>{title}</b><small>{hint}</small></span><ArrowUpRight size={14} aria-hidden="true" className="living-go"/></button>)}</div>

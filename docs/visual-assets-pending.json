@@ -1,0 +1,1442 @@
+{
+  "version": 1,
+  "style": "SpoonHop semi-realistic food illustration",
+  "defaultPhotography": false,
+  "approved": 0,
+  "counts": {
+    "ingredients": 70,
+    "dishes": 50,
+    "scenes": 9,
+    "processes": 14,
+    "total": 143
+  },
+  "ingredients": [
+    {
+      "id": "egg",
+      "lookupKey": "egg",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/egg.webp",
+      "brief": "Recognizable egg, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "apple",
+      "lookupKey": "apple",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/apple.webp",
+      "brief": "Recognizable apple, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "banana",
+      "lookupKey": "banana",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/banana.webp",
+      "brief": "Recognizable banana, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "milk",
+      "lookupKey": "milk",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/milk.webp",
+      "brief": "Recognizable milk, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "tomato",
+      "lookupKey": "tomato",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/tomato.webp",
+      "brief": "Recognizable tomato, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "zucchini",
+      "lookupKey": "zucchini",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/zucchini.webp",
+      "brief": "Recognizable zucchini, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "eggplant",
+      "lookupKey": "eggplant",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/eggplant.webp",
+      "brief": "Recognizable eggplant, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "broccoli",
+      "lookupKey": "broccoli",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/broccoli.webp",
+      "brief": "Recognizable broccoli, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "carrot",
+      "lookupKey": "carrot",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/carrot.webp",
+      "brief": "Recognizable carrot, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "potato",
+      "lookupKey": "potato",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/potato.webp",
+      "brief": "Recognizable potato, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "onion",
+      "lookupKey": "onion",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/onion.webp",
+      "brief": "Recognizable onion, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "garlic",
+      "lookupKey": "garlic",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/garlic.webp",
+      "brief": "Recognizable garlic, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "rice",
+      "lookupKey": "rice",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/rice.webp",
+      "brief": "Recognizable rice, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "bread",
+      "lookupKey": "bread",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/bread.webp",
+      "brief": "Recognizable bread, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "chicken",
+      "lookupKey": "chicken",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/chicken.webp",
+      "brief": "Recognizable chicken, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "beef",
+      "lookupKey": "beef",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/beef.webp",
+      "brief": "Recognizable beef, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "pork",
+      "lookupKey": "pork",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/pork.webp",
+      "brief": "Recognizable pork, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "fish",
+      "lookupKey": "fish",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/fish.webp",
+      "brief": "Recognizable fish, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "salmon",
+      "lookupKey": "salmon",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/salmon.webp",
+      "brief": "Recognizable salmon, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "prawn",
+      "lookupKey": "prawn",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/prawn.webp",
+      "brief": "Recognizable prawn, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "shrimp",
+      "lookupKey": "shrimp",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/shrimp.webp",
+      "brief": "Recognizable shrimp, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "tofu",
+      "lookupKey": "tofu",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/tofu.webp",
+      "brief": "Recognizable tofu, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "cheese",
+      "lookupKey": "cheese",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/cheese.webp",
+      "brief": "Recognizable cheese, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "yogurt",
+      "lookupKey": "yogurt",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/yogurt.webp",
+      "brief": "Recognizable yogurt, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "orange",
+      "lookupKey": "orange",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/orange.webp",
+      "brief": "Recognizable orange, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "spinach",
+      "lookupKey": "spinach",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/spinach.webp",
+      "brief": "Recognizable spinach, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "cucumber",
+      "lookupKey": "cucumber",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/cucumber.webp",
+      "brief": "Recognizable cucumber, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "mushroom",
+      "lookupKey": "mushroom",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/mushroom.webp",
+      "brief": "Recognizable mushroom, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "lemon",
+      "lookupKey": "lemon",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/lemon.webp",
+      "brief": "Recognizable lemon, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "olive-oil",
+      "lookupKey": "olive oil",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/ingredients/olive-oil.webp",
+      "brief": "Recognizable olive oil, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "salt",
+      "lookupKey": "salt",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/salt.webp",
+      "brief": "Recognizable salt, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "pepper",
+      "lookupKey": "pepper",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/pepper.webp",
+      "brief": "Recognizable pepper, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "soy-sauce",
+      "lookupKey": "soy sauce",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/soy-sauce.webp",
+      "brief": "Recognizable soy sauce, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "flour",
+      "lookupKey": "flour",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/flour.webp",
+      "brief": "Recognizable flour, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "sugar",
+      "lookupKey": "sugar",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/sugar.webp",
+      "brief": "Recognizable sugar, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "cooking-oil",
+      "lookupKey": "cooking oil",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/cooking-oil.webp",
+      "brief": "Recognizable cooking oil, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "butter",
+      "lookupKey": "butter",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/butter.webp",
+      "brief": "Recognizable butter, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "strawberry",
+      "lookupKey": "strawberry",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/strawberry.webp",
+      "brief": "Recognizable strawberry, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "grape",
+      "lookupKey": "grape",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/grape.webp",
+      "brief": "Recognizable grape, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "pear",
+      "lookupKey": "pear",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/pear.webp",
+      "brief": "Recognizable pear, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "avocado",
+      "lookupKey": "avocado",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/avocado.webp",
+      "brief": "Recognizable avocado, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "watermelon",
+      "lookupKey": "watermelon",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/watermelon.webp",
+      "brief": "Recognizable watermelon, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "lettuce",
+      "lookupKey": "lettuce",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/lettuce.webp",
+      "brief": "Recognizable lettuce, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "cabbage",
+      "lookupKey": "cabbage",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/cabbage.webp",
+      "brief": "Recognizable cabbage, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "cauliflower",
+      "lookupKey": "cauliflower",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/cauliflower.webp",
+      "brief": "Recognizable cauliflower, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "capsicum",
+      "lookupKey": "capsicum",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/capsicum.webp",
+      "brief": "Recognizable capsicum, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "chili",
+      "lookupKey": "chili",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/chili.webp",
+      "brief": "Recognizable chili, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "ginger",
+      "lookupKey": "ginger",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/ginger.webp",
+      "brief": "Recognizable ginger, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "corn",
+      "lookupKey": "corn",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/corn.webp",
+      "brief": "Recognizable corn, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "seafood",
+      "lookupKey": "seafood",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/seafood.webp",
+      "brief": "Recognizable seafood, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "spice",
+      "lookupKey": "spice",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/spice.webp",
+      "brief": "Recognizable spice, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "rice-paper",
+      "lookupKey": "rice paper",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/rice-paper.webp",
+      "brief": "Recognizable rice paper, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "lentils",
+      "lookupKey": "lentils",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/lentils.webp",
+      "brief": "Recognizable lentils, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "pasta",
+      "lookupKey": "pasta",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/pasta.webp",
+      "brief": "Recognizable pasta, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "tortilla",
+      "lookupKey": "tortilla",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/tortilla.webp",
+      "brief": "Recognizable tortilla, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "beans",
+      "lookupKey": "beans",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/beans.webp",
+      "brief": "Recognizable beans, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "bell-pepper",
+      "lookupKey": "bell pepper",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/bell-pepper.webp",
+      "brief": "Recognizable bell pepper, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "kale",
+      "lookupKey": "kale",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/kale.webp",
+      "brief": "Recognizable kale, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "seaweed",
+      "lookupKey": "seaweed",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/seaweed.webp",
+      "brief": "Recognizable seaweed, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "chickpeas",
+      "lookupKey": "chickpeas",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/chickpeas.webp",
+      "brief": "Recognizable chickpeas, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "flatbread",
+      "lookupKey": "flatbread",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/flatbread.webp",
+      "brief": "Recognizable flatbread, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "oats",
+      "lookupKey": "oats",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/oats.webp",
+      "brief": "Recognizable oats, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "noodles",
+      "lookupKey": "noodles",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/noodles.webp",
+      "brief": "Recognizable noodles, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "scallion",
+      "lookupKey": "scallion",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/scallion.webp",
+      "brief": "Recognizable scallion, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "bok-choy",
+      "lookupKey": "bok choy",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/bok-choy.webp",
+      "brief": "Recognizable bok choy, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "millet",
+      "lookupKey": "millet",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/millet.webp",
+      "brief": "Recognizable millet, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "pumpkin",
+      "lookupKey": "pumpkin",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/pumpkin.webp",
+      "brief": "Recognizable pumpkin, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "rice-vermicelli",
+      "lookupKey": "rice vermicelli",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/rice-vermicelli.webp",
+      "brief": "Recognizable rice vermicelli, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "red-lentils",
+      "lookupKey": "red lentils",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/red-lentils.webp",
+      "brief": "Recognizable red lentils, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "parsley",
+      "lookupKey": "parsley",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/parsley.webp",
+      "brief": "Recognizable parsley, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    }
+  ],
+  "dishes": [
+    {
+      "id": "ch-egg",
+      "name": "番茄炒蛋 · Tomato & egg",
+      "cuisine": "Chinese · Home cooking",
+      "ingredients": [
+        "tomato",
+        "egg"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/ch-egg.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "ch-potato",
+      "name": "酸辣土豆丝 · Hot & sour potato",
+      "cuisine": "Chinese · Sichuan",
+      "ingredients": [
+        "potato",
+        "garlic"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/ch-potato.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "ch-steamed",
+      "name": "清蒸鱼 · Steamed fish",
+      "cuisine": "Chinese · Cantonese",
+      "ingredients": [
+        "fish",
+        "ginger"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/ch-steamed.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "ch-stew",
+      "name": "鸡肉炖土豆 · Chicken & potato stew",
+      "cuisine": "Chinese · Dongbei",
+      "ingredients": [
+        "chicken",
+        "potato",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/ch-stew.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "jp",
+      "name": "親子丼 · Oyakodon",
+      "cuisine": "Japanese",
+      "ingredients": [
+        "chicken",
+        "egg",
+        "onion",
+        "rice"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/jp.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "kr",
+      "name": "비빔밥 · Vegetable bibimbap",
+      "cuisine": "Korean",
+      "ingredients": [
+        "rice",
+        "carrot",
+        "spinach",
+        "egg"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/kr.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "th",
+      "name": "ข้าวผัด · Thai fried rice",
+      "cuisine": "Thai",
+      "ingredients": [
+        "rice",
+        "egg",
+        "carrot"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/th.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "vn",
+      "name": "Gỏi cuốn · Fresh summer rolls",
+      "cuisine": "Vietnamese",
+      "ingredients": [
+        "rice paper",
+        "carrot",
+        "cucumber",
+        "tofu"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/vn.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "in",
+      "name": "Aloo gobi · Potato & cauliflower",
+      "cuisine": "Indian",
+      "ingredients": [
+        "potato",
+        "cauliflower",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/in.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "me",
+      "name": "Mujaddara · Lentil rice",
+      "cuisine": "Middle Eastern",
+      "ingredients": [
+        "lentils",
+        "rice",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/me.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "it",
+      "name": "Pasta al pomodoro",
+      "cuisine": "Italian",
+      "ingredients": [
+        "pasta",
+        "tomato",
+        "garlic"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/it.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "fr",
+      "name": "Ratatouille",
+      "cuisine": "French",
+      "ingredients": [
+        "eggplant",
+        "zucchini",
+        "tomato",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/fr.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "de",
+      "name": "Kartoffelpuffer · Potato pancakes",
+      "cuisine": "German",
+      "ingredients": [
+        "potato",
+        "egg",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/de.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "mx",
+      "name": "Bean & pepper tacos",
+      "cuisine": "Mexican",
+      "ingredients": [
+        "tortilla",
+        "beans",
+        "bell pepper",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/mx.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "br",
+      "name": "Arroz com feijão · Rice & beans",
+      "cuisine": "Brazilian",
+      "ingredients": [
+        "rice",
+        "beans",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/br.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "eg",
+      "name": "Shakshuka-inspired eggs",
+      "cuisine": "North African",
+      "ingredients": [
+        "tomato",
+        "egg",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/eg.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "ea",
+      "name": "Sukuma wiki-inspired greens",
+      "cuisine": "East African",
+      "ingredients": [
+        "kale",
+        "onion",
+        "tomato"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/ea.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "global",
+      "name": "Easy vegetable stir-fry",
+      "cuisine": "Any cuisine",
+      "ingredients": [
+        "broccoli",
+        "carrot",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/global.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "cn-tofu",
+      "name": "家常豆腐 · Homestyle tofu",
+      "cuisine": "Chinese · Home cooking",
+      "ingredients": [
+        "tofu",
+        "bell pepper",
+        "garlic"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/cn-tofu.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "jp-rice",
+      "name": "おにぎり · Rice balls",
+      "cuisine": "Japanese",
+      "ingredients": [
+        "rice",
+        "seaweed"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/jp-rice.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "gr",
+      "name": "Greek-style chickpea salad",
+      "cuisine": "Greek",
+      "ingredients": [
+        "chickpeas",
+        "tomato",
+        "cucumber"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/gr.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "tr",
+      "name": "Mercimek-inspired lentil soup",
+      "cuisine": "Turkish",
+      "ingredients": [
+        "lentils",
+        "carrot",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/tr.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "mor",
+      "name": "Moroccan-style chickpea stew",
+      "cuisine": "Moroccan",
+      "ingredients": [
+        "chickpeas",
+        "tomato",
+        "carrot",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/mor.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "au",
+      "name": "Roast vegetable toast",
+      "cuisine": "Australian",
+      "ingredients": [
+        "bread",
+        "zucchini",
+        "tomato"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/au.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "us",
+      "name": "Grilled cheese sandwich",
+      "cuisine": "American",
+      "ingredients": [
+        "bread",
+        "cheese"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/us.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "it-pizza",
+      "name": "Quick vegetable flatbread pizza",
+      "cuisine": "Italian-inspired",
+      "ingredients": [
+        "flatbread",
+        "tomato",
+        "cheese",
+        "bell pepper"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/it-pizza.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "fruit",
+      "name": "Fresh fruit salad",
+      "cuisine": "Any cuisine",
+      "ingredients": [
+        "apple",
+        "banana",
+        "orange"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/fruit.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "banana",
+      "name": "Banana oat pancakes",
+      "cuisine": "Any cuisine",
+      "ingredients": [
+        "banana",
+        "egg",
+        "oats"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/banana.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "global-omelet",
+      "name": "Simple veggie omelette",
+      "cuisine": "Any cuisine",
+      "ingredients": [
+        "egg",
+        "onion",
+        "mushroom"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/global-omelet.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "cn-cabbage",
+      "name": "醋溜白菜 · Vinegar cabbage",
+      "cuisine": "Chinese · Shandong",
+      "ingredients": [
+        "cabbage",
+        "garlic"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/cn-cabbage.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "cn-yu",
+      "name": "葱油拌面 · Scallion noodles",
+      "cuisine": "Chinese · Jiangnan",
+      "ingredients": [
+        "noodles",
+        "scallion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/cn-yu.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "cn-mushroom",
+      "name": "香菇青菜 · Mushroom greens",
+      "cuisine": "Chinese · Cantonese",
+      "ingredients": [
+        "mushroom",
+        "bok choy",
+        "garlic"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/cn-mushroom.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "cn-congee",
+      "name": "小米粥 · Millet porridge",
+      "cuisine": "Chinese · Home cooking",
+      "ingredients": [
+        "millet",
+        "pumpkin"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/cn-congee.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "jp-miso",
+      "name": "Miso-inspired tofu soup",
+      "cuisine": "Japanese",
+      "ingredients": [
+        "tofu",
+        "seaweed",
+        "scallion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/jp-miso.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "kr-potato",
+      "name": "Gamja-bokkeum · Stir-fried potato",
+      "cuisine": "Korean",
+      "ingredients": [
+        "potato",
+        "carrot",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/kr-potato.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "id",
+      "name": "Indonesian-inspired nasi goreng",
+      "cuisine": "Indonesian",
+      "ingredients": [
+        "rice",
+        "egg",
+        "carrot",
+        "garlic"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/id.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "sg",
+      "name": "Singapore-style vegetable bee hoon",
+      "cuisine": "Singaporean",
+      "ingredients": [
+        "rice vermicelli",
+        "cabbage",
+        "carrot",
+        "egg"
+      ],
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/dishes/sg.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "in-dal",
+      "name": "Simple masoor dal",
+      "cuisine": "Indian",
+      "ingredients": [
+        "red lentils",
+        "tomato",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/in-dal.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "es",
+      "name": "Tortilla española-inspired omelette",
+      "cuisine": "Spanish",
+      "ingredients": [
+        "potato",
+        "egg",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/es.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "pt",
+      "name": "Portuguese-inspired chickpea salad",
+      "cuisine": "Portuguese",
+      "ingredients": [
+        "chickpeas",
+        "tomato",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/pt.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "lb",
+      "name": "Lemon chickpea and parsley bowl",
+      "cuisine": "Lebanese-inspired",
+      "ingredients": [
+        "chickpeas",
+        "parsley",
+        "cucumber",
+        "lemon"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/lb.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "et",
+      "name": "Ethiopian-inspired lentil stew",
+      "cuisine": "East African",
+      "ingredients": [
+        "red lentils",
+        "onion",
+        "tomato"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/et.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "pe",
+      "name": "Peruvian-inspired potato and corn bowl",
+      "cuisine": "Peruvian",
+      "ingredients": [
+        "potato",
+        "corn",
+        "lemon"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/pe.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "au-eggs",
+      "name": "Avocado and egg toast",
+      "cuisine": "Australian",
+      "ingredients": [
+        "avocado",
+        "egg",
+        "bread"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/au-eggs.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "ph-ginisang",
+      "name": "Ginisang pechay · Sautéed bok choy",
+      "cuisine": "Filipino",
+      "ingredients": [
+        "bok choy",
+        "garlic",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/ph-ginisang.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "ng-beans",
+      "name": "Nigerian-inspired tomato bean stew",
+      "cuisine": "West African",
+      "ingredients": [
+        "beans",
+        "tomato",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/ng-beans.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "jm-cabbage",
+      "name": "Jamaican-inspired steamed cabbage",
+      "cuisine": "Caribbean",
+      "ingredients": [
+        "cabbage",
+        "carrot",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/jm-cabbage.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "cn-pepper",
+      "name": "青椒炒鸡蛋 · Pepper and egg",
+      "cuisine": "Chinese · Home cooking",
+      "ingredients": [
+        "bell pepper",
+        "egg"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/cn-pepper.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "jp-tofu",
+      "name": "Yaki tofu · Pan-fried tofu",
+      "cuisine": "Japanese",
+      "ingredients": [
+        "tofu",
+        "scallion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/jp-tofu.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    },
+    {
+      "id": "de-soup",
+      "name": "Kartoffelsuppe-inspired potato soup",
+      "cuisine": "German",
+      "ingredients": [
+        "potato",
+        "carrot",
+        "onion"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/de-soup.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "fridge-interior",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/scenes/fridge-interior.webp",
+      "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background."
+    },
+    {
+      "id": "freezer-interior",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/scenes/freezer-interior.webp",
+      "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background."
+    },
+    {
+      "id": "pantry-cabinet",
+      "status": "pending-review",
+      "priority": "P0",
+      "target": "/art/scenes/pantry-cabinet.webp",
+      "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background."
+    },
+    {
+      "id": "kitchen-counter",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/scenes/kitchen-counter.webp",
+      "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background."
+    },
+    {
+      "id": "dining-table",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/scenes/dining-table.webp",
+      "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background."
+    },
+    {
+      "id": "kitchen-utensils",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/scenes/kitchen-utensils.webp",
+      "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background."
+    },
+    {
+      "id": "food-passport-cover",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/scenes/food-passport-cover.webp",
+      "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background."
+    },
+    {
+      "id": "kitchen-story",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/scenes/kitchen-story.webp",
+      "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background."
+    },
+    {
+      "id": "shopping-basket",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/scenes/shopping-basket.webp",
+      "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background."
+    }
+  ],
+  "processes": [
+    {
+      "id": "wash-produce",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/wash-produce.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "chop-vegetables",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/chop-vegetables.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "slice-ingredients",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/slice-ingredients.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "mix-ingredients",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/mix-ingredients.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "beat-eggs",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/beat-eggs.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "prepare-dough",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/prepare-dough.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "saute-vegetables",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/saute-vegetables.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "pan-fry",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/pan-fry.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "steam",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/steam.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "boil",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/boil.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "simmer",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/simmer.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "bake",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/bake.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "roast",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/roast.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    },
+    {
+      "id": "plate-dish",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/processes/plate-dish.webp",
+      "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety."
+    }
+  ]
+}
