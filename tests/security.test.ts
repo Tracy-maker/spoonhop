@@ -41,3 +41,7 @@ test('user-entered store and category keys do not modify inherited object proper
  const log={id:'one',date:'2026-12-26',type:'Purchase' as const,name:'fixture',amount:4,currency:'AUD',store:'__proto__',food:{category:'constructor',tags:[],processing:'Unknown' as const}};
  const f=finance([log],'','');assert.equal(f.purchases.AUD,4);assert.equal(f.stores['__proto__'].AUD,4);assert.equal(f.categories['constructor'].AUD,4);assert.equal(Object.hasOwn(Object.prototype,'AUD'),false);
 });
+
+test('JSON object values that override coercion are rejected without throwing',()=>{
+ const s=initial();const invalid={...s,batches:[{...b,storage:{toString:null,valueOf:null}}]};assert.equal(validState(invalid),false);assert.equal(validWritableState(invalid),false);assert.equal(validWritableState({...s,batches:[{...b,storage:['Pantry']}]}),false);
+});
