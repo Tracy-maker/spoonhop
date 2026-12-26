@@ -10,9 +10,7 @@ const local='http://127.0.0.1:4184';
  const external=[];await p.route('**/*',r=>{if(new URL(r.request().url()).origin!==local){external.push(new URL(r.request().url()).origin);return r.abort()}return r.continue()});
  await p.goto(local);
  await p.getByRole('button',{name:'Try sample kitchen'}).click();
- await p.locator('.living-room').waitFor();
- const room=p.locator('.living-room');assert(/light-(dawn|day|dusk|night)/.test(await room.getAttribute('class')));
- await p.locator('.spot-fridge').click();await p.getByRole('button',{name:'Interactive view',exact:true}).click();
+ await p.getByRole('button',{name:'View fridge',exact:true}).click();if(await p.getByRole('button',{name:'Interactive view',exact:true}).isVisible())await p.getByRole('button',{name:'Interactive view',exact:true}).click();
  const door=p.locator('.virtual-door-btn');
  assert.equal(await door.getAttribute('aria-expanded'),'true');assert(await p.locator('.shelf-batch').count()>0);
  await p.getByRole('searchbox',{name:'Search storage area'}).fill('carrot');assert.equal(await p.locator('.shelf-batch').count(),1);
@@ -33,13 +31,9 @@ const local='http://127.0.0.1:4184';
  await p.locator('.fridge-storage-switch button').filter({hasText:'Fridge'}).click();assert(await p.locator('.shelf-batch').count()>0);
  await p.getByRole('button',{name:'List view',exact:true}).first().click();assert(await p.locator('.foodrow').count()>0);assert.match(await p.locator('.foodrow').filter({hasText:'carrot'}).innerText(),/2 pcs/);
  await p.getByRole('button',{name:'Today',exact:true}).click();
- for(const [spot,nav] of [['stove','Cook'],['table','Plan'],['basket','Plan'],['journal','Kitchen']]){
-  await p.locator('.spot-'+spot).click();assert.equal(await p.getByRole('button',{name:nav,exact:true}).getAttribute('aria-current'),'page');
-  if(spot==='basket'){assert(await p.locator('#shopping-list').isVisible());}
-  await p.getByRole('button',{name:'Today',exact:true}).click();
- }
- for(const w of [320,390,768,1440]){await p.setViewportSize({width:w,height:844});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+w);await p.locator('.spot-fridge').click();await p.getByRole('button',{name:'Interactive view',exact:true}).click();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'fridge overflow '+w);if(w===390||w===1440){await p.screenshot({path:out+'/'+(w===390?'mobile':'desktop')+'-fridge-interactive.png'});}await p.getByRole('button',{name:'Today',exact:true}).click();}
+ await p.getByRole('button',{name:/Shopping list ·/}).click();assert(await p.locator('#shopping-list').isVisible());await p.getByRole('button',{name:'Today',exact:true}).click();
+ for(const w of [320,390,768,1440]){await p.setViewportSize({width:w,height:844});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+w);await p.getByRole('button',{name:'Fridge',exact:true}).click();if(await p.getByRole('button',{name:'Interactive view',exact:true}).isVisible())await p.getByRole('button',{name:'Interactive view',exact:true}).click();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'fridge overflow '+w);if(w===1440){await p.locator('.shelf-batch').filter({hasText:'carrot'}).click();assert.equal(await p.getByRole('dialog').count(),0);await p.getByRole('button',{name:'Increase quantity',exact:true}).click();await p.getByLabel('Quick storage').selectOption('Freezer');await p.getByRole('button',{name:'Done',exact:true}).click();await p.locator('.fridge-storage-switch button').filter({hasText:'Freezer'}).click();assert((await p.locator('.shelf-batch').filter({hasText:'carrot'}).innerText()).includes('3 pcs'));await p.locator('.shelf-batch').filter({hasText:'carrot'}).click();await p.getByLabel('Quick storage').selectOption('Fridge');await p.getByRole('button',{name:'Done',exact:true}).click();await p.locator('.fridge-storage-switch button').filter({hasText:'Fridge'}).click();assert((await p.locator('.shelf-batch').filter({hasText:'carrot'}).innerText()).includes('3 pcs'));}if(w===390||w===1440){await p.waitForTimeout(4300);await p.screenshot({path:out+'/'+(w===390?'mobile':'desktop')+'-fridge-interactive.png'});}await p.getByRole('button',{name:'Today',exact:true}).click();}
  assert.deepEqual(external,[]);
- console.log('PASS: real batch quantity edit and move between storage areas, storage toggle, closed/open, batch search, consistent fallback list, all 5 hotspots, no horizontal overflow at 320/390/768/1440, reduced motion emulation.');
+ console.log('PASS: real batch quantity edit and move between storage areas, storage toggle, closed/open, batch search, consistent fallback list, contextual Today links and five-tab navigation, no horizontal overflow at 320/390/768/1440, reduced motion emulation.');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)})
