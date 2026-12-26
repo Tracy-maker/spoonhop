@@ -1,15 +1,24 @@
-const CACHE='spoonhop-shell-v9';
-const shell=['/','/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest'];
+const CACHE='spoonhop-shell-v12';
+const shell=['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest'];
 const assetPath=p=>p.startsWith('/assets/')||p.startsWith('/art/')||p.startsWith('/vision/')||p.startsWith('/ocr/')||['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest','/photo-credits.html'].includes(p);
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
+const appAssets=html=>html.includes('<title>SpoonHop | Little kitchen, big world</title>')&&html.includes('id="root"')?[...new Set([...html.matchAll(/(?:src|href)="(\/assets\/index-[A-Za-z0-9_-]+\.(?:js|css))"/g)].map(m=>m[1]))]:[];
+async function installShell(){
+ const r=await fetch('/',{cache:'no-store',credentials:'same-origin'});
+ if(!r.ok||r.redirected||!r.headers.get('content-type')?.includes('text/html'))throw Error('App shell not available');
+ const html=await r.clone().text(),assets=appAssets(html);
+ if(!assets.some(p=>p.endsWith('.js'))||!assets.some(p=>p.endsWith('.css')))throw Error('App shell not verified');
+ // A failed update never activates and never removes the previous working shell.
+ const c=await caches.open(CACHE);await c.addAll([...shell,...assets]);await c.put('/',r);await self.skipWaiting()
+}
+self.addEventListener('install',e=>e.waitUntil(installShell()));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(xs=>Promise.all(xs.filter(x=>x.startsWith('spoonhop-shell-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);
  if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
- // Only static app assets and the app's own HTML shell are cached, never
- // private API data, sign-in responses, or arbitrary same-origin requests.
+ // Only verified app HTML and static assets. Never cache authentication pages,
+ // private API responses, cross-origin requests, or arbitrary same-origin data.
  if(e.request.mode==='navigate'&&u.pathname==='/'){
-  e.respondWith(fetch(e.request).then(async r=>{if(r.ok&&r.headers.get('content-type')?.includes('text/html')){const html=await r.clone().text();if(html.includes('SpoonHop')&&html.includes('/assets/'))await (await caches.open(CACHE)).put('/',r.clone());}return r}).catch(async()=>await caches.match('/')||Response.error()));return;
+  e.respondWith(fetch(e.request).then(async r=>{if(r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html')){const html=await r.clone().text(),assets=appAssets(html);if(assets.length>=2){const cache=await caches.open(CACHE);try{await cache.addAll(assets);await cache.put('/',r.clone())}catch{}}}return r}).catch(async()=>await caches.match('/')||Response.error()));return;
  }
  if(!assetPath(u.pathname))return;
  e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{if(r.ok&&!r.redirected&&r.type!=='opaque'&&!r.headers.get('content-type')?.includes('text/html'))caches.open(CACHE).then(cache=>cache.put(e.request,r.clone()));return r})));

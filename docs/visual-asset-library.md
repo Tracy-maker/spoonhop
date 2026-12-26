@@ -167,3 +167,6 @@ User approved 26 Dec 2026, 11:46 AEDT. Default photography retired. Current asse
 - bake
 - roast
 - plate-dish
+
+## Household food catalogue extension
+Additional generic food assets cover frozen and prepared staples, dairy, snacks, cans, preserved foods, bread, beverages, oils, seasonings, dry goods and plant-based foods. They are **pending review**, not default placeholders. A generic drawing of dumplings may serve explicitly recognized dumpling names (including Chinese aliases); do not replace unknown branded products with unrelated photos or illustrations. Tomato & Porcelain brand direction, natural food colors, warm consistent light; no separate asset per SKU, store or country. Product names and user images are independent from decorative assets.

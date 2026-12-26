@@ -28,7 +28,7 @@ export function passport(s:State,recipes:Recipe[]){
  const stamps=new Map<string,{region:string;recipes:Set<string>;count:number;latest:string}>();
  for(const {log,recipe} of cooked){
   const region=recipe?.region.trim();
-  if(!recipe||!region||key(region)==='any cuisine'||key(region)==='custom cuisine')continue;
+  if(log.quickMeal||recipe?.quick||!recipe||!region||key(region)==='any cuisine'||key(region)==='custom cuisine')continue;
   const entry=stamps.get(region)||{region,recipes:new Set<string>(),count:0,latest:log.date};entry.recipes.add(recipe.id);entry.count++;if(log.date>entry.latest)entry.latest=log.date;stamps.set(region,entry);
  }
  const cookedIds=new Set(cooked.flatMap(x=>x.recipe?[x.recipe.id]:[]));

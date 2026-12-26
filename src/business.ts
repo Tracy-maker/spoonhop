@@ -1,8 +1,11 @@
-import {addBatch,base,compatible,dimension,expired,fromBase,key,localDate,scaled,uid,deduct,estimatedCost,type Batch,type Log,type CookingFeedback,type Meal,type Need,type Recipe,type Shop,type State} from './model.ts';
+import {countryCode} from './locale.ts';
+import {addBatch,base,compatible,dimension,expired,fromBase,key,localDate,foodProductKey,matchesNeed,purchaseFoodSnapshot,scaled,uid,deduct,estimatedCost,type Batch,type Log,type CookingFeedback,type Meal,type Need,type Recipe,type Shop,type State} from './model.ts';
 
 const EPS=0.00001;
 const round=(v:number)=>Math.round(v*100000)/100000;
-const group=(n:Need)=>key(n.name)+'|'+dimension(n.unit);
+const group=(n:Need)=>(n.productKey||'name:'+key(n.name))+'|'+dimension(n.unit);
+const fitsManual=(b:Batch,n:Need)=>compatible(b.unit,n.unit)&&(n.productKey?foodProductKey(b)===n.productKey:key(b.name)===key(n.name));
+function rememberProduct(s:State,b:Batch):State{const k=foodProductKey(b);if(!k||!b.food||!b.food.barcode&&b.food.processing==='Unknown'&&!b.food.package)return s;const {reference,priceSource,...profile}=b.food;const food={...profile,...(profile.package?{package:{...profile.package,count:1}}:{})};const entry={key:k,name:b.name,food,storage:b.storage,unit:b.unit,confirmedAt:localDate()};const products=[...(s.products||[]).filter(x=>x.key!==k),entry].slice(-500);while(products.length>1&&new TextEncoder().encode(JSON.stringify(products)).length>64_000)products.shift();return {...s,products}}
 const sum=(needs:Need[])=>{
  const groups=new Map<string,Need>();
  for(const n of needs){if(!Number.isFinite(n.qty)||n.qty<=0||!n.name.trim())continue;const id=group(n),old=groups.get(id);if(old)old.qty=round(old.qty+fromBase(base(n.qty,n.unit),old.unit));else groups.set(id,{...n});}
@@ -17,7 +20,7 @@ export function planDemand(meals:Meal[],recipes:Recipe[],batches:Batch[],today=l
   const r=recipes.find(r=>r.id===m.recipeId);if(!r)continue;
   for(const n of sum(scaled(r,m.servings))){
    let need=base(n.qty,n.unit);
-   for(const b of available.filter(b=>group(b)===group(n)&&!expired(b,m.date)&&b.qty>EPS).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.purchaseDate||'9999').localeCompare(b.purchaseDate||'9999'))){
+   for(const b of available.filter(b=>matchesNeed(b,n)&&!expired(b,m.date)&&b.qty>EPS).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.purchaseDate||'9999').localeCompare(b.purchaseDate||'9999'))){
     const used=Math.min(need,base(b.qty,b.unit));b.qty=round(fromBase(base(b.qty,b.unit)-used,b.unit));need-=used;if(need<EPS)break;
    }
    demand.push({...n,qty:round(fromBase(Math.max(0,need),n.unit))});
@@ -51,10 +54,10 @@ export function purchaseGroceries(s:State,rows:Batch[],recipes:Recipe[],linkedSh
   // Purchase events reduce manual shopping quantities once. Plan quantities
   // are recomputed against newly available stock, never decremented twice.
   let remaining=base(row.qty,row.unit);
-  const candidates=saved.shopping.filter(i=>!i.bought&&i.source!=='plan'&&group(i)===group(row)).sort((a,b)=>Number(b.id===linkedShopId)-Number(a.id===linkedShopId));
+  const candidates=saved.shopping.filter(i=>!i.bought&&i.source!=='plan'&&fitsManual(row,i)).sort((a,b)=>Number(b.id===linkedShopId)-Number(a.id===linkedShopId));
   const updates=new Map<string,Shop>();
   for(const i of candidates){if(remaining<=EPS)break;const take=Math.min(remaining,base(i.qty,i.unit)),left=round(fromBase(base(i.qty,i.unit)-take,i.unit));updates.set(i.id,{...i,source:'manual',bought:left<=EPS,qty:left>EPS?left:i.qty,purchasedQty:round((i.purchasedQty||0)+fromBase(take,i.unit))});remaining-=take;}
-  next={...saved,shopping:saved.shopping.map(i=>updates.get(i.id)||i)};
+  next=rememberProduct({...saved,shopping:saved.shopping.map(i=>updates.get(i.id)||i)},row);
  }
  return reconcileShopping(next,recipes);
 }
@@ -74,7 +77,7 @@ export function updateBatch(s:State,b:Batch,recipes:Recipe[]):State{
  const purchase=s.logs.find(l=>l.id===b.id&&l.type==='Purchase');
  // Leftover batches have no purchase: alter the physical quantity without
  // manufacturing a new purchase or changing the original diary.
- if(!purchase)return reconcileShopping({...s,batches:s.batches.map(x=>x.id===b.id?b:x)},recipes);
+ if(!purchase)return reconcileShopping(rememberProduct({...s,batches:s.batches.map(x=>x.id===b.id?b:x)},b),recipes);
  const basis=purchase.items?.[0];
  const priorRatio=purchase.amount!==null&&purchase.amount>0&&old.paid!==null?old.paid/purchase.amount:null;
  const compatibleUnit=compatible(old.unit,b.unit);
@@ -85,13 +88,13 @@ export function updateBatch(s:State,b:Batch,recipes:Recipe[]):State{
  const value=actualRatio!==null&&b.paid!==null?b.paid*actualRatio:purchase.amount===b.paid&&old.qty===b.qty&&compatibleUnit?old.paid:null;
  const original=actualRatio!==null&&b.original!==null?b.original*actualRatio:purchase.amount===b.paid&&old.qty===b.qty&&compatibleUnit?old.original:null;
  const next={...b,paid:value,original,frozenDate:b.frozenDate||(b.storage==='Freezer'&&old.storage!=='Freezer'?localDate():undefined)};
- const log:Log={...purchase,name:b.name,date:b.purchaseDate,currency:b.currency,amount:b.paid,store:b.store,items:purchase.items?.map(n=>({...n,name:b.name})),savings:b.paid!==null&&b.original!==null?Math.max(0,b.original-b.paid):undefined};
- return reconcileShopping({...s,batches:s.batches.map(x=>x.id===b.id?next:x),logs:s.logs.map(l=>l.id===log.id?log:l)},recipes);
+ const log:Log={...purchase,name:b.name,date:b.purchaseDate,currency:b.currency,amount:b.paid,store:b.store,items:purchase.items?.map(n=>({...n,name:b.name,productKey:foodProductKey(b)})),food:purchaseFoodSnapshot(b.food),savings:b.paid!==null&&b.original!==null?Math.max(0,b.original-b.paid):undefined};
+ return reconcileShopping(rememberProduct({...s,batches:s.batches.map(x=>x.id===b.id?next:x),logs:s.logs.map(l=>l.id===log.id?log:l)},next),recipes);
 }
 export function adjustBatch(s:State,id:string,qty:number,reason:string,recipes:Recipe[],type:'Waste'|'Use'|'Adjust'):State{
  const b=s.batches.find(x=>x.id===id);if(!b||!Number.isFinite(qty)||qty<=0||qty>b.qty+EPS)throw Error('Check the amount discarded.');
  const share=Math.min(1,qty/b.qty),left=round(b.qty-qty);
- const log:Log={id:uid(),date:localDate(),type,name:b.name,amount:b.paid===null?null:b.paid*share,currency:b.currency,items:[{name:b.name,qty,unit:b.unit}],reason};
+ const log:Log={id:uid(),date:localDate(),type,name:b.name,amount:b.paid===null?null:b.paid*share,currency:b.currency,items:[{name:b.name,qty,unit:b.unit,productKey:foodProductKey(b)}],food:purchaseFoodSnapshot(b.food),reason};
  const batches=s.batches.flatMap(x=>x.id===id?(left>EPS?[{...x,qty:left,paid:x.paid===null?null:x.paid*(1-share),original:x.original===null?null:x.original*(1-share)}]:[]):[x]);
  return reconcileShopping({...s,batches,logs:[...s.logs,log]},recipes);
 }
@@ -106,12 +109,12 @@ export function finishMeal(s:State,recipe:Recipe,used:Need[],leftovers:number,co
  const costs=estimatedCost(s.batches,quantities);
  const batches=deduct(s.batches,quantities);
  const totals=Object.entries(costs.totals);
- const log:Log={id:cookId,cookId,date:localDate(),type:'Cook',name:recipe.name,amount:totals.length===1&&!costs.unknown?totals[0][1]:null,currency:totals.length===1?totals[0][0]:s.settings.currency,items:quantities,costs:costs.totals,costUnknown:costs.unknown,servings,mealId,recipeId:recipe.id,feedback};
+ const log:Log={id:cookId,cookId,date:localDate(),type:'Cook',name:recipe.name,amount:totals.length===1&&!costs.unknown?totals[0][1]:null,currency:totals.length===1?totals[0][0]:s.settings.currency,items:quantities,costs:costs.totals,costUnknown:costs.unknown,servings,mealId,recipeId:recipe.id,feedback,quickMeal:recipe.quick?true:undefined};
  if(leftovers)batches.push({id:uid(),name:recipe.name,qty:leftovers,unit:'portion',storage:'Fridge',date:'',label:'Unknown',paid:null,original:null,currency:s.settings.currency,store:'',purchaseDate:localDate(),preparedDate:localDate()});
  return reconcileShopping({...s,batches,logs:[...s.logs,log],meals:s.meals.map(m=>m.id===mealId?{...m,completedAt:localDate(),cookId}:m)},recipes);
 }
 export function estimateShoppingItem(s:State,item:Shop){
- const last=[...s.logs].reverse().sort((a,b)=>b.date.localeCompare(a.date)).find(l=>l.type==='Purchase'&&l.amount!==null&&l.items?.length===1&&group(l.items[0])===group(item));
+ const last=[...s.logs].reverse().sort((a,b)=>b.date.localeCompare(a.date)).find(l=>l.type==='Purchase'&&l.amount!==null&&l.items?.length===1&&(item.productKey?group(l.items[0])===group(item)&&l.currency===s.settings.currency&&l.food?.country===countryCode(s.settings.country):key(l.items[0].name)===key(item.name)&&compatible(l.items[0].unit,item.unit)&&(!l.food?.country||l.food.country===countryCode(s.settings.country))));
  if(!last||last.amount===null||!last.items?.[0]||!last.items[0].qty)return null;
  return {amount:last.amount*base(item.qty,item.unit)/base(last.items[0].qty,last.items[0].unit),currency:last.currency,store:last.store||'',date:last.date};
 }

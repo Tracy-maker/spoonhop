@@ -44,3 +44,6 @@ npm run test:browser
 ```
 
 The receipt tests use synthetic paper fixtures and device-local OCR. They do not validate a physical camera, every real grocery receipt format, or actual cross-device cloud writes. A real device acceptance is required before public launch.
+
+## Mainland availability and mobile/offline release policy
+See [project engineering rules](AGENTS.md), [mainland China access P0 assessment](docs/mainland-china-availability.md), and [household data/price architecture](docs/household-food-architecture.md). Mainland access and re-login are **not verified**; the current ChatGPT private preview is not a proven independent China production entrance. Optional trusted-device offline copies are passphrase-encrypted and account/revision-bound; the cloud remains primary. No passwords or private kitchen API responses in static caches. Every public release must use the evidence gates in the linked assessment.

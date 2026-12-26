@@ -32,11 +32,7 @@ export default function KitchenStory({s,recipes,onRecipe,imageFor,onClearFeedbac
  },[sheet]);
  const closeSheet=()=>{if(dialog.current?.open)dialog.current.close();if(sheet==='preferences')onPreferencesClose?.();setSheet(null)};
  const openRecipe=(r:Recipe,servings:number)=>{if(sheet)closeSheet();onRecipe(r,servings)};
- const titleOf=(r:Recipe)=>{
-  const n=recipeName(s.settings.language,r);
-  if(en&&n.includes(' · ')&&/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u.test(n.split(' · ')[0]))return n.split(' · ').slice(1).join(' · ');
-  return n;
- };
+ const titleOf=(r:Recipe)=>recipeName(s.settings.language,r);
  const dateOf=(date:string)=>{if(!date)return t('Date not recorded','未记录日期');const d=new Date(date+'T12:00:00');return Number.isNaN(d.getTime())?date:d.toLocaleDateString(en?'en-GB':'zh-CN',{day:'numeric',month:'short'})};
  const stampRecord=(stamp:Stamp)=>story.cooked.find(x=>x.recipe?.region.trim()===stamp.region);
  const stampArt=(stamp:Stamp)=>{

@@ -14,8 +14,8 @@ export function lookupGate<T>(ttl=15*60_000,cap=10){
  };
 }
 export class RateLimitError extends Error{}
-export type Product={name:string;pack:string};
+export type Product={name:string;pack:string;brand?:string;categories?:string[]};
 const productGate=lookupGate<Product>(60*60_000);
 export function lookupBarcode(code:string,fetcher=fetch){if(!/^\d{8,14}$/.test(code))return Promise.reject(Error('Enter a valid barcode.'));
- return productGate(code,async()=>{const r=await fetcher('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,product_name_en,quantity',{signal:AbortSignal.timeout(8500)});if(r.status===429)throw new RateLimitError('Product source rate limited. Try later.');if(!r.ok)throw Error('Product not available.');const x=await r.json();const n=x?.product?.product_name||x?.product?.product_name_en;if(x?.status!==1||typeof n!=='string'||!n.trim())throw Error('No verified match.');return {name:n.slice(0,200),pack:typeof x.product.quantity==='string'?x.product.quantity.slice(0,100):''};});
+ return productGate(code,async()=>{const r=await fetcher('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,product_name_en,quantity,brands,categories_tags',{signal:AbortSignal.timeout(8500)});if(r.status===429)throw new RateLimitError('Product source rate limited. Try later.');if(!r.ok)throw Error('Product not available.');const x=await r.json();const n=x?.product?.product_name||x?.product?.product_name_en;if(x?.status!==1||typeof n!=='string'||!n.trim())throw Error('No verified match.');return {name:n.slice(0,200),pack:typeof x.product.quantity==='string'?x.product.quantity.slice(0,100):'',brand:typeof x.product.brands==='string'?x.product.brands.slice(0,120):undefined,categories:Array.isArray(x.product.categories_tags)?x.product.categories_tags.filter((t:unknown)=>typeof t==='string').slice(0,15).map((t:string)=>t.slice(0,80)):undefined};});
 }

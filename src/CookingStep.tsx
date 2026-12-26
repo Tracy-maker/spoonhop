@@ -1,3 +1,4 @@
+import {appLocale,tr} from './i18n.ts';
 import {FoodIllustration} from './FoodIllustration.tsx';
 import {processIllustration} from './visualAssets.ts';
 import React,{useEffect,useState} from 'react';
@@ -22,5 +23,5 @@ export function CookingStep({text,language}:{text:string;language:string}){
  const process=cookingProcess(text),art=process?processIllustration(process):undefined;const action=stepAction(text),Icon=action==='Cook'?Flame:action==='Wash'?Droplets:action==='Prepare'?Scissors:action==='Serve'?Utensils:action==='Mix'?ChefHat:Timer;
  useEffect(()=>()=>{if(speech)window.speechSynthesis.cancel()},[text,speech]);
  useEffect(()=>{setSpeaking(false)},[text]);
- return <div className="box cooking-step cooking-guide">{art?<FoodIllustration asset={art} className="step-process-art" decorative/>:<span className={'step-symbol '+(action==='Cook'?'step-heat':'')} aria-hidden="true"><Icon size={30}/></span>}<small>{action}</small><p>{text}</p>{speech&&<button className="secondary" onClick={()=>{if(speaking){window.speechSynthesis.cancel();setSpeaking(false);return}const v=new SpeechSynthesisUtterance(text);v.lang=language==='中文'?'zh-CN':'en';v.onend=v.onerror=()=>setSpeaking(false);setSpeaking(true);window.speechSynthesis.speak(v)}}>{speaking?<VolumeX size={17}/>:<Volume2 size={17}/>} {speaking?'Stop reading':'Read step aloud'}</button>}</div>
+ return <div className="box cooking-step cooking-guide">{art?<FoodIllustration asset={art} className="step-process-art" decorative/>:<span className={'step-symbol '+(action==='Cook'?'step-heat':'')} aria-hidden="true"><Icon size={30}/></span>}<small>{tr(language,action)}</small><p>{text}</p>{speech&&<button className="secondary" onClick={()=>{if(speaking){window.speechSynthesis.cancel();setSpeaking(false);return}const v=new SpeechSynthesisUtterance(text);v.lang=appLocale(language);v.onend=v.onerror=()=>setSpeaking(false);setSpeaking(true);window.speechSynthesis.speak(v)}}>{speaking?<VolumeX size={17}/>:<Volume2 size={17}/>} {tr(language,speaking?'Stop reading':'Read step aloud')}</button>}</div>
 }

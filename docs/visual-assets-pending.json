@@ -4,11 +4,11 @@
   "defaultPhotography": false,
   "approved": 0,
   "counts": {
-    "ingredients": 70,
+    "ingredients": 132,
     "dishes": 50,
     "scenes": 9,
     "processes": 14,
-    "total": 143
+    "total": 205
   },
   "ingredients": [
     {
@@ -570,6 +570,502 @@
       "priority": "P1",
       "target": "/art/ingredients/parsley.webp",
       "brief": "Recognizable parsley, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism."
+    },
+    {
+      "id": "lamb",
+      "lookupKey": "lamb",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/lamb.webp",
+      "brief": "Generic recognizable lamb, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "dumplings",
+      "lookupKey": "dumplings",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/dumplings.webp",
+      "brief": "Generic recognizable dumplings, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "wontons",
+      "lookupKey": "wontons",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/wontons.webp",
+      "brief": "Generic recognizable wontons, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "tangyuan",
+      "lookupKey": "tangyuan",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/tangyuan.webp",
+      "brief": "Generic recognizable tangyuan, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "steamed-bun",
+      "lookupKey": "steamed bun",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/steamed-bun.webp",
+      "brief": "Generic recognizable steamed bun, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "red-bean-bun",
+      "lookupKey": "red bean bun",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/red-bean-bun.webp",
+      "brief": "Generic recognizable red bean bun, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "baozi",
+      "lookupKey": "baozi",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/baozi.webp",
+      "brief": "Generic recognizable baozi, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "flower-roll",
+      "lookupKey": "flower roll",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/flower-roll.webp",
+      "brief": "Generic recognizable flower roll, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "siu-mai",
+      "lookupKey": "siu mai",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/siu-mai.webp",
+      "brief": "Generic recognizable siu mai, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "spring-roll",
+      "lookupKey": "spring roll",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/spring-roll.webp",
+      "brief": "Generic recognizable spring roll, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "marinated-chicken-wings",
+      "lookupKey": "marinated chicken wings",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/marinated-chicken-wings.webp",
+      "brief": "Generic recognizable marinated chicken wings, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "chicken-nuggets",
+      "lookupKey": "chicken nuggets",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/chicken-nuggets.webp",
+      "brief": "Generic recognizable chicken nuggets, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "fish-fillet",
+      "lookupKey": "fish fillet",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/fish-fillet.webp",
+      "brief": "Generic recognizable fish fillet, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "frozen-pizza",
+      "lookupKey": "frozen pizza",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/frozen-pizza.webp",
+      "brief": "Generic recognizable frozen pizza, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "french-fries",
+      "lookupKey": "french fries",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/french-fries.webp",
+      "brief": "Generic recognizable french fries, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "burger-patty",
+      "lookupKey": "burger patty",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/burger-patty.webp",
+      "brief": "Generic recognizable burger patty, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "microwave-meal",
+      "lookupKey": "microwave meal",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/microwave-meal.webp",
+      "brief": "Generic recognizable microwave meal, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "instant-noodles",
+      "lookupKey": "instant noodles",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/instant-noodles.webp",
+      "brief": "Generic recognizable instant noodles, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "instant-rice",
+      "lookupKey": "instant rice",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/instant-rice.webp",
+      "brief": "Generic recognizable instant rice, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "instant-soup",
+      "lookupKey": "instant soup",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/instant-soup.webp",
+      "brief": "Generic recognizable instant soup, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "cream",
+      "lookupKey": "cream",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/cream.webp",
+      "brief": "Generic recognizable cream, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "sandwich",
+      "lookupKey": "sandwich",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/sandwich.webp",
+      "brief": "Generic recognizable sandwich, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "salad",
+      "lookupKey": "salad",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/salad.webp",
+      "brief": "Generic recognizable salad, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "biscuit",
+      "lookupKey": "biscuit",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/biscuit.webp",
+      "brief": "Generic recognizable biscuit, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "chocolate",
+      "lookupKey": "chocolate",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/chocolate.webp",
+      "brief": "Generic recognizable chocolate, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "chips",
+      "lookupKey": "chips",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/chips.webp",
+      "brief": "Generic recognizable chips, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "nuts",
+      "lookupKey": "nuts",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/nuts.webp",
+      "brief": "Generic recognizable nuts, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "candy",
+      "lookupKey": "candy",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/candy.webp",
+      "brief": "Generic recognizable candy, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "canned-fish",
+      "lookupKey": "canned fish",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/canned-fish.webp",
+      "brief": "Generic recognizable canned fish, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "luncheon-meat",
+      "lookupKey": "luncheon meat",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/luncheon-meat.webp",
+      "brief": "Generic recognizable luncheon meat, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "canned-meat",
+      "lookupKey": "canned meat",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/canned-meat.webp",
+      "brief": "Generic recognizable canned meat, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "canned-fruit",
+      "lookupKey": "canned fruit",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/canned-fruit.webp",
+      "brief": "Generic recognizable canned fruit, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "canned-vegetables",
+      "lookupKey": "canned vegetables",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/canned-vegetables.webp",
+      "brief": "Generic recognizable canned vegetables, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "pickled-vegetables",
+      "lookupKey": "pickled vegetables",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/pickled-vegetables.webp",
+      "brief": "Generic recognizable pickled vegetables, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "kimchi",
+      "lookupKey": "kimchi",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/kimchi.webp",
+      "brief": "Generic recognizable kimchi, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "preserved-pork",
+      "lookupKey": "preserved pork",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/preserved-pork.webp",
+      "brief": "Generic recognizable preserved pork, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "cake",
+      "lookupKey": "cake",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/cake.webp",
+      "brief": "Generic recognizable cake, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "coffee",
+      "lookupKey": "coffee",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/coffee.webp",
+      "brief": "Generic recognizable coffee, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "tea",
+      "lookupKey": "tea",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/tea.webp",
+      "brief": "Generic recognizable tea, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "juice",
+      "lookupKey": "juice",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/juice.webp",
+      "brief": "Generic recognizable juice, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "soft-drink",
+      "lookupKey": "soft drink",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/soft-drink.webp",
+      "brief": "Generic recognizable soft drink, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "sauce",
+      "lookupKey": "sauce",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/sauce.webp",
+      "brief": "Generic recognizable sauce, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "seasoning",
+      "lookupKey": "seasoning",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/seasoning.webp",
+      "brief": "Generic recognizable seasoning, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "plant-milk",
+      "lookupKey": "plant milk",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/plant-milk.webp",
+      "brief": "Generic recognizable plant milk, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "plant-meat",
+      "lookupKey": "plant meat",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/plant-meat.webp",
+      "brief": "Generic recognizable plant meat, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "baking-powder",
+      "lookupKey": "baking powder",
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/ingredients/baking-powder.webp",
+      "brief": "Generic recognizable baking powder, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces."
+    },
+    {
+      "id": "category-fresh-meat-seafood",
+      "lookupKey": "category:fresh meat & seafood",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-fresh-meat-seafood.webp",
+      "brief": "Generic category illustration for Fresh meat & seafood; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-vegetables-fruit",
+      "lookupKey": "category:vegetables & fruit",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-vegetables-fruit.webp",
+      "brief": "Generic category illustration for Vegetables & fruit; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-dairy-eggs",
+      "lookupKey": "category:dairy & eggs",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-dairy-eggs.webp",
+      "brief": "Generic category illustration for Dairy & Eggs; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-frozen-foods",
+      "lookupKey": "category:frozen foods",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-frozen-foods.webp",
+      "brief": "Generic category illustration for Frozen foods; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-prepared-foods",
+      "lookupKey": "category:prepared foods",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-prepared-foods.webp",
+      "brief": "Generic category illustration for Prepared foods; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-convenience-meals",
+      "lookupKey": "category:convenience meals",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-convenience-meals.webp",
+      "brief": "Generic category illustration for Convenience meals; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-ready-to-eat-foods",
+      "lookupKey": "category:ready-to-eat foods",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-ready-to-eat-foods.webp",
+      "brief": "Generic category illustration for Ready-to-eat foods; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-snacks-sweets",
+      "lookupKey": "category:snacks & sweets",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-snacks-sweets.webp",
+      "brief": "Generic category illustration for Snacks & Sweets; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-canned-food",
+      "lookupKey": "category:canned food",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-canned-food.webp",
+      "brief": "Generic category illustration for Canned Food; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-pickled-preserved-food",
+      "lookupKey": "category:pickled & preserved food",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-pickled-preserved-food.webp",
+      "brief": "Generic category illustration for Pickled & Preserved Food; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-bakery",
+      "lookupKey": "category:bakery",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-bakery.webp",
+      "brief": "Generic category illustration for Bakery; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-beverages",
+      "lookupKey": "category:beverages",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-beverages.webp",
+      "brief": "Generic category illustration for Beverages; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-cooking-oils-seasonings",
+      "lookupKey": "category:cooking oils & seasonings",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-cooking-oils-seasonings.webp",
+      "brief": "Generic category illustration for Cooking Oils & Seasonings; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-grains-dry-goods",
+      "lookupKey": "category:grains & dry goods",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-grains-dry-goods.webp",
+      "brief": "Generic category illustration for Grains & Dry Goods; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-plant-based-foods",
+      "lookupKey": "category:plant-based foods",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-plant-based-foods.webp",
+      "brief": "Generic category illustration for Plant-based Foods; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
+    },
+    {
+      "id": "category-baking-supplies",
+      "lookupKey": "category:baking supplies",
+      "status": "pending-review",
+      "priority": "P2",
+      "target": "/art/ingredients/category-baking-supplies.webp",
+      "brief": "Generic category illustration for Baking Supplies; clearly a group symbol not a particular branded product or quantity. Semi-realistic food still life, neutral cream porcelain and consistent daylight; no text, faces, brand marks or stock photography."
     }
   ],
   "dishes": [

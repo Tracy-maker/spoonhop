@@ -27,12 +27,14 @@ export async function kitchenApi(request:Request,env:Env):Promise<Response>{
  const user=request.headers.get('oai-authenticated-user-id');
  if(!user||user.length>200)return safe({error:'Sign in required'},401);
  if(!env.DB)return safe({error:'Cloud sync not available'},503);
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('spoonhop-offline-v1:'+user));
+ const scope=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
  if(request.method==='GET'){
   if(!admit(user,false))return safe({error:'Sync requests temporarily limited. Try again in a minute.'},429);
   try{const row=await env.DB.prepare('SELECT revision, state, updated_at FROM kitchens WHERE user_id = ?').bind(user).first<Row>();
-  if(!row)return safe({revision:0,state:null});
+  if(!row)return safe({revision:0,state:null,scope});
   const state=JSON.parse(row.state);if(!validState(state))return safe({error:'Saved kitchen requires recovery; no changes made'},409);
-  return safe({revision:row.revision,state,updatedAt:row.updated_at})}catch{return safe({error:'Cloud sync temporarily unavailable'},503)}
+  return safe({revision:row.revision,state,updatedAt:row.updated_at,scope})}catch{return safe({error:'Cloud sync temporarily unavailable'},503)}
  }
  if(request.method!=='PUT')return safe({error:'Method not allowed'},405);
  if(request.headers.get('origin')!==url.origin||request.headers.get('sec-fetch-site')==='cross-site')return safe({error:'Cross-site request rejected'},403);
@@ -40,6 +42,7 @@ export async function kitchenApi(request:Request,env:Env):Promise<Response>{
  const size=Number(request.headers.get('content-length')||0);if(size>MAX_BYTES)return safe({error:'Kitchen is too large; export a backup'},413);
  let data;try{data=await readBody(request)}catch{return safe({error:'Invalid or oversize request'},400)}
  if(!data||!Number.isSafeInteger(data.expectedRevision)||data.expectedRevision<0||!validState(data.state))return safe({error:'Invalid kitchen data'},400);
+ if(data.expectedScope!==undefined&&data.expectedScope!==scope)return safe({error:'Account changed; no kitchen records were modified'},409);
  if(!admit(user,true))return safe({error:'Sync writes temporarily limited. Keep your edits and retry later.'},429);
  try{
   const raw=JSON.stringify(data.state),now=Date.now(),expected=data.expectedRevision;
