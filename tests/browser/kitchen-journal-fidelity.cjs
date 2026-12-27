@@ -6,7 +6,7 @@ const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
  for(const mode of ['filled','empty','long','zh']){
  const c=await browser.newContext({viewport:{width:390,height:844},timezoneId:'Australia/Melbourne',locale:mode==='zh'?'zh-CN':'en-AU',reducedMotion:'reduce',serviceWorkers:'allow'});
  await c.addCookies([{name:'qa-user',value:'journal'+mode,domain:'127.0.0.1',path:'/'}]);
- const seed=fixture();seed.favorites=['ch-egg'];
+ const seed=fixture();seed.favorites=['cn-tofu'];
  if(mode==='empty'){seed.batches=[];seed.logs=[];seed.meals=[];seed.shopping=[];seed.favorites=[];seed.customRecipes=[];seed.products=[];}
  if(mode==='long'){const date=seed.logs.filter(l=>l.type==='Cook').at(-1).date;
  seed.logs.push({id:'journal-unknown',date,type:'Cook',name:'A very long family dish name without a matched recipe or approved illustration',currency:'AUD',amount:null,costUnknown:true});
@@ -30,7 +30,7 @@ const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
  await story.getByRole('button',{name:mode==='zh'?'打开美食护照':'Open food passport'}).click();const passport=p.locator('dialog.story-sheet[open]');assert(await passport.isVisible());
  assert.equal(await passport.locator('.story-full-stamp').count(),mode==='empty'?0:3);await passport.getByRole('button',{name:mode==='zh'?'关闭厨房故事':'Close kitchen story'}).click();
  if(mode==='filled'){await story.getByRole('button',{name:'View all cooking memories'}).click();assert.equal(await passport.locator('.story-entry').count(),3);await passport.getByRole('button',{name:'Close kitchen story'}).click();
- await p.locator('.kitchen-journal-tools').getByRole('button',{name:'Saved recipes & preferences'}).click();await passport.getByRole('button',{name:'Tomato & egg Cooked before'}).waitFor();await passport.getByRole('button',{name:'Close kitchen story'}).click();
+ await p.locator('.kitchen-journal-tools').getByRole('button',{name:'Saved recipes & preferences'}).click();await passport.getByRole('button',{name:'Homestyle tofu Cooked before'}).waitFor();await passport.getByRole('button',{name:'Close kitchen story'}).click();
  await story.getByRole('button',{name:/Cook again:/}).first().click();await p.locator('dialog[open]').waitFor();await p.locator('dialog[open]').getByRole('button',{name:'Close',exact:true}).click();}
  await p.getByRole('button',{name:mode==='zh'?'消费与预算':'Spending & budget',exact:true}).click();const report=p.locator('dialog[open] .kitchen-report');assert(await report.isVisible());
  if(mode==='long'){const body=await report.innerText();assert(body.includes('AUD')&&body.includes('JPY'));assert.match(body,/purchase prices unknown/);}
