@@ -26,35 +26,6 @@
  .living-app .scene-page-head h1{font:700 clamp(21px,6vw,26px)/1.05 Georgia,serif;letter-spacing:-.035em}
  .page-icon-actions{display:flex;align-items:center;gap:5px}
  .living-app .scene-page-head .iconbtn{border:0;background:transparent;color:var(--cocoa);width:40px;height:44px;min-width:40px;padding:0}
- .living-app .living-kitchen{gap:0}
- .living-app .living-kitchen-scene{margin:0 -14px;aspect-ratio:390/450;height:auto;max-height:53dvh;border-radius:0}
- .living-app .living-kitchen-art{object-fit:cover;object-position:center 60%}
- .living-app .living-counter-dish{left:6%;bottom:5%;width:88%;height:45%}
- .living-app .living-hotspot{font:600 12px Georgia,serif;min-height:36px;padding:5px 9px;border-radius:25px;box-shadow:0 2px 8px #30252230}
- .living-app .living-hotspot svg{width:17px;height:17px}
- .living-app .fridge-hotspot{top:19%;right:7%}
- .living-app .cook-hotspot{top:43%;left:42%}
- .living-app .living-recommendation-ticket.on-counter{margin:-54px 1px 0;min-height:55px;padding:8px 7px;box-shadow:0 3px 10px #30252225;background:#f9eddd;border-radius:12px}
- .living-app .ticket-copy{display:grid;grid-template-columns:78px 1fr;column-gap:10px;align-items:center}
- .living-app .ticket-copy .ticket-kicker{font:700 13px/1.2 Georgia,serif;letter-spacing:0;grid-row:1/4;border-right:1px solid var(--reference-line);align-self:stretch;display:grid;align-content:center}
- .living-app .ticket-copy h2{font:700 19px/1.1 Georgia,serif;margin:0;grid-column:2}
- .living-app .ticket-copy p{grid-column:2;font:12px/1.15 Georgia,serif;margin:2px 0}
- .living-app .ticket-copy small:last-child{grid-column:2;font:12px/1.15 Georgia,serif}
- .living-app .ticket-action{padding:0;min-width:34px;width:34px;min-height:44px;background:transparent;color:var(--cocoa);border:0}
- .living-app .living-quick-actions{gap:8px;margin-top:8px}
- .living-app .living-quick-actions button{color:var(--cocoa);border:1px solid var(--reference-line);border-radius:12px;background:transparent;font:700 15px Georgia,serif;padding:5px;min-height:44px}
- .living-app .today-columns{padding:0;margin:0}
- .living-app .today-columns>section{margin-top:0;padding:8px 0;border:0}
- .living-app .today-columns .compact-head{margin:0 0 3px;gap:7px;min-height:0}
- .living-app .today-columns .compact-head h2{font:700 17px/1.2 Georgia,serif;white-space:nowrap}
- .living-app .today-columns .compact-head:after{content:"";height:1px;background:var(--reference-line);flex:1}
- .living-app .today-columns .compact-head .textbtn{font:12px Georgia,serif;min-height:28px;order:2}
- .attention-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0;max-width:100%}
- .living-app .attention-shelf .today-attention{display:flex;flex-direction:column;border:0;padding:0;margin:0;gap:2px;text-align:center;align-items:center;justify-content:start;min-height:105px}
- .living-app .attention-shelf .ingredient-thumbnail{width:100%;height:88px;object-fit:contain}
- .living-app .attention-shelf .today-attention>.grow{display:flex;gap:3px;min-width:0;justify-content:center;flex-wrap:wrap;font:13px Georgia,serif}
- .living-app .attention-shelf .today-attention>svg{display:none}
- .living-app .attention-shelf .today-attention .status-soon,.living-app .attention-shelf .today-attention .status-danger{font-size:10px;padding:0;background:none}
  .living-app .fridge-scene-toolbar{display:grid;grid-template-columns:1fr auto auto auto;gap:5px;margin:7px 0!important}
  .living-app .fridge-storage-switch{grid-column:1/-1;border-radius:28px;padding:2px 0!important;border:0!important;background:#efe2d3!important;gap:2px}
  .living-app .fridge-storage-switch button{font:700 15px Georgia,serif;min-height:40px;padding:4px 5px;border-radius:24px}

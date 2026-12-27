@@ -4,7 +4,7 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';
  const p=await browser.newPage({viewport:{width:390,height:844},timezoneId:'Australia/Melbourne',locale:'en-AU',reducedMotion:'reduce'});
  await p.route('**/*',r=>new URL(r.request().url()).origin===root?r.continue():r.abort());await p.goto(root);
  await p.getByRole('button',{name:'Try sample kitchen'}).click();
- await p.locator('.living-kitchen .fridge-hotspot').click();
+ await p.locator('.today-stage .today-fridge').click();
  assert.equal(await p.locator('.living-shelf-item').count(),6);
  const tomato=p.locator('.living-shelf-item').filter({hasText:'tomato'});
  assert.match(await tomato.innerText(),/4 pcs/);
@@ -27,7 +27,7 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';
  assert.match(await p.locator('.living-shopping-summary').innerText(),/1 item\(s\) with unknown price/);
  // Render actual app and business states only, no screenshot backgrounds or injected demo data.
  fs.mkdirSync(out,{recursive:true});await p.screenshot({path:out+'/living-shopping.png',fullPage:true});
- await p.locator('.nav').getByRole('button',{name:'Today',exact:true}).click();await p.locator('.living-kitchen .cook-hotspot').click();
+ await p.locator('.nav').getByRole('button',{name:'Today',exact:true}).click();await p.locator('.today-stage .today-cook').click();
  assert.equal(await p.locator('.cook-scenes button').count(),4);
  await p.locator('.recipe-card').filter({hasText:'Tomato & egg'}).getByRole('button',{name:'View recipe'}).click();
  await m.getByLabel('Servings').fill('1');await m.getByRole('button',{name:'Add to meal plan'}).click();

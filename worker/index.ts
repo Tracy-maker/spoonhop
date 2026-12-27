@@ -60,6 +60,8 @@ export default {async fetch(request:Request,env:Env){
  if(!env.ASSETS)return new Response('Site assets unavailable',{status:503});
  const response=await env.ASSETS.fetch(request);
  const headers=new Headers(response.headers);
+ if(['/', '/index.html','/sw.js','/build-info.json'].includes(url.pathname))headers.set('Cache-Control','no-store');
+ else if(url.pathname.startsWith('/art/')&&!url.searchParams.has('v'))headers.set('Cache-Control','no-cache');
  if(!headers.has('Content-Security-Policy'))headers.set('Content-Security-Policy',"base-uri 'self'; object-src 'none'");
  headers.set('X-Content-Type-Options','nosniff');headers.set('Referrer-Policy','strict-origin-when-cross-origin');headers.set('Permissions-Policy','camera=(self), microphone=(), geolocation=()');
  return new Response(response.body,{status:response.status,headers});

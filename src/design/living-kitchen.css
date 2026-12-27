@@ -41,21 +41,6 @@
 .batch-selection-sheet .batch-select-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--cocoa);min-height:64px}
 .batch-select-row>span:nth-child(2){flex:1;min-width:0}.batch-select-row small{display:block;color:var(--muted);font-size:.78rem}
 .batch-select-row .fridge-ingredient-art{width:58px;height:58px;flex:0 0 58px}.batch-select-row .fridge-ingredient-art img{width:100%;height:100%;object-fit:contain}
-.living-app .living-kitchen{gap:10px}
-.living-app .living-kitchen-scene{aspect-ratio:3/2.85}
-.living-app .living-kitchen-art{object-position:center 61%}
-.living-counter-dish{position:absolute;z-index:2;left:22%;bottom:2%;width:68%;height:42%;padding:0;display:block;background:transparent;border:0;cursor:pointer}
-.living-counter-dish img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 9px 6px color-mix(in srgb,var(--cocoa) 23%,transparent))}
-.living-kitchen-scene .living-hotspot{z-index:3}
-.living-kitchen-scene .cook-hotspot{top:48%;left:42%}
-.living-recommendation-ticket{position:relative;margin:0;display:flex;align-items:center;gap:10px;background:var(--milk);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px;min-width:0}
-.living-recommendation-ticket.on-counter{z-index:4;margin:-32px 9px 0;box-shadow:var(--shadow-soft)}
-.ticket-copy{flex:1;min-width:0}.ticket-copy h2{font:700 clamp(1.05rem,5.2vw,1.4rem)/1.12 Georgia,serif;margin:3px 0}
-.ticket-copy small{font-size:.72rem;color:var(--muted)}.ticket-copy small:first-child{color:var(--tomato);font-weight:700;letter-spacing:.04em}
-.ticket-copy p{font-size:.77rem;margin:4px 0;line-height:1.3;color:var(--cocoa)}
-.ticket-dish{width:70px;height:80px;object-fit:cover;border-radius:var(--radius-sm)}
-.living-recommendation-ticket .primary{min-height:44px;min-width:44px;padding:6px;font-size:.78rem;white-space:normal}
-@media(max-width:350px){.living-recommendation-ticket{padding:9px;gap:5px}.ticket-copy p{font-size:.74rem}.ticket-dish{width:50px;height:65px}}
 .cook-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 12px}
 .cook-scenes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:70px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--milk);color:var(--cocoa);padding:5px 3px;font-size:.72rem;text-align:center;font-weight:650;line-height:1.2}
 .cook-scenes button svg{color:var(--tomato);stroke-width:1.7}.cook-scenes button[aria-pressed=true]{border-color:var(--tomato);background:var(--peach);color:var(--tomato)}

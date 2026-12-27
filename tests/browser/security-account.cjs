@@ -4,7 +4,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');const asse
  const account=async(value)=>{await ctx.clearCookies();if(value)await ctx.addCookies([{name:'qa-user',value,domain:'127.0.0.1',path:'/'}])};
  await account('securityalpha');const p=await ctx.newPage();p.setDefaultTimeout(12000);const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  await p.goto(base);await p.getByRole('button',{name:/Melbourne.*AUD/}).waitFor();
- await p.getByRole('button',{name:'Backup & sync',exact:true}).click();await p.getByRole('button',{name:'Enable cloud sync'}).click();await p.getByText('Cloud kitchen · synced',{exact:true}).waitFor();await p.getByRole('button',{name:'Close'}).click();
+ await p.getByRole('button',{name:'Settings',exact:true}).click();await p.locator('dialog[open]').getByRole('button',{name:'Backup & sync',exact:true}).click();await p.getByRole('button',{name:'Enable cloud sync'}).click();await p.getByText('Cloud kitchen · synced',{exact:true}).waitFor();await p.getByRole('button',{name:'Close'}).click();
  await p.getByRole('button',{name:'Fridge',exact:true}).click();
  const add=async name=>{await p.getByRole('button',{name:'Add groceries',exact:true}).first().click();const m=p.locator('dialog[open]');await m.getByLabel('Ingredient',{exact:true}).fill(name);await m.getByRole('button',{name:'Save to fridge'}).click()};
  const first=p.waitForResponse(r=>r.url().endsWith('/api/kitchen')&&r.request().method()==='PUT');await add('private alpha food');assert.equal((await first).status(),200);
