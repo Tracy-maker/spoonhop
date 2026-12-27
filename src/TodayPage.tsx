@@ -17,8 +17,11 @@ function ObjectArt({asset,className='',onError}:{asset:VisualAsset;className?:st
  return <img className={className} src={assetUrl(asset.path)} alt="" decoding="async" onError={onError}/>;
 }
 export function TodayPage(p:Props){
- const {state,attention}=p, t=(x:string)=>tr(state.settings.language,x), [hour,setHour]=useState(()=>new Date().getHours()), [failed,setFailed]=useState<string[]>([]);
+ const {state}=p, t=(x:string)=>tr(state.settings.language,x), [hour,setHour]=useState(()=>new Date().getHours()), [failed,setFailed]=useState<string[]>([]);
  useEffect(()=>{const update=()=>setHour(new Date().getHours());const id=setInterval(update,60_000);document.addEventListener('visibilitychange',update);return()=>{clearInterval(id);document.removeEventListener('visibilitychange',update)}},[]);
+ const priority=(b:Batch)=>expired(b)?0:overdue(b)?1:2;
+ const earliest=(b:Batch)=>[b.date,b.reminder].filter(Boolean).sort()[0]||'9999-12-31';
+ const attention=[...p.attention].sort((a,b)=>priority(a)-priority(b)||earliest(a).localeCompare(earliest(b)));
  const hasFood=state.batches.some(b=>!expired(b)&&b.qty>0), recipe=hasFood?p.featured:undefined;
  const table=recipe&&tabletopIllustration(recipe.id), full=recipe&&recipeDishIllustration(recipe);
  const art=[table,full].find(a=>a&&!failed.includes(a.path));

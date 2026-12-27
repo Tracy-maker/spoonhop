@@ -1,8 +1,13 @@
 import React,{useId,useRef,useState} from 'react';
 import {allFoodCategories,emptyFood,foodCategories,packageQuantity,packKinds,prepMethods,processingOptions,personalPriceProvider,openPricesProvider,referenceComparable,outsideReference} from './food.ts';
-import {foodProductKey,money,type Batch,type FoodProfile,type PackageInfo,type PrepMethod,type State,type Unit} from './model.ts';
+import {expired,foodProductKey,money,type Batch,type FoodProfile,type PackageInfo,type PrepMethod,type State,type Unit} from './model.ts';
 import {countryCode,regionOptions} from './locale.ts';
-import {appLocale,tr} from './i18n.ts';
+import {appLocale,tr,chinese} from './i18n.ts';
+import {PackageOpen,Utensils} from 'lucide-react';
+import {QuickEditor} from './InteractiveFridge.tsx';
+import {batchDisplayName} from './food-names.ts';
+import {ingredientIllustration} from './visualAssets.ts';
+import {IngredientIllustration} from './FoodIllustration.tsx';
 function F({label,children}:{label:string;children:React.ReactElement<{id?:string}>}){const id=useId();return <div className="field"><label htmlFor={id}>{label}</label>{React.cloneElement(children,{id})}</div>}
 export function FoodDetails({batch,kitchen,onChange,editing}:{batch:Batch;kitchen:State;onChange:(patch:Partial<Batch>)=>void;editing:boolean}){
  const t=(v:string)=>tr(kitchen.settings.language,v),food=batch.food||emptyFood();const display=new Intl.DisplayNames([appLocale(kitchen.settings.language)],{type:'region'});
@@ -44,4 +49,51 @@ export function FoodDetails({batch,kitchen,onChange,editing}:{batch:Batch;kitche
    <small>{refStatus||t('Only matching country, currency and confirmed package size are comparable. Actual purchase price stays separate.')}</small></div>
   </div>
  </details>
+}
+
+/** The actual Food Details sheet. The advanced product form above stays available
+ * through More details; this surface deliberately works with the selected batch only. */
+export function QuickBatchDetails({batch,language,onSave,onAdjust,onDetails,onOpened,onLevel,onRestock,onEmpty}:{batch:Batch;language:string;onOpened:()=>void;onLevel:(level:'Enough'|'Low')=>void;onRestock:()=>void;onEmpty:()=>void;onSave:(qty:number,storage:Batch['storage'])=>void;onAdjust:(qty:number,type:'Use'|'Waste'|'Adjust',reason:string)=>void;onDetails:()=>void}){
+ const zh=chinese(language),t=(en:string,cn:string)=>zh?cn:en;
+ const [amount,setAmount]=useState(''),[action,setAction]=useState<'Use'|'Waste'|'Adjust'>('Use'),[reason,setReason]=useState(''),[useOpen,setUseOpen]=useState(false);
+ const q=Number(amount),valid=amount.trim()!==''&&Number.isFinite(q)&&q>0&&q<=batch.qty;
+ const art=ingredientIllustration(batch.name,batch.food?.category),area=t(batch.storage,batch.storage==='Fridge'?'冷藏':batch.storage==='Freezer'?'冷冻':'储藏柜');
+ const dateLabel=batch.date?new Date(batch.date+'T12:00').toLocaleDateString(appLocale(language),{day:'numeric',month:'short'}):'';
+ const usable=!expired(batch),canUseOne=usable&&['pcs','pack','portion'].includes(batch.unit)&&batch.qty>=1;
+ return <div className="mobile-quick-batch fridge-detail-unified">
+  <div className={'quick-batch-summary'+(!art?' fridge-no-art':'')}>
+   {art&&<div className="fridge-details-artframe"><IngredientIllustration name={batch.name} category={batch.food?.category}/></div>}
+   <div className="fridge-details-copy">
+    <h3 className="quick-food-title">{batchDisplayName(language,batch)}</h3>
+    <b>{batch.qty} {batch.unit} · {area}</b>
+    <span className={'fridge-detail-date '+(expired(batch)?'expired':'')}>{dateLabel?<>{tr(language,batch.label)} · {dateLabel}</>:t('Date not recorded','日期未记录')}</span>
+    {batch.reminder&&<span className="fridge-detail-date">{t('Check','检查')} · {batch.reminder}</span>}
+    {batch.openedDate&&<span className="fridge-detail-date">{t('Opened','已开封')} · {batch.openedDate}</span>}
+    {expired(batch)&&<p className="fridge-expiry-warning" role="status">{t('Expired use-by · check the label and discard safely.','已过食用期限，请检查标签并安全丢弃。')}</p>}
+    <div className="living-food-quick-actions">
+     {canUseOne&&<button className="primary" onClick={()=>onAdjust(1,'Use','Use one')}><Utensils size={18} strokeWidth={1.6}/>{t('Use one','食用一个')}</button>}
+     {!canUseOne&&<button className="primary" onClick={()=>{setUseOpen(true);if(!usable)setAction('Waste')}}><Utensils size={18} strokeWidth={1.6}/>{usable?t('Use amount','记录用量'):t('Record stock change','记录库存变化')}</button>}
+     {!batch.openedDate&&<button className="secondary" onClick={onOpened}><PackageOpen size={18} strokeWidth={1.6}/>{t('Mark opened','标记已开封')}</button>}
+    </div>
+   </div>
+  </div>
+  <QuickEditor batch={batch} zh={zh} onSave={onSave} onDetails={onDetails} onRestock={onRestock}/>
+  <details className="quick-use" open={useOpen} onToggle={e=>setUseOpen(e.currentTarget.open)}>
+   <summary>{t('Record use or waste','记录食用或浪费')}</summary>
+   <div className="form">
+    <F label={t('Amount','数量')}><input type="number" inputMode="decimal" min=".00001" max={batch.qty} step="any" value={amount} onChange={e=>setAmount(e.target.value)}/></F>
+    <button type="button" className="textbtn" onClick={()=>setAmount(String(batch.qty))}>{t('Use whole batch','选择整批')}</button>
+    <F label={t('Stock change','库存变化')}><select value={action} onChange={e=>setAction(e.target.value as typeof action)}><option value="Use">{t('Eaten or used','已食用')}</option><option value="Waste">{t('Discarded / wasted','丢弃或浪费')}</option><option value="Adjust">{t('Inventory correction','库存纠正')}</option></select></F>
+    {action!=='Use'&&<F label={t('Reason (optional)','原因（可选）')}><input value={reason} maxLength={200} onChange={e=>setReason(e.target.value)}/></F>}
+    <button className="primary" disabled={!valid} onClick={()=>onAdjust(q,action,reason||action)}>{t('Confirm stock change','确认库存变化')}</button>
+   </div>
+  </details>
+  <details className="quick-use"><summary>{t('Opening, stock & restock','开封、库存状态及补货')}</summary>
+   <div className="stock-shortcuts">
+    {batch.openedDate&&<p>{t('Opened','已开封')} · {batch.openedDate}</p>}
+    {batch.food?.stockLevel&&<p>{t('Stock level','库存状态')}: {batch.food.stockLevel==='Low'?t('Low','快用完'):t('Enough','充足')}</p>}
+    <button className="secondary" onClick={()=>onLevel('Enough')}>{t('Enough','充足')}</button><button className="secondary" onClick={()=>onLevel('Low')}>{t('Low','快用完')}</button><button className="textbtn" onClick={onEmpty}>{t('Mark empty','标记已用完')}</button>
+   </div>
+  </details>
+ </div>
 }

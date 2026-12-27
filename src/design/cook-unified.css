@@ -1,0 +1,187 @@
+/* Culinary Studio + Cooking Mode: scoped magazine layout, no other surface restyle. */
+.living-app .unified-cook{
+ --studio-paper:var(--reference-paper,#fbf3e8);
+ --studio-line:var(--reference-line,#e1d1c1);
+ --studio-serif:Georgia,'Times New Roman',serif;
+ color:var(--cocoa);
+ min-width:0;
+}
+.living-app .unified-cook .studio-header{
+ display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;
+ min-height:56px;gap:8px;margin:0 -14px;padding:5px 12px;
+ border-bottom:1px solid var(--studio-line);
+}
+.living-app .unified-cook .studio-header h1{
+ margin:0;color:var(--cocoa);font:700 clamp(20px,5.9vw,27px)/1.14 var(--studio-serif);letter-spacing:-.035em;overflow-wrap:anywhere;
+}
+.living-app .unified-cook .studio-icon,
+.living-app .unified-cook .studio-favorite{
+ display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;
+ background:transparent;border:0;border-radius:10px;padding:0;color:var(--cocoa);
+}
+.living-app .unified-cook .studio-icon:focus-visible,
+.living-app .unified-cook .studio-favorite:focus-visible,
+.living-app .unified-cook .recipe-open:focus-visible{outline:2px solid var(--tomato);outline-offset:2px}
+.living-app .unified-cook .studio-search{display:flex;gap:5px;align-items:center;padding:7px 0;border-bottom:1px solid var(--studio-line)}
+.living-app .unified-cook .studio-search .recipe-search{margin:0;min-width:0;flex:1}
+.living-app .unified-cook .studio-feature{
+ margin:0 -14px 8px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;display:block;min-width:0;
+}
+.living-app .unified-cook .studio-feature .studio-dish-art{
+ display:block;width:100%;height:auto;aspect-ratio:1.12;max-height:43dvh;object-fit:cover;
+ border:0;border-radius:0;margin:0;max-width:none;
+}
+.living-app .unified-cook .studio-feature-open{
+ display:block;width:100%;border:0;background:transparent;padding:0;text-align:left;color:inherit;
+}
+.living-app .unified-cook .studio-feature-copy{
+ position:relative;padding:10px 15px 9px;min-width:0;
+}
+.living-app .unified-cook .studio-kicker{
+ display:flex;align-items:center;gap:11px;color:var(--tomato);font:italic 700 17px/1.1 var(--studio-serif);margin:0 0 8px;
+}
+.living-app .unified-cook .studio-kicker:after{content:'';height:1px;min-width:16px;flex:1;background:color-mix(in srgb,var(--tomato) 43%,transparent)}
+.living-app .unified-cook .studio-feature h2{
+ color:var(--cocoa);font:700 clamp(25px,7.5vw,34px)/1.08 var(--studio-serif);
+ letter-spacing:-.022em;margin:0 0 10px;overflow-wrap:anywhere;
+}
+.living-app .unified-cook .studio-metadata{
+ display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;color:var(--cocoa);margin:0;
+ font:15px/1.3 var(--studio-serif);min-width:0;
+}
+.living-app .unified-cook .studio-metadata span{display:inline-flex;align-items:center;gap:5px;max-width:100%}
+.living-app .unified-cook .studio-metadata svg{flex:none;color:var(--cocoa)}
+.living-app .unified-cook .studio-feature-actions{display:flex;align-items:center;gap:6px;padding:0 15px 6px}
+.living-app .unified-cook .studio-start{
+ display:flex;align-items:center;justify-content:center;gap:11px;padding:7px 14px;
+ width:100%;min-width:0;min-height:47px;margin:8px 0 0;border-radius:17px;
+ font:700 19px/1.1 var(--studio-serif);background:var(--tomato);color:#fff;border:1px solid var(--tomato);
+}
+.living-app .unified-cook .studio-feature-actions .studio-start{margin:0;flex:1}
+.living-app .unified-cook .studio-start svg{flex:none}
+.living-app .unified-cook .studio-favorite[aria-pressed=true]{color:var(--tomato)}
+.living-app .unified-cook .studio-preview-row{border-top:1px solid var(--studio-line);margin:6px 0 4px}
+.living-app .unified-cook .studio-recipe-row{
+ display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:0;
+ border:0;border-bottom:1px solid var(--studio-line);border-radius:0;background:none;box-shadow:none;
+ padding:10px 0!important;margin:0;min-height:94px;min-width:0;
+}
+.living-app .unified-cook .studio-row-open{
+ display:grid;grid-template-columns:minmax(90px,44%) minmax(0,1fr) 16px;align-items:center;gap:10px;
+ min-width:0;min-height:64px;border:0;border-radius:0;background:none;text-align:left;color:var(--cocoa);padding:0;
+}
+.living-app .unified-cook .studio-text-only .studio-row-open,
+.living-app .unified-cook .studio-row-open:not(:has(.studio-row-art)){grid-template-columns:minmax(0,1fr) 16px}
+.living-app .unified-cook .studio-row-art{
+ display:block;width:100%;height:auto;aspect-ratio:1.35;object-fit:cover;max-height:120px;border-radius:9px;margin:0;
+}
+.living-app .unified-cook .studio-row-copy{min-width:0}
+.living-app .unified-cook .studio-row-copy h3{
+ margin:0 0 8px;color:var(--cocoa);font:700 clamp(17px,4.7vw,20px)/1.17 var(--studio-serif);overflow-wrap:anywhere;
+}
+.living-app .unified-cook .studio-row-meta{display:flex;flex-direction:column;gap:4px;color:var(--muted);font:13px/1.3 var(--studio-serif);overflow-wrap:anywhere}
+.living-app .unified-cook .studio-row-meta span:first-child{display:flex;gap:4px;align-items:center;color:var(--cocoa)}
+.living-app .unified-cook .studio-row-meta svg{flex:none}
+.living-app .unified-cook .studio-chevron{justify-self:end;color:var(--cocoa)}
+.living-app .unified-cook .studio-recipe-list{display:grid;gap:0}
+.living-app .unified-cook .cook-scenes{margin-top:8px}
+@media(min-width:761px){
+ .living-app .unified-cook .studio-header,.living-app .unified-cook .studio-feature{margin:0 0 12px}
+ .living-app .unified-cook{max-width:850px;margin:0 auto}
+ .living-app .unified-cook .studio-header{padding-left:0;padding-right:0}
+ .living-app .unified-cook .studio-feature .studio-dish-art{max-height:450px}
+ .living-app .unified-cook .studio-feature-copy{padding:16px 0 10px}
+ .living-app .unified-cook .studio-feature-actions{padding:0 0 10px}
+ .living-app .unified-cook .studio-recipe-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+}
+
+/* One process plate, honest step text, and a manually controlled timer. */
+.living-app .unified-cooking-sheet .cook-session{--session-ink:var(--cocoa);--session-accent:var(--tomato);--session-muted:var(--muted)}
+.living-app .unified-cooking-sheet .studio-step-instruction{width:100%;border-top:1px solid var(--reference-line,var(--line));padding:10px 0 3px}
+.living-app .unified-cooking-sheet .studio-step-instruction h2{font:700 clamp(23px,7vw,32px)/1.13 Georgia,serif;color:var(--cocoa);margin:0 0 5px;overflow-wrap:anywhere}
+.living-app .unified-cooking-sheet .cook-session .studio-step-instruction p{font:400 clamp(16px,4.4vw,19px)/1.38 Georgia,serif;color:var(--cocoa);margin:0;overflow-wrap:anywhere}
+.living-app .unified-cooking-sheet .cook-session .session-timer{width:100%;padding:0;background:transparent;gap:4px;margin:0}
+.living-app .unified-cooking-sheet .session-timer-heading,
+.living-app .unified-cooking-sheet .session-timer-heading h3{color:var(--muted);font:600 13px/1.3 var(--font-ui)}
+.living-app .unified-cooking-sheet .session-timer-heading{max-height:none;min-height:23px}
+.living-app .unified-cooking-sheet .session-timer-display{
+ display:grid;grid-template-columns:minmax(0,1fr) 62px;align-items:center;gap:8px;
+ width:100%;background:#f3e6d7;padding:12px 24px 12px 18px;border-radius:15px;min-height:82px;
+}
+.living-app .unified-cooking-sheet .cook-session .session-timer-display strong{
+ color:var(--cocoa);font:700 clamp(48px,15.4vw,68px)/1 Georgia,serif;letter-spacing:-.035em;text-align:center;font-variant-numeric:tabular-nums;
+}
+.living-app .unified-cooking-sheet .session-timer-display .timer-play{
+ width:60px;height:60px;min-width:44px;min-height:44px;display:grid;place-items:center;
+ color:var(--tomato);border:2px solid var(--tomato);border-radius:50%;background:transparent;padding:0;
+}
+.living-app .unified-cooking-sheet .session-timer-display .timer-play:disabled{opacity:.45}
+.living-app .unified-cooking-sheet .session-timer-tools{display:flex;align-items:center;justify-content:center;gap:13px}
+.living-app .unified-cooking-sheet .session-timer-tools .session-add-minute{
+ min-height:44px;min-width:100px;margin:0;color:var(--tomato);font:700 15px Georgia,serif;
+ border:1px solid var(--tomato);border-radius:25px;background:transparent;padding:4px 14px;
+}
+.living-app .unified-cooking-sheet .session-timer-tools .session-reset{min-height:44px;font:400 13px Georgia,serif;color:var(--muted)}
+.living-app .unified-cooking-sheet .session-timer-settings summary{min-height:44px;display:flex;align-items:center;font:400 14px/1.3 Georgia,serif;color:var(--cocoa)}
+.living-app .unified-cooking-sheet .session-timer-settings summary::before{content:'›';font-size:20px;margin-right:6px}
+.living-app .unified-cooking-sheet .session-timer-settings[open] summary::before{transform:rotate(90deg)}
+.living-app .unified-cooking-sheet .session-timer-live .session-timer-settings:not([open]) summary{min-height:40px}
+.living-app .unified-cooking-sheet .studio-speech-row{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-width:0}
+.living-app .unified-cooking-sheet .studio-speech-row:before,
+.living-app .unified-cooking-sheet .studio-speech-row:after{content:'';flex:1;min-width:4px;height:1px;background:var(--reference-line,var(--line))}
+.living-app .unified-cooking-sheet .studio-speech-row button{min-height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--cocoa);font:700 16px/1.2 Georgia,serif;white-space:normal;padding:4px}
+.living-app .unified-cooking-sheet .session-progress-dots[data-many=true]{width:46%;max-width:250px;margin-inline:auto}
+.living-app .unified-cooking-sheet .session-progress-track{width:100%;height:5px;background:var(--reference-line,var(--line));border-radius:5px;overflow:hidden}
+.living-app .unified-cooking-sheet .session-progress-track>span{height:100%;display:block;background:var(--tomato)}
+@media(max-width:760px){
+ .living-app dialog.cooking-sheet.unified-cooking-sheet{
+  background:var(--reference-paper,#fbf3e8);padding:0 14px;min-height:100dvh;height:100dvh;max-height:var(--visible-height,100dvh);
+ }
+ .living-app .unified-cooking-sheet .dialoghead{top:max(6px,env(safe-area-inset-top));left:10px}
+ .living-app .unified-cooking-sheet .dialoghead .iconbtn{width:44px;height:44px;min-height:44px;padding:0;color:var(--cocoa)}
+ .living-app .unified-cooking-sheet .cook-session{
+  display:flex;flex-direction:column;gap:0;padding:0;
+  min-height:calc(var(--visible-height,100dvh) - 1px);min-width:0;position:relative;
+ }
+ .living-app .unified-cooking-sheet .session-progress-head{
+  min-height:48px;margin:0;align-items:center;padding:6px 65px 0;justify-content:center;
+ }
+ .living-app .unified-cooking-sheet .session-progress-head>span:last-child{font:700 19px/1.14 Georgia,serif;white-space:normal;text-align:center}
+ .living-app .unified-cooking-sheet .session-progress-dots{margin:5px 0 14px;gap:21px;min-height:14px}
+ .living-app .unified-cooking-sheet .session-progress-dots i{width:13px;height:13px;flex:none}
+ .living-app .unified-cooking-sheet .session-progress-dots i+i:before{width:21px;top:5px}
+ .living-app .unified-cooking-sheet .session-step{display:flex;flex-direction:column;gap:0;flex:1;min-width:0}
+ .living-app .unified-cooking-sheet .cook-session .cooking-guide{display:flex;flex-direction:column;gap:5px;align-items:stretch;width:100%;min-width:0}
+ .living-app .unified-cooking-sheet .cooking-guide .step-process-art{
+  display:block;width:calc(100% + 28px);max-width:none;height:min(39dvh,360px);max-height:none;min-height:0;aspect-ratio:auto;object-fit:cover;
+  margin:0 -14px 4px;border-radius:0;
+ }
+ .living-app .unified-cooking-sheet .cooking-guide[data-step-art=none] .step-symbol{align-self:center;margin-top:18px}
+ .living-app .unified-cooking-sheet .cooking-guide[data-step-art=none] .studio-step-instruction{margin-top:10px}
+ .living-app .unified-cooking-sheet .session-review-shortcut{right:0;top:5px;min-width:62px;min-height:44px;max-width:65px;font:600 11px/1.2 Georgia,serif}
+ .living-app .unified-cooking-sheet .session-navigation{
+  position:sticky;bottom:0;display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:10px;margin-top:auto;
+  padding:9px 0 calc(8px + env(safe-area-inset-bottom));background:var(--reference-paper,#fbf3e8)!important;z-index:4;
+ }
+ .living-app .unified-cooking-sheet .session-navigation button{
+  font:700 17px/1.2 Georgia,serif;min-width:0;min-height:54px;border-radius:14px;padding:6px 8px;justify-content:center;
+ }
+}
+@media(max-width:350px){
+ .living-app .unified-cook .studio-header{gap:3px;padding-inline:7px}
+ .living-app .unified-cook .studio-header h1{font-size:20px}
+ .living-app .unified-cook .studio-row-open{gap:7px;grid-template-columns:minmax(78px,41%) minmax(0,1fr) 12px}
+ .living-app .unified-cook .studio-text-only .studio-row-open,.living-app .unified-cook .studio-row-open:not(:has(.studio-row-art)){grid-template-columns:minmax(0,1fr) 12px}
+ .living-app .unified-cook .studio-row-copy h3{font-size:17px}
+ .living-app .unified-cook .studio-metadata{font-size:14px}
+ .living-app .unified-cooking-sheet .session-timer-display{grid-template-columns:minmax(0,1fr) 50px;padding:10px 12px}
+ .living-app .unified-cooking-sheet .session-timer-display .timer-play{width:50px;height:50px}
+ .living-app .unified-cooking-sheet .session-progress-dots{gap:15px}
+ .living-app .unified-cooking-sheet .session-progress-dots i+i:before{width:15px}
+}
+.living-app .unified-cook .quick-meals{margin:16px 0 8px;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;width:100%}
+.living-app .unified-cook .quick-meals .sectionhead{border-bottom:1px solid var(--studio-line);margin-bottom:0}
+.living-app .unified-cook .quick-meal-row{padding:10px 0;min-height:76px;gap:12px;border:0;border-bottom:1px solid var(--studio-line);background:transparent;border-radius:0;box-shadow:none}
+.living-app .unified-cook .quick-meal-row .ingredient-thumbnail{height:68px;width:76px;object-fit:contain}
+.living-app .unified-cook .quick-meal-row b{font:700 18px/1.17 var(--studio-serif);color:var(--cocoa);overflow-wrap:anywhere}
+.living-app .unified-cook .quick-meal-row small{font:14px/1.25 var(--studio-serif);color:var(--muted)}

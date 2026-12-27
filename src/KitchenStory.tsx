@@ -1,17 +1,18 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
-import {BookOpen,Globe,Heart,Utensils,X,ChevronRight} from 'lucide-react';
+import {Heart,CalendarDays,Coins,X,ChevronRight} from 'lucide-react';
 import {chinese,recipeName} from './i18n.ts';
 import {dayOffset,localDate,money,key,type CookingFeedback,type Recipe,type State,type Log} from './model.ts';
 import {passport} from './companion.ts';
-import {sceneIllustration} from './visualAssets.ts';
+import {sceneIllustration,recipeDishIllustration} from './visualAssets.ts';
+import './design/kitchen-unified.css';
 import {FoodIllustration} from './FoodIllustration.tsx';
 
-type Props={s:State;recipes:Recipe[];onRecipe:(recipe:Recipe,servings:number)=>void;imageFor?:(recipe:Recipe)=>string;onClearFeedback?:()=>void;onFeedback?:(id:string,feedback:CookingFeedback|undefined)=>void;preferencesOpen?:boolean;onPreferencesClose?:()=>void};
+type Props={s:State;recipes:Recipe[];onRecipe:(recipe:Recipe,servings:number)=>void;onClearFeedback?:()=>void;onFeedback?:(id:string,feedback:CookingFeedback|undefined)=>void;preferencesOpen?:boolean;onPreferencesClose?:()=>void};
 type Sheet='passport'|'memories'|'preferences';
 type Cooked=ReturnType<typeof passport>['cooked'][number];
 type Stamp=ReturnType<typeof passport>['stamps'][number];
 
-export default function KitchenStory({s,recipes,onRecipe,imageFor,onClearFeedback,onFeedback,preferencesOpen,onPreferencesClose}:Props){
+export default function KitchenStory({s,recipes,onRecipe,onClearFeedback,onFeedback,preferencesOpen,onPreferencesClose}:Props){
  const en=!chinese(s.settings.language),t=(a:string,b:string)=>en?a:b;
  const story=passport(s,recipes),knownRegion=(r:Recipe|undefined)=>!!r&&!!r.region.trim()&&!['any cuisine','custom cuisine'].includes(key(r.region));
  const unknownOrigins=story.cooked.filter(x=>!knownRegion(x.recipe)).length;
@@ -33,29 +34,39 @@ export default function KitchenStory({s,recipes,onRecipe,imageFor,onClearFeedbac
  const openRecipe=(r:Recipe,servings:number)=>{if(sheet)closeSheet();onRecipe(r,servings)};
  const titleOf=(r:Recipe)=>recipeName(s.settings.language,r);
  const dateOf=(date:string)=>{if(!date)return t('Date not recorded','未记录日期');const d=new Date(date+'T12:00:00');return Number.isNaN(d.getTime())?date:d.toLocaleDateString(en?'en-GB':'zh-CN',{day:'numeric',month:'short'})};
- const stampRecord=(stamp:Stamp)=>story.cooked.find(x=>x.recipe?.region.trim()===stamp.region);
+ const stampRecord=(stamp:Stamp)=>story.cooked.find(x=>!!x.recipe&&stamp.recipes.includes(x.recipe.id)&&x.recipe.region.trim()===stamp.region&&!x.log.quickMeal&&!x.recipe.quick);
  const stampArt=(stamp:Stamp)=>{
   const record=stampRecord(stamp),[tradition,...sub]=stamp.region.split(' · ');
   return <div className="passport-stamp" key={stamp.region} title={stamp.region}><small>{t('COOKED','已烹饪')}</small><strong>{tradition}</strong>{sub.length>0&&<small>{sub.join(' · ')}</small>}<small>{record?.recipe?titleOf(record.recipe):record?.log.name}</small></div>
  };
- const memory=({log,recipe}:Cooked,full=false)=><article className={'story-entry'+(recipe&&imageFor?.(recipe)?'':' no-art')} key={log.id}>
-  {recipe&&imageFor?.(recipe)?<img src={imageFor(recipe)} loading="lazy" alt={t('Recipe serving suggestion (not your own photo)','食谱示意图（非用户实拍）')}/>:null}
-  <div className="story-entry-info"><h4>{recipe?titleOf(recipe):log.name}</h4><small>{dateOf(log.date)}{knownRegion(recipe)?' · '+recipe!.region:''}{log.servings?' · '+log.servings+' '+t('servings','份'):''}</small>
-   {!!log.costs&&Object.entries(log.costs).map(([c,v])=><small key={c}>{t('Ingredient cost estimate: ','食材成本估算：')}{money(v,c)}</small>)}
-   {log.costUnknown&&<small>{t('Some costs unknown','部分成本未知')}</small>}
-   {log.feedback&&<small>{log.feedback.like==='like'?t('Liked','喜欢'):log.feedback.like==='dislike'?t('Not my taste','不合口味'):t('Neutral feedback','普通')}{log.feedback.again===true?' · '+t('Would cook again','愿意再做'):log.feedback.again===false?' · '+t('Would not cook again','暂不想再做'):''}{log.feedback.minutes?' · '+log.feedback.minutes+' '+t('actual min','实际分钟'):''}</small>}
-  </div>
-  {recipe&&<button className="textbtn story-cook-again" onClick={()=>openRecipe(recipe,log.servings??s.settings.household)}>{t('Cook again','再做一次')}</button>}
- </article>;
- return <section className="kitchen-story" aria-label={t('My kitchen story and food passport','我的厨房故事与美食护照')}>
+ const memory=({log,recipe}:Cooked,full=false)=>{
+  const name=recipe?titleOf(recipe):log.name,art=recipe?recipeDishIllustration(recipe):undefined;
+  const costs=log.costs?Object.entries(log.costs):log.amount!==null?[[log.currency,log.amount] as [string,number]]:[];
+  const unknown=!!log.costUnknown||!costs.length;
+  const feedbackText=log.feedback?[log.feedback.like==='like'?t('Liked','喜欢'):log.feedback.like==='dislike'?t('Not my taste','不合口味'):t('Neutral feedback','普通'),log.feedback.again===true?t('Would cook again','愿意再做'):log.feedback.again===false?t('Would not cook again','暂不想再做'):'',log.feedback.minutes?log.feedback.minutes+' '+t('actual min','实际分钟'):''].filter(Boolean).join(' · '):'';
+  const contents=<>
+   <FoodIllustration asset={art} className="story-memory-art" decorative/>
+   <span className="story-entry-info"><span className="story-memory-name">{name}</span>
+    <span className="story-memory-meta"><CalendarDays size={16} aria-hidden="true"/><span>{dateOf(log.date)}{log.servings?' · '+log.servings+' '+t('servings','份'):''}</span></span>
+    {(costs.length>0||unknown)&&<span className="story-memory-meta"><Coins size={16} aria-hidden="true"/><span>{costs.length?t('Est. ','估算 ')+costs.map(([c,v])=>money(v,c)).join(' · '):t('Cost unknown','成本未知')}{costs.length>0&&unknown?' · '+t('Partial','部分未知'):''}</span></span>}
+    {full&&knownRegion(recipe)&&<small className="story-memory-feedback">{recipe!.region}</small>}
+    {feedbackText&&<small className="story-memory-feedback">{feedbackText}</small>}
+   </span>
+   {recipe&&<ChevronRight size={20} className="story-memory-chevron" aria-hidden="true"/>}
+  </>;
+  return <article className="story-entry" key={log.id}>{recipe?<button type="button" className="story-memory-row story-cook-again" onClick={()=>openRecipe(recipe,log.servings??s.settings.household)} aria-label={t('Cook again: ','再做一次：')+name}>{contents}</button>:<div className="story-memory-row story-memory-record">{contents}</div>}</article>;
+ };
+ const coverScene=sceneIllustration('food-passport-cover');
+ return <section className="kitchen-story kitchen-journal" aria-label={t('My kitchen story and food passport','我的厨房故事与美食护照')}>
   <div className="story-pass-layout">
    <button type="button" className="story-pass-cover" onClick={()=>setSheet('passport')} aria-haspopup="dialog" aria-label={t('Open food passport','打开美食护照')}>
-    {sceneIllustration('food-passport-cover')?<FoodIllustration asset={sceneIllustration('food-passport-cover')} className="passport-cover-art" decorative/>:<Globe aria-hidden="true"/>}<span className="living-passport-page"><span className="story-pass-title">{t('Food Passport','全球美食护照')}</span><small>{t(`${story.stamps.length} culinary tradition${story.stamps.length===1?'':'s'} explored · Open`,`已探索 ${story.stamps.length} 个菜系或地区 · 打开`)}</small></span><span className="living-passport-stamps">{story.stamps.slice(0,3).map(stamp=><span className="living-earned-stamp" key={stamp.region}>{stampRecord(stamp)?.recipe&&imageFor?.(stampRecord(stamp)!.recipe!)&&<img src={imageFor(stampRecord(stamp)!.recipe!)} alt="" loading="lazy"/>}<b>{stamp.region.split(' · ')[0]}</b></span>)}</span>
+    <FoodIllustration asset={coverScene} className="passport-cover-art" decorative/>
+    <span className="living-passport-page"><span className="story-pass-title">{t('Food Passport','全球美食护照')}</span><span className="passport-inkline" aria-hidden="true"/><small>{t(`${story.stamps.length} culinary tradition${story.stamps.length===1?'':'s'} explored`,`已探索 ${story.stamps.length} 个菜系或地区`)}</small>{story.stamps.length===0&&<small className="passport-awaiting">{t('Your first stamp awaits.','等待第一枚印记。')}</small>}</span>
+    {story.stamps.length>0&&<span className="living-passport-stamps">{story.stamps.slice(0,3).map(stamp=>{
+     const record=stampRecord(stamp),tradition=stamp.region.split(' · ')[0],art=record?.recipe?recipeDishIllustration(record.recipe):undefined;
+     return <span className="living-earned-stamp" key={stamp.region} title={stamp.region}><b>{tradition.length>36?tradition.slice(0,33)+'…':tradition}</b><FoodIllustration asset={art} className="passport-stamp-art" decorative/>{!art&&<small>{t('COOKED','已烹饪')}</small>}</span>
+    })}</span>}
    </button>
-   <section className="story-passport living-passport-extra" aria-label={t('Your latest stamps','最近的美食印记')}><h3 className="sr-only">{t('Your latest stamps','最近的美食印记')}</h3>
-    {story.stamps.length>0?<div className="passport-stamps">{story.stamps.slice(0,2).map(stampArt)}</div>:<div className="passport-blank"><BookOpen size={27} aria-hidden="true"/><span>{t('Your first stamp awaits.','等待你的第一枚印记。')}</span></div>}
-    <p>{t('Each stamp belongs to a meal you cooked.','每枚印记都来自已完成的烹饪。')}</p>
-   </section>
   </div>
   <div className="story-memory-head"><h2>{t('Cooking memories','厨房烹饪记忆')}</h2>{story.cooked.length>0&&<button className="textbtn" onClick={()=>{setMemoryLimit(12);setSheet('memories')}} aria-haspopup="dialog" aria-label={t('View all cooking memories','查看所有烹饪记忆')}>{t('View all','查看全部')}</button>}</div>
   {story.cooked.length?<div className="story-cooked">{story.cooked.slice(0,2).map(x=>memory(x))}</div>:<p className="story-empty">{t('Your first completed recipe will create a memory here.','完成第一次烹饪后，这里就会留下记忆。')}</p>}

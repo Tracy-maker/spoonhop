@@ -2,7 +2,7 @@
   "version": 1,
   "style": "SpoonHop semi-realistic food illustration",
   "defaultPhotography": false,
-  "approved": 56,
+  "approved": 58,
   "counts": {
     "ingredients": 132,
     "dishes": 50,
@@ -6289,7 +6289,7 @@
         "bell pepper",
         "onion"
       ],
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P1",
       "target": "/art/dishes/mx.webp",
       "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
@@ -6316,7 +6316,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Recipe (exact recipe ID and ingredients)",
       "uses": [
         "Today dinner",
@@ -6325,7 +6325,8 @@
         "Kitchen memory (only for matching dish)"
       ],
       "wave": 6,
-      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
+      "reviewNote": "Visually reviewed 28 Dec 2026: bean and pepper tacos with onion and optional lime, no meat or unrelated toppings; original warm porcelain serving illustration."
     },
     {
       "id": "br",
@@ -6526,7 +6527,7 @@
         "bell pepper",
         "garlic"
       ],
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/dishes/cn-tofu.webp",
       "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
@@ -6553,7 +6554,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Recipe (exact recipe ID and ingredients)",
       "uses": [
         "Today dinner",
@@ -6562,7 +6563,8 @@
         "Kitchen memory (only for matching dish)"
       ],
       "wave": 5,
-      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
+      "reviewNote": "Visually reviewed 28 Dec 2026: exact homestyle tofu with bell pepper and garlic, warm porcelain plate; no unrelated meat or dish. Original serving illustration, not user photo."
     },
     {
       "id": "jp-rice",

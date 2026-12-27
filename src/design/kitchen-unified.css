@@ -1,0 +1,137 @@
+/* A physical, data-driven kitchen journal; scoped to this surface and its task sheets.
+   The scene is an approved blank book. Every visible stamp and dish is generated
+   from actual cooking records, not baked into the artwork. */
+.kitchen-journal,.kitchen-journal-tools,.kitchen-report{
+ --journal-paper:#fbf3e8;
+ --journal-line:#dfcfbe;
+ --journal-serif:Georgia,"Times New Roman","Songti SC",serif;
+ min-width:0;
+ color:var(--cocoa);
+}
+.living-app[data-surface=Kitchen] .kitchen-journal-head{
+ display:flex;align-items:center;justify-content:flex-start;gap:9px;
+ min-height:56px;margin-bottom:0;
+}
+.living-app[data-surface=Kitchen] .kitchen-journal-head h1{flex:1;min-width:0;font:700 26px/1.12 var(--journal-serif,Georgia,serif);letter-spacing:-.025em;margin:0}
+.living-app[data-surface=Kitchen] .kitchen-journal-head .iconbtn{width:44px;min-width:44px;min-height:44px;height:44px;padding:0;flex:none}
+.kitchen-journal-back svg{transform:rotate(180deg)}
+.living-app .kitchen-journal{margin:0;color:var(--cocoa)}
+.living-app .kitchen-journal .story-pass-layout{display:block;margin:0;gap:0}
+.living-app .kitchen-journal .story-pass-cover{
+ position:relative;display:block;isolation:isolate;overflow:hidden;min-width:0;width:100%;height:auto;
+ margin:0;padding:0;border:0;border-radius:12px;box-shadow:none;background:#f4e6d2;color:var(--cocoa);
+}
+.living-app .kitchen-journal .story-pass-cover:before{display:none}
+.living-app .kitchen-journal .story-pass-cover:has(.passport-cover-art){aspect-ratio:390/345;min-height:0;max-height:480px}
+.living-app .kitchen-journal .story-pass-cover .passport-cover-art{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 57%;transform:scale(1.08);transform-origin:center 56%}
+.living-app .kitchen-journal .living-passport-page{
+ position:absolute;left:11%;top:29%;width:36%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+ text-align:left;color:#40281f;transform:rotate(-4deg);
+}
+.living-app .kitchen-journal .living-passport-page .story-pass-title{
+ font:italic 700 clamp(1.25rem,6.2vw,2.35rem)/1.02 var(--journal-serif);
+ letter-spacing:-.025em;color:inherit;max-width:100%;overflow-wrap:anywhere
+}
+.living-app .kitchen-journal .passport-inkline{height:3px;width:40%;background:#a52b26;border-radius:60% 30% 40% 70%;margin:4px 0;transform:rotate(-2deg)}
+.living-app .kitchen-journal .living-passport-page small{font:400 clamp(.72rem,3vw,1rem)/1.27 var(--journal-serif);color:inherit;max-width:100%;overflow-wrap:anywhere}
+.living-app .kitchen-journal .living-passport-page .passport-awaiting{font-size:clamp(.72rem,2.5vw,.85rem);margin-top:4px}
+.living-app .kitchen-journal .living-passport-stamps{position:absolute;display:block;inset:0;width:auto;gap:0;pointer-events:none}
+.living-app .kitchen-journal .living-earned-stamp{
+ position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:2px;
+ width:34%;height:25%;padding:4px;box-sizing:border-box;border:3px dotted #faf0df;border-radius:2px;
+ outline:1px solid #7952395c;outline-offset:-2px;box-shadow:2px 3px 5px #40281f3d;background:#f9ebd8;
+ color:#a52b26;overflow:hidden;
+}
+.living-app .kitchen-journal .living-earned-stamp:nth-child(1){left:55%;top:25%;transform:rotate(-5deg)}
+.living-app .kitchen-journal .living-earned-stamp:nth-child(2){left:12%;top:57%;transform:rotate(-8deg);color:var(--porcelain)}
+.living-app .kitchen-journal .living-earned-stamp:nth-child(3){left:54%;top:54%;transform:rotate(-3deg)}
+.living-app .kitchen-journal .living-earned-stamp b{
+ font:italic 700 clamp(.75rem,3.3vw,1.12rem)/1.14 var(--journal-serif);
+ display:block;overflow-wrap:anywhere;max-width:100%;text-align:right;color:inherit;
+ flex:none;
+}
+.living-app .kitchen-journal .living-earned-stamp .passport-stamp-art{
+ display:block;flex:1;min-height:0;width:100%;height:auto;object-fit:cover;border-radius:2px;
+ border:1px solid #9d674342;
+}
+.living-app .kitchen-journal .living-earned-stamp:not(:has(img)){justify-content:center}
+.living-app .kitchen-journal .living-earned-stamp:not(:has(img)) b{text-align:center}
+.living-app .kitchen-journal .living-earned-stamp small{font:600 clamp(.62rem,2.4vw,.8rem)/1.1 var(--journal-serif);color:inherit;text-align:center}
+.living-app .kitchen-journal .story-pass-cover:not(:has(.passport-cover-art)){padding:24px 18px;min-height:190px;border:1px solid var(--journal-line);text-align:left}
+.living-app .kitchen-journal .story-pass-cover:not(:has(.passport-cover-art)) .living-passport-page{position:static;width:100%;transform:none}
+.living-app .kitchen-journal .story-pass-cover:not(:has(.passport-cover-art)) .living-passport-stamps{position:static;display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.living-app .kitchen-journal .story-pass-cover:not(:has(.passport-cover-art)) .living-earned-stamp{position:static;width:30%;min-width:82px;height:84px;transform:none}
+.living-app .kitchen-journal .story-memory-head{display:flex;align-items:center;gap:10px;margin:5px 0 1px;min-height:44px}
+.living-app .kitchen-journal .story-memory-head h2{font:italic 700 21px/1.16 var(--journal-serif);letter-spacing:0;color:#a52b26;min-width:0;margin:0}
+.living-app .kitchen-journal .story-memory-head:after{content:"";order:1;height:1px;flex:1;background:#d3a5a0}
+.living-app .kitchen-journal .story-memory-head .textbtn{font:400 13px/1.2 var(--journal-serif);color:var(--cocoa);min-height:44px;min-width:44px;white-space:normal;padding:5px 0;order:2}
+.living-app .kitchen-journal .story-entry{display:block;min-height:0;margin:0;padding:7px 0;border-bottom:1px solid var(--journal-line)}
+.living-app .kitchen-journal .story-memory-row{
+ display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:12px;align-items:center;width:100%;min-width:0;
+ min-height:84px;padding:0;border:0;border-radius:0;max-width:none;background:transparent;text-align:left;color:var(--cocoa);
+ font-family:var(--journal-serif);white-space:normal;
+}
+.living-app .kitchen-journal .story-memory-row:has(.story-memory-art){grid-template-columns:43% minmax(0,1fr) 22px}
+.living-app .kitchen-journal .story-memory-row.story-memory-record{grid-template-columns:minmax(0,1fr)}
+.living-app .kitchen-journal .story-memory-row.story-memory-record:has(.story-memory-art){grid-template-columns:43% minmax(0,1fr)}
+.living-app .kitchen-journal .story-memory-row .story-memory-art{display:block;width:100%;height:auto;aspect-ratio:1.78;min-height:74px;max-height:112px;object-fit:cover;border-radius:10px;box-shadow:none}
+.living-app .kitchen-journal .story-entry-info{display:grid;gap:4px;color:var(--cocoa);min-width:0;overflow-wrap:anywhere}
+.living-app .kitchen-journal .story-memory-name{font:700 18px/1.15 var(--journal-serif);letter-spacing:-.025em;max-width:100%;overflow-wrap:anywhere}
+.living-app .kitchen-journal .story-memory-meta{display:flex;gap:5px;align-items:flex-start;font:400 13px/1.27 var(--journal-serif);min-width:0;color:#4c362b}
+.living-app .kitchen-journal .story-memory-meta svg{flex:none;stroke-width:1.65;margin-top:1px}
+.living-app .kitchen-journal .story-memory-feedback{color:var(--muted);font:400 12px/1.25 var(--journal-serif)}
+.living-app .kitchen-journal .story-memory-chevron{justify-self:end}
+.living-app .kitchen-journal .story-empty{font:400 15px/1.5 var(--journal-serif);margin:8px 0 13px;padding:5px 0 9px}
+.living-app[data-surface=Kitchen] .kitchen-journal-tools{margin:14px 0 6px}
+.living-app[data-surface=Kitchen] .kitchen-journal-tools .journal-spending{
+ display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:11px;
+ width:100%;min-width:0;min-height:62px;text-align:left;padding:9px 11px;border:1px solid var(--journal-line);
+ background:#faf0e4;color:var(--cocoa);border-radius:14px;margin:0;box-shadow:none;font-family:var(--journal-serif)
+}
+.living-app[data-surface=Kitchen] .journal-spending>svg{stroke-width:1.6;color:var(--cocoa)}
+.living-app[data-surface=Kitchen] .journal-spending-copy{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.living-app[data-surface=Kitchen] .journal-spending-copy b{font:700 18px/1.15 var(--journal-serif);letter-spacing:-.02em}
+.living-app[data-surface=Kitchen] .journal-spending-copy small{font:400 13px/1.3 var(--journal-serif);color:#4c362b;overflow-wrap:anywhere}
+.living-app[data-surface=Kitchen] .journal-spending-unknown{font-size:.75rem;color:var(--muted)}
+.living-app[data-surface=Kitchen] .journal-report-cta{display:flex;gap:2px;align-items:center;max-width:90px;padding-left:10px;border-left:1px solid var(--journal-line);font:700 13px/1.25 var(--journal-serif);color:#a52b26}
+.living-app[data-surface=Kitchen] .journal-report-cta svg{flex:none}
+.living-app[data-surface=Kitchen] .journal-tools-heading{margin:25px 0 3px;font:700 18px/1.2 var(--journal-serif);color:var(--cocoa)}
+.living-app[data-surface=Kitchen] .kitchen-journal-tools .utility-list{border:0}
+.living-app[data-surface=Kitchen] .kitchen-journal-tools .utility-list button{min-height:48px;font:400 15px/1.2 var(--journal-serif);border-bottom:1px solid var(--journal-line);text-align:left}
+.living-app[data-surface=Kitchen] .kitchen-journal-tools .utility-list button svg{color:var(--cocoa);stroke-width:1.6;flex:none}
+.living-app .kitchen-journal .story-sheet[open]{background:var(--journal-paper);color:var(--cocoa)}
+.living-app .kitchen-journal .story-sheet-head{background:var(--journal-paper)}
+.living-app .kitchen-journal .story-sheet-head h2{font:700 24px/1.15 var(--journal-serif);letter-spacing:-.02em;color:var(--cocoa)}
+.living-app .kitchen-journal .story-full-stamp{min-width:0}
+.living-app .kitchen-journal .story-saved,.living-app .kitchen-journal .story-feedback-row{color:var(--cocoa)}
+.kitchen-report .journal-period{display:flex;flex-wrap:wrap;align-items:end;gap:10px;padding:4px 0 12px;border-bottom:1px solid var(--journal-line)}
+.kitchen-report .journal-period label{flex:1 1 110px;display:grid;gap:5px;font:600 14px/1.2 var(--font-ui);min-width:0}
+.kitchen-report .journal-period select,.kitchen-report .journal-period input{width:100%;max-width:100%;min-width:0;min-height:44px}
+.kitchen-report .journal-report-row{padding:16px 0 12px;border-bottom:1px solid var(--journal-line);min-width:0}
+.kitchen-report .journal-report-row h2{font:700 18px/1.2 var(--journal-serif);color:var(--cocoa);margin:0 0 5px}
+.kitchen-report .journal-report-row p,.kitchen-report .journal-report-row small{font:400 13px/1.5 var(--font-ui);margin:4px 0;color:var(--muted);overflow-wrap:anywhere}
+.kitchen-report .journal-report-row .bigamount{font:700 25px/1.25 var(--journal-serif);color:var(--cocoa);overflow-wrap:anywhere}
+.kitchen-report .journal-report-detail{border-bottom:1px solid var(--journal-line);padding:4px 0;min-width:0}
+.kitchen-report .journal-report-detail summary{min-height:44px;display:flex;align-items:center;gap:6px;font:700 16px/1.2 var(--journal-serif);cursor:pointer;color:var(--cocoa)}
+.kitchen-report .journal-report-detail summary:before{content:"›";font:700 22px var(--journal-serif)}
+.kitchen-report .journal-report-detail[open] summary:before{transform:rotate(90deg)}
+.kitchen-report .journal-report-detail p{font:400 13px/1.5 var(--font-ui);color:var(--muted);overflow-wrap:anywhere}
+.kitchen-report .journal-report-detail label{display:grid;gap:5px;font:600 14px/1.25 var(--font-ui)}
+.kitchen-report .journal-report-detail input{max-width:100%;min-height:44px}
+.kitchen-report .journal-report-detail .line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--journal-line);min-width:0;overflow-wrap:anywhere}
+.kitchen-report .journal-report-detail .line>*{min-width:0}
+.kitchen-report .journal-report-detail .line span small{display:block}
+@media(max-width:760px){
+ .living-app[data-surface=Kitchen] .kitchen-journal-head{padding:5px 12px;gap:9px;min-height:56px}
+ .living-app[data-surface=Kitchen] .kitchen-journal-head h1{font-size:24px}
+ .living-app[data-surface=Kitchen] .kitchen-journal .story-pass-cover:has(.passport-cover-art){margin:0 -14px;width:calc(100% + 28px);border-radius:0;aspect-ratio:390/345;max-height:none}
+}
+@media(max-width:350px){
+ .living-app .kitchen-journal .story-memory-head h2{font-size:19px}
+ .living-app .kitchen-journal .story-memory-row{gap:8px}
+ .living-app .kitchen-journal .story-memory-row:has(.story-memory-art){grid-template-columns:41% minmax(0,1fr) 18px}
+ .living-app .kitchen-journal .story-memory-name,.living-app[data-surface=Kitchen] .journal-spending-copy b{font-size:16px}
+ .living-app[data-surface=Kitchen] .kitchen-journal-tools .journal-spending{gap:7px;padding-inline:8px}
+ .living-app[data-surface=Kitchen] .journal-report-cta{max-width:72px;padding-left:6px}
+}
+@media(prefers-reduced-motion:reduce){.living-app .kitchen-journal .story-pass-cover{transition:none}}

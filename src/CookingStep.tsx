@@ -1,4 +1,4 @@
-import {appLocale,tr} from './i18n.ts';
+import {appLocale,chinese,tr} from './i18n.ts';
 import {FoodIllustration} from './FoodIllustration.tsx';
 import {processIllustration} from './visualAssets.ts';
 import React,{useEffect,useState} from 'react';
@@ -20,9 +20,18 @@ export function cookingProcess(text:string):string|undefined{
 }
 export function CookingStep({text,language,children}:{text:string;language:string;children?:React.ReactNode}){
  const [speaking,setSpeaking]=useState(false);
- const speech=typeof window!=='undefined'&&'speechSynthesis' in window;
+ const speech=typeof window!=='undefined'&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
  const process=cookingProcess(text),art=process?processIllustration(process):undefined;const action=art&&process==='beat-eggs'?'Mix':stepAction(text),Icon=action==='Cook'?Flame:action==='Wash'?Droplets:action==='Prepare'?Scissors:action==='Serve'?Utensils:action==='Mix'?ChefHat:Timer;
  useEffect(()=>()=>{if(speech)window.speechSynthesis.cancel()},[text,speech]);
  useEffect(()=>{setSpeaking(false)},[text]);
- return <div className="box cooking-step cooking-guide">{art?<FoodIllustration asset={art} className="step-process-art" decorative/>:<span className={'step-symbol '+(action==='Cook'?'step-heat':'')} aria-hidden="true"><Icon size={30}/></span>}<p>{text}</p>{children}{speech&&<button className="secondary" onClick={()=>{if(speaking){window.speechSynthesis.cancel();setSpeaking(false);return}const v=new SpeechSynthesisUtterance(text);v.lang=appLocale(language);v.onend=v.onerror=()=>setSpeaking(false);setSpeaking(true);window.speechSynthesis.speak(v)}}>{speaking?<VolumeX size={17}/>:<Volume2 size={17}/>} {tr(language,speaking?'Stop reading':'Read step aloud')}</button>}</div>
+ const headline=process==='pan-fry-dumplings'?(chinese(language)?'煎饺子':'Pan-fry the dumplings'):tr(language,action);
+ return <div className="box cooking-step cooking-guide" data-step-art={art?'approved':'none'}>
+  {art?<FoodIllustration asset={art} className="step-process-art" decorative/>:<span className={'step-symbol '+(action==='Cook'?'step-heat':'')} aria-hidden="true"><Icon size={30}/></span>}
+  <div className="studio-step-instruction">
+   <h2>{headline}</h2>
+   <p>{text}</p>
+  </div>
+  {children}
+  {speech&&<div className="studio-speech-row"><button className="secondary" onClick={()=>{if(speaking){window.speechSynthesis.cancel();setSpeaking(false);return}const v=new SpeechSynthesisUtterance(text);v.lang=appLocale(language);v.onend=v.onerror=()=>setSpeaking(false);setSpeaking(true);try{window.speechSynthesis.speak(v)}catch{setSpeaking(false)}}}>{speaking?<VolumeX size={19}/>:<Volume2 size={19}/>} {tr(language,speaking?'Stop reading':'Read step aloud')}</button></div>}
+ </div>
 }

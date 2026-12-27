@@ -1,4 +1,6 @@
-# Today P0 visual implementation reset
+# Today P0 visual implementation reset (historical V18 candidate)
+
+Owner update 28 Dec 2026 10:41 AEDT: the sequential hold described below was superseded by explicit approval to finish all nine surfaces then perform a unified review. V18 remained a private candidate; no Main or public release is implied.
 
 Owner rejected V17 e4ffe8a; the nine original screens remain the sole accepted guide. This candidate is Today only. Fridge and the other seven surfaces are not approved for redesign yet. No Main merge or public deployment.
 
