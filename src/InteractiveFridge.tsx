@@ -1,10 +1,12 @@
 import type React from "react";
-import {useId,useMemo,useState,useEffect} from 'react';
+import {useId,useMemo,useState,useEffect,useRef} from 'react';
 import {Archive,DoorClosed,DoorOpen,List,Minus,Package,Plus,Refrigerator,Search,Snowflake} from 'lucide-react';
 import {expired,soon,overdue,key,type Batch} from './model.ts';
 import {batchDisplayName} from './food-names.ts';
 import {foodSearch} from './food.ts';
 import {chinese} from './i18n.ts';
+import {groupFridgeBatches,batchPriority} from './fridgeGroups.ts';
+import {X} from 'lucide-react';
 import {ingredientIllustration,sceneIllustration} from './visualAssets.ts';
 import {IngredientIllustration,FoodIllustration} from './FoodIllustration.tsx';
 
@@ -32,12 +34,13 @@ export function QuickEditor({batch,zh,onSave,onDetails}:{batch:Batch;zh:boolean;
 }
 export function InteractiveFridge({batches,onEdit,onAdd,onList,onQuickEdit,onMobileQuick,language='English',storage,onStorageChange}:{batches:Batch[];onEdit:(b:Batch)=>void;onAdd:()=>void;onList?:()=>void;onQuickEdit?:(batch:Batch,qty:number,storage:Storage)=>void;onMobileQuick?:(batch:Batch)=>void;language?:string;storage?:Storage;onStorageChange?:(s:Storage)=>void}){
  const zh=chinese(language),tr=(en:string,cn:string)=>zh?cn:en,id=useId();
- const [open,setOpen]=useState(true),[chosen,setChosen]=useState<Storage>('Fridge'),[q,setQ]=useState(''),[selectedId,setSelectedId]=useState<string>(''),[shelfPage,setShelfPage]=useState(0);
+ const [open,setOpen]=useState(true),[chosen,setChosen]=useState<Storage>('Fridge'),[q,setQ]=useState(''),[selectedId,setSelectedId]=useState<string>(''),[shelfPage,setShelfPage]=useState(0),[groupId,setGroupId]=useState<string|null>(null);const groupDialog=useRef<HTMLDialogElement>(null);
  const current=storage||chosen;
  const stored=batches.filter(b=>b.storage===current),count=(s:Storage)=>batches.filter(b=>b.storage===s).length;
  const shown=useMemo(()=>{const query=key(q);return batches.filter(b=>b.storage===current&&foodSearch(b,query))},[batches,current,q]);
- const selected=shown.find(b=>b.id===selectedId)||shown[0];
- const scene=sceneIllustration(({Fridge:'fridge-interior',Freezer:'freezer-interior',Pantry:'pantry-cabinet'} as const)[current]);const hasArt=!!scene;const door=sceneIllustration(({Fridge:'fridge-door',Freezer:'freezer-door',Pantry:'pantry-door'} as const)[current]);const pages=Math.max(1,Math.ceil(shown.length/8));const page=Math.min(shelfPage,pages-1);const visible=shown.slice(page*8,page*8+8);useEffect(()=>{setShelfPage(0)},[current,q]);
+ const groups=useMemo(()=>groupFridgeBatches(shown),[shown]);const activeGroup=groups.find(g=>g.id===groupId);const selected=shown.find(b=>b.id===selectedId)||shown[0];
+useEffect(()=>{const el=groupDialog.current;if(activeGroup&&el&&!el.open)el.showModal();else if(!activeGroup&&el?.open)el.close()},[activeGroup]);
+ const scene=sceneIllustration(({Fridge:'fridge-interior',Freezer:'freezer-interior',Pantry:'pantry-cabinet'} as const)[current]);const hasArt=!!scene;const door=sceneIllustration(({Fridge:'fridge-door',Freezer:'freezer-door',Pantry:'pantry-door'} as const)[current]);const pages=Math.max(1,Math.ceil(groups.length/8));const page=Math.min(shelfPage,pages-1);const visible=groups.slice(page*8,page*8+8);useEffect(()=>{setShelfPage(0)},[current,q]);
  const choose=(s:Storage)=>{setChosen(s);onStorageChange?.(s);setOpen(true);setSelectedId('');setQ('')};
  const statusText=(b:Batch)=>{const status=stateFor(b);return status==='expired'?tr('Expired use-by','已过食用期限'):status==='overdue'?tr('Check now','立即检查'):status==='soon'?tr('Use soon','尽快使用'):''};
  const labelText=(b:Batch)=>[statusText(b),b.date?b.label+' '+b.date:'',b.reminder?tr('Check ','检查 ')+b.reminder:''].filter(Boolean).join(' · ')||tr('Date not recorded','日期未记录');
@@ -55,9 +58,9 @@ export function InteractiveFridge({batches,onEdit,onAdd,onList,onQuickEdit,onMob
      <div className={'living-storage-space '+(open?'door-open':'door-closed')} id={id}>
       {scene&&<FoodIllustration asset={scene} className="living-storage-background" decorative/>}
       <div className="living-storage-items" aria-label={tr('Ingredient shelves','食材置物架')} hidden={!open}>
-       {visible.map((b,i)=><button type="button" key={b.id} className={'living-shelf-item '+(!ingredientIllustration(b.name,b.food?.category)?'text-only':'')} style={{'--shelf-row':Math.floor(i/2),'--shelf-column':i%2} as React.CSSProperties} aria-label={tr('Edit batch: ','编辑批次：')+batchDisplayName(language,b)+' '+b.qty+' '+b.unit+(statusText(b)?', '+statusText(b):'')} title={labelText(b)} onClick={()=>selectBatch(b)}>
-        <IngredientArt batch={b}/><span className="living-stock-label">{batchDisplayName(language,b)} · {b.food?.stockLevel?tr(b.food.stockLevel,b.food.stockLevel==='Low'?'快用完':'充足'):b.qty+' '+b.unit}{statusText(b)&&<small className={stateFor(b)}>{statusText(b)}</small>}</span>
-       </button>)}
+       {visible.map((g,i)=>{const b=g.batches[0],alert=[...g.batches].sort((a,b)=>batchPriority(b)-batchPriority(a))[0];return <button type="button" key={g.id} className={'living-shelf-item '+(!ingredientIllustration(b.name,b.food?.category)?'text-only':'')} style={{'--shelf-row':Math.floor(i/2),'--shelf-column':i%2} as React.CSSProperties} aria-label={tr('Edit batch: ','编辑批次：')+batchDisplayName(language,b)+' '+g.quantity+' '+g.unit+(g.batches.length>1?', '+g.batches.length+' '+tr('batches','批'):'')+(statusText(alert)?', '+statusText(alert):'')} title={g.batches.length>1?tr('Choose a batch','选择批次'):labelText(b)} onClick={()=>g.batches.length>1?setGroupId(g.id):selectBatch(b)}>
+        <IngredientArt batch={b}/><span className="living-stock-label">{batchDisplayName(language,b)} · {g.batches.length===1&&b.food?.stockLevel?tr(b.food.stockLevel,b.food.stockLevel==='Low'?'快用完':'充足'):g.quantity+' '+g.unit}{g.batches.length>1&&<small>{g.batches.length} {tr('batches','批')}{g.batches.some(b=>b.openedDate)?' · '+tr('Opened','已开封'):''}{g.batches.some(b=>b.food?.stockLevel==='Low')?' · '+tr('Low','快用完'):''}</small>}{g.batches.length===1&&b.openedDate&&<small>{tr('Opened','已开封')}</small>}{statusText(alert)&&<small className={stateFor(alert)}>{statusText(alert)}</small>}</span>
+       </button>})}
        {!visible.length&&<div className="living-empty-storage"><h3>{q?tr('No matching ingredients.','未找到匹配食材。'):tr('A fresh start.','开启新的厨房生活。')}</h3><p>{q?'':tr('Nothing stored here yet.','这里暂时没有食材。')}</p>{!q&&<button className="primary" onClick={onAdd}>{tr('Add groceries','添加食材')}</button>}</div>}
       </div>
       <button className="living-door" type="button" aria-hidden={open} tabIndex={open?-1:0} aria-label={tr('Open storage door','打开柜门')} onClick={()=>setOpen(true)}>{door&&<FoodIllustration asset={door} decorative/>}<span>{tr('Tap to open','点击开启')} · {stored.length} {tr('batches','批')}</span></button>
@@ -69,6 +72,7 @@ export function InteractiveFridge({batches,onEdit,onAdd,onList,onQuickEdit,onMob
       {selected?<>{ingredientIllustration(selected.name,selected.food?.category)&&<div className="fridge-selection-photo"><IngredientArt batch={selected}/></div>}<h3>{selected.name}</h3><p className="fridge-selection-meta">{labelText(selected)} · {selected.qty} {selected.unit}</p>{onQuickEdit&&<QuickEditor key={selected.id+'|'+selected.qty+'|'+selected.storage} batch={selected} zh={zh} onSave={(qty,storage)=>onQuickEdit(selected,qty,storage)} onDetails={()=>edit(selected)}/>}<button type="button" className={'primary fridge-full-editor '+(onQuickEdit?'mobile-only':'')} onClick={()=>onMobileQuick?onMobileQuick(selected):edit(selected)}>{tr('View / adjust ingredient','查看或调整食材')}</button></>:<p className="fridge-empty-detail">{tr('Choose an ingredient to adjust or move it.','选择食材后即可调整或移动。')}</p>}
     </aside>
    </div>
+   <dialog ref={groupDialog} className="dialog batch-selection-sheet" aria-label={tr('Choose a batch','选择批次')} onCancel={e=>{e.preventDefault();setGroupId(null)}}><div className="dialoghead"><h2>{tr('Choose a batch','选择批次')}</h2><button className="iconbtn" onClick={()=>setGroupId(null)} aria-label={tr('Close','关闭')}><X size={20}/></button></div>{activeGroup&&<><p className="muted">{tr('Different purchases stay separate. Select the exact batch to change.','不同购买批次分别保存。请选择要操作的批次。')}</p>{activeGroup.batches.map(b=><button className="batch-select-row" key={b.id} onClick={()=>{groupDialog.current?.close();setGroupId(null);selectBatch(b)}}><IngredientArt batch={b}/><span><b>{b.qty} {b.unit} · {batchDisplayName(language,b)}</b><small>{tr('Purchased','购买日期')} {b.purchaseDate}</small><small>{labelText(b)}{b.openedDate?' · '+tr('Opened','已开封')+' '+b.openedDate:''}</small></span><span>›</span></button>)}</>}</dialog>
    <p className="fridge-scene-footnote">{tr('Tap an ingredient to adjust or move it. Quantities reflect your recorded batches. Foods without illustrations are shown by name.','点击食材可调整或移动。数量来自实际批次记录，没有插画时显示名称。')}</p>
  </section>
 }

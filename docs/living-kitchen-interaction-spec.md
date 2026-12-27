@@ -41,3 +41,15 @@
 6. Offline 已授权→重开并解锁→手工编辑→断网失败/重连→冲突不覆盖→导出备份并恢复测试账号；A/B账号隔离。 
 7. 320/360/390/430 竖屏、键盘安全区、WebKit/Chromium、实体 iPhone/Android/平板、PWA 再开；实际国内手机网及家庭宽带、账号/缓存/更新全链，分别标测试范围，不用设计稿替代。
 本设计对所有需要新增或优化的真实操作只作目标规格；发现代码缺口列待确认事项，须待 owner 同意后实现，不在此阶段改代码。
+
+## V16 second-phase changes
+- Today: independently composited reviewed dish illustration using exactly the active recipe's ID; link to actual recipe, no fake availability. Empty/unknown dishes remain text-only.
+- Fridge: same product/specification/unit/storage groups, sum recorded quantities while retaining individual batches. Choose exact batch for date, use, move, open or waste. List mode remains available.
+- Cook: four scene selectors (quick meals, what I have, use soon, world), advanced filtering remains expandable. Quick packaged meals still use confirmed stock and preparation instructions.
+- Plan: calendar + illustrated meal rows, direct recipe/swap actions; Shopping List lives in a task subview under Plan and Today shortcut, with separate back action.
+- Kitchen: stamp art references the actual cooked recipe if approved, empty passport does not imply exploration; memories, spending, favorites remain linked.
+- Shopping List: distinct to-buy/bought views; plan items fulfill through confirmed purchase, manual checkbox is not a payment; unknown prices and original currencies remain distinct.
+- Scan & Review: compact hero, quantity/unit, explicit storage choice and optional paid price; package/label/price provenance under disclosure; unknown product stays editable.
+- Food Details: actual one-unit use when appropriate, amount input for other units, opening, restock and explicit corrections; no estimated expiry.
+- Cooking Mode: one prominent real instruction, matched reviewed process art only, manual timer with pause/resume/add minute and optional speech. Actual use confirmation retains original stock guards.
+- All flows use the existing state/Worker/D1 model; no new dependencies or primary navigation. Shell preloads scenes and versioned static bundle; optional art caches on demand with bounded retention.

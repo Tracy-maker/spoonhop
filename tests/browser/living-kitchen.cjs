@@ -19,6 +19,7 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';
  assert.equal(await p.locator('.living-shelf-item').count(),0);assert(await p.locator('.living-empty-storage').isVisible());
  await p.locator('.nav').getByRole('button',{name:'Plan',exact:true}).click();
  await p.getByRole('button',{name:'Shopping list',exact:true}).click();
+ assert.equal(await p.locator('.plan-day').count(),0);assert(await p.getByRole('button',{name:'Close shopping list'}).isVisible());
  await p.getByRole('button',{name:'Scan receipt',exact:true}).click();
  assert.equal(await m.locator('.grocery-flow').getAttribute('data-entry-mode'),'Receipt');
  await m.getByRole('button',{name:'Close',exact:true}).click();
@@ -27,6 +28,7 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';
  // Render actual app and business states only, no screenshot backgrounds or injected demo data.
  fs.mkdirSync(out,{recursive:true});await p.screenshot({path:out+'/living-shopping.png',fullPage:true});
  await p.locator('.nav').getByRole('button',{name:'Today',exact:true}).click();await p.locator('.living-kitchen .cook-hotspot').click();
+ assert.equal(await p.locator('.cook-scenes button').count(),4);
  await p.locator('.recipe-card').filter({hasText:'Tomato & egg'}).getByRole('button',{name:'View recipe'}).click();
  await m.getByLabel('Servings').fill('1');await m.getByRole('button',{name:'Add to meal plan'}).click();
  assert(await p.getByText(/Tomato & egg/).first().isVisible());await p.locator('.toast').waitFor({state:'hidden'});

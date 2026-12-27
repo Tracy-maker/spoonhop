@@ -2,7 +2,7 @@
   "version": 1,
   "style": "SpoonHop semi-realistic food illustration",
   "defaultPhotography": false,
-  "approved": 39,
+  "approved": 56,
   "counts": {
     "ingredients": 132,
     "dishes": 50,
@@ -1580,7 +1580,7 @@
     {
       "id": "butter",
       "lookupKey": "butter",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/butter.webp",
       "brief": "Recognizable butter, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -1608,7 +1608,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Dairy & Eggs",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -1618,7 +1618,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "strawberry",
@@ -3129,7 +3130,7 @@
     {
       "id": "wontons",
       "lookupKey": "wontons",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/wontons.webp",
       "brief": "Generic recognizable wontons, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3157,7 +3158,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Frozen foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3167,12 +3168,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "tangyuan",
       "lookupKey": "tangyuan",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/tangyuan.webp",
       "brief": "Generic recognizable tangyuan, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3200,7 +3202,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Frozen foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3210,7 +3212,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "steamed-bun",
@@ -3259,7 +3262,7 @@
     {
       "id": "red-bean-bun",
       "lookupKey": "red bean bun",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/red-bean-bun.webp",
       "brief": "Generic recognizable red bean bun, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3287,7 +3290,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Frozen foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3297,12 +3300,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "baozi",
       "lookupKey": "baozi",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/baozi.webp",
       "brief": "Generic recognizable baozi, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3330,7 +3334,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Frozen foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3340,7 +3344,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "flower-roll",
@@ -3474,7 +3479,7 @@
     {
       "id": "marinated-chicken-wings",
       "lookupKey": "marinated chicken wings",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P1",
       "target": "/art/ingredients/marinated-chicken-wings.webp",
       "brief": "Generic recognizable marinated chicken wings, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3502,7 +3507,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Prepared foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3512,12 +3517,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 6
+      "wave": 6,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "chicken-nuggets",
       "lookupKey": "chicken nuggets",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P1",
       "target": "/art/ingredients/chicken-nuggets.webp",
       "brief": "Generic recognizable chicken nuggets, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3545,7 +3551,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Prepared foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3555,7 +3561,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 6
+      "wave": 6,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "fish-fillet",
@@ -3603,7 +3610,7 @@
     {
       "id": "frozen-pizza",
       "lookupKey": "frozen pizza",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/frozen-pizza.webp",
       "brief": "Generic recognizable frozen pizza, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3631,7 +3638,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Frozen foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3641,7 +3648,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "french-fries",
@@ -3904,7 +3912,7 @@
     {
       "id": "cream",
       "lookupKey": "cream",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/cream.webp",
       "brief": "Generic recognizable cream, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3932,7 +3940,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Dairy & Eggs",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3942,7 +3950,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "sandwich",
@@ -4033,7 +4042,7 @@
     {
       "id": "biscuit",
       "lookupKey": "biscuit",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/biscuit.webp",
       "brief": "Generic recognizable biscuit, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -4061,7 +4070,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Snacks & Sweets",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -4071,7 +4080,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "chocolate",
@@ -4248,7 +4258,7 @@
     {
       "id": "canned-fish",
       "lookupKey": "canned fish",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/canned-fish.webp",
       "brief": "Generic recognizable canned fish, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -4276,7 +4286,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Canned Food",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -4286,7 +4296,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "luncheon-meat",
@@ -4506,7 +4517,7 @@
     {
       "id": "kimchi",
       "lookupKey": "kimchi",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P1",
       "target": "/art/ingredients/kimchi.webp",
       "brief": "Generic recognizable kimchi, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -4534,7 +4545,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Pickled & Preserved Food",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -4544,7 +4555,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 6
+      "wave": 6,
+      "reviewNote": "Phase 2 original illustration, visually reviewed 2026-12-28. Independent alpha WebP atlas cell; no brand or user data."
     },
     {
       "id": "preserved-pork",
@@ -5690,7 +5702,8 @@
       ],
       "wave": 5,
       "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
-      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release.",
+      "tabletopVariant": "/art/tabletop/ch-egg.webp"
     },
     {
       "id": "ch-potato",
@@ -5878,7 +5891,8 @@
       ],
       "wave": 5,
       "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
-      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release.",
+      "tabletopVariant": "/art/tabletop/jp.webp"
     },
     {
       "id": "kr",
@@ -5927,7 +5941,8 @@
       ],
       "wave": 5,
       "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
-      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release.",
+      "tabletopVariant": "/art/tabletop/kr.webp"
     },
     {
       "id": "th",
@@ -5975,7 +5990,8 @@
       ],
       "wave": 5,
       "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
-      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release.",
+      "tabletopVariant": "/art/tabletop/th.webp"
     },
     {
       "id": "vn",
@@ -6165,7 +6181,8 @@
       ],
       "wave": 6,
       "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
-      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release.",
+      "tabletopVariant": "/art/tabletop/it.webp"
     },
     {
       "id": "fr",
@@ -6497,7 +6514,8 @@
       ],
       "wave": 6,
       "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
-      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release.",
+      "tabletopVariant": "/art/tabletop/global.webp"
     },
     {
       "id": "cn-tofu",
@@ -8716,7 +8734,7 @@
     },
     {
       "id": "pan-fry",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/pan-fry.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8743,7 +8761,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
@@ -8753,7 +8771,7 @@
     },
     {
       "id": "steam",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/steam.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8780,7 +8798,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
@@ -8828,7 +8846,7 @@
     },
     {
       "id": "simmer",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/simmer.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8855,7 +8873,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
@@ -8865,7 +8883,7 @@
     },
     {
       "id": "bake",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/bake.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8892,7 +8910,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
@@ -8902,7 +8920,7 @@
     },
     {
       "id": "roast",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/roast.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8929,7 +8947,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
@@ -8985,7 +9003,7 @@
     "cocoa": "#302522"
   },
   "productionPlan": {
-    "status": "planning-only-owner-reference-locked; no approved assets",
+    "status": "partially-approved-56-of-208; remaining assets wait for free generation and review",
     "reference": "Three nine-surface owner concept boards, 26 December 2026",
     "assetBudget": "Targets only, verify compression/visual quality before approval; no paid generation, no fake placeholders",
     "waves": [
