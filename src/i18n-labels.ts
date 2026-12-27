@@ -1,5 +1,6 @@
 // Local reviewed UI copy. User records, provider values, recipe IDs and prices are not translated.
 export const additionalLabels:Record<string,string>={
+ "Scan groceries":"扫描食材","What shall we eat?":"吃点什么？","Dates & details":"日期与详情","Barcode scan photo":"条码扫描照片","Confirmed package directions":"已确认包装说明","This week":"本周","Tap food to manage":"点击食材即可管理","Open search":"打开搜索",
  "No confirmed product information is available right now. Enter the product manually; the barcode will be remembered.":"暂时没有可确认的商品信息。请手动录入商品，确认后将记住条形码。",
  "Your confirmed product · review this purchase and label.":"已确认的商品，请检查本次购买信息和标签。",
  "Choose a batch":"选择批次",

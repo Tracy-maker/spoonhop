@@ -9045,5 +9045,23 @@
       "quick-bun-steam serving"
     ],
     "optionalBacklogRule": "Only if actual confirmed recipe/package instruction warrants; not included in committed counts; no SKU-by-SKU generation."
-  }
+  },
+  "approvedVariants": [
+    {
+      "id": "pan-fried-dumplings",
+      "target": "/art/quick/pan-fried-dumplings.webp",
+      "status": "approved",
+      "reviewed": true,
+      "source": "original-illustration",
+      "appliesOnly": "Confirmed pan-fry directions for exact generic dumpling product"
+    },
+    {
+      "id": "pan-fry-dumplings",
+      "target": "/art/processes/pan-fry-dumplings.webp",
+      "status": "approved",
+      "reviewed": true,
+      "source": "original-illustration",
+      "appliesOnly": "Step explicitly says pan-fry dumplings"
+    }
+  ]
 }

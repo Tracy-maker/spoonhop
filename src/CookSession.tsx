@@ -1,5 +1,5 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
-import {ChevronLeft,ChevronRight,Check,Clock} from 'lucide-react';
+import {ChevronLeft,ChevronRight,Check,Clock,Pause,Play} from 'lucide-react';
 import {scaled,type Recipe,type Need,type CookingFeedback} from './model.ts';
 import {substitutes} from './substitutions.ts';
 import {chinese} from './i18n.ts';
@@ -39,7 +39,7 @@ export function CookSession({r,servings,onFinish,avoid,language}:CookSessionProp
  };
  const toggleTimer=()=>{
   if(running){setSeconds(Math.max(0,Math.ceil(((deadline||Date.now())-Date.now())/1000)));setDeadline(null);setRunning(false)}
-  else startTimer(seconds||duration*60);
+  else if(seconds)startTimer(seconds);else setTimerOpen(true);
  };
  const addMinute=()=>{if(running&&deadline){setDeadline(deadline+60000);setSeconds(n=>n+60)}else{setSeconds(n=>n+60);setTimerFinished(false)}};
  const resetTimer=()=>{setSeconds(0);setDeadline(null);setRunning(false);setTimerFinished(false)};
@@ -68,13 +68,13 @@ export function CookSession({r,servings,onFinish,avoid,language}:CookSessionProp
    {!running&&!seconds&&!timerFinished&&<button className="textbtn session-hide-timer" onClick={()=>setTimerOpen(false)}>{t('Hide','隐藏')}</button>}
   </div>
   <div className="session-timer-display">
-   <strong role="timer" aria-label={t('Time remaining','剩余时间')}>{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,'0')}</strong>
-   <button className={running?'secondary':'primary'} onClick={toggleTimer}>{running?t('Pause','暂停'):seconds?t('Continue','继续'):t('Start','开始')}</button>
+   <strong role="timer" aria-label={t('Time remaining','剩余时间')}>{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</strong>
+   <button className="timer-play" disabled={!seconds&&!running} aria-label={running?t('Pause','暂停'):seconds?t('Continue','继续'):t('Start','开始')} onClick={toggleTimer}>{running?<Pause size={24}/>:<Play size={24}/>}</button>
    <button className="textbtn" onClick={resetTimer}>{t('Reset','重置')}</button>
   </div>
   {timerFinished&&<p className="session-timer-finished" role="status">{t('Timer finished. Check your food.','计时结束，请检查食物。')}</p>}
   {(running||seconds>0)&&<button className="textbtn session-add-minute" onClick={addMinute}>{t('+ 1 min','+ 1 分钟')}</button>}
-  <details className="session-timer-settings" open={!running&&seconds===0}><summary>{t('Set your own time','设置自己的时间')}</summary><small>{t('Use the recipe or package instructions to choose a time.','请根据菜谱或包装说明选择计时长度。')}</small><div className="session-timer-presets">
+  <details className="session-timer-settings" open={!running&&seconds===0?true:undefined}><summary>{t('Set your own time','设置自己的时间')}</summary><small>{t('Use the recipe or package instructions to choose a time.','请根据菜谱或包装说明选择计时长度。')}</small><div className="session-timer-presets">
    <button className="secondary" onClick={()=>startTimer(120)}>{t('2 min','2 分钟')}</button>
    <button className="secondary" onClick={()=>startTimer(300)}>{t('5 min','5 分钟')}</button>
   </div>
@@ -84,12 +84,12 @@ export function CookSession({r,servings,onFinish,avoid,language}:CookSessionProp
   </div></details>
  </section>;
  return <div className="cook-session" data-phase={review?'review':'step'}>
-  <div className="session-progress-head"><span>{r.name}</span><span>{review?t('Review','确认'):t('Step '+(activeStep+1)+' of '+steps.length,'第 '+(activeStep+1)+' 步，共 '+steps.length+' 步')}</span></div>
-  <progress className="session-progress" value={review?steps.length:activeStep+1} max={steps.length} aria-label={t('Cooking progress','烹饪进度')}/>
+  <div className="session-progress-head"><span className="session-recipe-name">{r.name}</span><span>{review?t('Review','确认'):t('Step '+(activeStep+1)+' of '+steps.length,'第 '+(activeStep+1)+' 步，共 '+steps.length+' 步')}</span></div>
+  <progress className="session-progress sr-only" value={review?steps.length:activeStep+1} max={steps.length} aria-label={t('Cooking progress','烹饪进度')}/><div className="session-progress-dots" aria-hidden="true">{steps.map((_,i)=><i key={i} data-completed={review||i<=activeStep}/>)}</div>
   {!review?<section className="session-step">
    <h3 ref={stageHeading} tabIndex={-1} className="session-stage-heading sr-only">{t('Step '+(activeStep+1),'第 '+(activeStep+1)+' 步')}</h3>
-   <CookingStep key={activeStep} text={steps[activeStep]} language={language}/>
-   {showTimer?timer:<button className="secondary session-timer-open" onClick={()=>setTimerOpen(true)}><Clock size={18} aria-hidden="true"/> {t('Kitchen timer','厨房计时器')}</button>}
+   <CookingStep key={activeStep} text={steps[activeStep]} language={language}>
+   {showTimer?timer:<button className="secondary session-timer-open" onClick={()=>setTimerOpen(true)}><Clock size={18} aria-hidden="true"/> {t('Kitchen timer','厨房计时器')}</button>}</CookingStep>
    <div className="session-navigation">
     <button className="secondary" disabled={activeStep===0} onClick={()=>navigate(activeStep-1)}><ChevronLeft size={18} aria-hidden="true"/>{t('Previous','上一步')}</button>
     <button className="primary" onClick={()=>last?showReview():navigate(activeStep+1)}>{last?t('Review & finish','确认并完成'):t('Next step','下一步')}{last?<Check size={17} aria-hidden="true"/>:<ChevronRight size={18} aria-hidden="true"/>}</button>

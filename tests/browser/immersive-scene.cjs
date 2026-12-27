@@ -13,7 +13,7 @@ const local='http://127.0.0.1:4184';
  await p.getByRole('button',{name:'View fridge',exact:true}).click();if(await p.getByRole('button',{name:'Interactive view',exact:true}).isVisible())await p.getByRole('button',{name:'Interactive view',exact:true}).click();
  const door=p.locator('.virtual-door-btn');
  assert.equal(await door.getAttribute('aria-expanded'),'true');assert(await p.locator('.living-shelf-item').count()>0);
- await p.getByRole('searchbox',{name:'Search storage area'}).fill('carrot');assert.equal(await p.locator('.living-shelf-item').count(),1);
+ if(await p.getByRole('button',{name:'Open search'}).isVisible())await p.getByRole('button',{name:'Open search'}).click();await p.getByRole('searchbox',{name:'Search storage area'}).fill('carrot');assert.equal(await p.locator('.living-shelf-item').count(),1);
  await p.locator('.living-shelf-item').click();
  const dialog=p.getByRole('dialog');await dialog.waitFor();
  assert.match(await dialog.innerText(),/carrot/);assert.equal(await dialog.getByLabel('Quick quantity').inputValue(),'3');assert.equal(await dialog.getByLabel('Ingredient',{exact:true}).count(),0);

@@ -23,7 +23,7 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';
  await p.getByRole('button',{name:'Scan receipt',exact:true}).click();
  assert.equal(await m.locator('.grocery-flow').getAttribute('data-entry-mode'),'Receipt');
  await m.getByRole('button',{name:'Close',exact:true}).click();
- await p.getByLabel('Shopping ingredient').fill('unpriced test');await p.locator('.shopform').getByRole('button',{name:'Add',exact:true}).click();
+ await p.getByRole('button',{name:'Add an item',exact:true}).click();await p.getByLabel('Shopping ingredient').fill('unpriced test');await p.locator('.shopform').getByRole('button',{name:'Add',exact:true}).click();
  assert.match(await p.locator('.living-shopping-summary').innerText(),/1 item\(s\) with unknown price/);
  // Render actual app and business states only, no screenshot backgrounds or injected demo data.
  fs.mkdirSync(out,{recursive:true});await p.screenshot({path:out+'/living-shopping.png',fullPage:true});
@@ -32,6 +32,6 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';
  await p.locator('.recipe-card').filter({hasText:'Tomato & egg'}).getByRole('button',{name:'View recipe'}).click();
  await m.getByLabel('Servings').fill('1');await m.getByRole('button',{name:'Add to meal plan'}).click();
  assert(await p.getByText(/Tomato & egg/).first().isVisible());await p.locator('.toast').waitFor({state:'hidden'});
- for(const w of [320,390,430,768,1440]){await p.setViewportSize({width:w,height:844});for(const tab of ['Today','Fridge','Cook','Plan','Kitchen']){await p.locator('.nav').getByRole('button',{name:tab,exact:true}).click();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),w+' '+tab);if(w===390){await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.getBoundingClientRect().top<innerHeight).map(x=>x.decode().catch(()=>{})))});await p.screenshot({path:out+'/living-'+tab.toLowerCase()+'.png',fullPage:false})}}}
+ for(const w of [320,390,430,768,1440]){await p.setViewportSize({width:w,height:844});for(const tab of ['Today','Fridge','Cook','Plan','Kitchen']){await p.locator('.nav').getByRole('button',{name:tab,exact:true}).click();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),w+' '+tab);if(w===390){await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.getBoundingClientRect().top<innerHeight&&x.getBoundingClientRect().height>0).map(x=>x.decode().catch(()=>{})))});await p.screenshot({path:out+'/living-'+tab.toLowerCase()+'.png',fullPage:false})}}}
  console.log('PASS: living scene hotspots, actual inventory one-click consumption, door visibility, empty pantry, receipt shortcut, explicit unknown subtotal, actual meal selection and mobile/desktop layout.'); 
  }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)})

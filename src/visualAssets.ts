@@ -1,4 +1,4 @@
-import {key,ownValue} from './model.ts';
+import {key,ownValue,type Recipe} from './model.ts';
 
 /** A single registry for explicitly approved SpoonHop illustration assets.
  * No default stock photography, generic dish substitution, or unreviewed
@@ -15,12 +15,15 @@ export const visualLibrary:{ingredients:Record<string,VisualAsset>;dishes:Record
  processes:{'beat-eggs':asset('processes','beat-eggs'),'wash-produce':asset('processes','wash-produce'),'chop-vegetables':asset('processes','chop-vegetables'),'saute-vegetables':asset('processes','saute-vegetables'),'boil':asset('processes','boil'),'pan-fry':asset('processes','pan-fry'),'steam':asset('processes','steam'),'simmer':asset('processes','simmer'),'bake':asset('processes','bake'),'roast':asset('processes','roast')}
 
 };
-const aliases:Record<string,string>={courgette:'zucchini',courgettes:'zucchini',zucchinis:'zucchini',西葫芦:'zucchini',aubergine:'eggplant',aubergines:'eggplant',eggplants:'eggplant',茄子:'eggplant',饺子:'dumplings',速冻饺子:'dumplings','frozen dumplings':'dumplings',馄饨:'wontons',汤圆:'tangyuan',馒头:'steamed bun',豆包:'red bean bun',包子:'baozi',花卷:'flower roll',烧卖:'siu mai',春卷:'spring roll',酸奶:'yogurt',奶酪:'cheese',黄油:'butter',奶油:'cream',饼干:'biscuit',巧克力:'chocolate',薯片:'chips',泡菜:'kimchi',咖啡:'coffee',茶:'tea',饮料:'soft drink',食用油:'cooking oil',方便面:'instant noodles'};
+const aliases:Record<string,string>={courgette:'zucchini',courgettes:'zucchini',zucchinis:'zucchini',西葫芦:'zucchini',aubergine:'eggplant',aubergines:'eggplant',eggplants:'eggplant',茄子:'eggplant',饺子:'dumplings',速冻饺子:'dumplings','frozen dumplings':'dumplings','pork & cabbage dumplings':'dumplings','pork and cabbage dumplings':'dumplings','pork cabbage dumplings':'dumplings',馄饨:'wontons',汤圆:'tangyuan',馒头:'steamed bun',豆包:'red bean bun',包子:'baozi',花卷:'flower roll',烧卖:'siu mai',春卷:'spring roll',酸奶:'yogurt',奶酪:'cheese',黄油:'butter',奶油:'cream',饼干:'biscuit',巧克力:'chocolate',薯片:'chips',泡菜:'kimchi',咖啡:'coffee',茶:'tea',饮料:'soft drink',食用油:'cooking oil',方便面:'instant noodles'};
 function approved(asset:VisualAsset|undefined,kind:string){return asset?.reviewed&&asset.style==='semi-realistic-food'&&asset.source==='original-illustration'&&asset.path.startsWith('/art/'+kind+'/')&&/^\/art\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(asset.path)?asset:undefined;}
 export function ingredientIllustration(name:string,category?:string){const canonical=key(name);return approved(ownValue(visualLibrary.ingredients,ownValue(aliases,canonical)||canonical),'ingredients')||(category?approved(ownValue(visualLibrary.ingredients,'category:'+category.trim().toLowerCase()),'ingredients'):undefined)}
+export function recipeDishIllustration(r:Recipe){const direct=dishIllustration(r.id);if(direct)return direct;const dumpling=r.ingredients.find(n=>(ownValue(aliases,key(n.name))||key(n.name))==='dumplings');if(!dumpling)return undefined;if(r.quick)return quickDishIllustration(dumpling.name,r.quick.method,r.quick.instructions);if(/^pan[- ]fried dumplings$/i.test(r.name.trim())&&r.steps.some(x=>/pan[- ]?fry/i.test(x)&&/dumplings/i.test(x)))return quickDishIllustration(dumpling.name,'Pan / other',r.steps.join(' '));return undefined}
 export function dishIllustration(id:string){return approved(ownValue(visualLibrary.dishes,id),'dishes')}
 export function sceneIllustration(id:string){return approved(ownValue(visualLibrary.scenes,id),'scenes')}
-export function processIllustration(id:string){return approved(ownValue(visualLibrary.processes,id),'processes')}
+export function processIllustration(id:string){return approved(ownValue(visualLibrary.processes,id),'processes')||(id==='pan-fry-dumplings'?approved(asset('processes','pan-fry-dumplings'),'processes'):undefined)}
+// A cooked serving suggestion is used only for an exact generic food and explicitly confirmed pan-fry preparation.
+export function quickDishIllustration(name:string,method:string,instructions:string){const n=key(name),canonical=ownValue(aliases,n)||n;return canonical==='dumplings'&&method==='Pan / other'&&/pan[- ]?fry|pan[- ]?fried|煎/.test(instructions.toLowerCase())?approved(asset('quick','pan-fried-dumplings'),'quick'):undefined}
 
 const tabletopLibrary:Record<string,VisualAsset>={'ch-egg':asset('tabletop','ch-egg'),'jp':asset('tabletop','jp'),'th':asset('tabletop','th'),'it':asset('tabletop','it'),'global':asset('tabletop','global'),'kr':asset('tabletop','kr')};
 export function tabletopIllustration(id:string){return approved(ownValue(tabletopLibrary,id),'tabletop')}

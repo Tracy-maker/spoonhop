@@ -41,8 +41,8 @@ export default function KitchenStory({s,recipes,onRecipe,imageFor,onClearFeedbac
  const memory=({log,recipe}:Cooked,full=false)=><article className={'story-entry'+(recipe&&imageFor?.(recipe)?'':' no-art')} key={log.id}>
   {recipe&&imageFor?.(recipe)?<img src={imageFor(recipe)} loading="lazy" alt={t('Recipe serving suggestion (not your own photo)','食谱示意图（非用户实拍）')}/>:null}
   <div className="story-entry-info"><h4>{recipe?titleOf(recipe):log.name}</h4><small>{dateOf(log.date)}{knownRegion(recipe)?' · '+recipe!.region:''}{log.servings?' · '+log.servings+' '+t('servings','份'):''}</small>
-   {full&&!!log.costs&&Object.entries(log.costs).map(([c,v])=><small key={c}>{t('Ingredient cost estimate: ','食材成本估算：')}{money(v,c)}</small>)}
-   {full&&log.costUnknown&&<small>{t('Some costs unknown','部分成本未知')}</small>}
+   {!!log.costs&&Object.entries(log.costs).map(([c,v])=><small key={c}>{t('Ingredient cost estimate: ','食材成本估算：')}{money(v,c)}</small>)}
+   {log.costUnknown&&<small>{t('Some costs unknown','部分成本未知')}</small>}
    {log.feedback&&<small>{log.feedback.like==='like'?t('Liked','喜欢'):log.feedback.like==='dislike'?t('Not my taste','不合口味'):t('Neutral feedback','普通')}{log.feedback.again===true?' · '+t('Would cook again','愿意再做'):log.feedback.again===false?' · '+t('Would not cook again','暂不想再做'):''}{log.feedback.minutes?' · '+log.feedback.minutes+' '+t('actual min','实际分钟'):''}</small>}
   </div>
   {recipe&&<button className="textbtn story-cook-again" onClick={()=>openRecipe(recipe,log.servings??s.settings.household)}>{t('Cook again','再做一次')}</button>}
@@ -50,15 +50,15 @@ export default function KitchenStory({s,recipes,onRecipe,imageFor,onClearFeedbac
  return <section className="kitchen-story" aria-label={t('My kitchen story and food passport','我的厨房故事与美食护照')}>
   <div className="story-pass-layout">
    <button type="button" className="story-pass-cover" onClick={()=>setSheet('passport')} aria-haspopup="dialog" aria-label={t('Open food passport','打开美食护照')}>
-    {sceneIllustration('food-passport-cover')?<FoodIllustration asset={sceneIllustration('food-passport-cover')} className="passport-cover-art" decorative/>:<Globe aria-hidden="true"/>}<span className="living-passport-page"><span className="story-pass-title">{t('Food Passport','全球美食护照')}</span><small>{t(`${story.stamps.length} culinary tradition${story.stamps.length===1?'':'s'} explored · Open`,`已探索 ${story.stamps.length} 个菜系或地区 · 打开`)}</small></span><span className="living-passport-stamps">{story.stamps.slice(0,2).map(stamp=><span className="living-earned-stamp" key={stamp.region}>{stampRecord(stamp)?.recipe&&imageFor?.(stampRecord(stamp)!.recipe!)&&<img src={imageFor(stampRecord(stamp)!.recipe!)} alt="" loading="lazy"/>}<b>{stamp.region.split(' · ')[0]}</b></span>)}</span>
+    {sceneIllustration('food-passport-cover')?<FoodIllustration asset={sceneIllustration('food-passport-cover')} className="passport-cover-art" decorative/>:<Globe aria-hidden="true"/>}<span className="living-passport-page"><span className="story-pass-title">{t('Food Passport','全球美食护照')}</span><small>{t(`${story.stamps.length} culinary tradition${story.stamps.length===1?'':'s'} explored · Open`,`已探索 ${story.stamps.length} 个菜系或地区 · 打开`)}</small></span><span className="living-passport-stamps">{story.stamps.slice(0,3).map(stamp=><span className="living-earned-stamp" key={stamp.region}>{stampRecord(stamp)?.recipe&&imageFor?.(stampRecord(stamp)!.recipe!)&&<img src={imageFor(stampRecord(stamp)!.recipe!)} alt="" loading="lazy"/>}<b>{stamp.region.split(' · ')[0]}</b></span>)}</span>
    </button>
    <section className="story-passport living-passport-extra" aria-label={t('Your latest stamps','最近的美食印记')}><h3 className="sr-only">{t('Your latest stamps','最近的美食印记')}</h3>
     {story.stamps.length>0?<div className="passport-stamps">{story.stamps.slice(0,2).map(stampArt)}</div>:<div className="passport-blank"><BookOpen size={27} aria-hidden="true"/><span>{t('Your first stamp awaits.','等待你的第一枚印记。')}</span></div>}
     <p>{t('Each stamp belongs to a meal you cooked.','每枚印记都来自已完成的烹饪。')}</p>
    </section>
   </div>
-  <div className="story-memory-head"><h2>{t('Recent memories','最近的厨房记忆')}</h2>{story.cooked.length>0&&<button className="textbtn" onClick={()=>{setMemoryLimit(12);setSheet('memories')}} aria-haspopup="dialog" aria-label={t('View all cooking memories','查看所有烹饪记忆')}>{t('View all','查看全部')}</button>}</div>
-  {story.cooked.length?<div className="story-cooked">{story.cooked.slice(0,3).map(x=>memory(x))}</div>:<p className="story-empty">{t('Your first completed recipe will create a memory here.','完成第一次烹饪后，这里就会留下记忆。')}</p>}
+  <div className="story-memory-head"><h2>{t('Cooking memories','厨房烹饪记忆')}</h2>{story.cooked.length>0&&<button className="textbtn" onClick={()=>{setMemoryLimit(12);setSheet('memories')}} aria-haspopup="dialog" aria-label={t('View all cooking memories','查看所有烹饪记忆')}>{t('View all','查看全部')}</button>}</div>
+  {story.cooked.length?<div className="story-cooked">{story.cooked.slice(0,2).map(x=>memory(x))}</div>:<p className="story-empty">{t('Your first completed recipe will create a memory here.','完成第一次烹饪后，这里就会留下记忆。')}</p>}
   {preferencesOpen===undefined&&<button className="story-preferences-entry textbtn" onClick={()=>setSheet('preferences')} aria-haspopup="dialog"><Heart size={18} aria-hidden="true"/>{t('Saved recipes & preferences','收藏菜谱与偏好')}<ChevronRight size={17} aria-hidden="true"/></button>}
   <dialog className="story-sheet" ref={dialog} aria-labelledby={sheetTitle} onCancel={e=>{e.preventDefault();closeSheet()}}>
    {sheet&&<><header className="story-sheet-head"><h2 id={sheetTitle}>{sheet==='passport'?t('Food Passport','全球美食护照'):sheet==='memories'?t('Cooking memories','厨房记忆'):t('Saved recipes & preferences','收藏菜谱与偏好')}</h2><button type="button" className="iconbtn" onClick={closeSheet} aria-label={t('Close kitchen story','关闭厨房故事')} autoFocus><X size={22}/></button></header>

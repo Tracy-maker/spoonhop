@@ -12,7 +12,7 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';fs.mkdirSync(out,{
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+name+' overflow');
    assert.equal(await p.locator('.nav button').count(),5);
    const computed=await p.evaluate(()=>({bg:getComputedStyle(document.querySelector('.redesign-app')).backgroundColor,heading:getComputedStyle(document.querySelector('h1')).fontFamily,active:getComputedStyle(document.querySelector('.nav button.active')).color}));
-   assert.equal(computed.bg,'rgb(255, 253, 249)');assert.equal(computed.active,'rgb(184, 51, 45)');assert(!/Fraunces|Nunito/.test(computed.heading));
+   assert.equal(computed.bg,width<=760?'rgb(251, 243, 232)':'rgb(255, 253, 249)');assert.equal(computed.active,'rgb(184, 51, 45)');assert(!/Fraunces|Nunito/.test(computed.heading));
    if(width===390)await p.screenshot({path:out+'/brand-v13-'+name.toLowerCase()+'.png'});
   }
  }
