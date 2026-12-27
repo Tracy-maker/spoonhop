@@ -10,7 +10,7 @@ const project=path.dirname(fileURLToPath(new URL('../package.json',import.meta.u
 const root=path.join(project,'dist/client');
 const db=new DatabaseSync(':memory:');db.exec(fs.readFileSync(path.join(project,'drizzle/0000_kitchen.sql'),'utf8'));
 const DB={prepare(sql){const stmt=db.prepare(sql);let args=[];const p={bind(...a){args=a;return p},async first(){return stmt.get(...args)||null},async run(){return {meta:{changes:Number(stmt.run(...args).changes)}}}};return p}};
-const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.gz':'application/gzip'};
+const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.gz':'application/gzip'};
 const ASSETS={fetch:async req=>{const u=new URL(req.url),p=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':u.pathname));if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile())return new Response('Not found',{status:404});return new Response(fs.readFileSync(p),{headers:{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'}})}};
 const server=http.createServer(async(req,res)=>{try{const body=[];for await(const chunk of req)body.push(chunk);const headers=new Headers(req.headers);headers.delete('oai-authenticated-user-id');
  const user=/qa-user=([a-z]+)/.exec(req.headers.cookie||'')?.[1];if(user)headers.set('oai-authenticated-user-id',user);

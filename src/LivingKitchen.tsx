@@ -1,20 +1,21 @@
 import {useEffect,useState,type ReactNode} from 'react';
-import {Sunrise,Sun,Sunset,MoonStar} from 'lucide-react';
+import {Refrigerator,CookingPot} from 'lucide-react';
 import {chinese} from './i18n.ts';
 import type {State} from './model.ts';
 import {sceneIllustration} from './visualAssets.ts';
 import {FoodIllustration} from './FoodIllustration.tsx';
-const lights={dawn:{icon:Sunrise,en:'Morning light',zh:'晨光'},day:{icon:Sun,en:'Daylight',zh:'日间'},dusk:{icon:Sunset,en:'Golden hour',zh:'黄昏'},night:{icon:MoonStar,en:'Evening light',zh:'夜色'}};
-function lightForHour(hour:number):keyof typeof lights{return hour>=5&&hour<9?'dawn':hour>=9&&hour<17?'day':hour>=17&&hour<20?'dusk':'night'}
-/** The existing real meal recommendation, inventory attention and shopping tasks occupy one worktop.
- * No duplicated navigation map or substitute food images. */
-export function LivingKitchen({state,children}:{state:State;children:ReactNode}){
+function lightForHour(hour:number){return hour>=5&&hour<9?'dawn':hour>=9&&hour<17?'day':hour>=17&&hour<20?'dusk':'night'}
+export function LivingKitchen({state,children,onFridge,onCook}:{state:State;children:ReactNode;onFridge:()=>void;onCook:()=>void}){
  const zh=chinese(state.settings.language),[now,setNow]=useState(()=>new Date());
  useEffect(()=>{const update=()=>setNow(new Date());const id=window.setInterval(update,60_000);document.addEventListener('visibilitychange',update);return()=>{clearInterval(id);document.removeEventListener('visibilitychange',update)}},[]);
- const light=lightForHour(now.getHours()),info=lights[light],Icon=info.icon;
  const asset=sceneIllustration('kitchen-counter');
- return <section className="studio-worktop" data-light={light} aria-label={zh?'厨房工作台':'Kitchen studio'}>
- {asset&&<FoodIllustration asset={asset} decorative/>}
- <header className="studio-worktop-heading">{zh?'厨房工作台':'THE KITCHEN STUDIO'}<span><Icon size={16} aria-hidden="true"/>{zh?info.zh:info.en}</span></header>
- {children}</section>
+ return <section className="living-kitchen" aria-label={zh?'生活厨房':'Living kitchen'}>
+  {asset&&<div className="living-kitchen-scene" data-light={lightForHour(now.getHours())}>
+   <FoodIllustration asset={asset} decorative className="living-kitchen-art"/>
+   <span className="living-light" aria-hidden="true"/>
+   <button className="living-hotspot fridge-hotspot" type="button" onClick={onFridge}><Refrigerator size={18}/>{zh?'冰箱':'Fridge'} ›</button>
+   <button className="living-hotspot cook-hotspot" type="button" onClick={onCook}><CookingPot size={18}/>{zh?'烹饪':'Cook'} ›</button>
+  </div>}
+  {children}
+ </section>
 }

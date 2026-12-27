@@ -2,7 +2,7 @@
   "version": 1,
   "style": "SpoonHop semi-realistic food illustration",
   "defaultPhotography": false,
-  "approved": 0,
+  "approved": 39,
   "counts": {
     "ingredients": 132,
     "dishes": 50,
@@ -14,7 +14,7 @@
     {
       "id": "egg",
       "lookupKey": "egg",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/egg.webp",
       "brief": "Recognizable egg, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -42,7 +42,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Dairy & Eggs",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -52,12 +52,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "apple",
       "lookupKey": "apple",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/apple.webp",
       "brief": "Recognizable apple, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -85,7 +86,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Vegetables & fruit",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -95,12 +96,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "banana",
       "lookupKey": "banana",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/banana.webp",
       "brief": "Recognizable banana, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -128,7 +130,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Vegetables & fruit",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -138,12 +140,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "milk",
       "lookupKey": "milk",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/milk.webp",
       "brief": "Recognizable milk, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -171,7 +174,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Dairy & Eggs",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -181,12 +184,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "tomato",
       "lookupKey": "tomato",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/tomato.webp",
       "brief": "Recognizable tomato, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -214,7 +218,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Vegetables & fruit",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -224,7 +228,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "zucchini",
@@ -315,7 +320,7 @@
     {
       "id": "broccoli",
       "lookupKey": "broccoli",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/broccoli.webp",
       "brief": "Recognizable broccoli, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -343,7 +348,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Vegetables & fruit",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -353,12 +358,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "carrot",
       "lookupKey": "carrot",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/carrot.webp",
       "brief": "Recognizable carrot, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -386,7 +392,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Vegetables & fruit",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -396,12 +402,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "potato",
       "lookupKey": "potato",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/potato.webp",
       "brief": "Recognizable potato, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -429,7 +436,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Vegetables & fruit",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -439,12 +446,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "onion",
       "lookupKey": "onion",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/onion.webp",
       "brief": "Recognizable onion, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -472,7 +480,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Vegetables & fruit",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -482,12 +490,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "garlic",
       "lookupKey": "garlic",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/garlic.webp",
       "brief": "Recognizable garlic, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -515,7 +524,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Vegetables & fruit",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -525,12 +534,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "rice",
       "lookupKey": "rice",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/rice.webp",
       "brief": "Recognizable rice, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -558,7 +568,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Grains & Dry Goods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -568,12 +578,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "bread",
       "lookupKey": "bread",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/bread.webp",
       "brief": "Recognizable bread, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -601,7 +612,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Bakery",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -611,12 +622,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "chicken",
       "lookupKey": "chicken",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/chicken.webp",
       "brief": "Recognizable chicken, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -644,7 +656,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Fresh meat & seafood",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -654,12 +666,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "beef",
       "lookupKey": "beef",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/beef.webp",
       "brief": "Recognizable beef, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -687,7 +700,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Fresh meat & seafood",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -697,12 +710,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "pork",
       "lookupKey": "pork",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/pork.webp",
       "brief": "Recognizable pork, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -730,7 +744,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Fresh meat & seafood",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -740,7 +754,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "fish",
@@ -917,7 +932,7 @@
     {
       "id": "tofu",
       "lookupKey": "tofu",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/tofu.webp",
       "brief": "Recognizable tofu, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -945,7 +960,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Plant-based Foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -955,12 +970,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "cheese",
       "lookupKey": "cheese",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/cheese.webp",
       "brief": "Recognizable cheese, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -988,7 +1004,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Dairy & Eggs",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -998,12 +1014,13 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "yogurt",
       "lookupKey": "yogurt",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/yogurt.webp",
       "brief": "Recognizable yogurt, fresh natural form, isolated on transparent background, consistent scale and lighting; no text or anthropomorphism.",
@@ -1031,7 +1048,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Dairy & Eggs",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -1041,7 +1058,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 3
+      "wave": 3,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "orange",
@@ -3067,7 +3085,7 @@
     {
       "id": "dumplings",
       "lookupKey": "dumplings",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/dumplings.webp",
       "brief": "Generic recognizable dumplings, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3095,7 +3113,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Frozen foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3105,7 +3123,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "wontons",
@@ -3196,7 +3215,7 @@
     {
       "id": "steamed-bun",
       "lookupKey": "steamed bun",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/ingredients/steamed-bun.webp",
       "brief": "Generic recognizable steamed bun, semi-realistic appetizing illustration, natural colors and porcelain studio lighting, no brand marks, no real photos, no faces.",
@@ -3224,7 +3243,7 @@
         "scale": "preserve real silhouette, 16% safe margin; render relative to slot capacity; true transparent edge"
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Frozen foods",
       "uses": [
         "Fridge/Freezer/Pantry scene",
@@ -3234,7 +3253,8 @@
         "Today use-first"
       ],
       "batchData": "no printed count, price, date, barcode or branding; actual labels separate",
-      "wave": 4
+      "wave": 4,
+      "reviewNote": "Visually checked development candidate 2026-12-28, true alpha, original illustration; not production."
     },
     {
       "id": "red-bean-bun",
@@ -5633,7 +5653,7 @@
         "tomato",
         "egg"
       ],
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/dishes/ch-egg.webp",
       "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
@@ -5660,7 +5680,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Recipe (exact recipe ID and ingredients)",
       "uses": [
         "Today dinner",
@@ -5669,7 +5689,8 @@
         "Kitchen memory (only for matching dish)"
       ],
       "wave": 5,
-      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "ch-potato",
@@ -5820,7 +5841,7 @@
         "onion",
         "rice"
       ],
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/dishes/jp.webp",
       "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
@@ -5847,7 +5868,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Recipe (exact recipe ID and ingredients)",
       "uses": [
         "Today dinner",
@@ -5856,7 +5877,8 @@
         "Kitchen memory (only for matching dish)"
       ],
       "wave": 5,
-      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "kr",
@@ -5868,7 +5890,7 @@
         "spinach",
         "egg"
       ],
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/dishes/kr.webp",
       "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
@@ -5895,7 +5917,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Recipe (exact recipe ID and ingredients)",
       "uses": [
         "Today dinner",
@@ -5904,7 +5926,8 @@
         "Kitchen memory (only for matching dish)"
       ],
       "wave": 5,
-      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "th",
@@ -5915,7 +5938,7 @@
         "egg",
         "carrot"
       ],
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/dishes/th.webp",
       "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
@@ -5942,7 +5965,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Recipe (exact recipe ID and ingredients)",
       "uses": [
         "Today dinner",
@@ -5951,7 +5974,8 @@
         "Kitchen memory (only for matching dish)"
       ],
       "wave": 5,
-      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "vn",
@@ -6104,7 +6128,7 @@
         "tomato",
         "garlic"
       ],
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P1",
       "target": "/art/dishes/it.webp",
       "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
@@ -6131,7 +6155,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Recipe (exact recipe ID and ingredients)",
       "uses": [
         "Today dinner",
@@ -6140,7 +6164,8 @@
         "Kitchen memory (only for matching dish)"
       ],
       "wave": 6,
-      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "fr",
@@ -6435,7 +6460,7 @@
         "carrot",
         "onion"
       ],
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P1",
       "target": "/art/dishes/global.webp",
       "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
@@ -6462,7 +6487,7 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Recipe (exact recipe ID and ingredients)",
       "uses": [
         "Today dinner",
@@ -6471,7 +6496,8 @@
         "Kitchen memory (only for matching dish)"
       ],
       "wave": 6,
-      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "cn-tofu",
@@ -7979,7 +8005,7 @@
   "scenes": [
     {
       "id": "fridge-interior",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/scenes/fridge-interior.webp",
       "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background. Completely empty of actual stock; all stocked objects are separate layers. Fixed viewpoint; keep shelf anchor coordinates consistent across sizes.",
@@ -8006,16 +8032,17 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Environment (no inventory assertion)",
       "uses": [
         "Fridge storage view"
       ],
-      "wave": 1
+      "wave": 1,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "freezer-interior",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/scenes/freezer-interior.webp",
       "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background. Completely empty of actual stock; all stocked objects are separate layers. Fixed viewpoint; keep shelf anchor coordinates consistent across sizes.",
@@ -8042,16 +8069,17 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Environment (no inventory assertion)",
       "uses": [
         "Fridge storage view"
       ],
-      "wave": 1
+      "wave": 1,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "pantry-cabinet",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/scenes/pantry-cabinet.webp",
       "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background. Completely empty of actual stock; all stocked objects are separate layers. Fixed viewpoint; keep shelf anchor coordinates consistent across sizes.",
@@ -8078,16 +8106,17 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Environment (no inventory assertion)",
       "uses": [
         "Fridge storage view"
       ],
-      "wave": 1
+      "wave": 1,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "kitchen-counter",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "target": "/art/scenes/kitchen-counter.webp",
       "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background. Completely empty of actual stock; all stocked objects are separate layers. Fixed viewpoint; keep shelf anchor coordinates consistent across sizes.",
@@ -8114,12 +8143,13 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Environment (no inventory assertion)",
       "uses": [
         "Today kitchen"
       ],
-      "wave": 1
+      "wave": 1,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "dining-table",
@@ -8195,7 +8225,7 @@
     },
     {
       "id": "food-passport-cover",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/scenes/food-passport-cover.webp",
       "brief": "Warm semi-realistic scene with usable space, no food or inventory implied by background.",
@@ -8222,12 +8252,13 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Environment (no inventory assertion)",
       "uses": [
         "Kitchen journal"
       ],
-      "wave": 6
+      "wave": 6,
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "kitchen-story",
@@ -8304,13 +8335,13 @@
     {
       "id": "fridge-door",
       "lookupKey": "fridge-door",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "wave": 2,
       "target": "/art/scenes/fridge-door.webp",
       "brief": "Transparent door/foreground layer aligned with fridge-interior; same viewpoint and canvas; no stocked food, branding or text.",
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Environment (no inventory assertion)",
       "uses": [
         "Fridge storage open/close animation"
@@ -8337,18 +8368,19 @@
           180
         ],
         "alignmentScene": "fridge-interior"
-      }
+      },
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "freezer-door",
       "lookupKey": "freezer-door",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "wave": 2,
       "target": "/art/scenes/freezer-door.webp",
       "brief": "Transparent door/foreground layer aligned with freezer-interior; same viewpoint and canvas; no stocked food, branding or text.",
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Environment (no inventory assertion)",
       "uses": [
         "Fridge storage open/close animation"
@@ -8375,18 +8407,19 @@
           180
         ],
         "alignmentScene": "freezer-interior"
-      }
+      },
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "pantry-door",
       "lookupKey": "pantry-door",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P0",
       "wave": 2,
       "target": "/art/scenes/pantry-door.webp",
       "brief": "Transparent door/foreground layer aligned with pantry-cabinet; same viewpoint and canvas; no stocked food, branding or text.",
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Environment (no inventory assertion)",
       "uses": [
         "Fridge storage open/close animation"
@@ -8413,13 +8446,14 @@
           180
         ],
         "alignmentScene": "pantry-cabinet"
-      }
+      },
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     }
   ],
   "processes": [
     {
       "id": "wash-produce",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/wash-produce.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8446,17 +8480,18 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
       ],
       "wave": 6,
-      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing."
+      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "chop-vegetables",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/chop-vegetables.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8483,13 +8518,14 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
       ],
       "wave": 6,
-      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing."
+      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "slice-ingredients",
@@ -8567,7 +8603,7 @@
     },
     {
       "id": "beat-eggs",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/beat-eggs.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8594,13 +8630,14 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
       ],
       "wave": 6,
-      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing."
+      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "prepare-dough",
@@ -8641,7 +8678,7 @@
     },
     {
       "id": "saute-vegetables",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/saute-vegetables.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8668,13 +8705,14 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
       ],
       "wave": 6,
-      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing."
+      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "pan-fry",
@@ -8752,7 +8790,7 @@
     },
     {
       "id": "boil",
-      "status": "pending-review",
+      "status": "approved",
       "priority": "P2",
       "target": "/art/processes/boil.webp",
       "brief": "Only display if corresponding real recipe instruction matches action. No invented cook times, ingredients or safety.",
@@ -8779,13 +8817,14 @@
         ]
       },
       "source": "original-illustration",
-      "reviewed": false,
+      "reviewed": true,
       "foodCategory": "Cooking process (only when actual instruction matches)",
       "uses": [
         "Cooking Mode"
       ],
       "wave": 6,
-      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing."
+      "validation": "Use only for compatible actual recipe or confirmed package step; no invented timing.",
+      "reviewNote": "Visually checked for development branch 2026-12-28 after owner approval of design; original illustration; not production release."
     },
     {
       "id": "simmer",
