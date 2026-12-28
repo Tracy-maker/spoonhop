@@ -42,7 +42,7 @@ export function useKitchen(prepare:(s:State)=>State){
   else{const legacy=await loadState().catch(()=>initial());setLegacyExists(hasKitchen(legacy));setS(prepare(initial()));setMode('available');setSyncStatus('Cloud sync available · not enabled');}
  }catch(e){
   scope.current=undefined;const code=e instanceof SyncError?e.status:503;
-  if(code===404||code===401||code===405){try{setS(prepare(await loadState()));setMode('local');setSyncStatus('Device-only mode · cloud unavailable');}catch{setS(prepare(initial()));setMode('unavailable');setSaveErr('Storage unavailable. Export any new data before leaving.')}}
+  if(code===404||code===401||code===405){try{setS(prepare(await loadState()));setMode('local');setSyncStatus('Public demo · browser only, no cloud account');}catch{setS(prepare(initial()));setMode('unavailable');setSaveErr('Storage unavailable. Export any new data before leaving.')}}
   else {setS(prepare(initial()));setMode('unavailable');setSyncStatus('Cloud connection unavailable · no saved records loaded');}
  }finally{setReady(true)}},[]);
  useEffect(()=>{void open();void vaultAvailable().then(setVaultExists).catch(()=>setOfflineStatus('Offline storage unavailable. Export manual backups instead.'))},[open]);

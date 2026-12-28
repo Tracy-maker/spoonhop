@@ -27,14 +27,8 @@ test('strict writes preserve known v1 fields and reject unknown nested fields wh
  for(const date of ['2024-02-29','2026-12-26',''])assert(validCalendarDate(date));
  assert(validState({...s,batches:[{...b,purchaseDate:'2026-02-31'}]}));assert(!validWritableState({...s,batches:[{...b,purchaseDate:'2026-02-31'}]}));
 });
-test('cloud client rejects absent scope, refuses unbound writes, and verifies save response scope',async()=>{
- const old=globalThis.fetch;let calls=0;const scope='1'.repeat(64);
- try{
-  globalThis.fetch=async()=>{calls++;return Response.json({revision:0,state:null})};await assert.rejects(readCloud(),(e:unknown)=>e instanceof SyncError&&e.code==='account_changed');assert.equal(calls,1);
-  await assert.rejects(writeCloud(initial(),0), (e:unknown)=>e instanceof SyncError&&e.code==='account_changed');assert.equal(calls,1);
-  globalThis.fetch=async()=>{calls++;return Response.json({revision:1,scope:'2'.repeat(64)})};await assert.rejects(writeCloud(initial(),0,scope),(e:unknown)=>e instanceof SyncError&&e.code==='account_changed');
-  globalThis.fetch=async(_url,options)=>{assert.equal(JSON.parse(String(options?.body)).expectedScope,scope);return Response.json({revision:1,scope})};assert.equal(await writeCloud(initial(),0,scope),1);
- }finally{globalThis.fetch=old}
+test('public demo has no cloud transport and refuses all account scopes',async()=>{
+ const old=globalThis.fetch;let calls=0;try{globalThis.fetch=async()=>{calls++;throw Error('network prohibited')};await assert.rejects(readCloud(),/public demo/);await assert.rejects(writeCloud(initial(),0),/public demo/);await assert.rejects(writeCloud(initial(),0,'1'.repeat(64)),/public demo/);assert.equal(calls,0)}finally{globalThis.fetch=old}
 });
 
 test('user-entered store and category keys do not modify inherited object properties',()=>{
