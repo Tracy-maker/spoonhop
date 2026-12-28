@@ -40,6 +40,13 @@ export function addManualShopping(s:State,n:Need,recipes:Recipe[]):State{
  const shopping=existing?s.shopping.map(i=>i.id===existing.id?{...i,qty:round(i.qty+fromBase(base(n.qty,n.unit),i.unit)),source:'manual' as const}:i):[...s.shopping,{...n,id:uid(),bought:false,source:'manual' as const}];
  return reconcileShopping({...s,shopping},recipes);
 }
+/** Change only outstanding manual demand; a purchased quantity and its receipt are immutable here. */
+export function updateManualShoppingQuantity(s:State,id:string,qty:number,recipes:Recipe[]):State{
+ const item=s.shopping.find(i=>i.id===id);
+ if(!item||item.source==='plan'||item.bought)throw Error('Only outstanding manual shopping items can be edited.');
+ if(!Number.isFinite(qty)||qty<=0||qty>1e9)throw Error('Enter a valid ingredient and quantity.');
+ return reconcileShopping({...s,shopping:s.shopping.map(i=>i.id===id?{...i,qty}:i)},recipes);
+}
 export function purchaseGroceries(s:State,rows:Batch[],recipes:Recipe[],linkedShopId?:string):State{
  let next=s;
  for(const row of rows){

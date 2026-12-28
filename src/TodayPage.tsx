@@ -1,5 +1,5 @@
 import {useEffect,useState,type ReactNode} from 'react';
-import {Refrigerator,CookingPot,ChevronRight,MapPin,ChevronDown,CircleUserRound,ScanLine,ShoppingBasket} from 'lucide-react';
+import {Refrigerator,CookingPot,ChevronRight,MapPin,ChevronDown,CircleUserRound,ScanLine,ShoppingBasket,Plus} from 'lucide-react';
 import {tr,recipeName} from './i18n.ts';
 import {batchDisplayName} from './food-names.ts';
 import {expired,overdue,type State,type Batch,type Recipe} from './model.ts';
@@ -8,7 +8,7 @@ import {assetUrl} from './buildInfo.ts';
 import {confirmedPrep} from './food.ts';
 import './design/today.css';
 
-type Props={state:State;ready:boolean;featured?:Recipe;featuredQuick?:Batch;missing?:number;servings:number;attention:Batch[];outstanding:number;onFridge:()=>void;onCook:()=>void;onRecipe:()=>void;onScan:()=>void;onShopping:()=>void;onAdd:()=>void;onFood:(b:Batch)=>void;onViewFridge:()=>void;onDemo:()=>void;children:ReactNode};
+type Props={state:State;ready:boolean;featured?:Recipe;featuredQuick?:Batch;missing?:number;servings:number;attention:Batch[];outstanding:number;onFridge:()=>void;onCook:()=>void;onRecipe:()=>void;onScan:()=>void;desktop?:boolean;onShopping:()=>void;onAdd:()=>void;onFood:(b:Batch)=>void;onViewFridge:()=>void;onDemo:()=>void;children:ReactNode};
 export function TodayHeader({state,onSettings}:{state:State;onSettings:()=>void}){
  const t=(x:string)=>tr(state.settings.language,x);
  return <header className="today-header"><div className="today-wordmark" aria-label="SpoonHop">SpoonHop<svg viewBox="0 0 51 9" aria-hidden="true"><path d="M2 3 Q12 8 24 5 L49 1 Q48 4 44 4 L24 8 Q11 10 2 5Z" fill="currentColor"/></svg></div><button className="today-region" onClick={onSettings} aria-label={[state.settings.city||state.settings.country||t('Set region'),state.settings.currency].filter(Boolean).join(' · ')}><MapPin size={17}/><span>{state.settings.city||state.settings.country||t('Set region')}</span><ChevronDown size={15}/></button><button className="today-profile" onClick={onSettings} aria-label={t('Settings')}><CircleUserRound size={27} strokeWidth={1.6}/></button></header>
@@ -40,7 +40,7 @@ export function TodayPage(p:Props){
  <span className="today-ticket-section">{t(recipe||quick?'Spoon’s pick':'Your kitchen')}</span><span className="today-meal-copy"><strong>{!p.ready?t('Opening your kitchen…'):quick?batchDisplayName(state.settings.language,quick):recipe?recipeName(state.settings.language,recipe):t(hasFood?'Make something delicious':'Add groceries')}</strong><small>{!p.ready?'':quick?[quick.qty+' '+quick.unit,t(prep?.source==='Confirmed ready-to-eat'?'Ready to eat':'Confirmed package directions')].join(' · '):recipe?[recipe.time>0?recipe.time+' '+t('min'):t('Time unknown'),p.missing?t('Check ingredients'):t('Listed ingredients in stock')].join(' · '):t(hasFood?'Find recipes for your kitchen.':'Add groceries to find recipes that match your kitchen.')}</small></span><ChevronRight size={19}/>
  </button>
  </section>
- <div className="today-quick"><button onClick={p.onScan}><ScanLine size={23}/>{t('Scan groceries')}</button><button onClick={p.onShopping}><ShoppingBasket size={23}/>{t('Shopping list')}{p.outstanding>0&&<span className="today-count">{p.outstanding}</span>}</button></div>
+ <div className="today-quick"><button onClick={p.desktop?p.onAdd:p.onScan}>{p.desktop?<Plus size={23}/>:<ScanLine size={23}/>} {t(p.desktop?'Add groceries':'Scan groceries')}</button><button onClick={p.onShopping}><ShoppingBasket size={23}/>{t('Shopping list')}{p.outstanding>0&&<span className="today-count">{p.outstanding}</span>}</button></div>
  <section className="today-use-first"><div className="today-section-line"><h2>{t('Use these first')}</h2><span/><button onClick={p.onViewFridge}>{t('View fridge')}<ChevronRight size={14}/></button></div>
  {attention.length?<div className="today-food-strip">{attention.slice(0,6).map(b=>{const a=ingredientIllustration(b.name,b.food?.category);return <button key={b.id} className={'today-food-object '+(!a||failed.includes(a.path)?'today-food-text':'')} onClick={()=>p.onFood(b)}>{a&&!failed.includes(a.path)&&<ObjectArt asset={a} onError={()=>fail(a)}/>}<strong>{batchDisplayName(state.settings.language,b)} · {b.qty} {b.unit}<ChevronRight size={13}/></strong><small className={expired(b)?'today-expired':''}>{t(expired(b)?'Expired use-by':overdue(b)?'Check now':'Use soon')}</small></button>})}</div>:<p className="today-no-attention">{t(!p.ready?'Opening your kitchen…':state.batches.length?'Nothing flagged to check.':'No ingredients yet.')}</p>}
  {p.ready&&!state.batches.length&&!state.logs.length&&<button className="today-sample" onClick={p.onDemo}>{t('Try sample kitchen')}</button>}

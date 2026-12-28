@@ -31,4 +31,18 @@ try{
  assert.equal((await context.request.get(base+'api/kitchen')).status(),404);
  assert.deepEqual(failures,[]);assert.deepEqual(external,[]);
  console.log('Public Pages mobile smoke: sample fridge, local images, scoped PWA, cloud endpoint absent');
+ const wide=await browser.newContext({viewport:{width:1440,height:900},locale:'en-AU'});
+ const w=await wide.newPage(),wideExternal=[],wideErrors=[];
+ w.on('pageerror',e=>wideErrors.push(e.message));w.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(base))wideExternal.push(r.url())});
+ await w.addInitScript(()=>Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:undefined}));
+ await w.goto(base);await w.locator('.today-quick').getByRole('button',{name:'Add groceries'}).click();const dialog=w.locator('dialog[open]');
+ await dialog.getByRole('button',{name:'Barcode',exact:true}).click();await dialog.getByText('Camera unavailable. Upload an image or enter the details manually.').waitFor();
+ await dialog.getByLabel('Barcode digits').fill('4006381333931');await dialog.getByRole('button',{name:'Lookup product'}).click();await dialog.getByLabel('Ingredient',{exact:true}).waitFor();
+ await dialog.getByRole('button',{name:'Close',exact:true}).click();await w.locator('.nav').getByRole('button',{name:'Plan',exact:true}).click();
+ assert.equal(await w.getByRole('region',{name:'Seven-day meal overview'}).getByRole('button').count(),7);
+ await w.getByRole('button',{name:'Open shopping list'}).click();await w.getByRole('button',{name:'Upload receipt'}).click();await dialog.getByLabel('Upload existing receipt image').waitFor({state:'attached'});
+ await dialog.getByRole('button',{name:'Close',exact:true}).click();await w.getByRole('button',{name:'Close shopping list'}).click();await w.locator('footer').getByRole('button',{name:'Privacy Policy'}).click();await dialog.getByText(/This public demo stores your records only in this browser/).waitFor();
+ assert.deepEqual(wideErrors,[]);assert.deepEqual(wideExternal,[]);await wide.close();
+ console.log('Public Pages desktop smoke: no-camera fallback, offline barcode entry, full week, upload-first receipt, privacy disclosure; no external/cloud requests.');
+
 }finally{await browser.close();server.close()}

@@ -3,8 +3,10 @@ import {useEffect,useRef} from 'react';
 import {appLocale,tr,recipeName,chinese} from './i18n.ts';
 import {dayOffset,localDate,type State,type Meal,type Recipe} from './model.ts';
 import {recipeDishIllustration} from './visualAssets.ts';
-import {FoodIllustration} from './FoodIllustration.tsx';
+import {FoodIllustration,IngredientIllustration} from './FoodIllustration.tsx';
+import {needDisplayName} from './food-names.ts';
 import './design/plan-unified.css';
+import {useWorkspaceLayout} from './DeviceCapture.tsx';
 
 type Props={
  state:State;
@@ -30,7 +32,7 @@ function weekOf(date:string){
 }
 
 export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onChange,onRemove,onChoose,onShopping}:Props){
- const language=state.settings.language;
+ const language=state.settings.language,wide=useWorkspaceLayout();
  const t=(key:string)=>tr(language,key);
  const locale=appLocale(language);
  const dateText=(date:string,options:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(locale,options);
@@ -63,6 +65,12 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
       </button>;
     })}
   </div>
+  {wide&&<section className="desktop-week-overview" aria-label={t('Seven-day meal overview')}>
+   {week.days.map(d=><button className="desktop-week-day" type="button" key={d} aria-pressed={d===selectedDate} onClick={()=>onDate(d)}>
+    <strong>{dateText(d,{weekday:'short',day:'numeric',month:'short'})}</strong>
+    {mealSlots.map(slot=>{const m=state.meals.find(x=>x.date===d&&x.slot===slot),r=recipes.find(x=>x.id===m?.recipeId);return <span className="desktop-week-meal" key={slot}><small>{t(slot)}{m?.completedAt?' · '+t('Cooked'):''}</small><span>{r?recipeName(language,r):m?t('Recipe unavailable'):t('Nothing planned')}</span></span>})}
+   </button>)}
+  </section>}
   <section className="plan-selected-day" aria-labelledby="plan-day-title">
     <header className="plan-day-heading">
       <h2 id="plan-day-title">{dateText(selectedDate,{weekday:'short',day:'numeric',month:'short'})}</h2><span className="plan-heading-rule" aria-hidden="true"/>
@@ -96,6 +104,12 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
     <span><ShoppingBasket size={23} strokeWidth={1.7}/><strong>{countLabel}</strong></span>
     <button type="button" onClick={onShopping} aria-label={t('Shopping list')}>{t('Shopping list')}<ChevronRight size={16} strokeWidth={1.8}/></button>
   </section>
+  <aside className="desktop-plan-needs" aria-label={t('Shopping list')}>
+    <h2>{t('Shopping list')}</h2>
+    <p>{countLabel}</p>
+    {state.shopping.filter(i=>!i.bought).slice(0,6).map(i=><div key={i.id} className="desktop-plan-item"><IngredientIllustration name={i.name}/><span><strong>{needDisplayName(language,i)}</strong><small>{i.qty} {i.unit}</small></span></div>)}
+    <button className="secondary" onClick={onShopping}>{t('Open shopping list')}<ChevronRight size={17}/></button>
+  </aside>
   <details className="plan-calendar-jump">
     <summary>{t('Jump to date')}</summary>
     <label className="field">{t('Meal date')}<input type="date" value={selectedDate} onChange={e=>{if(e.target.value)onDate(e.target.value)}}/></label>

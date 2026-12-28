@@ -1,0 +1,213 @@
+/* Mobile design freeze: only new settings content is visible below 1024px.
+   New structural wrappers leave the approved phone flow unchanged. */
+.product-footer,.desktop-plan-needs{display:none}
+.shopping-desktop-rows,.shopping-desktop-summary{display:contents}
+.settings-information{border-top:1px solid var(--line);margin:18px 0;padding-top:8px}
+.settings-information details{border-bottom:1px solid var(--line)}
+.settings-information summary{padding:12px 0;cursor:pointer;font-weight:650;min-height:44px}
+.settings-information details button{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;gap:12px;border:0;background:transparent;color:var(--cocoa);padding:9px 4px;min-height:44px}
+.product-information-content{line-height:1.65;overflow-wrap:anywhere}
+.product-information-content p{margin:0 0 16px}
+.product-information-content button{margin-right:12px}
+@media(min-width:761px){
+ .living-app{--wide-paper:#fbf3e8;--wide-line:#e1d1c1;--wide-ink:#302522;--wide-pad:clamp(20px,3vw,52px);--wide-limit:1720px}
+ .living-app .topbar,.living-app .today-header{max-width:var(--wide-limit);margin:0 auto;min-height:64px;padding:9px var(--wide-pad);display:flex;align-items:center;justify-content:space-between;background:var(--wide-paper);border-bottom:1px solid var(--wide-line)}
+ .living-app .topbar .brand{position:static;margin:0}
+ .living-app .topbar .brand small{display:none}
+ .living-app .topbar .personal-settings{display:grid;place-items:center;background:none;border:0}
+ .living-app .topbar .regionbtn{margin-left:auto}
+ .living-app .nav{position:sticky;inset:0 auto auto;width:100%;max-width:none;min-height:56px;display:flex;flex-direction:row;justify-content:center;align-items:stretch;gap:clamp(8px,2vw,32px);padding:3px var(--wide-pad);background:var(--wide-paper);border-bottom:1px solid var(--wide-line);border-right:0}
+ .living-app .nav button{display:flex;flex:0 1 155px;min-width:0;flex-direction:row;justify-content:center;align-items:center;gap:9px;min-height:48px;margin:0;padding:8px 12px;border-radius:8px}
+ .living-app .nav button span{font-size:15px}
+ .living-app .nav button.active:before{display:none}
+ .living-app .shell{width:100%;max-width:var(--wide-limit);padding:22px var(--wide-pad) 32px;margin:0 auto;min-height:calc(100vh - 122px)}
+ .living-app .today-page,.living-app .unified-cook,.living-app .plan-page,.living-app .living-shopping-page,.living-app .unified-shopping-page,.living-app .redesign-fridge,.living-app .kitchen-journal{max-width:none;width:100%;margin-inline:0}
+ .living-app .today-stage{max-height:72vh;border-radius:16px}
+ .living-app .today-page{background:none}
+ .living-app .today-more{padding-inline:0}
+ .living-app .fridge-unified .fridge-scene-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
+ .living-app .fridge-unified .living-storage{max-width:580px;margin:0 auto}
+ .living-app .fridge-unified .living-storage-space{aspect-ratio:3/4}
+ .living-app .fridge-unified .living-storage-background,.living-app .fridge-unified .living-door img{object-fit:cover}
+ .living-app .fridge-unified .fridge-selection{display:block;margin:0;padding:20px;border:1px solid var(--wide-line);border-radius:14px;background:var(--wide-paper);min-width:0;overflow-wrap:anywhere}
+ .living-app .fridge-unified .fridge-selection-photo{height:150px;margin:auto;max-width:200px}
+ .living-app .fridge-unified .fridge-selection-photo img{width:100%;height:100%;object-fit:contain}
+ .living-app .fridge-unified .fridge-selection .mobile-only{display:none}
+ .living-app .fridge-unified .shelf-search-toggle{display:grid;place-items:center}
+ .living-app .plan-meal-entry img{width:100%;height:100%;max-height:160px;object-fit:cover}
+ .living-app .unified-shopping-page .shopping-task-art{object-fit:contain}
+ .living-app dialog.grocery-sheet,.living-app dialog.unified-cooking-sheet{max-width:calc(100vw - 48px);margin:auto;inset:0;border-radius:18px;padding:18px 24px;max-height:calc(100dvh - 36px)}
+}
+@media(min-width:1024px){
+ .living-app .shell{min-height:calc(100vh - 200px)}
+ .living-app .product-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:var(--wide-limit);margin:0 auto;padding:16px var(--wide-pad);border-top:1px solid var(--wide-line);color:var(--muted);background:var(--wide-paper)}
+ .product-footer strong{font:700 21px Georgia,serif;color:var(--wide-ink)}
+ .product-footer small{font-size:11px;margin-top:4px}
+ .product-footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}
+ .product-footer-links button{background:none;border:0;padding:4px 0;font-size:13px;min-height:44px;color:var(--wide-ink)}
+ .product-footer-links button:hover{text-decoration:underline;color:var(--tomato)}
+ /* Today combines the immersive scene and useful task rail. Maintain precise
+    scene hot-spot geometry rather than stretching the portrait illustration. */
+ .living-app .today-page{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);grid-template-areas:"scene quick" "scene urgent" "scene more";grid-template-rows:auto auto 1fr;gap:16px 28px;align-items:start}
+ .living-app .today-stage{grid-area:scene;width:100%;aspect-ratio:390/468;max-height:none}
+ .living-app .today-room{object-fit:cover}
+ .living-app .today-quick{grid-area:quick;margin:0}
+ .living-app .today-use-first{grid-area:urgent;padding:10px 0 0}
+ .living-app .today-more{grid-area:more;padding:0}
+ .living-app .today-food-strip{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;gap:10px}
+ .living-app .today-food-object img{height:clamp(100px,10vw,155px);transform:none}
+ .living-app .today-food-object{border-bottom:1px solid var(--wide-line);padding:8px}
+ .living-app .today-meal-ticket{max-width:92%;bottom:16px;min-height:72px}
+ .living-app .today-meal-copy strong{font-size:clamp(22px,2vw,32px)}
+ /* Fridge keeps actual scene and full selected-batch actions side by side. */
+ .living-app .fridge-unified .fridge-scene-layout{grid-template-columns:minmax(0,1.12fr) minmax(330px,1fr);gap:32px}
+ .living-app .fridge-unified .living-storage{max-width:680px}
+ .living-app .fridge-unified .fridge-selection{position:sticky;top:76px;padding:24px;max-width:none}
+ .living-app .fridge-unified .fridge-selection .fridge-details-artframe{height:clamp(180px,17vw,275px)}
+ .living-app .fridge-unified .fridge-selection .fridge-details-artframe img{transform:none;object-fit:contain}
+ .living-app .fridge-unified .fridge-selection .fridge-quick-editor{width:100%;max-width:none}
+ .living-app .fridge-unified .fridge-mobile-dock{display:none}
+ /* Cook hero and preview use editorial space; catalogue becomes a true grid. */
+ .living-app .unified-cook{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px 28px;align-items:start}
+ .living-app .unified-cook>.studio-header,.living-app .unified-cook>.studio-search,.living-app .unified-cook>.cook-scenes,.living-app .unified-cook>.recipe-advanced,.living-app .unified-cook>.note,.living-app .unified-cook>.sectionhead,.living-app .unified-cook>.studio-recipe-list,.living-app .unified-cook>.quick-meals{grid-column:1/-1}
+ .living-app .unified-cook .studio-feature{grid-column:1;min-width:0;margin:0}
+ .living-app .unified-cook .studio-feature .studio-dish-art{width:100%;height:auto;aspect-ratio:16/10;max-height:none;object-fit:cover;border-radius:14px}
+ .living-app .unified-cook .studio-preview-row{grid-column:2;align-self:stretch;border-bottom:0}
+ .living-app .unified-cook .studio-preview-row .studio-recipe-row{height:auto}
+ .living-app .unified-cook .studio-preview-row .studio-row-open{display:flex;flex-direction:column;text-align:left;align-items:stretch;gap:12px}
+ .living-app .unified-cook .studio-preview-row .studio-row-art{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;max-height:none}
+ .living-app .unified-cook .studio-recipe-list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+ .living-app .unified-cook .studio-recipe-list .studio-recipe-row{min-width:0}
+ .living-app .unified-cook .studio-recipe-list .studio-row-open{grid-template-columns:minmax(80px,39%) minmax(0,1fr) 16px}
+ /* Plan's date strip and daily meals remain the single editing path.
+    The live shopping summary on the right never changes demand. */
+ .living-app .plan-page{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);grid-template-areas:"head head" "dates dates" "meals needs" "meals shop" "jump shop";gap:15px 28px;align-items:start}
+ .living-app .plan-week-head{grid-area:head}
+ .living-app .plan-date-strip{grid-area:dates}
+ .living-app .plan-selected-day{grid-area:meals}
+ .living-app .plan-shopping-link{grid-area:shop;display:none}
+ .living-app .plan-calendar-jump{grid-area:jump}
+ .living-app .desktop-plan-needs{grid-area:needs;display:block;border:1px solid var(--wide-line);border-radius:14px;background:var(--wide-paper);padding:22px}
+ .desktop-plan-needs h2{font:700 26px Georgia,serif}
+ .desktop-plan-item{display:flex;gap:12px;align-items:center;min-height:76px;border-bottom:1px solid var(--wide-line)}
+ .desktop-plan-item img{width:72px;height:68px;object-fit:contain}
+ .desktop-plan-item span{min-width:0;overflow-wrap:anywhere}
+ .desktop-plan-needs>button{margin-top:14px;width:100%;display:flex;justify-content:space-between;align-items:center}
+ .living-app .plan-meal-entry{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:142px}
+ .living-app .plan-meal-entry:not(:has(img)){grid-template-columns:1fr;min-height:80px}
+ .living-app .plan-meal-entry img{max-height:155px}
+ /* Kitchen: actual financial overview next to memories and secondary passport. */
+ .living-app[data-surface=Kitchen] .shell{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 30px;align-items:start;align-content:start}
+ .living-app[data-surface=Kitchen] .shell>.kitchen-journal-head,.living-app[data-surface=Kitchen] .shell>.sync-banner,.living-app[data-surface=Kitchen] .shell>.note{grid-column:1/-1}
+ .living-app[data-surface=Kitchen] .shell>.kitchen-journal{grid-column:2;grid-row:2 / span 3}
+ .living-app[data-surface=Kitchen] .shell>.kitchen-journal-tools{grid-column:1}
+ .living-app .kitchen-journal .story-pass-entry{height:auto;min-height:180px}
+ .living-app .kitchen-journal .passport-entry-art{object-fit:cover;object-position:center;width:100%;max-height:260px}
+ /* Shopping tasks are one page with separate list and summary; mobile wrappers are transparent. */
+ .living-app .unified-shopping-page{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:12px 30px;align-items:start}
+ .living-app .unified-shopping-page>.shopping-page-title,.living-app .unified-shopping-page>.shopping-search,.living-app .unified-shopping-page>.shopping-segments{grid-column:1/-1}
+ .living-app .unified-shopping-page .shopping-desktop-rows{display:block;min-width:0}
+ .living-app .unified-shopping-page .shopping-desktop-summary{display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--wide-paper);border:1px solid var(--wide-line);border-radius:14px;position:sticky;top:76px;min-width:0}
+ .living-app .unified-shopping-page .shopping-task-art{width:115px;height:108px}
+ .living-app .unified-shopping-page .shopping-task-info{min-width:0}
+ .living-app .unified-shopping-page .shopping-quick-add{grid-template-columns:minmax(0,1fr) 62px minmax(60px,auto)}
+ /* Scan review preserves the live captured photo; no fake product preview. */
+ .living-app dialog.grocery-sheet{width:min(1060px,calc(100vw - 48px))}
+ .living-app .grocery-sheet .confirmed-product-flow:has(>.barcode-photo-unified){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 26px;align-items:start}
+ .living-app .grocery-sheet .confirmed-product-flow:has(>.barcode-photo-unified)>*{grid-column:2}
+ .living-app .grocery-sheet .confirmed-product-flow:has(>.barcode-photo-unified)>.barcode-photo-unified{grid-column:1;grid-row:1/span 12;position:sticky;top:66px;width:100%}
+ .living-app .grocery-sheet .confirmed-product-flow .barcode-photo-unified img{max-height:65vh;object-fit:contain}
+ .living-app .grocery-sheet .grocery-product-art{object-fit:contain}
+ /* Cooking step visual and instruction/timer stay in one genuine session. */
+ .living-app dialog.unified-cooking-sheet{width:min(1220px,calc(100vw - 48px));height:auto;max-height:calc(100dvh - 36px)}
+ .living-app .unified-cooking-sheet .cooking-guide:has(.step-process-art){display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:14px 22px;align-items:start}
+ .living-app .unified-cooking-sheet .cooking-guide:has(.step-process-art)>*{grid-column:2}
+ .living-app .unified-cooking-sheet .cooking-guide:has(.step-process-art)>.step-process-art{grid-column:1;grid-row:1/span 5;width:100%;height:auto;aspect-ratio:4/3;max-height:60vh;object-fit:cover;border-radius:14px}
+ .living-app .unified-cooking-sheet .session-navigation{width:min(100%,600px);margin-left:auto}
+}
+@media(min-width:761px){
+ .living-app .fridge-unified .fridge-room-header .page-icon-actions{display:flex;flex-direction:row;align-items:center;gap:8px}
+ .living-app .fridge-unified .fridge-room-header{min-height:56px;padding:5px 12px}
+ .living-app .fridge-unified .fridge-selection-photo .fridge-ingredient-art{width:100%;height:100%;max-width:none;max-height:none;background:none;box-shadow:none}
+ .living-app .fridge-unified .fridge-selection-photo .fridge-ingredient-art img{width:100%;height:100%;object-fit:contain}
+ .living-app .fridge-unified .living-storage{max-width:min(680px,calc((100dvh - 260px) * .75))}
+ .living-app .fridge-unified .living-storage-space{width:100%;aspect-ratio:3/4}
+ .living-app .fridge-unified .fridge-selection .fridge-quick-editor label{font-size:15px}
+ .living-app .unified-cook .studio-feature .studio-dish-art{height:auto;aspect-ratio:16/10;max-height:none}
+ .living-app .unified-shopping-page{max-width:none}
+ .living-app .plan-page{max-width:none}
+}
+@media(min-width:1024px){
+ .living-app .fridge-unified .fridge-scene-layout{grid-template-columns:minmax(420px,1fr) minmax(320px,.9fr)}
+ .living-app .fridge-unified .living-storage{max-width:min(100%,680px,calc((100dvh - 245px) * .75));margin-inline:auto}
+ .living-app .fridge-unified .fridge-selection{padding:22px}
+ .living-app .plan-page .plan-shopping-link{display:none}
+ .living-app .unified-cook .studio-feature{grid-row:2 / span 3}
+ .living-app .unified-cook .studio-preview-row{grid-column:2;grid-row:2}
+ .living-app .unified-cook>.cook-scenes{grid-column:2;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+ .living-app .unified-cook>.recipe-advanced{grid-column:2;grid-row:4;margin:0}
+ .living-app .unified-cook .studio-feature .studio-dish-art{aspect-ratio:16/10;object-fit:cover}
+ .living-app .kitchen-journal .story-pass-entry{display:grid;grid-template-columns:1fr auto;min-height:0;gap:12px;align-items:center;border:1px solid var(--wide-line);border-radius:14px;overflow:hidden;padding:0 0 14px;margin-top:22px}
+ .living-app .kitchen-journal .passport-entry-art{grid-column:1/-1;display:block;width:100%;height:auto;max-height:280px;aspect-ratio:16/7;object-fit:cover;border-radius:0}
+ .living-app .kitchen-journal .story-pass-entry>span{padding-left:16px}
+ .living-app .kitchen-journal .story-pass-entry>svg{margin-right:16px}
+ .living-app .unified-cooking-sheet .cook-session{min-height:0}
+ .living-app dialog.unified-cooking-sheet{min-height:0;height:auto}
+ .living-app .grocery-sheet .grocery-product-review .grocery-product-art{width:112px;height:126px;object-fit:contain}
+}
+@media(min-width:1024px){
+ /* Keep the meal ticket in the first screen at wide monitor ratios. */
+ .living-app .today-page{grid-template-columns:minmax(0,min(59%,calc((100dvh - 170px) * .833333))) minmax(0,1fr)}
+ .living-app .today-stage{aspect-ratio:390/468;max-height:calc(100dvh - 170px)}
+ .living-app .today-food-strip{grid-template-columns:repeat(auto-fit,minmax(122px,1fr))}
+ .living-app .grocery-sheet .grocery-flow[data-entry-mode="Barcode"],
+ .living-app .grocery-sheet .grocery-flow[data-entry-mode="Receipt"]:has(>.receipt-preview),
+ .living-app .grocery-sheet .grocery-flow[data-entry-mode="Food photo"]:has(>.uploaded){
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 24px;align-items:start
+ }
+ .living-app .grocery-sheet .grocery-flow[data-entry-mode="Barcode"]>*,
+ .living-app .grocery-sheet .grocery-flow[data-entry-mode="Receipt"]:has(>.receipt-preview)>*,
+ .living-app .grocery-sheet .grocery-flow[data-entry-mode="Food photo"]:has(>.uploaded)>*{grid-column:2}
+ .living-app .grocery-sheet .grocery-flow>.modegrid{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .living-app .grocery-sheet .grocery-flow[data-entry-mode="Barcode"]>.barcode-input-stage,
+ .living-app .grocery-sheet .grocery-flow[data-entry-mode="Receipt"]>.receipt-preview,
+ .living-app .grocery-sheet .grocery-flow[data-entry-mode="Food photo"]>.uploaded{
+  grid-column:1;grid-row:2/span 15;width:100%;max-height:64vh;position:sticky;top:68px;object-fit:contain
+ }
+ .living-app .grocery-sheet .receipt-preview img{max-height:60vh;object-fit:contain}
+}
+@media(min-width:1024px){
+ .living-app .today-page>*{min-width:0}
+ .living-app .today-food-strip{width:100%;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:minmax(0,1fr);overflow:hidden}
+ .living-app .today-food-strip .today-food-object{width:100%;min-width:0;max-width:100%}
+ .living-app .today-food-strip .today-food-object img{width:min(100%,210px);max-width:100%;height:clamp(100px,10vw,155px);object-fit:contain;transform:none}
+}
+@media(min-width:1280px){
+ .living-app .today-food-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Device-aware workspace: mobile remains the confirmed single-day/camera-first flow. */
+.desktop-week-overview{display:none}
+.device-capture-note{font-size:12px;line-height:1.4;color:var(--muted);margin:0;align-self:center}
+@media(min-width:1024px){
+ .living-app .plan-page{grid-template-areas:"head head" "week week" "meals needs" "meals shop" "jump shop"}
+ .living-app .plan-date-strip{display:none}
+ .desktop-week-overview{display:grid;grid-area:week;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+ .desktop-week-day{background:var(--wide-paper);border:1px solid var(--wide-line);border-radius:10px;display:flex;flex-direction:column;align-items:stretch;text-align:left;color:var(--wide-ink);padding:9px 8px;gap:8px;min-width:0}
+ .desktop-week-day[aria-pressed=true]{border-color:var(--tomato);box-shadow:inset 0 0 0 1px var(--tomato)}
+ .desktop-week-day>strong{font:700 14px Georgia,serif;padding-bottom:6px;border-bottom:1px solid var(--wide-line)}
+ .desktop-week-meal{display:flex;flex-direction:column;min-height:57px;overflow-wrap:anywhere;font-size:13px;line-height:1.2}
+ .desktop-week-meal small{color:var(--tomato);font-weight:600;font-size:11px;margin-bottom:3px}
+ .desktop-week-day:focus-visible{outline:2px solid var(--porcelain);outline-offset:2px}
+ .living-app .grocery-sheet .grocery-flow>.modegrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .living-app .capture-pair{display:flex;flex-direction:column}
+ .living-app .capture-pair>.device-drop-zone{order:-1}
+ .living-app .device-drop-zone label{min-height:96px;border:1px dashed var(--wide-line);background:var(--wide-paper);color:var(--wide-ink);flex-direction:column;justify-content:center;gap:5px}
+ .living-app .device-drop-zone label small{color:var(--muted);font-weight:400}
+ .living-app .device-camera-option video{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--wide-ink);border-radius:9px}
+ .living-app .device-camera-option>button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px}
+}
+
+@media(min-width:1024px){.desktop-shopping-quantity{grid-column:2;min-width:0}.desktop-shopping-quantity form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.desktop-shopping-quantity input{width:90px;min-height:44px}.desktop-shopping-quantity button{min-height:44px}}
+
+@media(min-width:1024px){.living-app[data-surface=Kitchen] .demo-disclosure{grid-column:1/-1}}
