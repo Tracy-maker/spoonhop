@@ -6,6 +6,7 @@ import {recipeDishIllustration} from './visualAssets.ts';
 import {FoodIllustration,IngredientIllustration} from './FoodIllustration.tsx';
 import {needDisplayName} from './food-names.ts';
 import './design/plan-unified.css';
+import {useWorkspaceLayout} from './DeviceCapture.tsx';
 
 type Props={
  state:State;
@@ -31,7 +32,7 @@ function weekOf(date:string){
 }
 
 export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onChange,onRemove,onChoose,onShopping}:Props){
- const language=state.settings.language;
+ const language=state.settings.language,wide=useWorkspaceLayout();
  const t=(key:string)=>tr(language,key);
  const locale=appLocale(language);
  const dateText=(date:string,options:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(locale,options);
@@ -64,12 +65,12 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
       </button>;
     })}
   </div>
-  <section className="desktop-week-overview" aria-label={t('Seven-day meal overview')}>
+  {wide&&<section className="desktop-week-overview" aria-label={t('Seven-day meal overview')}>
    {week.days.map(d=><button className="desktop-week-day" type="button" key={d} aria-pressed={d===selectedDate} onClick={()=>onDate(d)}>
     <strong>{dateText(d,{weekday:'short',day:'numeric',month:'short'})}</strong>
     {mealSlots.map(slot=>{const m=state.meals.find(x=>x.date===d&&x.slot===slot),r=recipes.find(x=>x.id===m?.recipeId);return <span className="desktop-week-meal" key={slot}><small>{t(slot)}{m?.completedAt?' · '+t('Cooked'):''}</small><span>{r?recipeName(language,r):m?t('Recipe unavailable'):t('Nothing planned')}</span></span>})}
    </button>)}
-  </section>
+  </section>}
   <section className="plan-selected-day" aria-labelledby="plan-day-title">
     <header className="plan-day-heading">
       <h2 id="plan-day-title">{dateText(selectedDate,{weekday:'short',day:'numeric',month:'short'})}</h2><span className="plan-heading-rule" aria-hidden="true"/>
