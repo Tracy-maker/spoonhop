@@ -47,11 +47,11 @@ export function ShoppingTasks({state,onBack,onAdd,onPurchase,onToggle,onRemove,o
   <header className="shopping-page-title"><button className="iconbtn" onClick={onBack} aria-label={t('Close shopping list')} title={t('Close shopping list')}><ChevronLeft size={24}/></button><h1>{t('Shopping list')}</h1><button className="iconbtn" onClick={()=>{setSearching(x=>!x);setQuery('')}} aria-expanded={searching} aria-label={t('Search ingredients')}><Search size={23}/></button></header>
   {searching&&<div className="shopping-search"><Search size={18}/><input autoFocus aria-label={t('Search ingredients')} placeholder={t('Search ingredients')} value={query} onChange={e=>setQuery(e.target.value)}/></div>}
   <div className="shopping-segments"><button aria-pressed={kind==='pending'} onClick={()=>setKind('pending')}>{t('To buy')} · {pending.length}</button><button aria-pressed={kind==='bought'} onClick={()=>setKind('bought')}>{t('Bought')}{bought.length>0?' · '+bought.length:''}</button></div>
-  {kind==='pending'&&rows.some(x=>x.source==='plan')&&<section className="shopping-group"><h2>{t('For your meal plan')}</h2>{rows.filter(x=>x.source==='plan').map(render)}</section>}
+  <div className="shopping-desktop-rows">{kind==='pending'&&rows.some(x=>x.source==='plan')&&<section className="shopping-group"><h2>{t('For your meal plan')}</h2>{rows.filter(x=>x.source==='plan').map(render)}</section>}
   {rows.some(x=>x.source!=='plan')&&<section className="shopping-group"><h2>{t(kind==='pending'?'Other groceries':'Bought manually')}</h2>{rows.filter(x=>x.source!=='plan').map(render)}</section>}
   {!rows.length&&<div className="empty">{allRows.length&&query.trim()?(chinese(state.settings.language)?'暂无匹配食材。':'No matching ingredients.'):t(kind==='pending'?'No outstanding shopping tasks.':'No completed manual shopping tasks yet.')}</div>}
   {kind==='bought'&&<p className="muted">{t('Complete purchase history is kept in My kitchen. Plan needs disappear when fulfilled.')}</p>}
-  {kind==='pending'&&<>
+  </div><aside className="shopping-desktop-summary">{kind==='pending'&&<>
    <div className="living-shopping-summary"><ShoppingCart size={27} strokeWidth={1.6}/><div className="shopping-summary-copy"><div><h3>{t('Known estimated subtotal')}</h3>{[...totals].map(([c,v])=><strong key={c}>{money(v,c)}</strong>)}{!totals.size&&<strong>{pending.length?t('Price unknown'):t('No items to buy')}</strong>}</div>{unknown>0&&<small>{unknown} {t('item(s) with unknown price')}</small>}</div></div>
    <button className="primary living-receipt-cta" onClick={onScan}><ScanLine size={23} strokeWidth={1.8}/>{t('Scan receipt')}</button>
    <div className="shopping-secondary-actions"><button className="textbtn" onClick={()=>setAdding(x=>!x)} aria-expanded={adding}><PlusCircle size={21} strokeWidth={1.7}/>{t('Add an item')}</button><button className="textbtn" onClick={onPrices}><Tag size={21} strokeWidth={1.7}/>{t('Compare recorded prices')}</button></div>
@@ -64,5 +64,5 @@ export function ShoppingTasks({state,onBack,onAdd,onPurchase,onToggle,onRemove,o
    </details>
   </>}
   {kind==='bought'&&<button className="textbtn" onClick={onPrices}>{t('Compare recorded prices')}</button>}
- </section>;
+ </aside></section>;
 }
