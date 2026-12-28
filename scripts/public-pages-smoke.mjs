@@ -22,7 +22,9 @@ try{
  const base='http://127.0.0.1:4188/spoonhop/';
  await page.goto(base);
  await page.locator('.today-stage').waitFor();assert.equal(await page.getByText('Public demo · browser only',{exact:true}).count(),0);
- await page.getByRole('button',{name:'Fridge',exact:true}).last().click();
+ for(const width of [390,768]){await page.setViewportSize({width,height:844});for(const tab of ['Today','Fridge','Cook','Plan','Kitchen']){await page.locator('.nav').getByRole('button',{name:tab,exact:true}).click();assert.equal(await page.locator('.demo-disclosure').count(),0);assert.equal(await page.getByText('Public demo · browser only',{exact:true}).count(),0)}}await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Fridge',exact:true}).last().click();
+ await page.getByRole('button',{name:'My fridge setup'}).click();const setup=page.getByRole('dialog',{name:'My fridge setup'});await setup.getByLabel('Appliance type').selectOption('Compact / single door');await setup.getByLabel('Total declared volume (L)',{exact:true}).fill('180');await setup.getByRole('button',{name:'Save my layout'}).click();await page.locator('.profile-storage-space').waitFor();await page.reload();await page.locator('.today-stage').waitFor();await page.locator('.nav').getByRole('button',{name:'Fridge',exact:true}).click();await page.locator('.profile-storage-space').waitFor();await page.getByRole('button',{name:'My fridge setup'}).click();let again=page.getByRole('dialog',{name:'My fridge setup'});assert.equal(await again.getByLabel('Total declared volume (L)',{exact:true}).inputValue(),'180');await again.getByRole('button',{name:'Restore standard layout'}).click();await page.locator('.profile-storage-space').waitFor({state:'detached'});
+ 
  await page.getByText('My fridge',{exact:true}).first().waitFor();
  const images=await page.locator('img').evaluateAll(async es=>Promise.all(es.map(async e=>{try{await e.decode();return e.naturalWidth>0}catch{return false}})));
  assert(images.length>0&&images.every(Boolean),'Fridge images must load from project base');
