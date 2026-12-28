@@ -1,5 +1,5 @@
 import {ChevronLeft,ChevronRight,RefreshCw,X,ShoppingBasket,Plus} from 'lucide-react';
-import {useEffect,useRef} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {appLocale,tr,recipeName,chinese} from './i18n.ts';
 import {dayOffset,localDate,type State,type Meal,type Recipe} from './model.ts';
 import {recipeDishIllustration} from './visualAssets.ts';
@@ -32,7 +32,7 @@ function weekOf(date:string){
 }
 
 export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onChange,onRemove,onChoose,onShopping}:Props){
- const language=state.settings.language,wide=useWorkspaceLayout();
+ const language=state.settings.language,wide=useWorkspaceLayout(),[dayDetails,setDayDetails]=useState(false);
  const t=(key:string)=>tr(language,key);
  const locale=appLocale(language);
  const dateText=(date:string,options:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(locale,options);
@@ -48,7 +48,7 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
  },[selectedDate]);
  const count=state.shopping.filter(item=>!item.bought).length;
  const countLabel=chinese(language)?`${count} 项待采购`:`${count} ${count===1?'item':'items'} to buy`;
- return <article className="plan-page" aria-labelledby="plan-title">
+ return <article className={"plan-page"+(wide?" studio-plan-page":"")} aria-labelledby="plan-title">
   <header className="plan-week-head">
     <h1 id="plan-title">{t(week.start===0?'This week':'My weekly menu')}</h1>
     <div className="plan-week-range">
@@ -65,13 +65,18 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
       </button>;
     })}
   </div>
-  {wide&&<section className="desktop-week-overview" aria-label={t('Seven-day meal overview')}>
-   {week.days.map(d=><button className="desktop-week-day" type="button" key={d} aria-pressed={d===selectedDate} onClick={()=>onDate(d)}>
-    <strong>{dateText(d,{weekday:'short',day:'numeric',month:'short'})}</strong>
-    {mealSlots.map(slot=>{const m=state.meals.find(x=>x.date===d&&x.slot===slot),r=recipes.find(x=>x.id===m?.recipeId);return <span className="desktop-week-meal" key={slot}><small>{t(slot)}{m?.completedAt?' · '+t('Cooked'):''}</small><span>{r?recipeName(language,r):m?t('Recipe unavailable'):t('Nothing planned')}</span></span>})}
-   </button>)}
+  {wide&&<section className="desktop-week-overview studio-week-grid" aria-label={t('Seven-day meal overview')}>
+   <div className="studio-week-label">{chinese(language)?'餐食':'Meals'}</div>
+   {week.days.map(d=><button className="desktop-week-day" type="button" key={d} aria-pressed={d===selectedDate} onClick={()=>onDate(d)}><strong>{dateText(d,{weekday:'short',day:'numeric',month:'short'})}</strong></button>)}
+   {mealSlots.map(slot=><div className="studio-week-row" key={slot}>
+    <span className="studio-week-label">{t(slot)}</span>
+    {week.days.map(d=>{const m=state.meals.find(x=>x.date===d&&x.slot===slot),r=recipes.find(x=>x.id===m?.recipeId);return <div className="mealrow studio-week-cell" key={d} data-selected={d===selectedDate} data-completed={!!m?.completedAt} role="group" aria-label={t(slot)+' · '+d}>
+     {m&&r?<><button className="studio-week-open" aria-label={t('Open')} onClick={()=>onOpen(r,m)}><FoodIllustration asset={recipeDishIllustration(r)} decorative className="studio-week-dish"/><strong>{recipeName(language,r)}</strong><small>{m.servings} {t('servings')}{m.completedAt?' · '+t('Cooked'):''}</small></button><div className="studio-week-actions">{!m.completedAt&&<button aria-label={t('Change')} title={t('Change')} onClick={()=>{onDate(d);onChange(m)}}><RefreshCw size={17}/></button>}<button aria-label={chinese(language)?'取消'+t(slot):'Remove '+slot} onClick={()=>onRemove(m)}><X size={16}/></button></div></>:m?<><p>{t('Recipe unavailable')}</p>{!m.completedAt&&<button className="secondary" onClick={()=>{onDate(d);onChange(m)}}>{t('Change')}</button>}</>:<button className="studio-week-add" aria-label={t('Choose')+' '+t(slot)+' '+d} onClick={()=>{onDate(d);onChoose(slot)}}><Plus size={19}/><span>{t('Choose')}</span></button>}
+    </div>})}
+   </div>)}
   </section>}
-  <section className="plan-selected-day" aria-labelledby="plan-day-title">
+  {wide&&<button className="studio-day-disclosure secondary" onClick={()=>setDayDetails(v=>!v)} aria-expanded={dayDetails}>{chinese(language)?(dayDetails?'收起单日详情':'展开选中日期详情'):(dayDetails?'Hide selected day':'Show selected day')}</button>}
+  {(!wide||dayDetails)&&<section className="plan-selected-day" aria-labelledby="plan-day-title">
     <header className="plan-day-heading">
       <h2 id="plan-day-title">{dateText(selectedDate,{weekday:'short',day:'numeric',month:'short'})}</h2><span className="plan-heading-rule" aria-hidden="true"/>
       {selectedDate!==localDate()&&<button className="plan-return-today" aria-label={t('Jump to today')} onClick={()=>onDate(localDate())}>{t('Today')}</button>}
@@ -99,7 +104,7 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
       </div>;
     })}
     </div>
-  </section>
+  </section>}
   <section className="plan-shopping-link" aria-label={t('Shopping list')}>
     <span><ShoppingBasket size={23} strokeWidth={1.7}/><strong>{countLabel}</strong></span>
     <button type="button" onClick={onShopping} aria-label={t('Shopping list')}>{t('Shopping list')}<ChevronRight size={16} strokeWidth={1.8}/></button>

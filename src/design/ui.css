@@ -566,4 +566,3 @@ body{background:var(--milk)}.topbar{padding:18px 24px;max-width:1240px}.brand b{
 .living-app .mealrow:has(.living-meal-entry)>.iconbtn{grid-column:3;grid-row:1/3;background:transparent;color:var(--muted);border:0}
 @media(max-width:350px){.living-meal-entry img{width:62px;height:66px}.living-meal-entry strong{font-size:.9rem}}
 
-.demo-disclosure{max-width:100%;margin:0 0 8px;padding:8px 12px;border-bottom:1px solid var(--line);display:grid;gap:2px;color:var(--cocoa);background:var(--milk)}.demo-disclosure strong{font-size:.85rem}.demo-disclosure small{font-size:.75rem;line-height:1.35}

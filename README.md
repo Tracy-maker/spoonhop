@@ -1,3 +1,5 @@
 # SpoonHop public demo — Living Kitchen
 
 Static, isolated public demonstration of the accepted Main 2bf943c and device-aware frontend 6589e1c (private build 6d43658154d76346). The public demo retains the approved Living Kitchen design and core local domain logic. Its separate IndexedDB name, static hosting manifest, explicit cloud transport denial, live supplier lookup fallbacks and same-origin connect policy preserve the existing no-account, browser-only demo. No private Worker, D1, data or authentication is deployed. Sample data is explicitly marked. Do not enter private information. Mainland network and physical-device access remain unverified. The full private account/sync tests are run in the original GitHub project; public demo tests validate local domain behaviors and transport isolation.
+
+The public pages build has no global demo banner. The local-browser-only storage, disabled cloud account and disabled external product/price services are disclosed in Settings → Product information → Privacy Policy. The private authenticated application is separate. No real kitchen data is bundled.

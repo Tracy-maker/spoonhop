@@ -21,7 +21,7 @@ try{
  page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:4188/spoonhop/'))external.push(r.url())});
  const base='http://127.0.0.1:4188/spoonhop/';
  await page.goto(base);
- await page.getByText('Public demo · browser only',{exact:true}).waitFor();
+ await page.locator('.today-stage').waitFor();assert.equal(await page.getByText('Public demo · browser only',{exact:true}).count(),0);
  await page.getByRole('button',{name:'Fridge',exact:true}).last().click();
  await page.getByText('My fridge',{exact:true}).first().waitFor();
  const images=await page.locator('img').evaluateAll(async es=>Promise.all(es.map(async e=>{try{await e.decode();return e.naturalWidth>0}catch{return false}})));
@@ -35,11 +35,21 @@ try{
  const w=await wide.newPage(),wideExternal=[],wideErrors=[];
  w.on('pageerror',e=>wideErrors.push(e.message));w.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(base))wideExternal.push(r.url())});
  await w.addInitScript(()=>Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:undefined}));
- await w.goto(base);await w.locator('.today-quick').getByRole('button',{name:'Add groceries'}).click();const dialog=w.locator('dialog[open]');
+ await w.goto(base);await w.locator('.today-stage').waitFor();
+ const shots=process.env.SPOON_PUBLIC_SHOTS;
+ for(const tab of ['Today','Fridge','Cook','Plan','Kitchen']){
+  await w.locator('.nav').getByRole('button',{name:tab,exact:true}).click();
+  assert.equal(await w.locator('.demo-disclosure').count(),0);
+  assert.equal(await w.locator('.studio-header-shell').count(),1);
+  if(tab==='Cook'){assert(await w.locator('.cookbook-cuisine-select select').isVisible());await w.locator('.cookbook-cuisine-select select').selectOption('group:Chinese');}
+  if(tab==='Kitchen'){const head=await w.locator('.kitchen-journal-head').boundingBox(),overview=await w.locator('.kitchen-overview').boundingBox(),journal=await w.locator('.kitchen-journal').boundingBox();assert(head.y<overview.y&&Math.abs(overview.y-journal.y)<12,'empty Kitchen heading and overview must be above fold and aligned');assert.equal(await w.locator('.passport-entry-art').count(),0);}
+  if(shots){await w.evaluate(async()=>{window.scrollTo(0,0);await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>i.decode().catch(()=>{})))});await w.screenshot({path:shots+'/'+tab+'.png'})}
+ }
+ await w.locator('.nav').getByRole('button',{name:'Today',exact:true}).click();await w.locator('.today-quick').getByRole('button',{name:'Add groceries'}).click();const dialog=w.locator('dialog[open]');
  await dialog.getByRole('button',{name:'Barcode',exact:true}).click();await dialog.getByText('Camera unavailable. Upload an image or enter the details manually.').waitFor();
  await dialog.getByLabel('Barcode digits').fill('4006381333931');await dialog.getByRole('button',{name:'Lookup product'}).click();await dialog.getByLabel('Ingredient',{exact:true}).waitFor();
  await dialog.getByRole('button',{name:'Close',exact:true}).click();await w.locator('.nav').getByRole('button',{name:'Plan',exact:true}).click();
- assert.equal(await w.getByRole('region',{name:'Seven-day meal overview'}).getByRole('button').count(),7);
+ assert.equal(await w.getByRole('region',{name:'Seven-day meal overview'}).locator('.desktop-week-day').count(),7);
  await w.getByRole('button',{name:'Open shopping list'}).click();await w.getByRole('button',{name:'Upload receipt'}).click();await dialog.getByLabel('Upload existing receipt image').waitFor({state:'attached'});
  await dialog.getByRole('button',{name:'Close',exact:true}).click();await w.getByRole('button',{name:'Close shopping list'}).click();await w.locator('footer').getByRole('button',{name:'Privacy Policy'}).click();await dialog.getByText(/This public demo stores your records only in this browser/).waitFor();
  assert.deepEqual(wideErrors,[]);assert.deepEqual(wideExternal,[]);await wide.close();

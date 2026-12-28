@@ -1,5 +1,8 @@
 // Local reviewed UI copy. User records, provider values, recipe IDs and prices are not translated.
 export const additionalLabels:Record<string,string>={
+ "Chinese":"中餐","Everyday meals":"日常家常菜","Regional styles":"地方菜系","Lebanese":"黎巴嫩菜","Show more recipes":"查看更多菜谱",
+ 'The Kitchen Studio':'厨房工作室','Your kitchen today':'今天的厨房','Plan, cook and care for what you already have.':'利用已有食材，安排餐食与烹饪。','What to cook':'今日推荐','Open the recipe or choose something else in Cook.':'查看菜谱，或在做饭页面探索更多选择。',
+
  'Camera unavailable. Upload an image or enter the details manually.':'摄像头不可用，请上传图片或手动录入。',
  'Opening camera…':'正在打开摄像头…','Use camera (optional)':'使用摄像头（可选）','Camera preview':'相机预览','Take photo':'拍照','Close camera':'关闭摄像头','Choose an image under 12 MB.':'请选择小于 12 MB 的图片。','or drop an image here':'或拖放图片到这里','Upload or enter a barcode':'上传条码图片或输入条码','Multiple items':'批量录入','Enter several groceries, then confirm them together.':'录入多项食材后一起确认。','Edit quantity':'修改数量','Shopping list updated.':'购物清单已更新。','Upload receipt':'上传小票','Seven-day meal overview':'七天餐单总览','Recipe unavailable':'菜谱不可用',
 
