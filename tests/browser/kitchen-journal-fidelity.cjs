@@ -16,7 +16,7 @@ const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
  if(mode==='zh')seed.settings.language='中文';
  const old=await(await c.request.get(root+'/api/kitchen')).json();
  const put=await c.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:old.scope,expectedRevision:old.revision,state:seed}});assert.equal(put.status(),200);
- const p=await c.newPage();await p.goto(root);await p.locator('.nav').getByRole('button',{name:mode==='zh'?'厨房':'Kitchen',exact:true}).click();
+ const p=await c.newPage();await p.goto(root);await p.locator('.workspace-navigation').getByRole('button',{name:mode==='zh'?'厨房':'Kitchen',exact:true}).click();
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.getBoundingClientRect().top<innerHeight).map(x=>x.decode().catch(()=>{})))});
  const story=p.locator('.kitchen-journal');

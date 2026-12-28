@@ -1,46 +1,6 @@
 /* Kitchen Studio: actual desktop Today/Fridge structures, no phone overrides. */
 @media(min-width:1024px){
- .living-app .studio-header-shell{--wide-paper:#fbf3e8;--wide-line:#e1d1c1;--wide-ink:#302522;--wide-pad:clamp(20px,3vw,52px);display:grid;grid-template-columns:minmax(145px,1fr) minmax(430px,2fr) minmax(205px,1fr);align-items:center;gap:16px;min-height:70px;padding:9px var(--wide-pad);border-bottom:1px solid var(--wide-line);background:var(--wide-paper);position:sticky;top:0;z-index:30}
- .studio-header-shell .today-wordmark{font:700 28px/1 Georgia,serif;color:var(--wide-ink)}
- .living-app .studio-header-shell .nav{position:static;display:flex;justify-content:center;align-items:center;gap:clamp(2px,.9vw,16px);padding:0;border:0;background:transparent;min-height:0}
- .living-app .studio-header-shell .nav button{flex:0 1 auto;gap:7px;min-height:44px;padding:8px 10px;white-space:nowrap}
- .living-app .studio-header-shell .nav button.active{background:#f2e4d3;color:var(--tomato)}
- .studio-header-account{display:flex;justify-content:flex-end;align-items:center;gap:5px;min-width:0}
- .studio-header-account .iconbtn{min-width:44px;min-height:44px;background:none;border:0}
- .studio-region{display:flex;align-items:center;gap:7px;background:none;border:1px solid var(--wide-line);border-radius:40px;padding:7px 9px;min-height:44px;min-width:0;max-width:190px}
- .studio-region span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .studio-region small{color:var(--muted);white-space:nowrap}
- .studio-page-intro{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:15px}
- .studio-page-intro h1,.desktop-fridge-studio h1{font:700 clamp(29px,2.5vw,43px)/1.1 Georgia,serif;margin:4px 0}
- .studio-page-intro p{font-size:14px;color:var(--muted);margin:0 0 6px;text-align:right;max-width:320px}
  .studio-kicker{color:var(--tomato-dark);font-weight:650;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
- .living-app .desktop-today-studio{display:flex;flex-direction:column;gap:14px;background:transparent;max-width:1500px;margin:0 auto}
- .studio-today-main{display:grid;grid-template-columns:minmax(290px,clamp(300px,30vw,405px)) minmax(0,1fr);gap:25px;align-items:start}
- .studio-room-frame{border-radius:16px;background:var(--wide-paper);border:1px solid var(--wide-line);padding:9px;overflow:hidden}
- .living-app .desktop-today-studio .today-stage{aspect-ratio:390/468;width:100%;height:auto;max-height:none;border-radius:9px}
- .studio-room-caption{display:block;font-size:12px;padding:8px 4px 1px;color:var(--muted)}
- .studio-today-tasks{display:flex;flex-direction:column;gap:12px;min-width:0}
- .studio-meal-focus{background:var(--wide-paper);border:1px solid var(--wide-line);border-radius:14px;padding:16px 20px}
- .desktop-today-studio .today-meal-ticket{position:static;width:100%;border:0;border-radius:0;background:transparent;box-shadow:none;padding:8px 0;grid-template-columns:minmax(0,1fr) 44px;gap:4px}
- .desktop-today-studio .today-ticket-section{display:none}
- .desktop-today-studio .today-meal-copy strong{font-size:clamp(25px,2.6vw,37px);line-height:1.15}
- .desktop-today-studio .today-meal-copy small{font-size:14px;color:var(--muted)}
- .desktop-today-studio .today-meal-ticket>svg{justify-self:end;box-sizing:content-box;border-radius:50%;padding:12px;background:var(--tomato-dark);color:var(--milk)}
- .studio-meal-action{display:block;color:var(--muted);font-size:12px;line-height:1.4}
- .desktop-today-studio .today-quick{margin:0;gap:10px}
- .desktop-today-studio .today-quick button{background:var(--wide-paper);min-height:51px}
- .desktop-today-studio .today-use-first{padding:4px 0}
- .desktop-today-studio .today-food-strip{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:unset;overflow:visible;gap:7px}
- .desktop-today-studio .today-food-object{min-height:76px;text-align:left;flex-direction:row;justify-content:flex-start;align-items:center;gap:7px;padding:5px;border-bottom:1px solid var(--wide-line);flex-wrap:wrap}
- .desktop-today-studio .today-food-object img{width:66px;height:67px;object-fit:contain;transform:none;flex:none}
- .desktop-today-studio .today-food-object strong{font-size:13px;flex:1;min-width:58px}
- .desktop-today-studio .today-food-object small{font-size:11px;margin-left:73px;flex-basis:100%;margin-top:-9px}
- .desktop-today-studio .today-food-text{min-height:78px;padding:8px;align-items:start}
- .desktop-today-studio .today-food-text small{margin-left:0;margin-top:0}
- .desktop-today-studio .today-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0;margin-top:8px}
- .desktop-today-studio .today-more>section{min-width:0;border-top:1px solid var(--wide-line);padding-top:8px}
- .desktop-today-studio .today-more .sectionhead h2{font:700 23px Georgia,serif}
- .desktop-today-studio .coming-meal{max-width:none}
  /* Food directory - scene - batch inspector. All three display the same grouped batches. */
  .living-app .desktop-fridge-studio{max-width:1500px;margin:0 auto}
  .desktop-fridge-studio .fridge-room-header{background:transparent;border-bottom:0;padding:0;margin:0 0 12px;min-height:48px}
@@ -95,8 +55,6 @@
  .desktop-fridge-studio .fridge-scene-footnote{text-align:center;margin:9px 0;font-size:12px;color:var(--muted)}
 }
 @media(min-width:1024px) and (max-width:1150px){
- .living-app .studio-header-shell{grid-template-columns:135px minmax(380px,1fr) 180px;gap:6px;padding-inline:15px}
- .studio-header-shell .nav button{padding-inline:6px}
  .living-app .desktop-fridge-studio .fridge-scene-layout{grid-template-columns:minmax(165px,.7fr) minmax(240px,1fr) minmax(270px,1fr);gap:10px}
 }
 

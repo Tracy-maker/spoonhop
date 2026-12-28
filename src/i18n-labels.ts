@@ -1,5 +1,6 @@
 // Local reviewed UI copy. User records, provider values, recipe IDs and prices are not translated.
 export const additionalLabels:Record<string,string>={
+ "Your living kitchen":"你的生活厨房","Find recipes":"查找菜谱","Storage settings":"储藏空间设置",
  "Chinese":"中餐","Everyday meals":"日常家常菜","Regional styles":"地方菜系","Lebanese":"黎巴嫩菜","Show more recipes":"查看更多菜谱",
  'The Kitchen Studio':'厨房工作室','Your kitchen today':'今天的厨房','Plan, cook and care for what you already have.':'利用已有食材，安排餐食与烹饪。','What to cook':'今日推荐','Open the recipe or choose something else in Cook.':'查看菜谱，或在做饭页面探索更多选择。',
 

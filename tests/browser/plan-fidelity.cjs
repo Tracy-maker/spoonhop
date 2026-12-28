@@ -13,7 +13,7 @@ const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
    assert.equal((await c.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:current.scope,expectedRevision:current.revision,state}})).status(),200);
    const p=await c.newPage();await p.goto(root);await p.locator('.today-page').waitFor();
    await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-   await p.locator('.nav button').nth(3).click();await p.locator('.plan-page').waitFor();
+   await p.locator('.workspace-navigation button').nth(3).click();await p.locator('.plan-page').waitFor();
    await p.evaluate(async()=>{await document.fonts.ready;const images=[...document.querySelectorAll('.plan-page img')].filter(i=>i.getClientRects().length>0&&getComputedStyle(i).visibility!=='hidden');images.forEach(i=>i.loading='eager');await Promise.race([Promise.all(images.map(i=>i.decode())),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Visible Plan images did not decode')),10000))])});
    return p;
  };
@@ -22,7 +22,7 @@ const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
    const layout=await p.evaluate(()=>({
     width:document.documentElement.scrollWidth,viewport:innerWidth,
     minTarget:Math.min(...Array.from(document.querySelectorAll('.plan-page button')).filter(el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden').map(el=>Math.min(el.getBoundingClientRect().height,el.getBoundingClientRect().width))),
-    navTop:document.querySelector('.nav').getBoundingClientRect().top,
+    navTop:document.querySelector('.workspace-navigation').getBoundingClientRect().top,
     shoppingBottom:document.querySelector('.plan-shopping-link').getBoundingClientRect().bottom
    }));
    assert(layout.width<=layout.viewport+1,JSON.stringify(layout));assert(layout.minTarget>=44,JSON.stringify(layout));return layout;
@@ -52,7 +52,7 @@ const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
  await dinner.getByText('4 servings',{exact:true}).waitFor();const restored=await poll(s=>s.meals.find(x=>x.slot==='Dinner')?.servings===4);assert.deepEqual(restored.shopping,changed.shopping);
  await p.getByRole('button',{name:'Shopping list',exact:true}).click();await p.locator('#shopping-list').waitFor();
  await p.getByRole('button',{name:'Close shopping list'}).click();await p.locator('.plan-page').waitFor();
- await p.reload();await p.locator('.today-page').waitFor();await p.locator('.nav button').nth(3).click();await dinner.getByText('4 servings',{exact:true}).waitFor();
+ await p.reload();await p.locator('.today-page').waitFor();await p.locator('.workspace-navigation button').nth(3).click();await dinner.getByText('4 servings',{exact:true}).waitFor();
  await c.close();
  const chineseState=fixture();chineseState.settings.language='中文';
  const r={...chineseState.customRecipes[0],id:'qa-text-only-recipe',name:'没有插画的长名称自定义家常餐食测试：必须保持文字清晰且不可被截断'};

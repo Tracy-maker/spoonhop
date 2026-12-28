@@ -16,6 +16,7 @@ type Props={
  onOpen:(recipe:Recipe,meal:Meal)=>void;
  onChange:(meal:Meal)=>void;
  onRemove:(meal:Meal)=>void;
+ onMove:(meal:Meal,date:string,slot:Meal["slot"])=>void;
  onChoose:(slot:Meal['slot'])=>void;
  onShopping:()=>void;
 };
@@ -31,7 +32,8 @@ function weekOf(date:string){
  return {start,days:Array.from({length:7},(_,i)=>dayOffset(start+i))};
 }
 
-export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onChange,onRemove,onChoose,onShopping}:Props){
+export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onChange,onRemove,onMove,onChoose,onShopping}:Props){
+ const [dragging,setDragging]=useState<string|null>(null);
  const language=state.settings.language,wide=useWorkspaceLayout(),[dayDetails,setDayDetails]=useState(false);
  const t=(key:string)=>tr(language,key);
  const locale=appLocale(language);
@@ -70,8 +72,8 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
    {week.days.map(d=><button className="desktop-week-day" type="button" key={d} aria-pressed={d===selectedDate} onClick={()=>onDate(d)}><strong>{dateText(d,{weekday:'short',day:'numeric',month:'short'})}</strong></button>)}
    {mealSlots.map(slot=><div className="studio-week-row" key={slot}>
     <span className="studio-week-label">{t(slot)}</span>
-    {week.days.map(d=>{const m=state.meals.find(x=>x.date===d&&x.slot===slot),r=recipes.find(x=>x.id===m?.recipeId);return <div className="mealrow studio-week-cell" key={d} data-selected={d===selectedDate} data-completed={!!m?.completedAt} role="group" aria-label={t(slot)+' · '+d}>
-     {m&&r?<><button className="studio-week-open" aria-label={t('Open')} onClick={()=>onOpen(r,m)}><FoodIllustration asset={recipeDishIllustration(r)} decorative className="studio-week-dish"/><strong>{recipeName(language,r)}</strong><small>{m.servings} {t('servings')}{m.completedAt?' · '+t('Cooked'):''}</small></button><div className="studio-week-actions">{!m.completedAt&&<button aria-label={t('Change')} title={t('Change')} onClick={()=>{onDate(d);onChange(m)}}><RefreshCw size={17}/></button>}<button aria-label={chinese(language)?'取消'+t(slot):'Remove '+slot} onClick={()=>onRemove(m)}><X size={16}/></button></div></>:m?<><p>{t('Recipe unavailable')}</p>{!m.completedAt&&<button className="secondary" onClick={()=>{onDate(d);onChange(m)}}>{t('Change')}</button>}</>:<button className="studio-week-add" aria-label={t('Choose')+' '+t(slot)+' '+d} onClick={()=>{onDate(d);onChoose(slot)}}><Plus size={19}/><span>{t('Choose')}</span></button>}
+    {week.days.map(d=>{const m=state.meals.find(x=>x.date===d&&x.slot===slot),r=recipes.find(x=>x.id===m?.recipeId);return <div className="mealrow studio-week-cell" key={d} data-selected={d===selectedDate} data-completed={!!m?.completedAt} role="group" aria-label={t(slot)+' · '+d} onDragOver={e=>{if(dragging&&!m?.completedAt){e.preventDefault();e.dataTransfer.dropEffect='move'}}} onDrop={e=>{e.preventDefault();const source=state.meals.find(x=>x.id===dragging);setDragging(null);if(source&&!source.completedAt&&!m?.completedAt&&source.id!==m?.id)onMove(source,d,slot)}}>
+     {m&&r?<><button className="studio-week-open" draggable={!m.completedAt} onDragStart={e=>{if(m.completedAt){e.preventDefault();return}setDragging(m.id);e.dataTransfer.setData('text/plain',m.id);e.dataTransfer.effectAllowed='move'}} onDragEnd={()=>setDragging(null)} aria-label={t('Open')} onClick={()=>onOpen(r,m)}><FoodIllustration asset={recipeDishIllustration(r)} decorative className="studio-week-dish"/><strong>{recipeName(language,r)}</strong><small>{m.servings} {t('servings')}{m.completedAt?' · '+t('Cooked'):''}</small></button><div className="studio-week-actions">{!m.completedAt&&<button aria-label={t('Change')} title={t('Change')} onClick={()=>{onDate(d);onChange(m)}}><RefreshCw size={17}/></button>}<button aria-label={chinese(language)?'取消'+t(slot):'Remove '+slot} onClick={()=>onRemove(m)}><X size={16}/></button></div></>:m?<><p>{t('Recipe unavailable')}</p>{!m.completedAt&&<button className="secondary" onClick={()=>{onDate(d);onChange(m)}}>{t('Change')}</button>}</>:<button className="studio-week-add" aria-label={t('Choose')+' '+t(slot)+' '+d} onClick={()=>{onDate(d);onChoose(slot)}}><Plus size={19}/><span>{t('Choose')}</span></button>}
     </div>})}
    </div>)}
   </section>}

@@ -4,7 +4,7 @@ const root='http://127.0.0.1:4184';
  const ctx=await b.newContext({viewport:{width:1440,height:900},locale:'en-AU',timezoneId:'Australia/Melbourne',serviceWorkers:'allow'});await ctx.addCookies([{name:'qa-user',value:'studioplanner',domain:'127.0.0.1',path:'/'}]);
  const state=JSON.parse(cp.execFileSync(process.execPath,['--experimental-strip-types','tests/fixtures/reference-kitchen.mts'],{encoding:'utf8',env:{...process.env,TZ:'Australia/Melbourne'}}));state.demo=false;
  const before=await(await ctx.request.get(root+'/api/kitchen')).json();a.equal((await ctx.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:before.scope,expectedRevision:before.revision,state}})).status(),200);
- const p=await ctx.newPage(),m=p.locator('dialog[open]');await p.goto(root);await p.locator('.today-stage').waitFor();await p.locator('.nav').getByRole('button',{name:'Plan'}).click();
+ const p=await ctx.newPage(),m=p.locator('dialog[open]');await p.goto(root);await p.locator('.today-stage').waitFor();await p.locator('.workspace-navigation').getByRole('button',{name:'Plan'}).click();
  const week=p.locator('.studio-week-grid');a.equal(await week.locator('.desktop-week-day').count(),7);a.equal(await week.locator('.studio-week-cell').count(),21);a.equal(await p.locator('.plan-selected-day').count(),0);
  const cell=week.locator('.studio-week-cell[aria-label^=Breakfast]').nth(2),day=(await cell.getAttribute('aria-label')).split(' · ')[1];await cell.getByRole('button',{name:/Choose/}).click();
  await p.locator('.recipe-card').filter({hasText:'Tomato & egg'}).getByRole('button',{name:'View recipe'}).click();a.equal(await m.getByLabel('Plan for').inputValue(),day);a.equal(await m.getByLabel('Meal',{exact:true}).inputValue(),'Breakfast');

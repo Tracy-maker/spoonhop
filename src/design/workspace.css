@@ -1,0 +1,200 @@
+/* Living Kitchen workspace: one device-aware shell and page composition.
+   Business widgets retain their existing semantic controls and transactions. */
+.kitchen-workspace {
+ --workspace-paper:#faf6ee;--workspace-white:#fffcf6;--workspace-ink:#36251f;
+ --workspace-edge:#dfd3c3;--workspace-red:#a82f29;--workspace-blue:#315d8b;
+ --wide-paper:var(--workspace-white);--wide-line:var(--workspace-edge);--wide-ink:var(--workspace-ink);
+ --workspace-serif:Georgia,"Times New Roman","Songti SC",serif;
+ --milk:var(--workspace-white);--cocoa:var(--workspace-ink);--tomato:var(--workspace-red);--tomato-dark:#82221d;
+ --line:var(--workspace-edge);--paper-shade:#f3e9dc;--porcelain:var(--workspace-blue);
+ min-height:100dvh;width:100%;max-width:none;margin:0;background:var(--workspace-paper);color:var(--cocoa);
+}
+.kitchen-workspace .workspace-content{min-width:0;display:flex;flex-direction:column;min-height:100dvh}
+.workspace-rail,.workspace-breadcrumb{display:none}
+.workspace-header{position:sticky;top:0;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px;padding:8px 16px;background:var(--workspace-paper);border-bottom:1px solid var(--workspace-edge)}
+.workspace-wordmark{font:800 clamp(24px,5.8vw,30px)/1 var(--workspace-serif);letter-spacing:-.065em;position:relative;white-space:nowrap;background:none;border:0;padding:5px 0 10px;color:var(--cocoa)}
+.workspace-wordmark svg{position:absolute;bottom:3px;left:20%;width:42px;height:8px;color:var(--tomato)}
+.workspace-utils{display:flex;align-items:center;gap:6px;min-width:0}
+.workspace-region,.workspace-icon{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:none;border:0;color:var(--cocoa);min-height:44px;padding:6px;min-width:0}
+.workspace-region{font:600 13px var(--font-ui);max-width:180px}.workspace-region span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.workspace-region small{color:var(--muted);white-space:nowrap}
+.workspace-icon{position:relative;flex:none;width:44px;border:1px solid var(--workspace-edge);border-radius:50%;background:var(--workspace-white)}
+.workspace-icon b{position:absolute;right:-3px;top:-4px;border-radius:20px;background:var(--tomato);color:white;padding:2px 5px;font-size:10px}
+.workspace-shopping,.workspace-cloud{display:none}
+.workspace-bottom{position:fixed;inset:auto 0 0;z-index:40;background:var(--workspace-white);border-top:1px solid var(--workspace-edge);padding:6px 4px max(7px,env(safe-area-inset-bottom));box-shadow:0 -4px 15px #37251a0b}
+.workspace-navigation{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.workspace-navigation button{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-width:0;min-height:52px;border:0;border-radius:10px;background:none;color:var(--cocoa);font:650 11px/1.2 var(--font-ui);padding:5px 2px}
+.workspace-navigation button.active{color:var(--tomato);background:#f5e3dc}
+.kitchen-workspace .shell.workspace-main{display:block;width:100%;max-width:1680px;min-width:0;margin:0 auto;flex:1;padding:20px 16px 98px;background:transparent}
+.kitchen-workspace .workspace-main>article,.kitchen-workspace .workspace-main>section{max-width:none;min-width:0}
+.workspace-page-intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 18px}
+.kitchen-workspace .workspace-page-intro h1{font:700 clamp(27px,3.3vw,43px)/1.1 var(--workspace-serif);letter-spacing:-.035em;margin:0 0 7px}
+.workspace-page-intro p{font:400 14px/1.4 var(--font-ui);color:var(--muted);margin:0}
+.workspace-today{color:var(--cocoa);background:transparent!important}
+.workspace-home-grid{display:grid;gap:16px;align-items:start;min-width:0}
+.workspace-scene-column,.workspace-home-tasks{min-width:0}
+.workspace-today .today-stage{width:100%;height:auto;min-width:0;border-radius:18px;aspect-ratio:1/1.12;box-shadow:0 10px 34px #5e3e2211;max-height:none}
+.workspace-today .today-pantry{top:55%;left:5%}
+.workspace-today .today-hotspot{font:700 13px var(--font-ui);gap:4px}
+.workspace-today .today-meal-ticket{border-radius:16px 16px 0 0;width:100%;left:0;bottom:0;background:var(--workspace-white);padding:13px 15px;min-height:73px}
+.workspace-today .today-meal-copy strong{font:700 clamp(20px,3vw,26px)/1.08 var(--workspace-serif)}
+.workspace-today .today-meal-copy small,.workspace-today .today-ticket-section{font:600 12px/1.4 var(--font-ui)}
+.workspace-today .today-quick{margin:13px 0 0;gap:10px}
+.workspace-today .today-quick button{border-radius:13px;background:var(--workspace-white);font:700 13px var(--font-ui);min-height:57px}
+.workspace-today .today-use-first,.workspace-today .today-more{padding:10px 0;margin:0;border-top:1px solid var(--workspace-edge);background:transparent}
+.workspace-today .today-food-object{background:var(--workspace-white);border:1px solid var(--workspace-edge);border-radius:12px;padding:8px;min-height:108px}
+.workspace-today .today-food-object img{height:76px;max-width:100%;transform:none}
+.workspace-today .today-food-object strong{font:650 13px/1.25 var(--font-ui)}
+.workspace-today .today-food-strip{grid-auto-columns:minmax(110px,1fr);grid-template-columns:repeat(2,minmax(110px,1fr));grid-auto-columns:minmax(110px,1fr)}
+.workspace-storage-config{margin:0 0 10px;color:var(--muted);font-size:13px}.workspace-storage-config summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.workspace-journal-grid{display:grid;gap:18px;align-items:start;min-width:0}
+.workspace-journal-finance,.workspace-journal-story{min-width:0}
+.kitchen-workspace .workspace-main .kitchen-journal-head{padding:0 0 12px;border:0;margin:0}
+.kitchen-workspace .workspace-journal-grid>.kitchen-journal-tools{grid-column:1/-1}
+.kitchen-workspace .workspace-journal-grid .kitchen-overview{margin:0}
+.kitchen-workspace .workspace-main .recipe-advanced{margin-top:8px}
+.kitchen-workspace .workspace-main .cook-scenes{order:0}
+.kitchen-workspace .workspace-main .cookbook-cuisine-select{margin:0}
+.kitchen-workspace .workspace-main .studio-week-cell:has([draggable=true]){cursor:grab}
+.kitchen-workspace .workspace-main .studio-week-cell:has([draggable=true]):active{cursor:grabbing}
+.kitchen-workspace button:focus-visible,.kitchen-workspace input:focus-visible,.kitchen-workspace select:focus-visible,.kitchen-workspace summary:focus-visible{outline:3px solid var(--workspace-blue);outline-offset:2px}
+@media(max-width:360px){.workspace-header{padding-inline:10px;gap:4px}.workspace-utils{gap:2px}.workspace-region small{display:none}.workspace-main .today-hotspot{font-size:11px;padding-inline:7px}.workspace-main .today-meal-ticket{gap:7px;padding:10px}.workspace-main .today-ticket-section{padding-right:7px;max-width:70px}}
+@media(min-width:768px){
+ .workspace-header{padding:9px 22px}
+ .workspace-shopping,.workspace-cloud{display:inline-flex}
+ .workspace-journal-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .workspace-home-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+ .workspace-today .today-stage{max-height:none}
+ .workspace-today .today-food-strip{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:minmax(115px,1fr)}
+}
+@media(min-width:768px) and (max-width:1023px){
+ .kitchen-workspace .desktop-fridge-studio .fridge-scene-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;align-items:start}
+ .kitchen-workspace .desktop-fridge-studio .studio-food-directory{display:none}
+ .kitchen-workspace .desktop-fridge-studio .fridge-selection{display:block;position:static;min-width:0;padding:13px;background:var(--workspace-white);border:1px solid var(--workspace-edge);border-radius:14px}
+ .kitchen-workspace .desktop-fridge-studio .living-storage{min-width:0;max-width:none}
+ .kitchen-workspace .desktop-fridge-studio .fridge-selection .studio-food-detail{display:block}
+}
+@media(min-width:1024px){
+ .kitchen-workspace{display:grid;grid-template-columns:clamp(168px,15vw,232px) minmax(0,1fr);align-items:start}
+ .workspace-rail{display:flex;position:sticky;top:0;height:100dvh;flex-direction:column;padding:24px 16px;gap:12px;background:var(--workspace-white);border-right:1px solid var(--workspace-edge)}
+ .workspace-rail .workspace-wordmark{align-self:flex-start;font-size:30px}
+ .workspace-brand-caption{font:700 10px/1.2 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+ .workspace-rail .workspace-navigation{display:flex;flex-direction:column;gap:7px}
+ .workspace-rail .workspace-navigation button,.workspace-rail-bottom button{display:flex;flex-direction:row;justify-content:flex-start;gap:11px;min-height:48px;padding:10px 12px;border-radius:10px;font:650 14px var(--font-ui);text-align:left}
+ .workspace-rail-bottom{margin-top:auto;display:grid;gap:8px}
+ .workspace-rail-bottom button{background:transparent;border:0;color:var(--cocoa);padding:9px 7px;min-width:0}
+ .workspace-rail-bottom b{margin-left:auto;color:var(--tomato)}
+ .workspace-mobile-brand,.workspace-bottom{display:none}
+ .workspace-breadcrumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+ .workspace-breadcrumb strong{color:var(--cocoa)}
+ .workspace-header{padding-inline:clamp(16px,2.1vw,34px)}
+ .kitchen-workspace .shell.workspace-main{padding:25px clamp(16px,2.1vw,34px) 32px}
+ .workspace-home-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(18px,2vw,30px)}
+ .workspace-today .today-stage{width:100%;height:auto;aspect-ratio:1/1.12}
+ .workspace-today .today-use-first{padding-top:0;border:0}
+ .workspace-today .today-more{display:grid;gap:12px;margin-top:16px}
+ .workspace-today .today-food-strip{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:minmax(115px,1fr)}
+ .kitchen-workspace .desktop-fridge-studio .fridge-scene-layout{grid-template-columns:minmax(145px,.7fr) minmax(220px,1fr) minmax(245px,1fr);gap:12px}
+ .kitchen-workspace .desktop-fridge-studio .living-storage{max-width:440px}
+ .kitchen-workspace .workspace-main .studio-plan-page{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+ .kitchen-workspace .workspace-main .studio-plan-page>*{grid-area:auto}
+ .kitchen-workspace .workspace-main .studio-plan-page .desktop-plan-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1024px) and (max-width:1250px){
+ .kitchen-workspace .desktop-fridge-studio .fridge-scene-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .kitchen-workspace .desktop-fridge-studio .studio-food-directory{grid-column:1/-1}
+ .kitchen-workspace .desktop-fridge-studio .studio-directory-items{max-height:145px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1540px){
+ .kitchen-workspace .workspace-main .studio-plan-page{grid-template-columns:minmax(0,1fr) minmax(220px,0.27fr);grid-template-areas:"header header" "calendar needs" "daytoggle needs" "day needs" "jump needs"}
+ .kitchen-workspace .workspace-main .studio-plan-page .plan-week-head{grid-area:header}.kitchen-workspace .workspace-main .studio-plan-page .studio-week-grid{grid-area:calendar}.kitchen-workspace .workspace-main .studio-plan-page .studio-day-disclosure{grid-area:daytoggle}.kitchen-workspace .workspace-main .studio-plan-page .plan-selected-day{grid-area:day}.kitchen-workspace .workspace-main .studio-plan-page .plan-calendar-jump{grid-area:jump}.kitchen-workspace .workspace-main .studio-plan-page .desktop-plan-needs{grid-area:needs;grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.kitchen-workspace *, .kitchen-workspace *::before,.kitchen-workspace *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Final composition rules for production widgets within the reviewed shell. */
+.kitchen-workspace .workspace-main .workspace-today{width:100%;max-width:none;padding:0;margin:0;min-width:0}
+.kitchen-workspace[data-surface=Today] .shell.workspace-main{width:100%;margin:0 auto;padding-inline:16px;min-width:0}
+.workspace-home-grid{grid-template-columns:minmax(0,1fr)}
+.workspace-home-tasks{display:grid;gap:14px}
+.workspace-today .today-food-strip{display:flex;overflow-x:auto}
+.workspace-today .today-food-object{flex:0 0 116px;min-width:0}
+.workspace-today .today-quick{margin:0}
+.workspace-today .today-stage{width:100%;height:auto;aspect-ratio:1/1.12}
+.workspace-today .today-on-table{left:30%;width:53%;height:33%;bottom:15%}
+.workspace-today .today-pantry{top:61%;left:6%}
+.workspace-today .today-pantry:after,.workspace-today .today-pantry:before{display:none}
+.kitchen-workspace .workspace-main .studio-week-cell{min-height:110px}
+.kitchen-workspace .workspace-main .studio-week-open{min-height:75px}
+.kitchen-workspace .workspace-main .studio-week-dish{max-height:68px}
+.kitchen-workspace .workspace-main .recipe-advanced .cookbook-cuisine-select{width:100%;max-width:none;grid-column:1/-1}
+.kitchen-workspace .workspace-main .studio-food-detail .quick-batch-actions button{width:100%;white-space:normal}
+.kitchen-workspace .workspace-main .studio-food-detail .secondary{max-width:100%;width:100%;word-break:normal;overflow-wrap:normal}
+.kitchen-workspace .workspace-rail{background:#f3e9dc}
+.kitchen-workspace .workspace-rail .workspace-navigation button.active{background:var(--tomato);color:white}
+.kitchen-workspace .workspace-journal-finance>.kitchen-journal-tools{margin-top:16px;padding:12px 0;border-top:1px solid var(--workspace-edge)}
+.kitchen-workspace .workspace-main .kitchen-journal-head h1{font:700 clamp(27px,3vw,40px)/1.1 var(--workspace-serif);color:var(--cocoa)}
+@media(min-width:768px){
+ .workspace-home-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+ .workspace-today .today-stage{aspect-ratio:1.05/1}
+ .workspace-today .today-quick{margin:0}
+ .workspace-today .today-food-strip{display:flex}
+ .workspace-today .today-food-object{flex:0 0 120px}
+ .workspace-today .today-meal-ticket{min-height:88px}
+ .workspace-today .today-meal-ticket>svg{width:30px;height:30px;padding:6px;border-radius:7px;color:white;background:var(--tomato)}
+}
+@media(min-width:1024px){
+ .kitchen-workspace[data-surface=Today] .shell.workspace-main{padding-inline:clamp(16px,2.1vw,34px)}
+ .workspace-today .today-stage{max-height:630px}
+ .workspace-today .today-quick button{min-height:68px}
+ .kitchen-workspace .workspace-main .desktop-culinary-gallery .studio-feature:has(.studio-dish-art){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ .kitchen-workspace .workspace-main .desktop-culinary-gallery .studio-feature .studio-dish-art{max-height:330px;aspect-ratio:1.36}
+ .kitchen-workspace .workspace-main .studio-week-grid .studio-week-cell{min-height:105px}
+ .kitchen-workspace .workspace-main .studio-week-grid .studio-week-open{min-height:75px}
+}
+@media(min-width:1380px){
+ .kitchen-workspace .workspace-main .studio-plan-page{grid-template-columns:minmax(0,1fr) minmax(185px,.24fr);grid-template-areas:"header header" "calendar needs" "daytoggle needs" "day needs" "jump needs"}
+ .kitchen-workspace .workspace-main .studio-plan-page .plan-week-head{grid-area:header}.kitchen-workspace .workspace-main .studio-plan-page .studio-week-grid{grid-area:calendar}.kitchen-workspace .workspace-main .studio-plan-page .studio-day-disclosure{grid-area:daytoggle}.kitchen-workspace .workspace-main .studio-plan-page .plan-selected-day{grid-area:day}.kitchen-workspace .workspace-main .studio-plan-page .plan-calendar-jump{grid-area:jump}.kitchen-workspace .workspace-main .studio-plan-page .desktop-plan-needs{grid-area:needs;grid-template-columns:minmax(0,1fr)}
+}
+
+.kitchen-workspace .living-food-quick-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.kitchen-workspace .living-food-quick-actions>button{width:100%;min-width:0;min-height:44px;white-space:normal;overflow-wrap:normal}.kitchen-workspace .workspace-navigation button{flex:0 0 auto;height:auto}.kitchen-workspace .workspace-navigation button.active svg{color:inherit}.workspace-header .workspace-shopping{display:none}@media(min-width:768px) and (max-width:1023px){.workspace-header .workspace-shopping{display:inline-flex}}
+.workspace-home-tasks{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+.workspace-home-tasks>*{width:100%;min-width:0;max-width:100%}
+.workspace-today .today-quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+.workspace-today .today-food-strip{max-width:100%;min-width:0}
+.workspace-today .today-section-line h2{white-space:normal}
+@media(max-width:430px){.workspace-page-intro{margin-bottom:12px}.workspace-page-intro p{font-size:13px}.workspace-today .today-stage{aspect-ratio:1/1.03}.workspace-today .today-quick button{min-height:54px;gap:5px;padding:6px 5px}.workspace-today .today-quick button svg{width:19px}.workspace-today .today-meal-ticket{min-height:65px}.workspace-today .today-food-object{flex-basis:108px}}
+/* Intent-led Cook has DOM order, no visual-only reordering. */
+.kitchen-workspace .culinary-workspace{display:flex;flex-direction:column;gap:12px}
+.kitchen-workspace .culinary-workspace>.studio-header,.kitchen-workspace .culinary-workspace>.cook-scenes,.kitchen-workspace .culinary-workspace>.recipe-advanced,.kitchen-workspace .culinary-workspace>.note{order:0}
+.culinary-feature-region,.culinary-catalogue-region{width:100%;min-width:0}
+.kitchen-workspace .culinary-feature-region>.studio-feature{margin:0}
+.kitchen-workspace .culinary-catalogue-region>.sectionhead{margin:6px 0}
+@media(min-width:1024px){.kitchen-workspace .desktop-culinary-gallery .culinary-feature-region>.studio-feature{overflow:hidden;border:1px solid var(--workspace-edge);border-radius:15px;background:var(--workspace-white)}}
+/* Dedicated cooking workspace: same accessible dialog and transaction, but the
+   tablet and desktop session occupies its own screen rather than a giant card. */
+@media(min-width:768px){
+ .kitchen-workspace dialog.cooking-sheet.unified-cooking-sheet{position:fixed;inset:0;transform:none;margin:0;width:100%;max-width:100%;height:100dvh;min-height:0;max-height:var(--visible-height,100dvh);border:0;border-radius:0;background:var(--workspace-paper);box-shadow:none;padding:clamp(16px,3vw,44px);overflow:auto}
+ .kitchen-workspace .unified-cooking-sheet .dialoghead,.kitchen-workspace .unified-cooking-sheet .cook-session{max-width:1320px;width:100%;margin-inline:auto}
+ .kitchen-workspace .unified-cooking-sheet .dialoghead h2{font:700 clamp(25px,3vw,37px)/1.1 var(--workspace-serif);color:var(--cocoa)}
+ .kitchen-workspace .unified-cooking-sheet .cook-session{min-height:0}
+ .kitchen-workspace .unified-cooking-sheet .cooking-guide:has(.step-process-art){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px 26px;align-items:start}
+ .kitchen-workspace .unified-cooking-sheet .cooking-guide:has(.step-process-art)>*{grid-column:2;min-width:0}
+ .kitchen-workspace .unified-cooking-sheet .cooking-guide:has(.step-process-art)>.step-process-art{grid-column:1;grid-row:1/span 5;width:100%;height:auto;aspect-ratio:4/3;max-height:62vh;object-fit:cover;border-radius:16px}
+ .kitchen-workspace .unified-cooking-sheet .cooking-guide:not(:has(.step-process-art)){max-width:720px;margin-inline:auto}
+ .kitchen-workspace .unified-cooking-sheet .studio-step-instruction p{font:400 clamp(16px,1.8vw,20px)/1.52 var(--font-ui)}
+ .kitchen-workspace .unified-cooking-sheet .session-navigation{width:min(100%,620px);margin:16px 0 0 auto}
+ .kitchen-workspace .unified-cooking-sheet .session-review{max-width:850px;margin-inline:auto}
+ .kitchen-workspace .unified-cooking-sheet .session-review-shortcut{display:block;margin-left:auto}
+ .kitchen-workspace .unified-cooking-sheet .session-timer-display strong{font-family:var(--font-ui);font-variant-numeric:tabular-nums}
+}
+@media(min-width:768px) and (max-width:1023px){
+ .kitchen-workspace .unified-cooking-sheet .cooking-guide:has(.step-process-art){gap:16px}
+ .kitchen-workspace .unified-cooking-sheet .session-timer-display{padding:10px;grid-template-columns:minmax(0,1fr) 44px}
+ .kitchen-workspace .unified-cooking-sheet .session-timer-display strong{font-size:42px}
+ .kitchen-workspace .unified-cooking-sheet .session-timer-display .timer-play{width:44px;height:44px}
+}
+@media(max-width:1023px){
+ .kitchen-workspace .unified-shopping-page .shopping-task .desktop-shopping-quantity{grid-column:2;grid-row:2;min-width:0}
+ .kitchen-workspace .unified-shopping-page .shopping-task .desktop-shopping-quantity>button{min-height:44px}
+ .kitchen-workspace .unified-shopping-page .shopping-task .desktop-shopping-quantity form{display:flex;flex-wrap:wrap;gap:6px}
+ .kitchen-workspace .unified-shopping-page .shopping-task .desktop-shopping-quantity input{width:min(90px,100%);min-height:44px}
+ .kitchen-workspace .unified-shopping-page .shopping-task .shopping-remove{grid-column:3;grid-row:1}
+}

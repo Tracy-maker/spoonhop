@@ -1,5 +1,5 @@
 import {useEffect,useState,type ReactNode} from 'react';
-import {Refrigerator,CookingPot,ChevronRight,MapPin,ChevronDown,CircleUserRound,ScanLine,ShoppingBasket,Plus} from 'lucide-react';
+import {Refrigerator,CookingPot,ChevronRight,MapPin,ChevronDown,CircleUserRound,ScanLine,ShoppingBasket,Plus,Archive} from 'lucide-react';
 import {tr,recipeName} from './i18n.ts';
 import {batchDisplayName} from './food-names.ts';
 import {expired,overdue,type State,type Batch,type Recipe} from './model.ts';
@@ -8,7 +8,7 @@ import {assetUrl} from './buildInfo.ts';
 import {confirmedPrep} from './food.ts';
 import './design/today.css';
 
-type Props={state:State;ready:boolean;featured?:Recipe;featuredQuick?:Batch;missing?:number;servings:number;attention:Batch[];outstanding:number;onFridge:()=>void;onCook:()=>void;onRecipe:()=>void;onScan:()=>void;desktop?:boolean;onShopping:()=>void;onAdd:()=>void;onFood:(b:Batch)=>void;onViewFridge:()=>void;onDemo:()=>void;children:ReactNode};
+type Props={state:State;ready:boolean;featured?:Recipe;featuredQuick?:Batch;missing?:number;servings:number;attention:Batch[];outstanding:number;onFridge:()=>void;onPantry:()=>void;onCook:()=>void;onRecipe:()=>void;onScan:()=>void;desktop?:boolean;onShopping:()=>void;onAdd:()=>void;onFood:(b:Batch)=>void;onViewFridge:()=>void;onDemo:()=>void;children:ReactNode};
 export function TodayHeader({state,onSettings}:{state:State;onSettings:()=>void}){
  const t=(x:string)=>tr(state.settings.language,x);
  return <header className="today-header"><div className="today-wordmark" aria-label="SpoonHop">SpoonHop<svg viewBox="0 0 51 9" aria-hidden="true"><path d="M2 3 Q12 8 24 5 L49 1 Q48 4 44 4 L24 8 Q11 10 2 5Z" fill="currentColor"/></svg></div><button className="today-region" onClick={onSettings} aria-label={[state.settings.city||state.settings.country||t('Set region'),state.settings.currency].filter(Boolean).join(' · ')}><MapPin size={17}/><span>{state.settings.city||state.settings.country||t('Set region')}</span><ChevronDown size={15}/></button><button className="today-profile" onClick={onSettings} aria-label={t('Settings')}><CircleUserRound size={27} strokeWidth={1.6}/></button></header>
@@ -35,21 +35,20 @@ export function TodayPage(p:Props){
  const room=<section className="today-stage" data-art-mode={mode} data-light={light(hour)} aria-label={t('Living kitchen')}>
  <ObjectArt asset={scene} className="today-room"/><div className="today-light" aria-hidden="true"/>
  <button className="today-hotspot today-fridge" aria-label={t("Open fridge")} onClick={p.onFridge}><Refrigerator size={17} strokeWidth={1.7}/>{t('Fridge')}<ChevronRight size={14}/></button>
- <button className="today-hotspot today-cook" aria-label={t("Open cooking studio")} onClick={p.onCook}><CookingPot size={18} strokeWidth={1.7}/>{t('Cook')}<ChevronRight size={14}/></button>
+ <button className="today-hotspot today-pantry" aria-label={t("Pantry")} onClick={p.onPantry}><Archive size={17}/>{t("Pantry")}<ChevronRight size={14}/></button><button className="today-hotspot today-cook" aria-label={t("Open cooking studio")} onClick={p.onCook}><CookingPot size={18} strokeWidth={1.7}/>{t('Cook')}<ChevronRight size={14}/></button>
  {art&&<button className={mode==='tabletop'?'today-on-table':'today-editorial-art'} onClick={p.onRecipe} aria-label={t('View recommended dish')}><ObjectArt asset={art} onError={()=>fail(art)}/></button>}
- {!p.desktop&&ticket}
+ {ticket}
  </section>;
  const actions=<div className="today-quick"><button onClick={p.desktop?p.onAdd:p.onScan}>{p.desktop?<Plus size={23}/>:<ScanLine size={23}/>} {t(p.desktop?'Add groceries':'Scan groceries')}</button><button onClick={p.onShopping}><ShoppingBasket size={23}/>{t('Shopping list')}{p.outstanding>0&&<span className="today-count">{p.outstanding}</span>}</button></div>;
  const priorityFoods=<section className="today-use-first"><div className="today-section-line"><h2>{t('Use these first')}</h2><span/><button onClick={p.onViewFridge}>{t('View fridge')}<ChevronRight size={14}/></button></div>
  {attention.length?<div className="today-food-strip">{attention.slice(0,6).map(b=>{const a=ingredientIllustration(b.name,b.food?.category);return <button key={b.id} className={'today-food-object '+(!a||failed.includes(a.path)?'today-food-text':'')} onClick={()=>p.onFood(b)}>{a&&!failed.includes(a.path)&&<ObjectArt asset={a} onError={()=>fail(a)}/>}<strong>{batchDisplayName(state.settings.language,b)} · {b.qty} {b.unit}<ChevronRight size={13}/></strong><small className={expired(b)?'today-expired':''}>{t(expired(b)?'Expired use-by':overdue(b)?'Check now':'Use soon')}</small></button>})}</div>:<p className="today-no-attention">{t(!p.ready?'Opening your kitchen…':state.batches.length?'Nothing flagged to check.':'No ingredients yet.')}</p>}
  {p.ready&&!state.batches.length&&!state.logs.length&&<button className="today-sample" onClick={p.onDemo}>{t('Try sample kitchen')}</button>}
  </section>;
- if(p.desktop)return <article className="today-page desktop-today-studio">
-  <header className="studio-page-intro"><div><span className="studio-kicker">{t('The Kitchen Studio')}</span><h1>{t('Your kitchen today')}</h1></div><p>{t('Plan, cook and care for what you already have.')}</p></header>
-  <div className="studio-today-main">
-   <div className="studio-room-frame">{room}<span className="studio-room-caption">{t('Living kitchen')}</span></div>
-   <div className="studio-today-tasks"><section className="studio-meal-focus"><span className="studio-kicker">{t('What to cook')}</span>{ticket}<span className="studio-meal-action">{t('Open the recipe or choose something else in Cook.')}</span></section>{actions}{priorityFoods}<div className="today-more">{p.children}</div></div>
+ return <article className="today-page workspace-today">
+  <header className="workspace-page-intro"><div><h1>{t('Your kitchen today')}</h1><p>{t('Plan, cook and care for what you already have.')}</p></div></header>
+  <div className="workspace-home-grid">
+   <div className="workspace-scene-column">{room}</div>
+   <div className="workspace-home-tasks">{actions}{priorityFoods}<div className="today-more">{p.children}</div></div>
   </div>
  </article>;
- return <article className="today-page"><h1 className="living-sr-only">{t("What's Cooking Today?")}</h1>{room}{actions}{priorityFoods}<div className="today-more">{p.children}</div></article>
 }
