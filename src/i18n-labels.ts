@@ -1,5 +1,8 @@
 // Local reviewed UI copy. User records, provider values, recipe IDs and prices are not translated.
 export const additionalLabels:Record<string,string>={
+ 'Camera unavailable. Upload an image or enter the details manually.':'摄像头不可用，请上传图片或手动录入。',
+ 'Opening camera…':'正在打开摄像头…','Use camera (optional)':'使用摄像头（可选）','Camera preview':'相机预览','Take photo':'拍照','Close camera':'关闭摄像头','Choose an image under 12 MB.':'请选择小于 12 MB 的图片。','or drop an image here':'或拖放图片到这里','Upload or enter a barcode':'上传条码图片或输入条码','Multiple items':'批量录入','Enter several groceries, then confirm them together.':'录入多项食材后一起确认。','Edit quantity':'修改数量','Shopping list updated.':'购物清单已更新。','Upload receipt':'上传小票','Seven-day meal overview':'七天餐单总览','Recipe unavailable':'菜谱不可用',
+
  "Scan groceries":"扫描食材","What shall we eat?":"吃点什么？","Dates & details":"日期与详情","Barcode scan photo":"条码扫描照片","Confirmed package directions":"已确认包装说明","This week":"本周","Tap food to manage":"点击食材即可管理","Open search":"打开搜索",
  "No confirmed product information is available right now. Enter the product manually; the barcode will be remembered.":"暂时没有可确认的商品信息。请手动录入商品，确认后将记住条形码。",
  "Your confirmed product · review this purchase and label.":"已确认的商品，请检查本次购买信息和标签。",

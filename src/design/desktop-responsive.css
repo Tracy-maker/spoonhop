@@ -185,3 +185,27 @@
 @media(min-width:1280px){
  .living-app .today-food-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Device-aware workspace: mobile remains the confirmed single-day/camera-first flow. */
+.desktop-week-overview{display:none}
+.device-capture-note{font-size:12px;line-height:1.4;color:var(--muted);margin:0;align-self:center}
+@media(min-width:1024px){
+ .living-app .plan-page{grid-template-areas:"head head" "week week" "meals needs" "meals shop" "jump shop"}
+ .living-app .plan-date-strip{display:none}
+ .desktop-week-overview{display:grid;grid-area:week;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+ .desktop-week-day{background:var(--wide-paper);border:1px solid var(--wide-line);border-radius:10px;display:flex;flex-direction:column;align-items:stretch;text-align:left;color:var(--wide-ink);padding:9px 8px;gap:8px;min-width:0}
+ .desktop-week-day[aria-pressed=true]{border-color:var(--tomato);box-shadow:inset 0 0 0 1px var(--tomato)}
+ .desktop-week-day>strong{font:700 14px Georgia,serif;padding-bottom:6px;border-bottom:1px solid var(--wide-line)}
+ .desktop-week-meal{display:flex;flex-direction:column;min-height:57px;overflow-wrap:anywhere;font-size:13px;line-height:1.2}
+ .desktop-week-meal small{color:var(--tomato);font-weight:600;font-size:11px;margin-bottom:3px}
+ .desktop-week-day:focus-visible{outline:2px solid var(--porcelain);outline-offset:2px}
+ .living-app .grocery-sheet .grocery-flow>.modegrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .living-app .capture-pair{display:flex;flex-direction:column}
+ .living-app .capture-pair>.device-drop-zone{order:-1}
+ .living-app .device-drop-zone label{min-height:96px;border:1px dashed var(--wide-line);background:var(--wide-paper);color:var(--wide-ink);flex-direction:column;justify-content:center;gap:5px}
+ .living-app .device-drop-zone label small{color:var(--muted);font-weight:400}
+ .living-app .device-camera-option video{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--wide-ink);border-radius:9px}
+ .living-app .device-camera-option>button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px}
+}
+
+@media(min-width:1024px){.desktop-shopping-quantity{grid-column:2;min-width:0}.desktop-shopping-quantity form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.desktop-shopping-quantity input{width:90px;min-height:44px}.desktop-shopping-quantity button{min-height:44px}}
