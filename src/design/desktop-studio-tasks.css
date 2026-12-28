@@ -162,3 +162,7 @@
  .living-app .desktop-culinary-gallery .studio-feature:has(.studio-dish-art){grid-template-columns:minmax(280px,clamp(300px,29vw,430px)) minmax(0,1fr)}
  .living-app .desktop-culinary-gallery .studio-feature .studio-dish-art{height:auto;width:100%;aspect-ratio:1;max-height:none;object-fit:cover}
 }
+@media(min-width:1024px){
+ .living-app .desktop-culinary-gallery>.cookbook-cuisine-select{order:1}
+ .living-app .desktop-culinary-gallery>.cook-scenes{order:2}
+}
