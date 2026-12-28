@@ -21,30 +21,91 @@ export const normalize=(s:string)=>s.trim().toLocaleLowerCase().replace(/\s+/g,'
 const synonyms:Record<string,string>={'tomatoes':'tomato','番茄':'tomato','西红柿':'tomato','eggs':'egg','鸡蛋':'egg','potatoes':'potato','土豆':'potato','马铃薯':'potato','洋葱':'onion','onions':'onion','胡萝卜':'carrot','carrots':'carrot','大米':'rice','米饭':'rice','鸡肉':'chicken','豆腐':'tofu','菠菜':'spinach','西兰花':'broccoli','大蒜':'garlic','面条':'noodles','姜':'ginger','蘑菇':'mushroom','mushrooms':'mushroom'};
 export function ownValue<T>(record:Record<string,T>,name:string):T|undefined{return Object.hasOwn(record,name)?record[name]:undefined;}
 export const key=(s:string)=>{const n=normalize(s);return ownValue(synonyms,n)||n};
-// Explicit product identity for package-driven meals. Unclassified legacy stock
-// continues to match ordinary recipes by name and dimensional unit.
-export function foodProductKey(b:{name:string;food?:FoodProfile}):string|undefined{
- const food=b.food;if(!food)return undefined;
- if(food.barcode&&/^\d{8,14}$/.test(food.barcode))return 'gtin:'+food.barcode;
- return 'food:'+JSON.stringify([b.name.trim().toLowerCase().replace(/\s+/g,' '),(food.brand||'').trim().toLowerCase().replace(/\s+/g,' '),food.processing]);
-}
-export function matchesNeed(b:Batch,n:Need){if(!compatible(b.unit,n.unit))return false;if(n.productKey)return foodProductKey(b)===n.productKey;return key(b.name)===key(n.name)&&!['Heat and eat','Semi-prepared'].includes(b.food?.processing||'')}
+// Separate generic matching, exact product/specification identity and physical batch IDs.
+// Existing non-GTIN keys (three fields) remain readable; package count is a
+// purchase amount, not identity. A missing/ambiguous legacy spec is never guessed.
 export const base=(qty:number,unit:Unit)=>unit==='kg'||unit==='L'?qty*1000:qty;
 export const dimension=(u:Unit)=>u==='g'||u==='kg'?'mass':u==='ml'||u==='L'?'volume':u;
 export const compatible=(a:Unit,b:Unit)=>dimension(a)===dimension(b);
 export const fromBase=(qty:number,unit:Unit)=>unit==='kg'||unit==='L'?qty/1000:qty;
+const productParts=(b:{name:string;food?:FoodProfile})=>b.food?[b.name.trim().toLowerCase().replace(/\s+/g,' '),(b.food.brand||'').trim().toLowerCase().replace(/\s+/g,' '),b.food.processing]:undefined;
+export function foodProductKey(b:{name:string;food?:FoodProfile}):string|undefined{
+ const f=b.food,parts=productParts(b);if(!f||!parts)return undefined;
+ if(f.barcode&&/^\d{8,14}$/.test(f.barcode))return 'gtin:'+f.barcode;
+ const p=f.package,label=(f.packLabel||'').trim().toLowerCase().replace(/\s+/g,'');
+ const spec=p||label?[p?.kind||'',p?.unit&&p.perPack!==undefined?base(p.perPack,p.unit):null,p?.unit?dimension(p.unit):'',label]:undefined;
+ return 'food:'+JSON.stringify([...parts,spec??null]);
+}
+export function legacyProductKey(b:{name:string;food?:FoodProfile}):string|undefined{
+ const parts=productParts(b);return parts&&!(b.food?.barcode&&/^\d{8,14}$/.test(b.food.barcode))?'food:'+JSON.stringify(parts):foodProductKey(b);
+}
+export function isLegacyProductKey(k:string){if(!k.startsWith('food:'))return false;try{const p=JSON.parse(k.slice(5));return Array.isArray(p)&&p.length===3&&p.every(v=>typeof v==='string')}catch{return false}}
+export function needIdentity(n:Need){return JSON.stringify([n.productKey?'product':'name',n.productKey||key(n.name),dimension(n.unit)])}
+// Resolve an old name/brand/processing key only when its physical stock
+// universe presents a single compatible specification. Do not substitute
+// modern exact keys, a brand barcode, or infer a spec from an illustration.
+export function resolveProductNeed(n:Need,batches:readonly Batch[]):Need|undefined{
+ if(!n.productKey||!isLegacyProductKey(n.productKey))return n;
+ const keys=new Set(batches.filter(b=>b.qty>0&&compatible(b.unit,n.unit)&&legacyProductKey(b)===n.productKey).map(foodProductKey));
+ return keys.size===1?{...n,productKey:[...keys][0]}:keys.size===0?n:undefined;
+}
+export function matchesNeed(b:Batch,n:Need,universe:readonly Batch[]=[b]){
+ if(!compatible(b.unit,n.unit))return false;
+ if(n.productKey){const resolved=resolveProductNeed(n,universe);return !!resolved&&foodProductKey(b)===resolved.productKey;}
+ return key(b.name)===key(n.name)&&!['Heat and eat','Semi-prepared'].includes(b.food?.processing||'');
+}
 export const money=(v:number,c:string)=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:c,currencyDisplay:'narrowSymbol'}).format(v)+' '+c}catch{return v.toFixed(2)+' '+c}};
 export const expired=(b:Batch,today=localDate())=>b.label==='Use by'&&!!b.date&&b.date<today;
 export const soon=(b:Batch,today=localDate(),end=(()=>{const d=new Date(today+'T12:00:00');d.setDate(d.getDate()+3);return localDate(d)})())=>!expired(b,today)&&[b.date,b.reminder].some(d=>!!d&&d<=end);
 export const overdue=(b:Batch,today=localDate())=>!expired(b,today)&&[b.label==='Best before'?b.date:'',b.reminder].some(d=>!!d&&d<today);
-export const stock=(batches:Batch[],need:Need)=>batches.filter(b=>matchesNeed(b,need)&&!expired(b)).reduce((s,b)=>s+base(b.qty,b.unit),0);
+export const stock=(batches:Batch[],need:Need)=>{const resolved=resolveProductNeed(need,batches);return resolved?batches.filter(b=>b.qty>0&&matchesNeed(b,resolved,batches)&&!expired(b)).reduce((s,b)=>s+base(b.qty,b.unit),0):0};
 export const scaled=(r:Recipe,servings:number)=>r.ingredients.map(n=>({...n,qty:Math.round(n.qty*servings/r.servings*1000)/1000}));
-export function combinedNeeds(needs:Need[]):Need[]{const grouped:Need[]=[];for(const n of needs){if(n.qty<=0)continue;const same=grouped.find(x=>(n.productKey||x.productKey?n.productKey===x.productKey:key(x.name)===key(n.name))&&compatible(x.unit,n.unit));if(same)same.qty=fromBase(base(same.qty,same.unit)+base(n.qty,n.unit),same.unit);else grouped.push({...n})}return grouped;}
-export function match(batches:Batch[],r:Recipe,servings:number){const needs=combinedNeeds(scaled(r,servings));const missing=needs.map(n=>({...n,qty:Math.max(0,fromBase(base(n.qty,n.unit)-stock(batches,n),n.unit))})).filter(n=>n.qty>0.0001);const urgency=needs.filter(n=>batches.some(b=>matchesNeed(b,n)&&soon(b)&&!expired(b))).length;return {missing,available:needs.length-missing.length,total:needs.length,urgency};}
-export function deduct(batches:Batch[],needs:Need[]){const next=batches.map(b=>({...b}));for(const n of needs){let remaining=base(n.qty,n.unit);const candidates=next.filter(b=>matchesNeed(b,n)&&!expired(b)).sort((a,b)=>(a.date||a.reminder||'9999').localeCompare(b.date||b.reminder||'9999')||(a.purchaseDate||'9999').localeCompare(b.purchaseDate||'9999'));for(const b of candidates){const used=Math.min(remaining,base(b.qty,b.unit));const fraction=(base(b.qty,b.unit)-used)/base(b.qty,b.unit);if(b.paid!==null)b.paid*=fraction;if(b.original!==null)b.original*=fraction;b.qty=Math.max(0,Math.round(fromBase(base(b.qty,b.unit)-used,b.unit)*100000)/100000);remaining-=used;if(remaining<0.00001)break}if(remaining>0.00001)throw Error('Not enough usable '+n.name+' in your kitchen. Review the actual amount.');}return next.filter(b=>b.qty>0)}
-export function estimatedCost(batches:Batch[],needs:Need[]){let unknown=false;const totals:Record<string,number>={};for(const n of combinedNeeds(needs)){let left=base(n.qty,n.unit);const candidates=batches.filter(b=>matchesNeed(b,n)&&!expired(b)).sort((a,b)=>(a.date||a.reminder||'9999').localeCompare(b.date||b.reminder||'9999')||(a.purchaseDate||'9999').localeCompare(b.purchaseDate||'9999'));for(const b of candidates){const qty=Math.min(left,base(b.qty,b.unit));if(b.paid===null)unknown=true;else totals[b.currency]=(totals[b.currency]||0)+b.paid*qty/base(b.qty,b.unit);left-=qty;if(left<0.00001)break}if(left>0.00001)unknown=true}return {totals,unknown}}
+export function combinedNeeds(needs:Need[]):Need[]{const grouped=new Map<string,Need>();for(const n of needs){if(!Number.isFinite(n.qty)||n.qty<=0)continue;const id=needIdentity(n),same=grouped.get(id);if(same)same.qty=fromBase(base(same.qty,same.unit)+base(n.qty,n.unit),same.unit);else grouped.set(id,{...n})}return [...grouped.values()];}
+type DatedNeed=Need&{date?:string};
+export type StockAllocation={batchId:string;need:Need;quantity:number;unit:Unit;cost:number|null;currency:string};
+const stockEps=.00001;
+const orderedBatch=(a:Batch,b:Batch)=>(a.date||a.reminder||'9999').localeCompare(b.date||b.reminder||'9999')||(a.purchaseDate||'9999').localeCompare(b.purchaseDate||'9999')||a.id.localeCompare(b.id);
+// One immutable reservation ledger serves availability, costs, cooking and
+// shopping. Exact identities reserve first; chronological expiry is evaluated
+// at each need's date. Generic needs may use only what remains. Shared keys
+// can never allocate the same physical volume twice.
+export function allocateInventory(batches:readonly Batch[],needs:readonly DatedNeed[],today=localDate()){
+ const next=batches.map(b=>({...b})),remaining=new Map(batches.map(b=>[b.id,Math.max(0,base(b.qty,b.unit))]));
+ const grouped=new Map<string,DatedNeed>();
+ for(const n of needs){if(!Number.isFinite(n.qty)||n.qty<=0||!n.name.trim())continue;const k=JSON.stringify([n.date||today,needIdentity(n)]),previous=grouped.get(k);if(previous)previous.qty=fromBase(base(previous.qty,previous.unit)+base(n.qty,n.unit),previous.unit);else grouped.set(k,{...n});}
+ const requests=[...grouped.values()].map(n=>({n,resolved:resolveProductNeed(n,batches)}));
+ // A modern exact key has greater specificity than a legacy compatible key.
+ const rank=(r:typeof requests[number])=>r.n.productKey?(r.resolved?0:1):2;
+ requests.sort((a,b)=>rank(a)-rank(b)||(a.n.date||today).localeCompare(b.n.date||today)||needIdentity(a.n).localeCompare(needIdentity(b.n)));
+ const candidates=[...batches].sort(orderedBatch),allocations:StockAllocation[]=[],missing:Need[]=[],totals:Record<string,number>={};
+ let unknown=false;const urgent=new Set<string>();
+ for(const {n,resolved} of requests){
+   let left=base(n.qty,n.unit);const {date,...plain}=n;
+   if(resolved)for(const b of candidates){
+      if(left<=stockEps)break;
+      const free=remaining.get(b.id)||0;if(free<=stockEps||expired(b,date||today)||!compatible(b.unit,resolved.unit))continue;
+      // Already resolved against the original universe; avoid reevaluating an
+      // old identity after reservations emptied some competing batches.
+      if(resolved.productKey?foodProductKey(b)!==resolved.productKey:!matchesNeed(b,resolved))continue;
+      const used=Math.min(left,free),cost=b.paid===null?null:b.paid*used/base(b.qty,b.unit);
+      remaining.set(b.id,Math.max(0,free-used));left-=used;
+      allocations.push({batchId:b.id,need:plain,quantity:fromBase(used,b.unit),unit:b.unit,cost,currency:b.currency});
+      if(cost===null)unknown=true;else totals[b.currency]=(totals[b.currency]||0)+cost;
+      if(soon(b,date||today))urgent.add(needIdentity(plain));
+   }
+   if(left>stockEps){missing.push({...plain,qty:fromBase(left,n.unit)});unknown=true;}
+ }
+ for(const b of next){const before=base(b.qty,b.unit),after=remaining.get(b.id)||0;if(after===before)continue;
+   const ratio=before>0?after/before:0;b.qty=Math.max(0,Math.round(fromBase(after,b.unit)*100000)/100000);
+   if(b.paid!==null)b.paid*=ratio;if(b.original!==null)b.original*=ratio;}
+ return {batches:next.filter(b=>b.qty>0),missing:combinedNeeds(missing),costs:{totals,unknown},allocations,urgency:urgent.size};
+}
+export function match(batches:Batch[],r:Recipe,servings:number){const needs=combinedNeeds(scaled(r,servings)),allocated=allocateInventory(batches,needs);return {missing:allocated.missing,available:needs.length-allocated.missing.length,total:needs.length,urgency:allocated.urgency};}
+export function assertAllocated(result:{missing:Need[]}){if(result.missing.length)throw Error('Not enough usable '+result.missing[0].name+' in your kitchen. Review the actual amount.');}
+export function deduct(batches:Batch[],needs:Need[]){const result=allocateInventory(batches,needs);assertAllocated(result);return result.batches;}
+export function estimatedCost(batches:Batch[],needs:Need[]){return allocateInventory(batches,needs).costs;}
 export const regions=[['Australia','AUD','English'],['China','CNY','中文'],['Japan','JPY','日本語'],['Germany','EUR','Deutsch'],['United States','USD','English'],['United Kingdom','GBP','English'],['South Korea','KRW','한국어'],['Singapore','SGD','English'],['India','INR','English'],['Thailand','THB','ไทย'],['France','EUR','Français'],['Italy','EUR','Italiano'],['Egypt','EGP','العربية'],['Brazil','BRL','Português'],['Mexico','MXN','Español'],['South Africa','ZAR','English'],['Malaysia','MYR','English'],['Indonesia','IDR','Bahasa Indonesia'],['Canada','CAD','English'],['New Zealand','NZD','English'],['Other','','English']] as const;
-export const initial=():State=>({version:1,batches:[],logs:[],meals:[],shopping:[],favorites:[],customRecipes:[],demo:false,settings:{country:'',city:'',currency:'',language:'English',household:2,cuisine:'Any cuisine',customCuisine:'',allergens:''}});
+export const initial=():State=>({version:1,batches:[],logs:[],meals:[],shopping:[],favorites:[],customRecipes:[],demo:false,settings:{country:'',city:'',currency:'',language:'Auto',household:2,cuisine:'Any cuisine',customCuisine:'',allergens:''}});
 /** History keeps the purchase evidence, not a duplicated instruction manual. */
 export function purchaseFoodSnapshot(f?:FoodProfile):FoodProfile|undefined{
  if(!f)return undefined;const {preparation,storageNote,stockLevel,...rest}=f;return {...rest,tags:[]};

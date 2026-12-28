@@ -1,5 +1,6 @@
 import {base,compatible,expired,soon,foodProductKey,key,localDate,dayOffset,stock,uid,type Batch,type FoodProfile,type Need,type PackageInfo,type PriceReference,type PrepMethod,type ProductEntry,type Recipe,type State,type Unit} from './model.ts';
 import {lookupPrices,type Observation} from './prices.ts';
+import {avoidedNames,avoidsName} from './recommendationPolicy.ts';
 /** Catalogue is data, not per-country business rules. Custom names and tags are
  * per-kitchen records and are never automatically submitted to public APIs. */
 export const foodCategories=['Unclassified','Fresh meat & seafood','Vegetables & fruit','Dairy & Eggs','Frozen foods','Prepared foods','Convenience meals','Ready-to-eat foods','Snacks & Sweets','Canned Food','Pickled & Preserved Food','Bakery','Beverages','Cooking Oils & Seasonings','Grains & Dry Goods','Plant-based Foods','Baking Supplies'] as const;
@@ -26,8 +27,34 @@ export function cachedProduct(s:State,barcode:string){
 export function cachePrefill(p:Omit<ProductEntry,'storage'>&{storage?:Batch['storage']},country?:string):Partial<Batch>{
  return {name:p.name,...(p.storage?{storage:p.storage}:{}),unit:p.unit,food:{...p.food,source:'barcode',priceSource:undefined,country,reference:undefined,stockLevel:undefined,package:p.food.package?{...p.food.package,count:1}:undefined},...(p.food.package?packageQuantity({...p.food.package,count:1}):{})}
 }
-export function quickCandidates(s:State){
- return s.batches.filter(b=>!expired(b)&&b.qty>0&&!!b.food&&['Ready to eat','Heat and eat','Semi-prepared','Frozen / unprepared'].includes(b.food.processing)&&(!s.settings.allergens.split(',').map(key).filter(Boolean).includes(key(b.name)))).sort((a,b)=>Number(!!confirmedPrep(b))-Number(!!confirmedPrep(a))||Number(soon(b))-Number(soon(a))||Number(b.food?.processing==='Ready to eat')-Number(a.food?.processing==='Ready to eat'))
+/** Start a purchase with previously confirmed product metadata. A shortage of
+ * part of a known package suggests a whole package, never an invented size.
+ * User still confirms quantity, storage, price and label before any write. */
+export function shoppingProductPrefill(s:State,n:Need,country?:string):Partial<Batch>{
+ const product=n.productKey?s.products?.find(p=>p.key===n.productKey):undefined;
+ const batch=n.productKey?s.batches.find(b=>foodProductKey(b)===n.productKey&&b.food):undefined;
+ const profile=product?.food||batch?.food;
+ if(!profile)return {name:n.name,qty:n.qty,unit:n.unit,food:emptyFood(country)};
+ const food:FoodProfile={...profile,country,source:'manual',priceSource:undefined,reference:undefined,stockLevel:undefined};
+ const storage=product?.storage||batch?.storage;
+ if(food.package){
+   const single={...food.package,count:1};
+   const content=packageQuantity(single);
+   if(compatible(n.unit,content.unit)){
+     const count=Math.max(1,Math.ceil(base(n.qty,n.unit)/base(content.qty,content.unit)-1e-9));
+     if(count<=100000){const pack={...single,count};return {name:n.name,...packageQuantity(pack),...(storage?{storage}:{}),food:{...food,package:pack}};}
+   }
+   // Incompatible/unknown demand: keep the recorded specification as a
+   // single confirmed package. The user may adjust or explicitly clear it.
+   return {name:n.name,...content,...(storage?{storage}:{}),food:{...food,package:single}};
+ }
+ return {name:n.name,qty:n.qty,unit:n.unit,...(storage?{storage}:{}),food};
+}
+export type QuickCandidateFilter={query?:string;freshOnly?:boolean;excludeUnconfirmed?:boolean;excludePackaged?:boolean};
+export function quickCandidates(s:State,filter:QuickCandidateFilter={}){
+ if(filter.excludePackaged)return [];
+ const avoid=avoidedNames(s.settings.allergens);
+ return s.batches.filter(b=>!expired(b)&&b.qty>0&&!!b.food&&['Ready to eat','Heat and eat','Semi-prepared','Frozen / unprepared'].includes(b.food.processing)&&!avoidsName(b.name,avoid)&&(!filter.query||foodSearch(b,filter.query))&&(!filter.freshOnly||soon(b))&&(!filter.excludeUnconfirmed||!!confirmedPrep(b))).sort((a,b)=>Number(!!confirmedPrep(b))-Number(!!confirmedPrep(a))||Number(soon(b))-Number(soon(a))||([a.date,a.reminder].filter(Boolean).sort()[0]||'9999').localeCompare([b.date,b.reminder].filter(Boolean).sort()[0]||'9999')||Number(b.food?.processing==='Ready to eat')-Number(a.food?.processing==='Ready to eat')||a.id.localeCompare(b.id))
 }
 export function confirmedPrep(b:Batch){
  const f=b.food;if(!f)return undefined;

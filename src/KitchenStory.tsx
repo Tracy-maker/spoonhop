@@ -58,22 +58,26 @@ export default function KitchenStory({s,recipes,onRecipe,onClearFeedback,onFeedb
  };
  const coverScene=sceneIllustration('food-passport-cover');
  return <section className="kitchen-story kitchen-journal" aria-label={t('My kitchen story and food passport','我的厨房故事与美食护照')}>
-  <div className="story-pass-layout">
-   <button type="button" className="story-pass-cover" onClick={()=>setSheet('passport')} aria-haspopup="dialog" aria-label={t('Open food passport','打开美食护照')}>
+  <div className="story-memory-head"><h2>{t('Cooking memories','厨房烹饪记忆')}</h2>{story.cooked.length>0&&<button className="textbtn" onClick={()=>{setMemoryLimit(12);setSheet('memories')}} aria-haspopup="dialog" aria-label={t('View all cooking memories','查看所有烹饪记忆')}>{t('View all','查看全部')}</button>}</div>
+  {story.cooked.length?<div className="story-cooked">{story.cooked.slice(0,2).map(x=>memory(x))}</div>:<p className="story-empty">{t('Your first completed recipe will create a memory here.','完成第一次烹饪后，这里就会留下记忆。')}</p>}
+  <button type="button" className="story-pass-entry" onClick={()=>setSheet('passport')} aria-haspopup="dialog" aria-label={t('Open food passport','打开美食护照')}>
+   <FoodIllustration asset={coverScene} className="passport-entry-art" decorative/>
+   <span><b>{t('Food Passport','全球美食护照')}</b><small>{story.stamps.length?t(`${story.stamps.length} culinary tradition${story.stamps.length===1?'':'s'} explored`,`已探索 ${story.stamps.length} 个菜系或地区`):t('Your first stamp awaits.','等待第一枚印记。')}</small></span><ChevronRight size={18} aria-hidden="true"/>
+  </button>
+  {preferencesOpen===undefined&&<button className="story-preferences-entry textbtn" onClick={()=>setSheet('preferences')} aria-haspopup="dialog"><Heart size={18} aria-hidden="true"/>{t('Saved recipes & preferences','收藏菜谱与偏好')}<ChevronRight size={17} aria-hidden="true"/></button>}
+  <dialog className="story-sheet" ref={dialog} aria-labelledby={sheetTitle} onCancel={e=>{e.preventDefault();closeSheet()}}>
+   {sheet&&<><header className="story-sheet-head"><h2 id={sheetTitle}>{sheet==='passport'?t('Food Passport','全球美食护照'):sheet==='memories'?t('Cooking memories','厨房记忆'):t('Saved recipes & preferences','收藏菜谱与偏好')}</h2><button type="button" className="iconbtn" onClick={closeSheet} aria-label={t('Close kitchen story','关闭厨房故事')} autoFocus><X size={22}/></button></header>
+    {sheet==='passport'&&<>  <div className="story-pass-layout">
+   <div className="story-pass-cover">
     <FoodIllustration asset={coverScene} className="passport-cover-art" decorative/>
     <span className="living-passport-page"><span className="story-pass-title">{t('Food Passport','全球美食护照')}</span><span className="passport-inkline" aria-hidden="true"/><small>{t(`${story.stamps.length} culinary tradition${story.stamps.length===1?'':'s'} explored`,`已探索 ${story.stamps.length} 个菜系或地区`)}</small>{story.stamps.length===0&&<small className="passport-awaiting">{t('Your first stamp awaits.','等待第一枚印记。')}</small>}</span>
     {story.stamps.length>0&&<span className="living-passport-stamps">{story.stamps.slice(0,3).map(stamp=>{
      const record=stampRecord(stamp),tradition=stamp.region.split(' · ')[0],art=record?.recipe?recipeDishIllustration(record.recipe):undefined;
      return <span className="living-earned-stamp" key={stamp.region} title={stamp.region}><b>{tradition.length>36?tradition.slice(0,33)+'…':tradition}</b><FoodIllustration asset={art} className="passport-stamp-art" decorative/>{!art&&<small>{t('COOKED','已烹饪')}</small>}</span>
     })}</span>}
-   </button>
+   </div>
   </div>
-  <div className="story-memory-head"><h2>{t('Cooking memories','厨房烹饪记忆')}</h2>{story.cooked.length>0&&<button className="textbtn" onClick={()=>{setMemoryLimit(12);setSheet('memories')}} aria-haspopup="dialog" aria-label={t('View all cooking memories','查看所有烹饪记忆')}>{t('View all','查看全部')}</button>}</div>
-  {story.cooked.length?<div className="story-cooked">{story.cooked.slice(0,2).map(x=>memory(x))}</div>:<p className="story-empty">{t('Your first completed recipe will create a memory here.','完成第一次烹饪后，这里就会留下记忆。')}</p>}
-  {preferencesOpen===undefined&&<button className="story-preferences-entry textbtn" onClick={()=>setSheet('preferences')} aria-haspopup="dialog"><Heart size={18} aria-hidden="true"/>{t('Saved recipes & preferences','收藏菜谱与偏好')}<ChevronRight size={17} aria-hidden="true"/></button>}
-  <dialog className="story-sheet" ref={dialog} aria-labelledby={sheetTitle} onCancel={e=>{e.preventDefault();closeSheet()}}>
-   {sheet&&<><header className="story-sheet-head"><h2 id={sheetTitle}>{sheet==='passport'?t('Food Passport','全球美食护照'):sheet==='memories'?t('Cooking memories','厨房记忆'):t('Saved recipes & preferences','收藏菜谱与偏好')}</h2><button type="button" className="iconbtn" onClick={closeSheet} aria-label={t('Close kitchen story','关闭厨房故事')} autoFocus><X size={22}/></button></header>
-    {sheet==='passport'&&<><p className="story-sheet-intro">{t('A stamp records the recipe’s culinary tradition, not a place you visited. Only confirmed cooking records count.','印记表示菜谱的菜系或地区，并不代表你到访过该地。仅统计已确认的烹饪记录。')}</p>
+<p className="story-sheet-intro">{t('A stamp records the recipe’s culinary tradition, not a place you visited. Only confirmed cooking records count.','印记表示菜谱的菜系或地区，并不代表你到访过该地。仅统计已确认的烹饪记录。')}</p>
      {story.stamps.length?<div className="story-full-stamps">{story.stamps.slice(0,stampLimit).map(stamp=><article className="story-full-stamp" key={stamp.region}>{stampArt(stamp)}<div><h3>{stamp.region}</h3><small>{stamp.recipes.length} {t('distinct dish(es)','种菜品')} · {stamp.count} {t('cooking record(s)','次烹饪')}{stamp.latest?' · '+t('Last: ','最近：')+stamp.latest:''}</small><ul>{stamp.recipes.map(id=>{const r=recipes.find(x=>x.id===id);return r?<li key={id}><button className="textbtn" onClick={()=>openRecipe(r,s.settings.household)}>{titleOf(r)}</button></li>:null;})}</ul></div></article>)}</div>:<p className="story-empty">{t('No culinary tradition stamped yet. Complete your first regional dish to begin.','还没有菜系印记。完成一道有明确菜系的菜即可开启护照。')}</p>}
      {unknownOrigins>0&&<p className="story-sheet-intro">{t(`${unknownOrigins} cooking record(s) have no identifiable culinary region and are not stamped.`,`${unknownOrigins} 条烹饪记录无明确菜系，因此不计入护照。`)}</p>}
      {story.stamps.length>stampLimit&&<button className="secondary" onClick={()=>setStampLimit(n=>n+15)}>{t('Show more stamps','查看更多印记')}</button>}

@@ -4,7 +4,7 @@ export function groupFridgeBatches(batches:Batch[]):FridgeGroup[]{
  const groups=new Map<string,FridgeGroup>();
  for(const b of batches){
   if(!(b.qty>0))continue;
-  // Group only identical product and recorded unit/specification: no guessed conversions.
+  // Group only identical product identity and recorded unit/specification; do not use the illustration or merge different SKU/packaging records.
   // Each batch retains its own identity, date, opening status, purchase and consumption history.
   const p=b.food?.package;
   const id=JSON.stringify([foodProductKey(b)||'name:'+key(b.name),b.storage,b.unit,b.food?.packLabel||'',p?.kind||'',p?.perPack??null,p?.unit||'']);

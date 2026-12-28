@@ -1,11 +1,12 @@
-import {base,combinedNeeds,compatible,dayOffset,dimension,expired,fromBase,key,localDate,match,scaled,soon,type Log,type Meal,type Need,type Recipe,type State} from './model.ts';
+import {base,combinedNeeds,compatible,dayOffset,dimension,needIdentity,expired,fromBase,key,localDate,match,scaled,soon,type Log,type Meal,type Need,type Recipe,type State} from './model.ts';
 import {estimateShoppingItem,planDemand} from './business.ts';
+import {avoidedNames,recipeEligible,knownRecipeMinutes} from './recommendationPolicy.ts';
 
-export type CompanionMode='tonight'|'quick'|'budget'|'stock'|'world'|'easy'|'replace';
+export type CompanionMode='tonight'|'quick'|'budget'|'stock'|'fresh'|'world'|'easy'|'replace';
 export type PurchaseEstimate={amount:number;currency:string;complete:boolean};
 export type Suggestion={recipe:Recipe;missing:Need[];servings:number;urgent:number;purchase:PurchaseEstimate;score:number;liked:boolean;newCuisine:boolean;observedMinutes?:number};
 export type PlanChange={name:string;unit:Need['unit'];before:number;after:number};
-export const foodGroup=(n:Need)=>key(n.name)+'|'+dimension(n.unit);
+export const foodGroup=needIdentity;
 const rounded=(v:number)=>Math.round(v*100000)/100000;
 const order={Breakfast:0,Lunch:1,Dinner:2};
 function subtract(needs:Need[],covered:Need[]){
@@ -77,12 +78,9 @@ export function replacementChanges(s:State,recipes:Recipe[],meal:Meal,replacemen
  for(const n of after){const g=groups.get(foodGroup(n));if(g)g.after=rounded(fromBase(base(n.qty,n.unit),g.unit));else groups.set(foodGroup(n),{name:n.name,unit:n.unit,before:0,after:n.qty});}
  return [...groups.values()].filter(g=>Math.abs(g.before-g.after)>0.00001).sort((a,b)=>a.name.localeCompare(b.name));
 }
-function matchesPreference(r:Recipe,avoid:string[]){
- return r.ingredients.some(n=>{const k=key(n.name);return avoid.some(a=>k===a||k.split(/[^\p{L}\p{N}]+/u).includes(a));});
-}
 function regionGroup(region:string){return region.split(' · ')[0].trim();}
 export function companionSuggestions(s:State,recipes:Recipe[],mode:CompanionMode,servings:number,meal?:Meal,limit=3):Suggestion[]{
- const avoid=s.settings.allergens.split(/[,，;；]/).map(key).filter(Boolean);
+ const avoid=avoidedNames(s.settings.allergens);
  const preferred=s.settings.cuisine==='Custom cuisine'?s.settings.customCuisine:s.settings.cuisine;
  const recentTime=dayOffset(-7);
  const completed=passport(s,recipes).cooked;
@@ -91,21 +89,21 @@ export function companionSuggestions(s:State,recipes:Recipe[],mode:CompanionMode
  const feedback=new Map<string,NonNullable<Log['feedback']>>();
  for(const {log,recipe} of completed)if(recipe&&log.feedback&&!feedback.has(recipe.id))feedback.set(recipe.id,log.feedback);
  const budget=currentBudget(s);
- const ranked=recipes.filter(r=>r.ingredients.length&&r.steps.length&&!matchesPreference(r,avoid)&&!(mode==='replace'&&meal?.recipeId===r.id))
-  .filter(r=>mode==='quick'?r.time<=15&&(feedback.get(r.id)?.minutes??0)<=15:mode==='easy'?r.time<=25&&r.steps.length<=4&&combinedNeeds(r.ingredients).length<=5:mode==='world'?!!r.region.trim()&&!['any cuisine','custom cuisine'].includes(key(r.region)):true)
+ const ranked=recipes.filter(r=>recipeEligible(r,avoid)&&!(mode==='replace'&&meal?.recipeId===r.id))
+  .filter(r=>mode==='quick'?knownRecipeMinutes(r)!==undefined&&r.time<=15&&(feedback.get(r.id)?.minutes??0)<=15:mode==='easy'?knownRecipeMinutes(r)!==undefined&&r.time<=25&&r.steps.length<=4&&combinedNeeds(r.ingredients).length<=5:mode==='world'?!!r.region.trim()&&!['any cuisine','custom cuisine'].includes(key(r.region)):true)
   .map(recipe=>{
    const m=match(s.batches,recipe,servings);
    const missing=mode==='replace'&&meal?mealMissing(s,recipes,meal,recipe):m.missing;
-   const needs=combinedNeeds(scaled(recipe,servings)),urgent=mode==='replace'?0:needs.filter(n=>s.batches.some(b=>b.qty>0&&key(b.name)===key(n.name)&&compatible(b.unit,n.unit)&&!expired(b)&&soon(b))).length;
+   const needs=combinedNeeds(scaled(recipe,servings)),urgent=mode==='replace'?0:m.urgency;
    const purchase=purchaseEstimate(s,missing),f=feedback.get(recipe.id);
    const liked=f?.like==='like'||s.favorites.includes(recipe.id);
    const newCuisine=!regions.has(regionGroup(recipe.region));
    const preference=preferred&&preferred!=='Any cuisine'&&recipe.region.toLowerCase().includes(preferred.toLowerCase())?8:0;
    const fit=1-missing.length/Math.max(1,needs.length),freshness=urgent*18,repeat=recent.has(recipe.id)?10:0;
    const personal=Number(liked)*8+(f?.again===true?6:f?.again===false?-16:0)+(f?.like==='dislike'?-25:0)+(f?.difficulty==='hard'&&mode==='easy'?-10:0);
-   const score=fit*100+freshness+preference-repeat+personal-recipe.time*.4-missing.length*7+(mode==='world'&&newCuisine?35:0);
+   const score=fit*100+freshness+preference-repeat+personal-(knownRecipeMinutes(recipe)??30)*.4-missing.length*7+(mode==='world'&&newCuisine?35:0);
    return {recipe,servings,missing,urgent,purchase,score,liked,newCuisine,observedMinutes:f?.minutes}
-  }).filter(x=>mode==='stock'?!x.missing.length:true);
+  }).filter(x=>mode==='stock'?!x.missing.length:mode==='fresh'?x.urgent>0:true);
  ranked.sort((a,b)=>{
   if(mode==='budget'){
    if((a.missing.length===0)!==(b.missing.length===0))return a.missing.length===0?-1:1;

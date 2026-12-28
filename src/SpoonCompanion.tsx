@@ -18,7 +18,7 @@ const modes=[
 
 export default function SpoonCompanion({s,recipes,onRecipe,onNavigate,page='Today',selectedMeal,onReplaceMeal}:Props){
  const en=!chinese(s.settings.language),t=(a:string,b:string)=>en?a:b;
- const [mode,setMode]=useState<CompanionMode>(page==='Fridge'?'stock':page==='Plan'?'replace':page==='Kitchen'?'budget':'tonight');
+ const [mode,setMode]=useState<CompanionMode>(page==='Plan'?'replace':page==='Kitchen'?'budget':'quick');
  const [target,setTarget]=useState('');
  const plans=s.meals.filter(m=>m.date>=localDate()&&!m.completedAt).sort((a,b)=>a.date.localeCompare(b.date));
  const meal=plans.find(m=>m.id===target)||plans.find(m=>m.id===selectedMeal?.id)||plans[0];
@@ -40,7 +40,7 @@ export default function SpoonCompanion({s,recipes,onRecipe,onNavigate,page='Toda
     {info.shopping.length>0&&page==='Today'&&<div className="spoon-notice"><ShoppingBasket size={20} aria-hidden="true"/><span>{t(`${info.shopping.length} shopping task(s) left`,`${info.shopping.length} 项待采购`)}</span><button className="textbtn" onClick={()=>onNavigate('Plan')}>{t('Shopping list','购物清单')} <ArrowUpRight size={15}/></button></div>}
    </div>
    <div className="spoon-modes" aria-label={t('What would help today?','今天需要什么帮助？')}>
-    {modes.map(([id,label,cn,Icon])=><button type="button" className={mode===id?'spoon-mode selected':'spoon-mode'} key={id} aria-pressed={mode===id} onClick={()=>setMode(id)}><Icon size={17} aria-hidden="true"/>{t(label,cn)}</button>)}
+    {modes.filter(([id])=>page!=='Today'||!['tonight','stock','world'].includes(id)).map(([id,label,cn,Icon])=><button type="button" className={mode===id?'spoon-mode selected':'spoon-mode'} key={id} aria-pressed={mode===id} onClick={()=>setMode(id)}><Icon size={17} aria-hidden="true"/>{t(label,cn)}</button>)}
    </div>
    {mode==='replace'&&<div className="spoon-context"><label>{t('Choose an upcoming meal','选择待完成餐单')}<select aria-label={t('Meal to replace','待替换餐单')} value={meal?.id||''} onChange={e=>setTarget(e.target.value)}>{!plans.length&&<option value="">{t('No upcoming meals','暂无待完成餐单')}</option>}{plans.map(m=><option key={m.id} value={m.id}>{m.date} · {m.slot} · {recipes.find(r=>r.id===m.recipeId)?name(recipes.find(r=>r.id===m.recipeId)!):t('Recipe unavailable','食谱不可用')}</option>)}</select></label><small>{t('Alternatives use the same servings and date. Your meal plan will not change until you confirm.','保留原餐次日期和人数，仅在确认后修改餐单。')}</small></div>}
    {mode==='budget'&&<div className="spoon-context"><small>{budget?t(`Monthly budget remaining from known purchases: ${money(budget.remaining,budget.currency)}${budget.complete?'':' (some prices unknown)'}.`,`根据已知采购金额，本月预算剩余：${money(budget.remaining,budget.currency)}${budget.complete?'':'（部分价格未知）'}。`):t('Set a monthly grocery budget in Kitchen if you like.','可以在厨房页面设置每月采购预算。')} {t('Extra purchases are estimated using matching recorded receipt prices only.','新增采购估算仅使用规格相容的历史实付价格。')}</small></div>}
@@ -51,7 +51,7 @@ export default function SpoonCompanion({s,recipes,onRecipe,onNavigate,page='Toda
      const changes=mode==='replace'&&meal?replacementChanges(s,recipes,meal,x.recipe):[];
      return <article key={x.recipe.id} className="spoon-suggestion">
       <div className="spoon-suggestion-main"><span className="spoon-recipe-icon"><BookOpen size={21} aria-hidden="true"/></span>
-      <div><h3>{name(x.recipe)}</h3><p>{x.recipe.region} · {x.recipe.time} {t('min','分钟')} · {servings} {t('servings','份')}{x.observedMinutes&&<small> · {t('Your last time: ','你上次用时：')}{x.observedMinutes} {t('min','分钟')}</small>}</p></div></div>
+      <div><h3>{name(x.recipe)}</h3><p>{x.recipe.region} · {x.recipe.time>0?x.recipe.time+' '+t('min','分钟'):t('Time unknown','时间未知')} · {servings} {t('servings','份')}{x.observedMinutes&&<small> · {t('Your last time: ','你上次用时：')}{x.observedMinutes} {t('min','分钟')}</small>}</p></div></div>
       <div className="spoon-badges">
        <span className={x.missing.length?'chip amber':'chip'}>{x.missing.length?t(`${x.missing.length} ingredient(s) short`,`缺少${x.missing.length} 种食材`):t('Listed ingredients in stock','所列食材齐全')}</span>
        {x.urgent>0&&<span className="chip">{t('Uses dated ingredients','使用需关注食材')}</span>}

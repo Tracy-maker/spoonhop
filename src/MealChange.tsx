@@ -1,7 +1,8 @@
 import {recipeName,tr,chinese} from './i18n.ts';
 import {useMemo,useState} from 'react';
 import {changeMeal,demandDelta,alternatives} from './mealChanges.ts';
-import {money,localDate,type State,type Meal,type Recipe} from './model.ts';
+import {money,localDate,needIdentity,type State,type Meal,type Recipe,type Need} from './model.ts';
+import {needDisplayName} from './food-names.ts';
 import {FoodIllustration} from './FoodIllustration.tsx';
 import {recipeDishIllustration} from './visualAssets.ts';
 import {Check} from 'lucide-react';
@@ -19,6 +20,36 @@ const planLabels:Record<string,string>={
  'Confirm meal change':'确认调整餐食','Only an uncompleted meal can be changed.':'仅可调整未完成的餐食。',
  'Choose a valid future meal and serving count.':'请选择有效的未来餐次及份数。','A cooked meal cannot be moved or replaced.':'已完成的餐食不可移动或替换。'
 };
+
+// The preview must distinguish two products even if their displayed names are
+// identical. Show confirmed barcode/pack metadata, never an unrelated image or
+// the raw internal JSON identity. Version-1 legacy keys remain readable.
+function productDetail(state:State,n:Need,t:(x:string)=>string){
+ const id=n.productKey;if(!id)return '';
+ if(/^gtin:\d{8,14}$/.test(id))return (chinese(state.settings.language)?'条形码 ':'Barcode ')+id.slice(5);
+ const p=state.products?.find(x=>x.key===id)?.food;
+ if(p){
+  const pack=p.package;
+  const size=pack?.perPack!==undefined&&pack.unit?pack.perPack+' '+pack.unit:pack?.kind?t(pack.kind):'';
+  return [...new Set([p.brand,p.packLabel,size,p.processing&&p.processing!=='Unknown'?t(p.processing):''].filter(Boolean))].join(' · ');
+ }
+ if(id.startsWith('food:'))try{
+  const v:unknown=JSON.parse(id.slice(5));
+  if(Array.isArray(v)){
+   const fields:string[]=[];
+   if(typeof v[1]==='string'&&v[1])fields.push(v[1]);
+   if(Array.isArray(v[3])){
+    const [kind,amount,dimension,label]=v[3];
+    if(typeof kind==='string'&&kind)fields.push(t(kind));
+    if(typeof amount==='number'&&Number.isFinite(amount)&&amount>0&&typeof dimension==='string'&&dimension)fields.push(amount+' '+(dimension==='mass'?'g':dimension==='volume'?'ml':dimension));
+    if(typeof label==='string'&&label)fields.push(label);
+   }
+   if(typeof v[2]==='string'&&v[2]!=='Unknown')fields.push(t(v[2]));
+   if(fields.length)return fields.join(' · ');
+  }
+ }catch{/* valid legacy records may have an opaque identity */}
+ return chinese(state.settings.language)?'已记录商品':'Recorded product';
+}
 
 export default function MealChange({s,meal,recipes,onConfirm,suggestedRecipeId}:{s:State;meal:Meal;recipes:Recipe[];onConfirm:(next:State)=>void;suggestedRecipeId?:string}){
  const zh=chinese(s.settings.language);
@@ -43,6 +74,6 @@ export default function MealChange({s,meal,recipes,onConfirm,suggestedRecipeId}:
  <div className="two"><label className="field">{t('Move to date')}<input type="date" min={localDate()} value={draft.date} onChange={e=>setDraft(d=>({...d,date:e.target.value}))}/></label><label className="field">{t('Meal slot')}<select value={draft.slot} onChange={e=>setDraft(d=>({...d,slot:e.target.value as Meal['slot']}))}>{['Breakfast','Lunch','Dinner'].map(x=><option key={x} value={x}>{t(x)}</option>)}</select></label></div>
  <label className="field">{t('Servings')}<input type="number" min="1" max="20" value={draft.servings} onChange={e=>setDraft(d=>({...d,servings:Number(e.target.value)}))}/></label>
  {swap&&<p className="note">{t(swap.completedAt?'The destination meal is already cooked. Choose another slot.':'This slot is occupied. The two meals will swap dates and slots.')}</p>}
- <div className="box plan-purchase-delta"><h3>{t('Purchase needs after change')}</h3>{delta.length?delta.map(n=><div className="line" key={n.name+'-'+n.unit}><span>{n.name}</span><b>{n.change>0?'+':''}{n.change} {n.unit}</b></div>):<small>{t('No change to total planned purchase needs.')}</small>}<small>{t('Manual shopping entries remain intact. Quantities account for other planned meals.')}</small></div>
+ <div className="box plan-purchase-delta"><h3>{t('Purchase needs after change')}</h3>{delta.length?delta.map(n=><div className="line" key={needIdentity(n)}><span>{needDisplayName(s.settings.language,n)}{n.productKey&&<small>{productDetail(s,n,t)}</small>}</span><b>{n.change>0?'+':''}{n.change} {n.unit}</b></div>):<small>{t('No change to total planned purchase needs.')}</small>}<small>{t('Manual shopping entries remain intact. Quantities account for other planned meals.')}</small></div>
  {result.error&&<p role="alert" className="note red">{t(result.error)}</p>}<button type="button" className="primary" disabled={!result.next||!changed} onClick={()=>result.next&&onConfirm(result.next)}>{t('Confirm meal change')}</button></div>
 }

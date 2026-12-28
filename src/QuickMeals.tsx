@@ -5,8 +5,8 @@ import {confirmedPrep,quickCandidates,makeQuickRecipe,quickStock} from './food.t
 import {localDate,stock,base,expired,foodProductKey,type Batch,type Need,type Recipe,type State,type Meal} from './model.ts';
 import {tr} from './i18n.ts';
 import {IngredientIllustration} from './FoodIllustration.tsx';
-export function QuickMeals({s,onOpen,onEdit,limit=4}:{s:State;onOpen:(b:Batch)=>void;onEdit:(b:Batch)=>void;limit?:number}){
- const t=(x:string)=>tr(s.settings.language,x),items=quickCandidates(s);const [shown,setShown]=useState(limit);if(!items.length)return null;
+export function QuickMeals({s,onOpen,onEdit,limit=4,items:filtered}:{s:State;items?:Batch[];onOpen:(b:Batch)=>void;onEdit:(b:Batch)=>void;limit?:number}){
+ const t=(x:string)=>tr(s.settings.language,x),items=filtered??quickCandidates(s);const [shown,setShown]=useState(limit);if(!items.length)return null;
  return <section className="quick-meals"><div className="sectionhead compact-head"><h2>{t('Quick meals')}</h2><Clock size={19} aria-hidden="true"/></div>
   <p className="muted">{t('Eat what you already have, without starting a full recipe.')}</p>
   {items.length?items.slice(0,shown).map(b=>{const prep=confirmedPrep(b);return <button className="quick-meal-row" key={b.id} onClick={()=>prep?onOpen(b):onEdit(b)}><IngredientIllustration name={b.name} category={b.food?.category} className="ingredient-thumbnail"/><span><b>{batchDisplayName(s.settings.language,b)}</b><small>{b.qty} {b.unit} · {prep?t(prep.method):t('Confirm package directions')}</small></span><ChevronRight size={18}/></button>}):<small>{t('Add ready-to-eat or prepared foods to see options here.')}</small>}

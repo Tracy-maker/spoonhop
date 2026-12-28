@@ -135,3 +135,25 @@
  .living-app[data-surface=Kitchen] .journal-report-cta{max-width:72px;padding-left:6px}
 }
 @media(prefers-reduced-motion:reduce){.living-app .kitchen-journal .story-pass-cover{transition:none}}
+
+/* Approved hierarchy refinement: the journal opens with real monthly activity.
+   Passport is a secondary illustrated entry; its full book remains in its sheet. */
+.living-app[data-surface=Kitchen] .kitchen-overview{margin:4px 0 8px}
+.living-app[data-surface=Kitchen] .kitchen-overview h2{font:italic 700 21px/1.17 var(--journal-serif);margin:8px 0 10px;color:var(--cocoa)}
+.living-app[data-surface=Kitchen] .kitchen-overview .journal-spending{min-height:96px;background:#faf0e4}
+.living-app[data-surface=Kitchen] .journal-spending-copy strong{font:700 24px/1.15 var(--journal-serif);letter-spacing:-.025em;overflow-wrap:anywhere}
+.living-app[data-surface=Kitchen] .journal-activity{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:8px;border-bottom:1px solid var(--journal-line);color:var(--cocoa)}
+.living-app[data-surface=Kitchen] .journal-activity>span,.living-app[data-surface=Kitchen] .journal-activity>button{display:flex;align-items:center;gap:8px;font:400 14px/1.23 var(--journal-serif);min-width:0;padding:11px 8px;background:transparent;border:0;border-radius:0;text-align:left;min-height:62px;color:inherit;overflow-wrap:anywhere}
+.living-app[data-surface=Kitchen] .journal-activity>button{border-left:1px solid var(--journal-line)}
+.living-app[data-surface=Kitchen] .journal-activity svg{flex:none;stroke-width:1.6}
+.living-app[data-surface=Kitchen] .journal-activity small{display:block;color:var(--muted);margin-top:2px;font:400 12px/1.3 var(--journal-serif)}
+.living-app .kitchen-journal .story-pass-entry{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:8px 0;min-height:76px;border:0;border-bottom:1px solid var(--journal-line);background:transparent;border-radius:0;color:var(--cocoa);text-align:left}
+.living-app .kitchen-journal .passport-entry-art{width:87px;height:62px;object-fit:cover;flex:none;border-radius:8px}
+.living-app .kitchen-journal .story-pass-entry>span{display:grid;gap:4px;flex:1;min-width:0;overflow-wrap:anywhere}
+.living-app .kitchen-journal .story-pass-entry b{font:700 17px/1.2 var(--journal-serif)}
+.living-app .kitchen-journal .story-pass-entry small{font:400 13px/1.3 var(--journal-serif);color:var(--muted)}
+.living-app .kitchen-journal .story-pass-entry>svg{flex:none}
+.living-app .kitchen-journal .story-sheet .story-pass-cover:has(.passport-cover-art){margin:0;width:100%;border-radius:12px;aspect-ratio:390/345}
+.living-app[data-surface=Kitchen] .kitchen-journal-tools:not(.kitchen-overview){margin:6px 0}
+.living-app[data-surface=Kitchen] .journal-tools-heading{margin:14px 0 3px}
+@media(max-width:350px){.living-app[data-surface=Kitchen] .journal-spending-copy strong{font-size:20px}.living-app[data-surface=Kitchen] .journal-activity>span,.living-app[data-surface=Kitchen] .journal-activity>button{padding-inline:5px;gap:5px}}
