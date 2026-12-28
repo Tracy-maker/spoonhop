@@ -25,7 +25,7 @@ await p.locator('.living-shelf-item').filter({hasText:'milk'}).click();await sho
 assert.equal(await p.locator('.nav button').count(),5);
 assert.equal(await p.locator('.product-footer').isVisible(),width>=1024);
 if(width>=1024){for(const label of ['Privacy Policy','Security','Data Sources','Food Safety','Price Transparency','Terms of Use','Help & User Guide','About SpoonHop']){await p.locator('.product-footer').getByRole('button',{name:label,exact:true}).click();await m.getByRole('heading',{name:label,exact:true}).waitFor();assert((await m.locator('.product-information-content').innerText()).length>40);await m.getByRole('button',{name:'Close',exact:true}).click()}}
-await tab('Today');await p.locator('.today-profile').click();await m.locator('.settings-information').getByText('Account, privacy & security',{exact:true}).click();await m.getByRole('button',{name:'Privacy Policy',exact:true}).click();await m.getByRole('heading',{name:'Privacy Policy',exact:true}).waitFor();await m.getByRole('button',{name:'Close',exact:true}).click();
+await tab('Today');await p.getByRole('button',{name:'Settings',exact:true}).click();await m.locator('.settings-information').getByText('Account, privacy & security',{exact:true}).click();await m.getByRole('button',{name:'Privacy Policy',exact:true}).click();await m.getByRole('heading',{name:'Privacy Policy',exact:true}).waitFor();await m.getByRole('button',{name:'Close',exact:true}).click();
 const final=await (await ctx.request.get(root+'/api/kitchen')).json();
 assert.deepEqual(final.state.batches,fixture.batches,'read-only visual journeys must not alter cloud inventory');
 assert.deepEqual(final.state.logs,fixture.logs,'read-only visual journeys must not alter cloud history');

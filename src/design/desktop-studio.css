@@ -4,7 +4,7 @@
  .studio-header-shell .today-wordmark{font:700 28px/1 Georgia,serif;color:var(--wide-ink)}
  .living-app .studio-header-shell .nav{position:static;display:flex;justify-content:center;align-items:center;gap:clamp(2px,.9vw,16px);padding:0;border:0;background:transparent;min-height:0}
  .living-app .studio-header-shell .nav button{flex:0 1 auto;gap:7px;min-height:44px;padding:8px 10px;white-space:nowrap}
- .living-app .studio-header-shell .nav button.active{background:#f2e4d3;color:var(--tomato-dark)}
+ .living-app .studio-header-shell .nav button.active{background:#f2e4d3;color:var(--tomato)}
  .studio-header-account{display:flex;justify-content:flex-end;align-items:center;gap:5px;min-width:0}
  .studio-header-account .iconbtn{min-width:44px;min-height:44px;background:none;border:0}
  .studio-region{display:flex;align-items:center;gap:7px;background:none;border:1px solid var(--wide-line);border-radius:40px;padding:7px 9px;min-height:44px;min-width:0;max-width:190px}
