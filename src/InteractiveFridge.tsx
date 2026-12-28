@@ -10,6 +10,8 @@ import {ingredientIllustration,sceneIllustration} from './visualAssets.ts';
 import {IngredientIllustration,FoodIllustration} from './FoodIllustration.tsx';
 import './design/fridge-unified.css';
 import {useWorkspaceLayout} from './DeviceCapture.tsx';
+import {FridgeSetup,ProfileCabinet,SetupLink} from './FridgeSetup.tsx';
+import {visualStorageRows,visualPositions,type FridgeProfile} from './fridgeProfile.ts';
 
 type Storage=Batch['storage'];
 const storages:Storage[]=['Fridge','Freezer','Pantry'];
@@ -32,8 +34,9 @@ export function QuickEditor({batch,zh,onSave,onDetails,onRestock}:{batch:Batch;z
    <div className="fridge-editor-actions"><button className="fridge-more-details textbtn" type="button" onClick={onDetails}><CalendarDays size={17} strokeWidth={1.7}/>{tr('More details','更多详情')}</button>{onRestock&&<button className="textbtn" type="button" onClick={onRestock}><ShoppingBasket size={17} strokeWidth={1.7}/>{tr('Quick restock','快捷补货')}</button>}</div>
  </form>
 }
-export function InteractiveFridge({batches,onEdit,onAdd,onList,onQuickEdit,onMobileQuick,onBack,onScan,onUse,desktopDetails,desktopRenderDetails,desktopDetailId,onDesktopClear,detailOpen=false,language='English',storage,onStorageChange}:{batches:Batch[];onEdit:(b:Batch)=>void;onAdd:()=>void;onList?:()=>void;onQuickEdit?:(batch:Batch,qty:number,storage:Storage)=>void;onMobileQuick?:(batch:Batch)=>void;onBack?:()=>void;onScan?:()=>void;onUse?:(batch:Batch,amount:number)=>void;desktopDetails?:React.ReactNode;desktopRenderDetails?:(b:Batch)=>React.ReactNode;desktopDetailId?:string|null;onDesktopClear?:()=>void;detailOpen?:boolean;language?:string;storage?:Storage;onStorageChange?:(s:Storage)=>void}){
+export function InteractiveFridge({batches,onEdit,onAdd,onList,onQuickEdit,onMobileQuick,onBack,onScan,onUse,desktopDetails,desktopRenderDetails,desktopDetailId,onDesktopClear,detailOpen=false,language='English',storage,onStorageChange,profile,onProfileChange}:{batches:Batch[];onEdit:(b:Batch)=>void;onAdd:()=>void;onList?:()=>void;onQuickEdit?:(batch:Batch,qty:number,storage:Storage)=>void;onMobileQuick?:(batch:Batch)=>void;onBack?:()=>void;onScan?:()=>void;onUse?:(batch:Batch,amount:number)=>void;desktopDetails?:React.ReactNode;desktopRenderDetails?:(b:Batch)=>React.ReactNode;desktopDetailId?:string|null;onDesktopClear?:()=>void;detailOpen?:boolean;language?:string;storage?:Storage;onStorageChange?:(s:Storage)=>void;profile?:FridgeProfile;onProfileChange?:(profile:FridgeProfile|undefined)=>void}){
  const desktop=useWorkspaceLayout(),zh=chinese(language),tr=(en:string,cn:string)=>zh?cn:en,id=useId();
+ const [setupOpen,setSetupOpen]=useState(false);
  const [searchOpen,setSearchOpen]=useState(false),[dockDismissed,setDockDismissed]=useState(false);const [open,setOpen]=useState(true),[chosen,setChosen]=useState<Storage>('Fridge'),[q,setQ]=useState(''),[selectedId,setSelectedId]=useState<string>(''),[shelfPage,setShelfPage]=useState(0),[groupId,setGroupId]=useState<string|null>(null);const groupDialog=useRef<HTMLDialogElement>(null);
  const current=storage||chosen;
  useEffect(()=>{if(!desktop||!desktopDetailId)return;const b=batches.find(x=>x.id===desktopDetailId);if(b&&b.qty>0&&b.id!==selectedId){if(b.storage!==current){setChosen(b.storage);onStorageChange?.(b.storage);setQ('')}setSelectedId(b.id);setOpen(true)}},[desktop,desktopDetailId]);
@@ -44,10 +47,11 @@ useEffect(()=>{const el=groupDialog.current;if(activeGroup&&el&&!el.open)el.show
  const scene=sceneIllustration(({Fridge:'fridge-interior',Freezer:'freezer-interior',Pantry:'pantry-cabinet'} as const)[current]);const hasArt=!!scene;const door=sceneIllustration(({Fridge:'fridge-door',Freezer:'freezer-door',Pantry:'pantry-door'} as const)[current]);// The illustration has three broad shelves and exactly two bottom bins. Keep the
  // physical geometry separate from real inventory; crowded pages never cross a bin divider.
  // Density is a visual viewport choice, never a storage limit. A full desktop cabinet can display four objects per shelf and two per drawer.
- const dense=desktop&&groups.length>11, pageSize=dense?16:11,pages=Math.max(1,Math.ceil(groups.length/pageSize)),page=Math.min(shelfPage,pages-1),visible=groups.slice(page*pageSize,page*pageSize+pageSize);
+ const customRows=profile?visualStorageRows(profile,current,desktop):undefined,customPositions=customRows?visualPositions(customRows):undefined;
+ const dense=desktop&&groups.length>11, pageSize=customPositions?customPositions.length:dense?16:11,pages=Math.max(1,Math.ceil(groups.length/pageSize)),page=Math.min(shelfPage,pages-1),visible=groups.slice(page*pageSize,page*pageSize+pageSize);
  const columns=dense&&visible.length>11?4:visible.length>8?3:2;
- const positions=visible.map((_,i)=>{const shelf=Math.floor(i/columns),bin=shelf>=3;return {row:bin?3:shelf,col:bin?i-columns*3:i%columns,cols:bin?(columns===4?4:2):columns}});
- useEffect(()=>{setShelfPage(0);setDockDismissed(false)},[current,q]);
+ const positions=customPositions?customPositions.slice(0,visible.length):visible.map((_,i)=>{const shelf=Math.floor(i/columns),bin=shelf>=3;return {row:bin?3:shelf,col:bin?i-columns*3:i%columns,cols:bin?(columns===4?4:2):columns}});
+ useEffect(()=>{setShelfPage(0);setDockDismissed(false)},[current,q,profile]);
  useEffect(()=>{if(!desktop||!selectedId)return;const i=groups.findIndex(g=>g.batches.some(b=>b.id===selectedId));if(i>=0)setShelfPage(Math.floor(i/pageSize))},[desktop,groups,selectedId,pageSize]);
  const visibleBatches=visible.flatMap(g=>g.batches),selected=visibleBatches.find(b=>b.id===selectedId)||[...visibleBatches].sort((a,b)=>batchPriority(b)-batchPriority(a)||(a.date||a.reminder||'9999').localeCompare(b.date||b.reminder||'9999'))[0];
  const selectedGroup=visible.find(g=>g.batches.some(b=>b.id===selected?.id));
@@ -77,6 +81,8 @@ useEffect(()=>{const el=groupDialog.current;if(activeGroup&&el&&!el.open)el.show
      <button type="button" className="fridge-search-close iconbtn" aria-label={tr('Close search','关闭搜索')} onClick={()=>{setQ('');setSearchOpen(false)}}><X size={18}/></button>
     </div>}
    </div>
+   {onProfileChange&&<SetupLink profile={profile} language={language} onClick={()=>setSetupOpen(true)}/>}
+   {setupOpen&&onProfileChange&&<FridgeSetup profile={profile} language={language} onSave={p=>{setShelfPage(0);setSelectedId('');onDesktopClear?.();onProfileChange(p)}} onClose={()=>setSetupOpen(false)}/>}
    <div className="fridge-scene-layout">
     {desktop&&<aside className="studio-food-directory" aria-label={tr('Food directory','食材目录')}>
      <header><h2>{tr('Food directory','食材目录')}</h2><span>{groups.length} {tr('items','项')}</span></header>
@@ -85,15 +91,15 @@ useEffect(()=>{const el=groupDialog.current;if(activeGroup&&el&&!el.open)el.show
     </aside>}
 
     <div className="living-storage">
-     <div className={'living-storage-space '+(open?'door-open':'door-closed')} id={id}>
-      {scene&&<FoodIllustration asset={scene} className="living-storage-background" decorative/>}
-      <div className="living-storage-items" data-columns={columns} data-dense={columns===4||undefined} aria-label={tr('Ingredient shelves','食材置物架')} hidden={!open}>
+     <div className={'living-storage-space '+(open?'door-open':'door-closed')+(customRows?' profile-storage-space':'')} id={id} data-appliance={profile?.type} style={customRows?{'--profile-rows':customRows.length,'--profile-aspect':Math.max(1.15,customRows.length*.28)} as React.CSSProperties:undefined}>
+      {customRows?<ProfileCabinet rows={customRows}/>:scene&&<FoodIllustration asset={scene} className="living-storage-background" decorative/>}
+      <div className="living-storage-items" data-columns={columns} data-dense={!customRows&&columns===4||undefined} aria-label={tr('Ingredient shelves','食材置物架')} hidden={!open}>
        {visible.map((g,i)=>{const b=g.batches[0],alert=[...g.batches].sort((a,b)=>batchPriority(b)-batchPriority(a))[0];return <button type="button" key={g.id} className={'living-shelf-item '+(!ingredientIllustration(b.name,b.food?.category)?'text-only':'')} style={{'--shelf-row':positions[i].row,'--shelf-column':positions[i].col,'--shelf-columns':positions[i].cols} as React.CSSProperties} data-shelf-row={positions[i].row} aria-label={tr('Edit batch: ','编辑批次：')+batchDisplayName(language,b)+' '+g.quantity+' '+g.unit+(g.batches.length>1?', '+g.batches.length+' '+tr('batches','批'):'')+(statusText(alert)?', '+statusText(alert):'')} title={g.batches.length>1?tr('Choose a batch','选择批次'):labelText(b)} onClick={()=>g.batches.length>1?setGroupId(g.id):selectBatch(b)}>
         <IngredientArt batch={b}/><span className="living-stock-label"><span className="fridge-object-name">{batchDisplayName(language,b)}</span>{' · '}{g.batches.length===1&&b.food?.stockLevel?tr(b.food.stockLevel,b.food.stockLevel==='Low'?'快用完':'充足'):g.quantity+' '+g.unit}{g.batches.length>1&&<small>{g.batches.length} {tr('batches','批')}{g.batches.some(b=>b.openedDate)?' · '+tr('Opened','已开封'):''}{g.batches.some(b=>b.food?.stockLevel==='Low')?' · '+tr('Low','快用完'):''}</small>}{g.batches.length===1&&b.openedDate&&<small>{tr('Opened','已开封')}</small>}{statusText(alert)&&<small className={stateFor(alert)}>{statusText(alert)}</small>}</span>
        </button>})}
        {!visible.length&&<div className="living-empty-storage"><h3>{q?tr('No matching ingredients.','未找到匹配食材。'):tr('A fresh start.','开启新的厨房生活。')}</h3><p>{q?'':tr('Nothing stored here yet.','这里暂时没有食材。')}</p>{!q&&<button className="primary" onClick={onAdd}>{tr('Add groceries','添加食材')}</button>}</div>}
       </div>
-      <button className="living-door" type="button" aria-hidden={open} tabIndex={open?-1:0} aria-label={tr('Open storage door','打开柜门')} onClick={()=>setOpen(true)}>{door&&<FoodIllustration asset={door} decorative/>}<span>{tr('Tap to open','点击开启')} · {stored.length} {tr('batches','批')}</span></button>
+      <button className="living-door" type="button" aria-hidden={open} tabIndex={open?-1:0} aria-label={tr('Open storage door','打开柜门')} onClick={()=>setOpen(true)}>{customRows?<span className="profile-door-handle" aria-hidden="true"/>:door&&<FoodIllustration asset={door} decorative/>}<span>{tr('Tap to open','点击开启')} · {stored.length} {tr('batches','批')}</span></button>
      </div>
      {!desktop&&open&&!detailOpen&&selected&&!dockDismissed&&<aside className="fridge-mobile-dock" aria-label={tr('Selected ingredient','当前食材')}>
       {ingredientIllustration(selected.name,selected.food?.category)&&<button type="button" className="fridge-dock-art" onClick={()=>{if(!exactDock&&selectedGroup)setGroupId(selectedGroup.id);else selectBatch(selected)}} aria-label={tr('View ingredient','查看食材')}><IngredientArt batch={selected}/></button>}
@@ -110,7 +116,7 @@ useEffect(()=>{const el=groupDialog.current;if(activeGroup&&el&&!el.open)el.show
        </div>:<button type="button" className="secondary fridge-dock-choose" onClick={()=>{if(selectedGroup)setGroupId(selectedGroup.id)}}>{tr('Choose a batch','选择批次')}</button>}
       </div>
      </aside>}
-     <div className="storage-space-guide" aria-live="polite"><div><strong>{q?groupFridgeBatches(stored).length:groups.length} {tr('food types','种食品')} · {stored.length} {tr('batches','批')}</strong><span>{tr('Shelf view','层架视图')} {page+1}/{pages}</span></div><small>{tr((desktop?16:11)+' groups per view · '+Math.max(0,(desktop?16:11)-visible.length)+' display positions open. More views as needed.','每个视图可展示 '+(desktop?16:11)+' 组食材 · 当前还有 '+Math.max(0,(desktop?16:11)-visible.length)+' 个展示位，超出后自动增加视图。')}</small><small>{tr('Display space only · physical volume not measured.','仅为画面展示空间，并非实测容积。')}</small></div>
+     <div className="storage-space-guide" aria-live="polite"><div><strong>{q?groupFridgeBatches(stored).length:groups.length} {tr('food types','种食品')} · {stored.length} {tr('batches','批')}</strong><span>{tr('Shelf view','层架视图')} {page+1}/{pages}</span></div><small>{tr((customRows?pageSize:desktop?16:11)+' groups per view · '+Math.max(0,(customRows?pageSize:desktop?16:11)-visible.length)+' display positions open. More views as needed.','每个视图可展示 '+(customRows?pageSize:desktop?16:11)+' 组食材 · 当前还有 '+Math.max(0,(customRows?pageSize:desktop?16:11)-visible.length)+' 个展示位，超出后自动增加视图。')}</small>{profile&&<small>{profile.zones[current].shelves} {tr('shelves','层架')} · {profile.zones[current].drawers} {tr('drawers','抽屉')}{current!=='Pantry'&&(current==='Fridge'?profile.fridgeLitres:profile.freezerLitres)!==undefined?' · '+(current==='Fridge'?profile.fridgeLitres:profile.freezerLitres)+' L '+tr('declared volume','标称容量'):''}</small>}<small>{tr('Display space only · physical volume not measured.','仅为画面展示空间，并非实测容积。')}</small></div>
      <div className="living-storage-controls">
        {onList&&<button type="button" className="fridge-list-switch" onClick={onList} aria-label={tr('List view','列表视图')} title={tr('List view','列表视图')}><List size={20} strokeWidth={1.5}/><span>{tr('List','列表')}</span></button>}
        <button type="button" className="fridge-list-switch virtual-door-btn living-door-toolbar" aria-expanded={open} aria-controls={id} onClick={()=>setOpen(x=>!x)} aria-label={open?tr('Close door','关闭柜门'):tr('Open door','打开柜门')} title={open?tr('Close door','关闭柜门'):tr('Open door','打开柜门')}>{open?<DoorOpen size={19}/>:<DoorClosed size={19}/>}<span>{open?tr('Close door','关门'):tr('Open door','开门')}</span></button>

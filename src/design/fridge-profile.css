@@ -1,0 +1,38 @@
+/* Optional, user-confirmed storage layout. Standard approved illustration stays
+ * untouched until the owner opts in; the new frame is a schematic, not a product photo. */
+.living-app .fridge-setup-link{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 6px;min-width:0}
+.living-app .fridge-setup-link span{font-size:12px;color:var(--muted);min-width:0;overflow-wrap:anywhere;margin-right:auto}
+.living-app .fridge-setup-link button{display:flex;align-items:center;gap:6px;min-height:44px;font-size:13px;white-space:nowrap;color:var(--porcelain)}
+.living-app dialog.fridge-setup-dialog{width:min(840px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);height:fit-content;margin:auto;inset:0;border-radius:15px;overflow:auto;background:var(--milk)}
+.fridge-setup-content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+.fridge-layout-preview{min-width:0;padding:12px;background:var(--reference-paper,#fbf3e8);border:1px solid var(--reference-line,#ddcebd);border-radius:12px;position:sticky;top:10px}
+.fridge-layout-preview h3{display:flex;align-items:center;gap:7px;font:700 17px Georgia,serif}
+.setup-preview-frame{position:relative;aspect-ratio:3/4;border-radius:9px;overflow:hidden;isolation:isolate}
+.setup-zone-fieldset{border:1px solid var(--reference-line,#ddcebd);border-radius:10px;padding:12px;min-width:0}
+.setup-zone-switch{display:flex;gap:4px;margin-bottom:9px;flex-wrap:wrap}
+.setup-zone-switch button{flex:1;min-width:0;padding:7px 9px;min-height:44px}
+.fridge-setup-content .field{min-width:0}
+.fridge-setup-content .field select,.fridge-setup-content .field input{min-height:44px;min-width:0;max-width:100%}
+.living-app .fridge-unified .living-storage .profile-storage-space{aspect-ratio:1/var(--profile-aspect);height:auto;max-height:none;min-height:320px;border-radius:11px}
+.profile-cabinet{position:absolute;inset:0;border:7px solid #9c9b98;border-radius:10px;background:linear-gradient(90deg,#a7acaf 0%,#f1f1ed 12%,#c4c9cb 88%,#8e9395 100%);box-shadow:inset 0 0 0 4px #d6d8d6,inset 0 1px 15px #454b4b55,0 2px 8px #4b393333;overflow:hidden}
+.profile-cabinet::before{content:'';position:absolute;inset:8% 6%;border-radius:5px;background:linear-gradient(100deg,#aeb6ba66,#f5f6f266 25%,#d4d8da77 73%,#a6acb077);box-shadow:inset 0 0 15px #434f5b44}
+.profile-cabinet-light{position:absolute;top:2.3%;left:34%;right:34%;height:4%;border-radius:9px;background:linear-gradient(#fff,#f9e6b6);box-shadow:0 0 14px #fff2bb,inset 0 1px 2px #fff;z-index:1}
+.profile-cabinet-rows{position:absolute;inset:8% 5.6% 8%;display:grid;grid-template-rows:repeat(var(--profile-rows),minmax(0,1fr))}
+.profile-cabinet-row{position:relative;display:flex;gap:3px;padding:0 1px;border-bottom:5px solid #8f9ca1;box-shadow:inset 0 -4px 4px #fff9,0 3px 1px #4b5b6040}
+.profile-cabinet-row.profile-drawer{border:0;padding:3px 2px;gap:5px;box-shadow:none}
+.profile-drawer-front{position:relative;flex:1;min-width:0;border:2px solid #929a9c;border-radius:6px;background:linear-gradient(100deg,#ccd5da55,#f5f9fa55);box-shadow:inset 0 -3px 8px #53697444}
+.profile-drawer-front i{position:absolute;top:5%;left:28%;right:28%;height:7px;border-radius:4px;background:#8f999d;box-shadow:inset 0 2px 2px #5b686e}
+[data-storage=pantry] .profile-cabinet,.setup-preview-frame[data-zone=pantry] .profile-cabinet{border-color:#815436;background:linear-gradient(90deg,#755035,#ccab7b 12%,#b4865a 85%,#805637);box-shadow:inset 0 0 0 4px #b38c60,inset 0 1px 10px #45322755}
+[data-storage=pantry] .profile-cabinet-row,.setup-preview-frame[data-zone=pantry] .profile-cabinet-row{border-bottom-color:#875931;box-shadow:inset 0 -4px 4px #ecc695aa,0 3px 3px #57432c55}
+[data-storage=pantry] .profile-drawer-front,.setup-preview-frame[data-zone=pantry] .profile-drawer-front{border-color:#8b623c;background:linear-gradient(100deg,#8a693755,#e8cb9e55)}
+[data-storage=freezer] .profile-cabinet,.setup-preview-frame[data-zone=freezer] .profile-cabinet{border-color:#8499ad;background:linear-gradient(90deg,#8dabc0,#e7f0f4 12%,#c7dce7 88%,#7e9cb4)}
+.living-app .fridge-unified .profile-storage-space .living-shelf-item,.living-app .fridge-unified .profile-storage-space .living-storage-items .living-shelf-item:nth-child(n){top:calc(8% + var(--shelf-row)*84% / var(--profile-rows));height:calc(84% / var(--profile-rows));left:calc(5.6% + var(--shelf-column)*88.8% / var(--shelf-columns));width:calc(88.8% / var(--shelf-columns));min-height:0;padding:1px 2px;align-items:flex-end}
+.living-app .fridge-unified .profile-storage-space .living-shelf-item .fridge-ingredient-art{height:99%;width:94%;left:3%;bottom:0}
+.living-app .fridge-unified .profile-storage-space .living-shelf-item .fridge-ingredient-art img{transform:none}
+.living-app .fridge-unified .profile-storage-space .living-stock-label{font-size:clamp(10px,.8vw,13px);padding:3px 5px;max-width:100%;border-radius:8px;overflow-wrap:anywhere}
+.living-app .fridge-unified .profile-storage-space .living-stock-label small{font-size:9px;line-height:1.1}
+.living-app .profile-storage-space .living-door{background:linear-gradient(95deg,#a0a4a7,#e0e2df 6%,#c4c7c7 75%,#8c989b);border:5px solid #a0a3a4;border-radius:9px}
+.living-app [data-storage=pantry] .profile-storage-space .living-door{background:linear-gradient(95deg,#8a5e33,#c8a16d 6%,#ad8250 75%,#7e5531);border-color:#946d43}
+.living-app .profile-storage-space .profile-door-handle{position:absolute;right:11%;top:22%;height:38%;width:7px;background:linear-gradient(90deg,#879092,#d9dfdf,#737f83);border-radius:7px;box-shadow:1px 2px 4px #41484c70}
+@media(max-width:760px){.fridge-setup-content{display:flex;flex-direction:column;gap:12px}.fridge-setup-content>form,.fridge-layout-preview{width:100%;position:static}.setup-preview-frame{max-width:190px;margin:auto}.fridge-layout-preview{order:-1}.living-app .fridge-unified .living-storage .profile-storage-space{width:100%;margin:0}.living-app .fridge-setup-link{margin:0 0 4px}.living-app .fridge-setup-link button{min-height:36px}}
+@media(max-width:760px){.setup-preview-frame{max-width:142px}.fridge-layout-preview{padding:8px;display:grid;grid-template-columns:142px minmax(0,1fr);gap:7px 12px;align-items:center}.fridge-layout-preview h3{grid-column:1/-1;margin:0}.fridge-layout-preview .setup-preview-frame{grid-row:2/span 2;width:100%}.fridge-layout-preview p{margin:0}.fridge-layout-preview small{align-self:start}.fridge-setup-content .form{gap:9px}}
