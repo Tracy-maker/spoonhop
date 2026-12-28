@@ -29,22 +29,27 @@ export function TodayPage(p:Props){
  const mode=!p.ready?'loading':!recipe&&!quick?'empty':art===table&&art?'tabletop':art?'editorial':'text';
  const scene=sceneIllustration('kitchen-counter')!;
  const fail=(asset:VisualAsset)=>setFailed(xs=>xs.includes(asset.path)?xs:[...xs,asset.path]);
- return <article className="today-page">
- <h1 className="living-sr-only">{t("What's Cooking Today?")}</h1>
- <section className="today-stage" data-art-mode={mode} data-light={light(hour)} aria-label={t('Living kitchen')}>
+ const ticket=<button className="today-meal-ticket" disabled={!p.ready} onClick={recipe||quick?p.onRecipe:hasFood?p.onCook:p.onAdd}>
+ <span className="today-ticket-section">{t(recipe||quick?'Spoon’s pick':'Your kitchen')}</span><span className="today-meal-copy"><strong>{!p.ready?t('Opening your kitchen…'):quick?batchDisplayName(state.settings.language,quick):recipe?recipeName(state.settings.language,recipe):t(hasFood?'Make something delicious':'Add groceries')}</strong><small>{!p.ready?'':quick?[quick.qty+' '+quick.unit,t(prep?.source==='Confirmed ready-to-eat'?'Ready to eat':'Confirmed package directions')].join(' · '):recipe?[recipe.time>0?recipe.time+' '+t('min'):t('Time unknown'),p.missing?t('Check ingredients'):t('Listed ingredients in stock')].join(' · '):t(hasFood?'Find recipes for your kitchen.':'Add groceries to find recipes that match your kitchen.')}</small></span><ChevronRight size={19}/>
+ </button>;
+ const room=<section className="today-stage" data-art-mode={mode} data-light={light(hour)} aria-label={t('Living kitchen')}>
  <ObjectArt asset={scene} className="today-room"/><div className="today-light" aria-hidden="true"/>
  <button className="today-hotspot today-fridge" aria-label={t("Open fridge")} onClick={p.onFridge}><Refrigerator size={17} strokeWidth={1.7}/>{t('Fridge')}<ChevronRight size={14}/></button>
  <button className="today-hotspot today-cook" aria-label={t("Open cooking studio")} onClick={p.onCook}><CookingPot size={18} strokeWidth={1.7}/>{t('Cook')}<ChevronRight size={14}/></button>
  {art&&<button className={mode==='tabletop'?'today-on-table':'today-editorial-art'} onClick={p.onRecipe} aria-label={t('View recommended dish')}><ObjectArt asset={art} onError={()=>fail(art)}/></button>}
- <button className="today-meal-ticket" disabled={!p.ready} onClick={recipe||quick?p.onRecipe:hasFood?p.onCook:p.onAdd}>
- <span className="today-ticket-section">{t(recipe||quick?'Spoon’s pick':'Your kitchen')}</span><span className="today-meal-copy"><strong>{!p.ready?t('Opening your kitchen…'):quick?batchDisplayName(state.settings.language,quick):recipe?recipeName(state.settings.language,recipe):t(hasFood?'Make something delicious':'Add groceries')}</strong><small>{!p.ready?'':quick?[quick.qty+' '+quick.unit,t(prep?.source==='Confirmed ready-to-eat'?'Ready to eat':'Confirmed package directions')].join(' · '):recipe?[recipe.time>0?recipe.time+' '+t('min'):t('Time unknown'),p.missing?t('Check ingredients'):t('Listed ingredients in stock')].join(' · '):t(hasFood?'Find recipes for your kitchen.':'Add groceries to find recipes that match your kitchen.')}</small></span><ChevronRight size={19}/>
- </button>
- </section>
- <div className="today-quick"><button onClick={p.desktop?p.onAdd:p.onScan}>{p.desktop?<Plus size={23}/>:<ScanLine size={23}/>} {t(p.desktop?'Add groceries':'Scan groceries')}</button><button onClick={p.onShopping}><ShoppingBasket size={23}/>{t('Shopping list')}{p.outstanding>0&&<span className="today-count">{p.outstanding}</span>}</button></div>
- <section className="today-use-first"><div className="today-section-line"><h2>{t('Use these first')}</h2><span/><button onClick={p.onViewFridge}>{t('View fridge')}<ChevronRight size={14}/></button></div>
+ {!p.desktop&&ticket}
+ </section>;
+ const actions=<div className="today-quick"><button onClick={p.desktop?p.onAdd:p.onScan}>{p.desktop?<Plus size={23}/>:<ScanLine size={23}/>} {t(p.desktop?'Add groceries':'Scan groceries')}</button><button onClick={p.onShopping}><ShoppingBasket size={23}/>{t('Shopping list')}{p.outstanding>0&&<span className="today-count">{p.outstanding}</span>}</button></div>;
+ const priorityFoods=<section className="today-use-first"><div className="today-section-line"><h2>{t('Use these first')}</h2><span/><button onClick={p.onViewFridge}>{t('View fridge')}<ChevronRight size={14}/></button></div>
  {attention.length?<div className="today-food-strip">{attention.slice(0,6).map(b=>{const a=ingredientIllustration(b.name,b.food?.category);return <button key={b.id} className={'today-food-object '+(!a||failed.includes(a.path)?'today-food-text':'')} onClick={()=>p.onFood(b)}>{a&&!failed.includes(a.path)&&<ObjectArt asset={a} onError={()=>fail(a)}/>}<strong>{batchDisplayName(state.settings.language,b)} · {b.qty} {b.unit}<ChevronRight size={13}/></strong><small className={expired(b)?'today-expired':''}>{t(expired(b)?'Expired use-by':overdue(b)?'Check now':'Use soon')}</small></button>})}</div>:<p className="today-no-attention">{t(!p.ready?'Opening your kitchen…':state.batches.length?'Nothing flagged to check.':'No ingredients yet.')}</p>}
  {p.ready&&!state.batches.length&&!state.logs.length&&<button className="today-sample" onClick={p.onDemo}>{t('Try sample kitchen')}</button>}
- </section>
- <div className="today-more">{p.children}</div>
- </article>
+ </section>;
+ if(p.desktop)return <article className="today-page desktop-today-studio">
+  <header className="studio-page-intro"><div><span className="studio-kicker">{t('The Kitchen Studio')}</span><h1>{t('Your kitchen today')}</h1></div><p>{t('Plan, cook and care for what you already have.')}</p></header>
+  <div className="studio-today-main">
+   <div className="studio-room-frame">{room}<span className="studio-room-caption">{t('Living kitchen')}</span></div>
+   <div className="studio-today-tasks"><section className="studio-meal-focus"><span className="studio-kicker">{t('What to cook')}</span>{ticket}<span className="studio-meal-action">{t('Open the recipe or choose something else in Cook.')}</span></section>{actions}{priorityFoods}<div className="today-more">{p.children}</div></div>
+  </div>
+ </article>;
+ return <article className="today-page"><h1 className="living-sr-only">{t("What's Cooking Today?")}</h1>{room}{actions}{priorityFoods}<div className="today-more">{p.children}</div></article>
 }
