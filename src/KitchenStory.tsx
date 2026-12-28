@@ -5,6 +5,7 @@ import {dayOffset,localDate,money,key,type CookingFeedback,type Recipe,type Stat
 import {passport} from './companion.ts';
 import {sceneIllustration,recipeDishIllustration} from './visualAssets.ts';
 import './design/kitchen-unified.css';
+import {useWorkspaceLayout} from './DeviceCapture.tsx';
 import {FoodIllustration} from './FoodIllustration.tsx';
 
 type Props={s:State;recipes:Recipe[];onRecipe:(recipe:Recipe,servings:number)=>void;onClearFeedback?:()=>void;onFeedback?:(id:string,feedback:CookingFeedback|undefined)=>void;preferencesOpen?:boolean;onPreferencesClose?:()=>void};
@@ -13,7 +14,7 @@ type Cooked=ReturnType<typeof passport>['cooked'][number];
 type Stamp=ReturnType<typeof passport>['stamps'][number];
 
 export default function KitchenStory({s,recipes,onRecipe,onClearFeedback,onFeedback,preferencesOpen,onPreferencesClose}:Props){
- const en=!chinese(s.settings.language),t=(a:string,b:string)=>en?a:b;
+ const desktop=useWorkspaceLayout(),en=!chinese(s.settings.language),t=(a:string,b:string)=>en?a:b;
  const story=passport(s,recipes),knownRegion=(r:Recipe|undefined)=>!!r&&!!r.region.trim()&&!['any cuisine','custom cuisine'].includes(key(r.region));
  const unknownOrigins=story.cooked.filter(x=>!knownRegion(x.recipe)).length;
  const feedback=story.cooked.filter(x=>x.log.feedback);
@@ -57,11 +58,11 @@ export default function KitchenStory({s,recipes,onRecipe,onClearFeedback,onFeedb
   return <article className="story-entry" key={log.id}>{recipe?<button type="button" className="story-memory-row story-cook-again" onClick={()=>openRecipe(recipe,log.servings??s.settings.household)} aria-label={t('Cook again: ','再做一次：')+name}>{contents}</button>:<div className="story-memory-row story-memory-record">{contents}</div>}</article>;
  };
  const coverScene=sceneIllustration('food-passport-cover');
- return <section className="kitchen-story kitchen-journal" aria-label={t('My kitchen story and food passport','我的厨房故事与美食护照')}>
+ return <section className={"kitchen-story kitchen-journal"+(desktop?" desktop-kitchen-journal":"")} aria-label={t('My kitchen story and food passport','我的厨房故事与美食护照')}>
   <div className="story-memory-head"><h2>{t('Cooking memories','厨房烹饪记忆')}</h2>{story.cooked.length>0&&<button className="textbtn" onClick={()=>{setMemoryLimit(12);setSheet('memories')}} aria-haspopup="dialog" aria-label={t('View all cooking memories','查看所有烹饪记忆')}>{t('View all','查看全部')}</button>}</div>
-  {story.cooked.length?<div className="story-cooked">{story.cooked.slice(0,2).map(x=>memory(x))}</div>:<p className="story-empty">{t('Your first completed recipe will create a memory here.','完成第一次烹饪后，这里就会留下记忆。')}</p>}
+  {story.cooked.length?<div className="story-cooked">{story.cooked.slice(0,desktop?4:2).map(x=>memory(x))}</div>:<p className="story-empty">{t('Your first completed recipe will create a memory here.','完成第一次烹饪后，这里就会留下记忆。')}</p>}
   <button type="button" className="story-pass-entry" onClick={()=>setSheet('passport')} aria-haspopup="dialog" aria-label={t('Open food passport','打开美食护照')}>
-   <FoodIllustration asset={coverScene} className="passport-entry-art" decorative/>
+   {(!desktop||story.stamps.length>0)&&<FoodIllustration asset={coverScene} className="passport-entry-art" decorative/>}
    <span><b>{t('Food Passport','全球美食护照')}</b><small>{story.stamps.length?t(`${story.stamps.length} culinary tradition${story.stamps.length===1?'':'s'} explored`,`已探索 ${story.stamps.length} 个菜系或地区`):t('Your first stamp awaits.','等待第一枚印记。')}</small></span><ChevronRight size={18} aria-hidden="true"/>
   </button>
   {preferencesOpen===undefined&&<button className="story-preferences-entry textbtn" onClick={()=>setSheet('preferences')} aria-haspopup="dialog"><Heart size={18} aria-hidden="true"/>{t('Saved recipes & preferences','收藏菜谱与偏好')}<ChevronRight size={17} aria-hidden="true"/></button>}

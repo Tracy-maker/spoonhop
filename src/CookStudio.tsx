@@ -1,4 +1,5 @@
-import {Camera,ChevronLeft,ChevronRight,Clock,Heart,Play,Refrigerator,Search,Snowflake,Package,BookOpenCheck} from 'lucide-react';
+import React,{useEffect,useRef,useState} from 'react';
+import {Camera,ChevronLeft,ChevronRight,Clock,Heart,Play,Refrigerator,Search,Snowflake,Package,BookOpenCheck,Upload} from 'lucide-react';
 import {FoodIllustration} from './FoodIllustration.tsx';
 import {batchDisplayName} from './food-names.ts';
 import {confirmedPrep} from './food.ts';
@@ -7,8 +8,9 @@ import {chinese,recipeName,tr} from './i18n.ts';
 import {quickDishIllustration,recipeDishIllustration} from './visualAssets.ts';
 import './design/cook-unified.css';
 
-export function CookStudioHeader({language,onBack,onSearch,onPhoto,searchOpen,query,onQuery}:{language:string;onBack:()=>void;onSearch:()=>void;onPhoto:()=>void;searchOpen:boolean;query:string;onQuery:(q:string)=>void}){
+export function CookStudioHeader({language,onBack,onSearch,onPhoto,searchOpen,query,onQuery,desktop=false}:{language:string;onBack:()=>void;onSearch:()=>void;onPhoto:()=>void;searchOpen:boolean;query:string;onQuery:(q:string)=>void;desktop?:boolean}){
  const t=(x:string)=>tr(language,x);
+ if(desktop)return <header className="studio-header desktop-cook-header"><div><span className="studio-kicker">{chinese(language)?'料理工作室':'THE CULINARY GALLERY'}</span><h1>{t('What shall we eat?')}</h1></div><div className="studio-search" id="studio-search"><div className="recipe-search"><Search size={20}/><input aria-label={t('Find a recipe or ingredient')} value={query} onChange={e=>onQuery(e.target.value)} placeholder={t('Find a dish, ingredient or cuisine')}/></div><button className="secondary studio-upload-dish" onClick={onPhoto}><Upload size={19}/>{chinese(language)?'上传菜品图片':'Upload dish image'}</button></div></header>;
  return <>
   <header className="studio-header">
    <button className="studio-icon" onClick={onBack} aria-label={chinese(language)?'返回今日':'Back to Today'}><ChevronLeft size={24}/></button>
@@ -41,11 +43,17 @@ export function CookStudioQuickLead({batch,language,onStart}:{batch:Batch;langua
  </article>
 }
 
-export function CookStudioCard({r,s,servings,lead=false,onOpen,onStart,onFavorite}:{r:Recipe;s:State;servings:number;lead?:boolean;onOpen:()=>void;onStart:()=>void;onFavorite:()=>void}){
+export function CookStudioCard({r,s,servings,lead=false,desktop=false,onOpen,onStart,onFavorite}:{r:Recipe;s:State;servings:number;lead?:boolean;desktop?:boolean;onOpen:()=>void;onStart:()=>void;onFavorite:()=>void}){
  const t=(x:string)=>tr(s.settings.language,x),title=recipeName(s.settings.language,r);
  const m=match(s.batches,r,servings),asset=recipeDishIllustration(r),fav=s.favorites.includes(r.id),status=m.missing.length?m.missing.length+' '+t('ingredient(s) missing'):t('Listed ingredients in stock');
  const urgent=m.urgency>0?' · '+t('Use soon'):'';
  const favorite=<button className="studio-favorite" aria-label={t('Favorite')+' '+title} aria-pressed={fav} onClick={onFavorite}><Heart size={19} fill={fav?'currentColor':'none'}/></button>;
+ if(desktop&&lead)return <article className={'studio-feature recipe-card studio-lead studio-desktop-recipe'+(!asset?' studio-text-only':'')} data-match={m.missing.length?'missing':'ready'}>
+   {asset&&<FoodIllustration asset={asset} decorative className="studio-dish-art"/>}
+   <div className="studio-feature-copy"><em className="studio-kicker">{t(m.missing.length?'Taste the world':'Cook what I have')}</em><h2>{title}</h2><div className="studio-metadata">{r.time>0&&<span><Clock size={18}/>{r.time} {t('min')}</span>}<span>{status}{urgent}</span></div>
+    <div className="studio-desktop-hero-actions"><button className="primary studio-start" onClick={onStart}><Play fill="currentColor" size={19}/>{t('Start cooking')}</button><button className="secondary recipe-open" onClick={onOpen} aria-label={t('View recipe')}>{t('View recipe')}</button>{favorite}</div>
+   </div>
+  </article>;
  return lead?<article className={'studio-feature recipe-card studio-lead'+(!asset?' studio-text-only':'')} data-match={m.missing.length?'missing':'ready'}>
    <button className="recipe-open studio-feature-open" aria-label={t('View recipe')} onClick={onOpen}>
     {asset&&<FoodIllustration asset={asset} decorative className="studio-dish-art"/>}
@@ -66,4 +74,12 @@ export function CookStudioCard({r,s,servings,lead=false,onOpen,onStart,onFavorit
     <ChevronRight size={20} className="studio-chevron" aria-hidden="true"/>
    </button>{favorite}
  </article>
+}
+
+/** Keep the cookbook easy to scan. Additional batches appear on normal page
+ * scrolling, with an explicit button that works without IntersectionObserver. */
+export function CookRecipeGallery({children,total,desktop,language}:{children:React.ReactNode[];total:number;desktop:boolean;language:string}){
+ const size=desktop?5:4,[limit,setLimit]=useState(size),more=useRef<HTMLButtonElement>(null),remaining=Math.max(0,children.length-limit),zh=chinese(language);
+ useEffect(()=>{const target=more.current;if(!target||!remaining||typeof IntersectionObserver==='undefined')return;const observer=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting)){observer.disconnect();setLimit(n=>Math.min(children.length,n+size))}},{rootMargin:'0px 0px 60px 0px'});observer.observe(target);return()=>observer.disconnect()},[remaining,children.length,size]);
+ return <div className="studio-catalogue"><div className="studio-recipe-list">{children.slice(0,limit)}</div>{remaining>0&&<button ref={more} type="button" className="secondary studio-catalogue-more" onClick={()=>setLimit(n=>Math.min(children.length,n+size))}>{zh?'查看更多菜谱':'Show more recipes'} · {remaining}</button>}<small className="studio-catalogue-count" aria-live="polite">{zh?`显示 ${Math.min(limit,children.length)} / ${children.length} 道其他菜谱`:`Showing ${Math.min(limit,children.length)} of ${children.length} more recipes`}{total>0?' · '+total+' '+tr(language,'recipes'):''}</small></div>
 }

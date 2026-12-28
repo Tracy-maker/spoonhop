@@ -53,14 +53,14 @@ export function FoodDetails({batch,kitchen,onChange,editing}:{batch:Batch;kitche
 
 /** The actual Food Details sheet. The advanced product form above stays available
  * through More details; this surface deliberately works with the selected batch only. */
-export function QuickBatchDetails({batch,language,onSave,onAdjust,onDetails,onOpened,onLevel,onRestock,onEmpty}:{batch:Batch;language:string;onOpened:()=>void;onLevel:(level:'Enough'|'Low')=>void;onRestock:()=>void;onEmpty:()=>void;onSave:(qty:number,storage:Batch['storage'])=>void;onAdjust:(qty:number,type:'Use'|'Waste'|'Adjust',reason:string)=>void;onDetails:()=>void}){
+export function QuickBatchDetails({batch,language,desktop=false,onSave,onAdjust,onDetails,onOpened,onLevel,onRestock,onEmpty}:{batch:Batch;language:string;desktop?:boolean;onOpened:()=>void;onLevel:(level:'Enough'|'Low')=>void;onRestock:()=>void;onEmpty:()=>void;onSave:(qty:number,storage:Batch['storage'])=>void;onAdjust:(qty:number,type:'Use'|'Waste'|'Adjust',reason:string)=>void;onDetails:()=>void}){
  const zh=chinese(language),t=(en:string,cn:string)=>zh?cn:en;
  const [amount,setAmount]=useState(''),[action,setAction]=useState<'Use'|'Waste'|'Adjust'>('Use'),[reason,setReason]=useState(''),[useOpen,setUseOpen]=useState(false);
  const q=Number(amount),valid=amount.trim()!==''&&Number.isFinite(q)&&q>0&&q<=batch.qty;
  const art=ingredientIllustration(batch.name,batch.food?.category),area=t(batch.storage,batch.storage==='Fridge'?'冷藏':batch.storage==='Freezer'?'冷冻':'储藏柜');
  const dateLabel=batch.date?new Date(batch.date+'T12:00').toLocaleDateString(appLocale(language),{day:'numeric',month:'short'}):'';
  const usable=!expired(batch),canUseOne=usable&&['pcs','pack','portion'].includes(batch.unit)&&batch.qty>=1;
- return <div className="mobile-quick-batch fridge-detail-unified">
+ return <div className={"mobile-quick-batch fridge-detail-unified"+(desktop?" studio-food-detail":"")}>
   <div className={'quick-batch-summary'+(!art?' fridge-no-art':'')}>
    {art&&<div className="fridge-details-artframe"><IngredientIllustration name={batch.name} category={batch.food?.category}/></div>}
    <div className="fridge-details-copy">
