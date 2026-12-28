@@ -176,3 +176,12 @@
  }
  .living-app .grocery-sheet .receipt-preview img{max-height:60vh;object-fit:contain}
 }
+@media(min-width:1024px){
+ .living-app .today-page>*{min-width:0}
+ .living-app .today-food-strip{width:100%;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:minmax(0,1fr);overflow:hidden}
+ .living-app .today-food-strip .today-food-object{width:100%;min-width:0;max-width:100%}
+ .living-app .today-food-strip .today-food-object img{width:min(100%,210px);max-width:100%;height:clamp(100px,10vw,155px);object-fit:contain;transform:none}
+}
+@media(min-width:1280px){
+ .living-app .today-food-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
