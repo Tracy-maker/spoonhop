@@ -250,3 +250,8 @@
  .living-app .fridge-unified .living-door,
  .living-app .fridge-unified .living-shelf-item { transition: none !important; }
 }
+
+/* Actual stock counts, not guessed litres or a limit on storage records. */
+.living-app .fridge-unified .storage-space-guide{padding:8px 10px;border-top:1px solid var(--fridge-rule);margin-top:6px;font-size:12px;color:var(--muted);line-height:1.4}
+.living-app .fridge-unified .storage-space-guide>div{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--cocoa)}
+.living-app .fridge-unified .storage-space-guide small{display:block;font-size:11px}

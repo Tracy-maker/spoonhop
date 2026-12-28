@@ -185,3 +185,9 @@
 .living-app .unified-cook .quick-meal-row .ingredient-thumbnail{height:68px;width:76px;object-fit:contain}
 .living-app .unified-cook .quick-meal-row b{font:700 18px/1.17 var(--studio-serif);color:var(--cocoa);overflow-wrap:anywhere}
 .living-app .unified-cook .quick-meal-row small{font:14px/1.25 var(--studio-serif);color:var(--muted)}
+.living-app .unified-cook .cookbook-cuisine-select{margin:8px 0;display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.living-app .unified-cook .cookbook-cuisine-select .field{flex:1;min-width:0}
+.living-app .unified-cook .cookbook-cuisine-select select{min-height:44px;border:1px solid var(--studio-line);background:var(--studio-paper);border-radius:10px}
+.living-app .unified-cook .studio-catalogue{min-width:0}
+.living-app .unified-cook .studio-catalogue-more{display:block;margin:14px auto;min-height:44px;width:min(100%,320px)}
+.living-app .unified-cook .studio-catalogue-count{display:block;text-align:center;color:var(--muted);padding:8px;font-size:12px}

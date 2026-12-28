@@ -1,5 +1,6 @@
 // Local reviewed UI copy. User records, provider values, recipe IDs and prices are not translated.
 export const additionalLabels:Record<string,string>={
+ "Chinese":"中餐","Everyday meals":"日常家常菜","Regional styles":"地方菜系","Lebanese":"黎巴嫩菜","Show more recipes":"查看更多菜谱",
  'The Kitchen Studio':'厨房工作室','Your kitchen today':'今天的厨房','Plan, cook and care for what you already have.':'利用已有食材，安排餐食与烹饪。','What to cook':'今日推荐','Open the recipe or choose something else in Cook.':'查看菜谱，或在做饭页面探索更多选择。',
 
  'Camera unavailable. Upload an image or enter the details manually.':'摄像头不可用，请上传图片或手动录入。',

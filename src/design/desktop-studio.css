@@ -99,3 +99,13 @@
  .studio-header-shell .nav button{padding-inline:6px}
  .living-app .desktop-fridge-studio .fridge-scene-layout{grid-template-columns:minmax(165px,.7fr) minmax(240px,1fr) minmax(270px,1fr);gap:10px}
 }
+
+@media(min-width:1024px){
+ .living-app .desktop-fridge-studio .living-storage-items[data-dense=true] .living-shelf-item{left:calc(5.6% + var(--shelf-column) * 88.8% / var(--shelf-columns));width:calc(88.8% / var(--shelf-columns));top:calc(8% + var(--shelf-row) * 21.1%);height:21.1%;padding:0 1px 1px}
+ .living-app .desktop-fridge-studio .living-storage-items[data-dense=true] .living-shelf-item[data-shelf-row="3"]{top:74%;height:21%}
+ .living-app .desktop-fridge-studio .living-storage-items[data-dense=true] .fridge-ingredient-art{width:96%;left:2%;height:101%}
+ .living-app .desktop-fridge-studio .living-storage-items[data-dense=true] .living-stock-label{font-size:11px;padding:3px 4px;line-height:1.15;max-height:48px;overflow:hidden;display:block}
+ .living-app .desktop-fridge-studio .living-storage-items[data-dense=true] .living-stock-label .fridge-object-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .living-app .desktop-fridge-studio .living-storage-items[data-dense=true] .living-stock-label small{font-size:10px;display:none}
+ .living-app .desktop-fridge-studio .living-storage-controls .living-shelf-pagination{width:100%;justify-content:center;margin:0;font-size:12px;color:var(--muted)}
+}
