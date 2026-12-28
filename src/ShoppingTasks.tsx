@@ -7,13 +7,14 @@ import {needDisplayName} from './food-names.ts';
 import {estimateShoppingItem} from './business.ts';
 import {money,type Shop,type State,type Unit,type Need} from './model.ts';
 import './design/shopscan-unified.css';
+import {useWorkspaceLayout} from './DeviceCapture.tsx';
 
 const units:Unit[]=['pcs','g','kg','ml','L','portion','pack'];
-type Props={state:State;onBack:()=>void;onAdd:(n:Need)=>void;onPurchase:(s:Shop)=>void;onToggle:(s:Shop,bought:boolean)=>void;onRemove:(s:Shop)=>void;onScan:()=>void;onPrices:()=>void;onBuild:()=>void};
+type Props={state:State;onBack:()=>void;onAdd:(n:Need)=>void;onQuantity:(s:Shop,qty:number)=>boolean;onPurchase:(s:Shop)=>void;onToggle:(s:Shop,bought:boolean)=>void;onRemove:(s:Shop)=>void;onScan:()=>void;onPrices:()=>void;onBuild:()=>void};
 
-export function ShoppingTasks({state,onBack,onAdd,onPurchase,onToggle,onRemove,onScan,onPrices,onBuild}:Props){
- const t=(x:string)=>tr(state.settings.language,x);
- const [adding,setAdding]=useState(false);
+export function ShoppingTasks({state,onBack,onAdd,onQuantity,onPurchase,onToggle,onRemove,onScan,onPrices,onBuild}:Props){
+ const t=(x:string)=>tr(state.settings.language,x),wide=useWorkspaceLayout();
+ const [adding,setAdding]=useState(false),[editingQty,setEditingQty]=useState<{id:string;qty:string}|null>(null);
  const [searching,setSearching]=useState(false),[query,setQuery]=useState('');
  const [kind,setKind]=useState<'pending'|'bought'>('pending'),[name,setName]=useState(''),[qty,setQty]=useState(1),[unit,setUnit]=useState<Unit>('pcs');
  const pending=state.shopping.filter(i=>!i.bought),bought=state.shopping.filter(i=>i.bought),totals=new Map<string,number>();
@@ -40,6 +41,7 @@ export function ShoppingTasks({state,onBack,onAdd,onPurchase,onToggle,onRemove,o
     }}/>
    </label>
    {canPurchase?<button type="button" className="shopping-row-entry" onClick={()=>onPurchase(i)} aria-label={t('Add to fridge')} title={t('Add to fridge')}>{content}</button>:<div className="shopping-row-entry shopping-row-readonly">{content}</div>}
+   {wide&&i.source!=='plan'&&!i.bought&&<div className="desktop-shopping-quantity">{editingQty?.id===i.id?<form onSubmit={e=>{e.preventDefault();if(onQuantity(i,Number(editingQty.qty)))setEditingQty(null)}}><input type="number" min=".01" max="1000000000" step="any" required aria-label={t('Shopping quantity')} value={editingQty.qty} onChange={e=>setEditingQty({id:i.id,qty:e.target.value})}/><button className="secondary" type="submit">{t('Save')}</button><button className="textbtn" type="button" onClick={()=>setEditingQty(null)}>{t('Cancel')}</button></form>:<button type="button" className="textbtn" onClick={()=>setEditingQty({id:i.id,qty:String(i.qty)})}>{t('Edit quantity')}</button>}</div>}
    {i.source!=='plan'&&<button className="iconbtn shopping-remove" aria-label={(chinese(state.settings.language)?'删除':'Delete')+' '+name} onClick={()=>onRemove(i)}><X size={17}/></button>}
   </article>
  };
@@ -47,13 +49,13 @@ export function ShoppingTasks({state,onBack,onAdd,onPurchase,onToggle,onRemove,o
   <header className="shopping-page-title"><button className="iconbtn" onClick={onBack} aria-label={t('Close shopping list')} title={t('Close shopping list')}><ChevronLeft size={24}/></button><h1>{t('Shopping list')}</h1><button className="iconbtn" onClick={()=>{setSearching(x=>!x);setQuery('')}} aria-expanded={searching} aria-label={t('Search ingredients')}><Search size={23}/></button></header>
   {searching&&<div className="shopping-search"><Search size={18}/><input autoFocus aria-label={t('Search ingredients')} placeholder={t('Search ingredients')} value={query} onChange={e=>setQuery(e.target.value)}/></div>}
   <div className="shopping-segments"><button aria-pressed={kind==='pending'} onClick={()=>setKind('pending')}>{t('To buy')} · {pending.length}</button><button aria-pressed={kind==='bought'} onClick={()=>setKind('bought')}>{t('Bought')}{bought.length>0?' · '+bought.length:''}</button></div>
-  {kind==='pending'&&rows.some(x=>x.source==='plan')&&<section className="shopping-group"><h2>{t('For your meal plan')}</h2>{rows.filter(x=>x.source==='plan').map(render)}</section>}
+  <div className="shopping-desktop-rows">{kind==='pending'&&rows.some(x=>x.source==='plan')&&<section className="shopping-group"><h2>{t('For your meal plan')}</h2>{rows.filter(x=>x.source==='plan').map(render)}</section>}
   {rows.some(x=>x.source!=='plan')&&<section className="shopping-group"><h2>{t(kind==='pending'?'Other groceries':'Bought manually')}</h2>{rows.filter(x=>x.source!=='plan').map(render)}</section>}
   {!rows.length&&<div className="empty">{allRows.length&&query.trim()?(chinese(state.settings.language)?'暂无匹配食材。':'No matching ingredients.'):t(kind==='pending'?'No outstanding shopping tasks.':'No completed manual shopping tasks yet.')}</div>}
   {kind==='bought'&&<p className="muted">{t('Complete purchase history is kept in My kitchen. Plan needs disappear when fulfilled.')}</p>}
-  {kind==='pending'&&<>
+  </div><aside className="shopping-desktop-summary">{kind==='pending'&&<>
    <div className="living-shopping-summary"><ShoppingCart size={27} strokeWidth={1.6}/><div className="shopping-summary-copy"><div><h3>{t('Known estimated subtotal')}</h3>{[...totals].map(([c,v])=><strong key={c}>{money(v,c)}</strong>)}{!totals.size&&<strong>{pending.length?t('Price unknown'):t('No items to buy')}</strong>}</div>{unknown>0&&<small>{unknown} {t('item(s) with unknown price')}</small>}</div></div>
-   <button className="primary living-receipt-cta" onClick={onScan}><ScanLine size={23} strokeWidth={1.8}/>{t('Scan receipt')}</button>
+   <button className="primary living-receipt-cta" onClick={onScan}><ScanLine size={23} strokeWidth={1.8}/>{t(wide?'Upload receipt':'Scan receipt')}</button>
    <div className="shopping-secondary-actions"><button className="textbtn" onClick={()=>setAdding(x=>!x)} aria-expanded={adding}><PlusCircle size={21} strokeWidth={1.7}/>{t('Add an item')}</button><button className="textbtn" onClick={onPrices}><Tag size={21} strokeWidth={1.7}/>{t('Compare recorded prices')}</button></div>
    {adding&&<form className="shopform shopping-quick-add" onSubmit={e=>{e.preventDefault();if(name.trim()&&Number.isFinite(qty)&&qty>0){onAdd({name:name.trim(),qty,unit});setName('');setQty(1);setAdding(false)}}}>
     <input aria-label={t('Shopping ingredient')} value={name} placeholder={t('Add an item')} required onChange={e=>setName(e.target.value)}/><input aria-label={t('Shopping quantity')} value={qty} type="number" inputMode="decimal" min=".01" step="any" onChange={e=>setQty(Number(e.target.value))}/><select aria-label={t('Shopping unit')} value={unit} onChange={e=>setUnit(e.target.value as Unit)}>{units.map(u=><option key={u}>{u}</option>)}</select><button className="primary" type="submit"><PlusCircle size={17}/>{t('Add')}</button>
@@ -64,5 +66,5 @@ export function ShoppingTasks({state,onBack,onAdd,onPurchase,onToggle,onRemove,o
    </details>
   </>}
   {kind==='bought'&&<button className="textbtn" onClick={onPrices}>{t('Compare recorded prices')}</button>}
- </section>;
+ </aside></section>;
 }

@@ -14,14 +14,14 @@ const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
    const p=await c.newPage();await p.goto(root);await p.locator('.today-page').waitFor();
    await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
    await p.locator('.nav button').nth(3).click();await p.locator('.plan-page').waitFor();
-   await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.plan-page img')].map(x=>x.decode().catch(()=>{})))});
+   await p.evaluate(async()=>{await document.fonts.ready;const images=[...document.querySelectorAll('.plan-page img')].filter(i=>i.getClientRects().length>0&&getComputedStyle(i).visibility!=='hidden');images.forEach(i=>i.loading='eager');await Promise.race([Promise.all(images.map(i=>i.decode())),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Visible Plan images did not decode')),10000))])});
    return p;
  };
  const widthCheck=async(p,w)=>{
    await p.setViewportSize({width:w,height:844});
    const layout=await p.evaluate(()=>({
     width:document.documentElement.scrollWidth,viewport:innerWidth,
-    minTarget:Math.min(...Array.from(document.querySelectorAll('.plan-page button')).map(el=>Math.min(el.getBoundingClientRect().height,el.getBoundingClientRect().width))),
+    minTarget:Math.min(...Array.from(document.querySelectorAll('.plan-page button')).filter(el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden').map(el=>Math.min(el.getBoundingClientRect().height,el.getBoundingClientRect().width))),
     navTop:document.querySelector('.nav').getBoundingClientRect().top,
     shoppingBottom:document.querySelector('.plan-shopping-link').getBoundingClientRect().bottom
    }));
