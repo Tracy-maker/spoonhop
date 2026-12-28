@@ -5,7 +5,7 @@
 .living-app .unified-shopping-page .shopping-page-title .iconbtn{width:44px;height:44px;border:0;background:none;color:var(--cocoa)}
 .living-app .unified-shopping-page .shopping-page-title h1{font:700 clamp(23px,6vw,28px)/1.1 Georgia,serif;text-align:left;color:var(--cocoa);margin:0}
 .living-app .unified-shopping-page .shopping-segments{gap:0;border:0;padding:0;background:#ede0d2}
-.living-app .unified-shopping-page .shopping-segments button{font:700 17px/1.12 Georgia,serif;min-height:44px;padding:7px 10px}
+.living-app .unified-shopping-page .shopping-segments button{font:700 15px/1.2 var(--font-ui);min-height:44px;padding:7px 10px}
 .living-app .unified-shopping-page .shopping-segments button[aria-pressed=true]{background:var(--task-paper);border-color:var(--tomato);color:var(--tomato)}
 .unified-shopping-page .shopping-search{display:flex;align-items:center;gap:8px;border:1px solid var(--task-divider);border-radius:10px;padding:0 10px}
 .unified-shopping-page .shopping-search input{width:100%;min-width:0;height:44px;background:transparent;border:0;color:var(--cocoa)}
@@ -26,7 +26,7 @@
 .living-app .unified-shopping-page .shopping-task-art{width:100%;height:112px;display:block;object-fit:contain;transform:scale(1.14)}
 .unified-shopping-page .shopping-task-info{min-width:0;overflow-wrap:anywhere;flex:1}
 .living-app .unified-shopping-page .shopping-task-info b{display:block;font:700 22px/1.1 Georgia,serif;letter-spacing:-.02em;text-transform:capitalize}
-.living-app .unified-shopping-page .shopping-task-info small{font:15px/1.25 Georgia,serif;color:var(--cocoa);margin-top:5px}
+.living-app .unified-shopping-page .shopping-task-info small{font:14px/1.35 var(--font-ui);color:var(--cocoa);margin-top:5px}
 .living-app .unified-shopping-page .shopping-task-info .shopping-price-unknown{font-style:italic;color:var(--muted)}
 .living-app .unified-shopping-page .shopping-remove{justify-self:end;min-width:44px;height:44px;width:44px;opacity:.6}
 .living-app .unified-shopping-page .living-shopping-summary{background:var(--task-warm);border:1px solid var(--task-divider);padding:12px 14px;border-radius:15px;display:flex;align-items:center;gap:14px}

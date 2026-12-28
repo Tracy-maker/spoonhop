@@ -35,7 +35,7 @@ export function QuickEditor({batch,zh,onSave,onDetails,onRestock}:{batch:Batch;z
  </form>
 }
 export function InteractiveFridge({batches,onEdit,onAdd,onList,onQuickEdit,onMobileQuick,onBack,onScan,onUse,desktopDetails,desktopRenderDetails,desktopDetailId,onDesktopClear,detailOpen=false,language='English',storage,onStorageChange,profile,onProfileChange}:{batches:Batch[];onEdit:(b:Batch)=>void;onAdd:()=>void;onList?:()=>void;onQuickEdit?:(batch:Batch,qty:number,storage:Storage)=>void;onMobileQuick?:(batch:Batch)=>void;onBack?:()=>void;onScan?:()=>void;onUse?:(batch:Batch,amount:number)=>void;desktopDetails?:React.ReactNode;desktopRenderDetails?:(b:Batch)=>React.ReactNode;desktopDetailId?:string|null;onDesktopClear?:()=>void;detailOpen?:boolean;language?:string;storage?:Storage;onStorageChange?:(s:Storage)=>void;profile?:FridgeProfile;onProfileChange?:(profile:FridgeProfile|undefined)=>void}){
- const desktop=useWorkspaceLayout(),zh=chinese(language),tr=(en:string,cn:string)=>zh?cn:en,id=useId();
+ const desktop=useWorkspaceLayout(768),wide=useWorkspaceLayout(),zh=chinese(language),tr=(en:string,cn:string)=>zh?cn:en,id=useId();
  const [setupOpen,setSetupOpen]=useState(false);
  const [searchOpen,setSearchOpen]=useState(false),[dockDismissed,setDockDismissed]=useState(false);const [open,setOpen]=useState(true),[chosen,setChosen]=useState<Storage>('Fridge'),[q,setQ]=useState(''),[selectedId,setSelectedId]=useState<string>(''),[shelfPage,setShelfPage]=useState(0),[groupId,setGroupId]=useState<string|null>(null);const groupDialog=useRef<HTMLDialogElement>(null);
  const current=storage||chosen;
@@ -71,17 +71,17 @@ useEffect(()=>{const el=groupDialog.current;if(activeGroup&&el&&!el.open)el.show
     <div className="page-icon-actions">
      {!desktop&&onScan&&<button className="iconbtn" type="button" onClick={onScan} aria-label={tr('Scan groceries','扫描食材')}><ScanLine size={23}/></button>}
      <button className={desktop?"primary studio-add-groceries":"iconbtn"} type="button" onClick={onAdd} aria-label={tr('Add groceries','添加食材')}><Plus size={24} strokeWidth={1.6}/>{desktop&&tr('Add groceries','添加食材')}</button>
-     {!desktop&&<button type="button" className="iconbtn shelf-search-toggle" onClick={()=>setSearchOpen(x=>!x)} aria-expanded={searchOpen||!!q} aria-controls={id+'-search'} aria-label={tr('Open search','打开搜索')}><Search size={21} strokeWidth={1.7}/></button>}
+     {!wide&&<button type="button" className="iconbtn shelf-search-toggle" onClick={()=>setSearchOpen(x=>!x)} aria-expanded={searchOpen||!!q} aria-controls={id+'-search'} aria-label={tr('Open search','打开搜索')}><Search size={21} strokeWidth={1.7}/></button>}
     </div>
    </div>
    <div className="fridge-scene-toolbar">
     <div className="fridge-storage-switch" aria-label={tr('Storage area','储存位置')}>{storages.map(s=><button key={s} type="button" onClick={()=>choose(s)} aria-pressed={current===s} aria-label={(zh?storageText[s]:s)+' '+count(s)}>{zh?storageText[s]:s}<small className="fridge-zone-count">{count(s)}</small></button>)}</div>
-    {!desktop&&<div id={id+'-search'} className={"shelf-search "+(searchOpen||q?"search-visible":"")} hidden={desktop||(!searchOpen&&!q)}>
+    {!wide&&<div id={id+'-search'} className={"shelf-search "+(searchOpen||q?"search-visible":"")} hidden={wide||(!searchOpen&&!q)}>
      <Search size={19} aria-hidden="true"/><input type="search" aria-label={tr('Search storage area','搜索当前储存位置')} placeholder={tr('Search ingredients','搜索食材')} value={q} onChange={e=>{setQ(e.target.value);setOpen(true)}}/>
      <button type="button" className="fridge-search-close iconbtn" aria-label={tr('Close search','关闭搜索')} onClick={()=>{setQ('');setSearchOpen(false)}}><X size={18}/></button>
     </div>}
    </div>
-   {onProfileChange&&<SetupLink profile={profile} language={language} onClick={()=>setSetupOpen(true)}/>}
+   {onProfileChange&&<details className="workspace-storage-config"><summary>{tr("Storage settings","储藏设置")}</summary><SetupLink profile={profile} language={language} onClick={()=>setSetupOpen(true)}/></details>}
    {setupOpen&&onProfileChange&&<FridgeSetup profile={profile} language={language} onSave={p=>{setShelfPage(0);setSelectedId('');onDesktopClear?.();onProfileChange(p)}} onClose={()=>setSetupOpen(false)}/>}
    <div className="fridge-scene-layout">
     {desktop&&<aside className="studio-food-directory" aria-label={tr('Food directory','食材目录')}>

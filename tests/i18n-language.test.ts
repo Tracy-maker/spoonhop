@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deviceLanguage,resolvedLanguage,recipeName,recipeSteps} from '../src/i18n.ts';
+import {deviceLanguage,resolvedLanguage,recipeName,recipeSteps,appLocale} from '../src/i18n.ts';
 import {suggestRegion} from '../src/locale.ts';
 import {recipes} from '../src/recipes.ts';
 test('suggested app language comes from device, not currency/time zone',()=>{
@@ -24,3 +24,5 @@ test('reviewed catalog has single selected-language names; user titles and data 
  assert.equal(recipeSteps('English',r),r.steps);
  assert.notEqual(recipeSteps('中文',r),r.steps);
 });
+
+test('formatters accept OS-style locale tags without crashing',()=>{for(const tag of ['en-US@posix','en_AU','en--invalid','fr-FR','']){const locale=appLocale('English',tag);assert.doesNotThrow(()=>new Date(2026,11,29).toLocaleDateString(locale))}assert.equal(appLocale('English','en-US@posix'),'en-US');assert.equal(appLocale('English','en_AU'),'en-AU');assert.equal(appLocale('中文','en-US@posix'),'zh-CN')});

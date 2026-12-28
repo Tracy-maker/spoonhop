@@ -2,9 +2,9 @@ import {useEffect,useId,useRef,useState} from 'react';
 import {Camera,Upload,ReceiptText} from 'lucide-react';
 import {tr} from './i18n.ts';
 
-export function useWorkspaceLayout(){
- const [wide,setWide]=useState(()=>window.matchMedia('(min-width:1024px)').matches);
- useEffect(()=>{const m=window.matchMedia('(min-width:1024px)');const change=()=>setWide(m.matches);m.addEventListener('change',change);return()=>m.removeEventListener('change',change)},[]);
+export function useWorkspaceLayout(minWidth=1024){
+ const [wide,setWide]=useState(()=>window.matchMedia('(min-width:'+minWidth+'px)').matches);
+ useEffect(()=>{const m=window.matchMedia('(min-width:'+minWidth+'px)');const change=()=>setWide(m.matches);m.addEventListener('change',change);return()=>m.removeEventListener('change',change)},[minWidth]);
  return wide;
 }
 function useCaptureCapability(){
