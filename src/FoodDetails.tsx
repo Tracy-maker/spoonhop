@@ -53,7 +53,7 @@ export function FoodDetails({batch,kitchen,onChange,editing}:{batch:Batch;kitche
 
 /** The actual Food Details sheet. The advanced product form above stays available
  * through More details; this surface deliberately works with the selected batch only. */
-export function QuickBatchDetails({batch,language,desktop=false,onSave,onAdjust,onDetails,onOpened,onLevel,onRestock,onEmpty}:{batch:Batch;language:string;desktop?:boolean;onOpened:()=>void;onLevel:(level:'Enough'|'Low')=>void;onRestock:()=>void;onEmpty:()=>void;onSave:(qty:number,storage:Batch['storage'])=>void;onAdjust:(qty:number,type:'Use'|'Waste'|'Adjust',reason:string)=>void;onDetails:()=>void}){
+export function QuickBatchDetails({batch,language,desktop=false,onSave,onAdjust,onDetails,onOpened,onLevel,onRestock,onEmpty,onCookIngredient}:{batch:Batch;language:string;desktop?:boolean;onCookIngredient?:()=>void;onOpened:()=>void;onLevel:(level:'Enough'|'Low')=>void;onRestock:()=>void;onEmpty:()=>void;onSave:(qty:number,storage:Batch['storage'])=>void;onAdjust:(qty:number,type:'Use'|'Waste'|'Adjust',reason:string)=>void;onDetails:()=>void}){
  const zh=chinese(language),t=(en:string,cn:string)=>zh?cn:en;
  const [amount,setAmount]=useState(''),[action,setAction]=useState<'Use'|'Waste'|'Adjust'>('Use'),[reason,setReason]=useState(''),[useOpen,setUseOpen]=useState(false);
  const q=Number(amount),valid=amount.trim()!==''&&Number.isFinite(q)&&q>0&&q<=batch.qty;
@@ -73,7 +73,7 @@ export function QuickBatchDetails({batch,language,desktop=false,onSave,onAdjust,
     <div className="living-food-quick-actions">
      {canUseOne&&<button className="primary" onClick={()=>onAdjust(1,'Use','Use one')}><Utensils size={18} strokeWidth={1.6}/>{t('Use one','食用一个')}</button>}
      {!canUseOne&&<button className="primary" onClick={()=>{setUseOpen(true);if(!usable)setAction('Waste')}}><Utensils size={18} strokeWidth={1.6}/>{usable?t('Use amount','记录用量'):t('Record stock change','记录库存变化')}</button>}
-     {!batch.openedDate&&<button className="secondary" onClick={onOpened}><PackageOpen size={18} strokeWidth={1.6}/>{t('Mark opened','标记已开封')}</button>}
+     {!batch.openedDate&&<button className="secondary" onClick={onOpened}><PackageOpen size={18} strokeWidth={1.6}/>{t('Mark opened','标记已开封')}</button>}{onCookIngredient&&<button type="button" className="textbtn" onClick={onCookIngredient}>{t('Find recipes','查找菜谱')}</button>}
     </div>
    </div>
   </div>

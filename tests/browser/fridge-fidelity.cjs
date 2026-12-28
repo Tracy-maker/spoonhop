@@ -15,7 +15,7 @@ const fixture=JSON.parse(cp.execFileSync(process.execPath,['--experimental-strip
   const p=await ctx.newPage();await p.goto(root);
   await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await p.getByText('Sample kitchen · demonstration data, not current store prices.').waitFor();
-  await p.locator('.nav').getByRole('button',{name:'Fridge',exact:true}).click();
+  await p.locator('.workspace-navigation').getByRole('button',{name:'Fridge',exact:true}).click();
   const area=name=>p.locator('.fridge-storage-switch button').filter({hasText:name}).click();
   const shot=async(name)=>{
    await p.evaluate(async()=>{window.scrollTo(0,0);if(document.querySelector('dialog[open]'))document.querySelector('dialog[open]').scrollTop=0;await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.getBoundingClientRect().top<innerHeight&&x.getBoundingClientRect().height>0).map(x=>x.decode().catch(()=>{})))});

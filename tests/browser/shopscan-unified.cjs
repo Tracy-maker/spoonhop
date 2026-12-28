@@ -7,7 +7,7 @@ const root=process.env.SPOON_QA_ORIGIN||'http://127.0.0.1:4184';
   const seed=JSON.parse(cp.execFileSync(process.execPath,['--experimental-strip-types','tests/fixtures/today-states.mts','empty'],{encoding:'utf8',env:{...process.env,TZ:'Australia/Melbourne'}}));
   const old=await(await c.request.get(root+'/api/kitchen')).json();assert.equal((await c.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:old.scope,expectedRevision:old.revision,state:seed}})).status(),200);
   const p=await c.newPage();await p.goto(root);
-  const tab=n=>p.locator('.nav').getByRole('button',{name:n,exact:true}).click(),m=p.locator('dialog[open]');
+  const tab=n=>p.locator('.workspace-navigation').getByRole('button',{name:n,exact:true}).click(),m=p.locator('dialog[open]');
   await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const read=async()=>(await(await c.request.get(root+'/api/kitchen')).json()).state;
   const saved=async(predicate)=>{for(let i=0;i<40;i++){const s=await read();if(predicate(s))return s;await p.waitForTimeout(100)}throw Error('expected cloud update did not arrive')};

@@ -11,7 +11,7 @@ fs.mkdirSync(out,{recursive:true});
  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>r.request().url().startsWith(root)||r.request().url().startsWith('blob:')?r.continue():r.abort());
  await p.goto(root);await p.locator('.today-stage').waitFor();await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const shot=async(name)=>{await p.evaluate(async()=>{window.scrollTo(0,0);await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().width>0&&i.getBoundingClientRect().height>0&&i.getBoundingClientRect().top<innerHeight).map(i=>i.decode().catch(()=>{})))});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:out+'/'+w+'-'+name+'.png'});};
- await shot('Today');await p.locator('.nav').getByRole('button',{name:'Fridge',exact:true}).click();
+ await shot('Today');await p.locator('.workspace-navigation').getByRole('button',{name:'Fridge',exact:true}).click();
  await p.locator('.living-shelf-item').filter({hasText:'milk'}).click();
  if(w===390)await p.locator('dialog[open] .quick-food-title').waitFor();else await p.locator('.fridge-selection .quick-batch-summary').waitFor();
  await shot('Fridge');if(w===390)await p.locator('dialog[open]').getByRole('button',{name:'Close',exact:true}).click();
@@ -22,11 +22,11 @@ fs.mkdirSync(out,{recursive:true});
   await panel.getByRole('button',{name:'Mark opened'}).click();
   await panel.getByText(/^Opened/).first().waitFor();
   await panel.getByRole('button',{name:'Quick restock'}).click();
-  await p.locator('.nav').getByRole('button',{name:'Plan',exact:true}).click();await p.getByRole('button',{name:'Open shopping list'}).click();await p.locator('.shopping-task').filter({hasText:'tomato'}).waitFor();
+  await p.locator('.workspace-navigation').getByRole('button',{name:'Plan',exact:true}).click();await p.getByRole('button',{name:'Open shopping list'}).click();await p.locator('.shopping-task').filter({hasText:'tomato'}).waitFor();
   let latest;for(let i=0;i<30;i++){latest=await(await ctx.request.get(root+'/api/kitchen')).json();if(latest.state.batches.find(x=>x.name==='tomato').qty===3)break;await new Promise(r=>setTimeout(r,250));}assert.equal(latest.state.batches.find(x=>x.name==='tomato').qty,3);
-  await p.locator('.nav').getByRole('button',{name:'Fridge',exact:true}).click();await p.locator('.studio-food-directory').getByRole('button').filter({hasText:'tomato'}).click();await panel.getByLabel('Quick storage').selectOption('Pantry');await panel.getByRole('button',{name:'Done',exact:true}).click();await p.locator('.fridge-storage-switch').getByRole('button',{name:/Pantry/}).click();await p.locator('.studio-food-directory').getByRole('button').filter({hasText:'tomato'}).waitFor();
-  await p.locator('.nav').getByRole('button',{name:'Today',exact:true}).click();await p.locator('.today-quick').getByRole('button',{name:'Add groceries'}).click();await p.locator('dialog[open]').getByRole('button',{name:'Manual',exact:true}).waitFor();await p.locator('dialog[open]').getByRole('button',{name:'Close',exact:true}).click();
-  assert.equal(await p.locator('.studio-header-shell').count(),1);
+  await p.locator('.workspace-navigation').getByRole('button',{name:'Fridge',exact:true}).click();await p.locator('.studio-food-directory').getByRole('button').filter({hasText:'tomato'}).click();await panel.getByLabel('Quick storage').selectOption('Pantry');await panel.getByRole('button',{name:'Done',exact:true}).click();await p.locator('.fridge-storage-switch').getByRole('button',{name:/Pantry/}).click();await p.locator('.studio-food-directory').getByRole('button').filter({hasText:'tomato'}).waitFor();
+  await p.locator('.workspace-navigation').getByRole('button',{name:'Today',exact:true}).click();await p.locator('.today-quick').getByRole('button',{name:'Add groceries'}).click();await p.locator('dialog[open]').getByRole('button',{name:'Manual',exact:true}).waitFor();await p.locator('dialog[open]').getByRole('button',{name:'Close',exact:true}).click();
+  assert.equal(await p.locator('.workspace-header').count(),1);
  }
  assert.deepEqual(errors,[]);await ctx.close();console.log('PASS',w,h);
  }
@@ -39,12 +39,12 @@ fs.mkdirSync(out,{recursive:true});
   const old=await(await ctx.request.get(root+'/api/kitchen')).json();assert.equal((await ctx.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:old.scope,expectedRevision:old.revision,state}})).status(),200);
   const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>{const query=navigator.permissions.query.bind(navigator.permissions);navigator.permissions.query=async desc=>{if(desc.name==='camera'){const status=new EventTarget();Object.defineProperty(status,'state',{value:'denied'});return status}return query(desc)}});
-  await p.goto(root);await p.locator('.desktop-today-studio .today-stage').waitFor();
+  await p.goto(root);await p.locator('.workspace-today .today-stage').waitFor();
   await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const snap=async name=>{await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:out+'/'+mode+'-'+name+'.png'})};
   await snap('Today');
   if(mode==='empty'){await p.locator('.today-quick').getByRole('button',{name:'Add groceries'}).click();const m=p.locator('dialog[open]');await m.getByRole('button',{name:'Food photo',exact:true}).click();await m.getByText('Camera unavailable. Upload an image or enter the details manually.').waitFor();await m.getByRole('button',{name:'Close',exact:true}).click()}
-  await p.locator('.nav button').nth(1).click();await p.locator('.studio-food-directory').waitFor();
+  await p.locator('.workspace-navigation button').nth(1).click();await p.locator('.studio-food-directory').waitFor();
   if(mode==='empty'){assert.equal(await p.locator('.living-shelf-item').count(),0)}else{const item=p.locator('.studio-directory-row').filter({hasText:'unillustrated test food'});await item.click();assert.equal(await item.locator('img').count(),0)}
   await snap('Fridge');assert.deepEqual(errors,[]);await ctx.close();console.log('PASS desktop',mode);
  }

@@ -16,7 +16,7 @@ const seed=mode=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-st
    assert.equal(put.status(),200);
    const p=await c.newPage();await p.goto(root);await p.locator('.today-stage').waitFor();
    await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-   const tab=name=>p.locator('.nav').getByRole('button',{name,exact:true}).click();
+   const tab=name=>p.locator('.workspace-navigation').getByRole('button',{name,exact:true}).click();
    const shot=async(name)=>{
     await p.evaluate(async()=>{window.scrollTo(0,0);await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.getBoundingClientRect().top<innerHeight&&x.getBoundingClientRect().height>0).map(x=>x.decode().catch(()=>{})))});
     for(const width of [320,390,430]){await p.setViewportSize({width,height:844});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),mode+' '+name+' '+width+' overflow')}

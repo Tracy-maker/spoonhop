@@ -9,10 +9,10 @@
  .living-app .desktop-cook-header .studio-kicker:after{display:none}
  .living-app .desktop-cook-header .studio-search{flex:0 1 590px;padding:0;border:0;gap:10px}
  .studio-upload-dish{display:flex;align-items:center;gap:6px;white-space:nowrap;min-height:44px}
- .living-app .desktop-culinary-gallery>.cook-scenes{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
- .living-app .desktop-culinary-gallery>.recipe-advanced{order:2;margin:0}
- .living-app .desktop-culinary-gallery>.note{order:3}
- .living-app .desktop-culinary-gallery>.studio-feature{order:4;margin:0;overflow:hidden;border:1px solid var(--wide-line);border-radius:15px;background:var(--wide-paper);min-width:0}
+ .living-app .desktop-culinary-gallery>.cook-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+ .living-app .desktop-culinary-gallery>.recipe-advanced{margin:0}
+ .living-app .desktop-culinary-gallery>.note{margin:0}
+ .living-app .desktop-culinary-gallery .culinary-feature-region>.studio-feature{margin:0;overflow:hidden;border:1px solid var(--wide-line);border-radius:15px;background:var(--wide-paper);min-width:0}
  .living-app .desktop-culinary-gallery .studio-feature:not(:has(.studio-dish-art)){display:block;padding:20px;max-width:none}
  .living-app .desktop-culinary-gallery .studio-feature:has(.studio-dish-art){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;align-items:center}
  .living-app .desktop-culinary-gallery .studio-feature-open{display:contents}
@@ -21,9 +21,9 @@
  .living-app .desktop-culinary-gallery .studio-feature h2{font-size:clamp(28px,3.3vw,44px)}
  .living-app .desktop-culinary-gallery .studio-feature-actions{grid-column:2;grid-row:2;padding:0 25px 24px;align-self:start}
  .living-app .desktop-culinary-gallery .studio-feature:not(:has(.studio-dish-art)) .studio-feature-copy,.living-app .desktop-culinary-gallery .studio-feature:not(:has(.studio-dish-art)) .studio-feature-actions{padding:0}
- .living-app .desktop-culinary-gallery>.sectionhead{order:5;margin:6px 0 0}
- .living-app .desktop-culinary-gallery>.quick-meals{order:6}
- .living-app .desktop-culinary-gallery>.studio-recipe-list{order:7;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .living-app .desktop-culinary-gallery .culinary-catalogue-region>.sectionhead{margin:6px 0 0}
+ .living-app .desktop-culinary-gallery .culinary-catalogue-region>.quick-meals{margin:0}
+ .living-app .desktop-culinary-gallery .studio-recipe-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
  .living-app .desktop-culinary-gallery .studio-recipe-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--wide-line);background:var(--milk);padding:0!important;border-radius:12px;overflow:hidden;height:100%}
  .living-app .desktop-culinary-gallery .studio-row-open{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:100%;padding:0 0 12px}
  .living-app .desktop-culinary-gallery .studio-row-art{height:auto;aspect-ratio:1.65;max-height:185px;width:100%;border-radius:0;object-fit:cover}
@@ -31,7 +31,7 @@
  .living-app .desktop-culinary-gallery .studio-text-only .studio-row-open{justify-content:center;min-height:135px}
  .living-app .desktop-culinary-gallery .studio-recipe-row .studio-favorite{position:absolute;bottom:9px;right:7px;background:var(--wide-paper)}
  .living-app .desktop-culinary-gallery .studio-recipe-row .studio-chevron{display:none}
- .living-app .desktop-culinary-gallery>.empty{order:8}
+ .living-app .desktop-culinary-gallery .culinary-catalogue-region>.empty{margin:0}
  .living-app dialog.recipe-sheet{width:min(940px,calc(100vw - 48px));max-width:calc(100vw - 48px);height:auto;max-height:calc(100dvh - 36px)}
  .living-app .recipe-sheet .detailhero{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px;align-items:center;width:100%}
  .living-app .recipe-sheet .detailhero:has(img) img{width:100%;height:170px;object-fit:cover}
@@ -66,10 +66,6 @@
  .desktop-plan-item img{width:46px;height:46px;object-fit:contain}
  .desktop-plan-item span{min-width:0;overflow-wrap:anywhere}
  /* Journal gives spending and food-use priority, with a compact passport entry. */
- .living-app[data-surface=Kitchen] .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px 24px;align-content:start;align-items:start;max-width:1550px}
- .living-app[data-surface=Kitchen] .shell>.kitchen-journal-head,.living-app[data-surface=Kitchen] .shell>.sync-banner,.living-app[data-surface=Kitchen] .shell>.note,.living-app[data-surface=Kitchen] .shell>.sample,.living-app[data-surface=Kitchen] .shell>.empty{grid-column:1/-1}
- .living-app[data-surface=Kitchen] .shell>.kitchen-journal{grid-column:2;grid-row:span 2}
- .living-app[data-surface=Kitchen] .shell>.kitchen-journal-tools{grid-column:1}
  .living-app .desktop-kitchen-journal{background:var(--milk);border:1px solid var(--wide-line);border-radius:14px;padding:16px;min-width:0}
  .living-app .desktop-kitchen-journal .story-pass-entry{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) auto;gap:12px;min-height:92px;padding:10px;background:var(--wide-paper);border:1px solid var(--wide-line);border-radius:12px;margin-top:16px;text-align:left}
  .living-app .desktop-kitchen-journal .story-pass-entry:not(:has(img)){grid-template-columns:minmax(0,1fr) auto}
@@ -102,15 +98,6 @@
  .living-app .grocery-sheet .grocery-product-art{width:112px;height:126px;object-fit:contain}
  .living-app .grocery-sheet .grocery-flow[data-entry-mode="Manual"] .form:not(:has(.barcode-photo-unified)):not(:has(.uploaded)){max-width:720px;margin-inline:auto;width:100%}
  /* Cooking stays within one actual session, naturally sized and no empty image frame. */
- .living-app dialog.unified-cooking-sheet{width:min(1200px,calc(100vw - 48px));height:auto;min-height:0;max-height:calc(100dvh - 36px)}
- .living-app .unified-cooking-sheet .cook-session{min-height:0}
- .living-app .unified-cooking-sheet .cooking-guide{min-width:0}
- .living-app .unified-cooking-sheet .cooking-guide:has(.step-process-art){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px 24px;align-items:start}
- .living-app .unified-cooking-sheet .cooking-guide:has(.step-process-art)>*{grid-column:2}
- .living-app .unified-cooking-sheet .cooking-guide:has(.step-process-art)>.step-process-art{grid-column:1;grid-row:1/span 5;width:100%;height:auto;aspect-ratio:4/3;max-height:58vh;object-fit:cover;border-radius:12px}
- .living-app .unified-cooking-sheet .cooking-guide:not(:has(.step-process-art)){max-width:700px;margin-inline:auto}
- .living-app .unified-cooking-sheet .session-navigation{width:min(100%,600px);margin-left:auto}
- .living-app .unified-cooking-sheet .session-review{max-width:850px;margin-inline:auto}
 }
 @media(min-width:1024px) and (max-width:1190px){.living-app .desktop-culinary-gallery>.studio-recipe-list{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-week-label{font-size:12px}.studio-week-open strong{font-size:12px}}
 @media(min-width:1024px){
@@ -125,10 +112,6 @@
  .living-app .unified-shopping-page .shopping-task .shopping-remove{grid-row:1;grid-column:4}
  .living-app .grocery-sheet .confirmed-product-flow:has(>.barcode-photo-unified)>.barcode-photo-unified{height:auto;aspect-ratio:7/6;border-radius:10px;background:var(--wide-paper)}
  .living-app .grocery-sheet .barcode-photo-unified img{object-fit:contain;max-height:none}
- .living-app dialog.cooking-sheet.unified-cooking-sheet{height:fit-content;min-height:0;max-height:calc(100dvh - 36px);inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0}
- .living-app .unified-cooking-sheet .session-navigation{margin-top:10px}
- .living-app .unified-cooking-sheet .session-review-shortcut{display:block;margin-left:auto}
- .living-app[data-surface=Kitchen] .shell{grid-template-rows:auto auto 1fr}
  .living-app .desktop-kitchen-journal .story-entry .story-memory-row{grid-template-columns:minmax(80px,110px) minmax(0,1fr) 20px}
  .living-app .desktop-kitchen-journal .story-pass-entry{margin-top:10px}
  .living-app .grocery-sheet .grocery-flow[data-entry-mode="Multiple items"] .unified-grocery-review-row{display:grid;grid-template-columns:minmax(160px,1.2fr) minmax(120px,.8fr) minmax(160px,1fr);align-items:end;gap:10px;padding:12px;border:1px solid var(--wide-line);border-radius:12px}
