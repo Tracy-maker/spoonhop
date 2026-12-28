@@ -1,0 +1,121 @@
+/* The Living Kitchen: scoped Shopping and grocery-capture compositions.
+   No styling of Today, Fridge, Cook, Plan or Kitchen destinations here. */
+.unified-shopping-page{--task-paper:#FBF3E8;--task-warm:#f5eadb;--task-divider:#dfd0bf}
+.living-app .unified-shopping-page .shopping-page-title{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;padding:4px 0 6px}
+.living-app .unified-shopping-page .shopping-page-title .iconbtn{width:44px;height:44px;border:0;background:none;color:var(--cocoa)}
+.living-app .unified-shopping-page .shopping-page-title h1{font:700 clamp(23px,6vw,28px)/1.1 Georgia,serif;text-align:left;color:var(--cocoa);margin:0}
+.living-app .unified-shopping-page .shopping-segments{gap:0;border:0;padding:0;background:#ede0d2}
+.living-app .unified-shopping-page .shopping-segments button{font:700 17px/1.12 Georgia,serif;min-height:44px;padding:7px 10px}
+.living-app .unified-shopping-page .shopping-segments button[aria-pressed=true]{background:var(--task-paper);border-color:var(--tomato);color:var(--tomato)}
+.unified-shopping-page .shopping-search{display:flex;align-items:center;gap:8px;border:1px solid var(--task-divider);border-radius:10px;padding:0 10px}
+.unified-shopping-page .shopping-search input{width:100%;min-width:0;height:44px;background:transparent;border:0;color:var(--cocoa)}
+.living-app .unified-shopping-page .shopping-group h2{font:italic 700 19px/1.2 Georgia,serif;margin:5px 0 2px;color:var(--tomato);min-width:0}
+.unified-shopping-page .shopping-group h2::after{background:#d5b0ab}
+.living-app .unified-shopping-page .shopping-task{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:2px;min-height:113px;padding:5px 0;border-bottom:1px solid var(--task-divider);margin:0;align-items:center;border-radius:0;background:transparent}
+.living-app .unified-shopping-page .shopping-task:not(:has(.shopping-remove)){grid-template-columns:44px minmax(0,1fr)}
+.living-app .unified-shopping-page .shopping-task:not(:has(.shopping-task-art)){grid-template-columns:44px minmax(0,1fr) 44px}
+.living-app .unified-shopping-page .shopping-task:not(:has(.shopping-task-art,.shopping-remove)){grid-template-columns:44px minmax(0,1fr)}
+.unified-shopping-page .shopping-check{display:grid;place-items:center;width:44px;height:48px;cursor:pointer}
+.unified-shopping-page .shopping-check input{appearance:none;width:26px;height:26px;border:1.6px solid var(--cocoa);border-radius:5px;background:transparent;margin:0;cursor:pointer;display:grid;place-items:center}
+.unified-shopping-page .shopping-check input:checked{background:var(--tomato);border-color:var(--tomato)}
+.unified-shopping-page .shopping-check input:checked::before{content:'';width:11px;height:6px;border-left:2px solid white;border-bottom:2px solid white;transform:rotate(-45deg) translate(1px,-1px)}
+.unified-shopping-page .shopping-check input:disabled{opacity:.7;cursor:default}
+.unified-shopping-page .shopping-row-entry{display:flex;align-items:center;min-width:0;gap:10px;min-height:102px;padding:0;border:0;background:transparent;color:var(--cocoa);text-align:left;cursor:pointer}
+.unified-shopping-page .shopping-row-readonly{cursor:default}
+.unified-shopping-page .shopping-art-wrap{flex:0 0 clamp(88px,27vw,132px);height:112px;display:flex;align-items:center;justify-content:center;overflow:visible}
+.living-app .unified-shopping-page .shopping-task-art{width:100%;height:112px;display:block;object-fit:contain;transform:scale(1.14)}
+.unified-shopping-page .shopping-task-info{min-width:0;overflow-wrap:anywhere;flex:1}
+.living-app .unified-shopping-page .shopping-task-info b{display:block;font:700 22px/1.1 Georgia,serif;letter-spacing:-.02em;text-transform:capitalize}
+.living-app .unified-shopping-page .shopping-task-info small{font:15px/1.25 Georgia,serif;color:var(--cocoa);margin-top:5px}
+.living-app .unified-shopping-page .shopping-task-info .shopping-price-unknown{font-style:italic;color:var(--muted)}
+.living-app .unified-shopping-page .shopping-remove{justify-self:end;min-width:44px;height:44px;width:44px;opacity:.6}
+.living-app .unified-shopping-page .living-shopping-summary{background:var(--task-warm);border:1px solid var(--task-divider);padding:12px 14px;border-radius:15px;display:flex;align-items:center;gap:14px}
+.unified-shopping-page .living-shopping-summary>svg{flex:0 0 27px;color:var(--tomato);margin:0}
+.unified-shopping-page .shopping-summary-copy{min-width:0;flex:1}
+.living-app .unified-shopping-page .shopping-summary-copy>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px}
+.living-app .unified-shopping-page .shopping-summary-copy h3,.living-app .unified-shopping-page .shopping-summary-copy strong{font:700 17px/1.2 Georgia,serif;color:var(--cocoa);margin:0}
+.unified-shopping-page .shopping-summary-copy small{font:14px/1.25 Georgia,serif;display:block;color:var(--cocoa);margin-top:3px}
+.living-app .unified-shopping-page .living-receipt-cta{height:52px;min-height:52px;font:700 20px/1.1 Georgia,serif;border-radius:18px;margin-top:10px;background:var(--tomato);display:flex;align-items:center;justify-content:center;gap:12px}
+.living-app .unified-shopping-page .shopping-secondary-actions{border-top:0;gap:0;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.living-app .unified-shopping-page .shopping-secondary-actions button{min-height:44px;justify-content:center;display:flex;align-items:center;gap:8px;text-align:center;font:15px/1.2 Georgia,serif;color:var(--cocoa)}
+.unified-shopping-page .shopping-secondary-actions button+button{border-left:1px solid var(--task-divider)}
+.unified-shopping-page .shopping-extra-actions{display:flex;justify-content:center}
+.unified-shopping-page .shopping-extra-actions button{min-height:44px;font:13px/1.2 var(--font-ui,system-ui);color:var(--muted);gap:7px}
+.unified-shopping-page .shopping-price-provenance{font-size:12px;color:var(--muted);border-top:1px solid var(--task-divider);padding:4px 0 0}
+.unified-shopping-page .shopping-price-provenance summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.unified-shopping-page .shopping-price-provenance p{font-size:12px;overflow-wrap:anywhere}
+.unified-shopping-page .shopping-row-entry:focus-visible,.unified-shopping-page .shopping-check input:focus-visible{outline:2px solid var(--porcelain);outline-offset:2px}
+/* Capture stage uses only the user's own original input photo. */
+.living-app .grocery-sheet .grocery-flow{--scan-paper:#fbf3e8;--scan-warm:#f9ecdb;--scan-divider:#decebb}
+.living-app .grocery-sheet .barcode-input-stage{display:flex;flex-direction:column;gap:9px}
+.living-app .grocery-sheet .barcode-capture-empty{min-height:160px;border:1px dashed var(--scan-divider);border-radius:14px;background:var(--scan-warm);color:var(--muted);display:flex;align-items:center;justify-content:center;gap:10px;flex-direction:column;padding:16px;text-align:center}
+.living-app .grocery-sheet .barcode-capture-empty strong{font:700 19px/1.2 Georgia,serif;color:var(--cocoa)}
+.living-app .grocery-sheet .barcode-photo-unified{height:clamp(170px,34dvh,310px);position:relative;overflow:hidden}
+.living-app .grocery-sheet .barcode-photo-unified img{display:block;width:100%;height:100%;object-fit:cover}
+.living-app .grocery-sheet .barcode-guide{position:absolute;inset:17% 16%;pointer-events:none}
+.living-app .grocery-sheet .barcode-guide i{position:absolute!important;inset:auto!important;width:36px;height:36px;border:0 solid white!important;border-radius:0!important;filter:drop-shadow(0 1px 2px #0005)}
+.living-app .grocery-sheet .barcode-guide i:nth-child(1){left:0!important;top:0!important;border-top-width:4px!important;border-left-width:4px!important;border-top-left-radius:14px!important}
+.living-app .grocery-sheet .barcode-guide i:nth-child(2){right:0!important;top:0!important;border-top-width:4px!important;border-right-width:4px!important;border-top-right-radius:14px!important}
+.living-app .grocery-sheet .barcode-guide i:nth-child(3){left:0!important;bottom:0!important;border-bottom-width:4px!important;border-left-width:4px!important;border-bottom-left-radius:14px!important}
+.living-app .grocery-sheet .barcode-guide i:nth-child(4){right:0!important;bottom:0!important;border-bottom-width:4px!important;border-right-width:4px!important;border-bottom-right-radius:14px!important}
+.living-app .grocery-sheet .capture-rescan{z-index:1}
+.living-app .grocery-sheet .grocery-product-review .confirm-product-label{display:block;border-top:1px solid var(--scan-divider);font:400 15px/1.25 Georgia,serif;color:var(--cocoa);padding-top:9px;margin-top:8px}
+.living-app .grocery-sheet .grocery-storage-chips label span{display:flex;justify-content:center;align-items:center;gap:4px;white-space:normal}
+.living-app .grocery-sheet .grocery-storage-chips label span svg{flex:0 0 15px}
+.living-app .grocery-sheet .grocery-review-payment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.living-app .grocery-sheet .unified-grocery-review-row{padding:12px 0;border-bottom:1px solid var(--scan-divider);gap:9px}
+.living-app .grocery-sheet .unified-grocery-review-row .grocery-review-product .grocery-product-art{width:106px;height:110px;object-fit:contain}
+.living-app .grocery-sheet .unified-grocery-review-row .grocery-review-product .field input{font:700 19px/1.18 Georgia,serif;color:var(--cocoa)}
+.living-app .grocery-sheet .unified-grocery-review-row details summary{min-height:44px}
+.living-app .grocery-sheet .unified-grocery-review-all{background:transparent;border:0;border-bottom:1px solid var(--scan-divider);border-radius:0;padding:8px 0}
+@media(max-width:760px){
+ .living-app .unified-shopping-page{gap:9px}
+ .living-app .unified-shopping-page .shopping-page-title{margin:0 -14px;padding-inline:8px;min-height:51px;border-color:var(--task-divider)}
+ .living-app .unified-shopping-page .shopping-segments{margin:0;min-height:44px}
+ .living-app .grocery-sheet .grocery-scan-head{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:11px;min-height:56px;margin:0 0 6px;padding:0;position:sticky;top:0;background:var(--reference-paper);border-bottom:1px solid var(--reference-line)}
+ .living-app .grocery-sheet .grocery-scan-head h2{font:700 clamp(20px,5.3vw,24px)/1.15 Georgia,serif;color:var(--cocoa);max-width:none;margin:0}
+ .grocery-scan-brand{font:700 clamp(17px,5vw,22px)/1.1 Georgia,serif;letter-spacing:-.05em;position:relative;margin-right:4px;padding:0 11px 2px 0;border-right:1px solid var(--reference-line);color:var(--cocoa)}
+ .grocery-scan-brand::after{content:'';position:absolute;left:13%;bottom:-3px;width:35%;height:3px;background:var(--tomato);border-radius:0 0 90% 50%;transform:rotate(-7deg)}
+ .living-app .grocery-sheet .grocery-flow .modegrid button{min-height:44px;font-size:11px;gap:2px}
+ .living-app .grocery-sheet .confirmed-product-flow:has(.barcode-capture-stage){min-height:auto;gap:5px}
+ .living-app .grocery-sheet .product-confirmed:has(.barcode-capture-stage) .barcode-capture-stage{height:clamp(185px,32dvh,300px)}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-product-review{min-height:154px;border:1px solid var(--scan-divider);background:var(--scan-warm);border-radius:14px;margin:-4px 0 0;padding:7px 11px;gap:10px;position:relative;z-index:1}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-product-review .grocery-product-art{width:44%;height:146px;object-fit:contain;transform:scale(1.06)}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-product-review .grocery-product-copy textarea{font:700 21px/1.08 Georgia,serif;border:none;padding:0;min-height:50px;resize:none;border-radius:0;display:block}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-product-copy .field label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-product-copy .product-spec{font:400 16px/1.25 Georgia,serif;color:var(--cocoa)}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-confirm-note{font-size:12px;line-height:1.2;margin:0;padding:2px 0}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-quantity-row{grid-template-columns:minmax(0,1fr) 64px;min-height:51px;padding:3px 0}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-quantity-row .field:first-child{grid-template-columns:72px minmax(0,1fr)}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-quantity-row .field:first-child label{font:700 16px Georgia,serif;color:var(--cocoa)}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-quantity-row select{font:14px Georgia,serif;border-color:var(--scan-divider)}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-stepper input{font:700 21px Georgia,serif}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-stepper button{font-size:23px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-storage-row{border-bottom:1px solid var(--scan-divider);padding:3px 0;min-height:50px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-storage-row legend{font:700 16px Georgia,serif;margin:0;width:67px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-storage-chips label span{font:14px Georgia,serif;border-radius:17px;border-color:var(--scan-divider)}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-storage-chips input:checked+span{background:transparent;border-color:var(--tomato)}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-price-row{align-items:end;grid-template-columns:62px minmax(0,1fr) auto}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-price-row .field input{font:700 19px Georgia,serif}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-price-row label{color:var(--cocoa);font-size:12px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-skip-price{min-width:68px;min-height:44px;align-self:end;text-decoration:underline;font:14px Georgia,serif}
+ .living-app .grocery-sheet .confirmed-product-flow .review-advanced-toggle{border:0;color:var(--muted);margin:0;min-height:44px;font-family:Georgia,serif}
+ .living-app .grocery-sheet .grocery-save-action{background:var(--tomato);border-radius:22px;font:700 21px/1.2 Georgia,serif;min-height:54px;margin:4px 0 max(0px,env(safe-area-inset-bottom));bottom:0}
+}
+@media(max-width:350px){
+ .living-app .unified-shopping-page .shopping-task{grid-template-columns:44px minmax(0,1fr) 44px}
+ .unified-shopping-page .shopping-art-wrap{flex-basis:76px;height:100px}
+ .living-app .unified-shopping-page .shopping-task-art{height:99px}
+ .living-app .unified-shopping-page .shopping-task-info b{font-size:19px}
+ .living-app .unified-shopping-page .shopping-secondary-actions button{font-size:13px;gap:4px}
+ .living-app .unified-shopping-page .shopping-summary-copy h3,.living-app .unified-shopping-page .shopping-summary-copy strong{font-size:16px}
+ .living-app .grocery-sheet .grocery-scan-head{gap:6px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-product-review .grocery-product-art{height:122px;flex-basis:40%}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-product-review .grocery-product-copy textarea{font-size:19px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-quantity-row{grid-template-columns:minmax(0,1fr) 58px;gap:4px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-quantity-row .field:first-child{grid-template-columns:53px minmax(0,1fr);gap:2px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-storage-row legend{font-size:14px;width:59px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-storage-chips label span{font-size:12px;gap:2px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-storage-chips label span svg{width:13px;flex-basis:13px}
+ .living-app .grocery-sheet .confirmed-product-flow .grocery-price-row{grid-template-columns:56px minmax(0,1fr) 67px;gap:4px}
+}

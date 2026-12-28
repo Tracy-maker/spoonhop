@@ -17,7 +17,7 @@ Node 22+. Run `npm ci`, `npm test`, `npm run build`. For development, run `npm r
 No analytics or third-party trackers. Food photos and OCR images processed in the browser. The optional barcode lookup sends only a barcode to Open Food Facts; no secret is embedded. User records are stored locally by origin, not treated as cross-account storage. Export/import is explicit; backup is personal data. No secrets, receipts, real private data or generated dependencies in Git. ASVS coverage and real-device sync are not verified. Use-by expired ingredients excluded; confirm actual label and storage, and check allergens yourself.
 
 ## Sources and licences
-Open Food Facts: https://world.openfoodfacts.org (ODbL data; attribution and compatible reuse required). Product availability varies. Tesseract.js and language data provide local OCR; dependencies retain their respective licenses. Fonts: Nunito and Fraunces (SIL OFL, via Fontsource). Recipes are original concise starter instructions. All example prices are sample data only.
+Open Food Facts: https://world.openfoodfacts.org (ODbL data; attribution and compatible reuse required). Product availability varies. Tesseract.js and language data provide local OCR; dependencies retain their respective licenses. Typography uses the device system sans-serif stack, with native CJK fallback. Recipes are original concise starter instructions. All example prices are sample data only.
 
 ## Deployment
 Cloudflare Worker + static assets deployment with D1. The private preview uses the platform-authenticated user ID, not a user-provided ID. The D1 schema is in drizzle/0000_kitchen.sql. Browser test fixtures use local SQLite and simulated identity, not production rules. No paid plan or card.
@@ -27,3 +27,25 @@ Hero: Declan Sun, [A colorful bowl of rice with cashews and vegetables](https://
 
 ## On-device recognition
 TensorFlow.js COCO-SSD lite MobileNet v2: [upstream Apache-2.0 project](https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd). Immutable model files are downloaded at build time from the official tfjs-models public model storage and SHA-256 checked in scripts/prepare-vision.mjs. The browser retrieves them from the app only when requested. Detection is limited to supported fruits/vegetables and a few common dishes; quantities are suggestions. No image uploads.
+
+## Product maturity iteration
+
+See [functional stabilisation and acceptance](docs/product-maturity-acceptance.md) for the business rules, architecture, free-resource limits, verification evidence and remaining gaps. The private preview continues to use the existing Cloudflare-hosted Site and D1 database.
+
+The main browser acceptance harness runs against a **disposable local SQLite database with synthetic users** and the same built Worker, not a production account. Install Chromium for the test runner only. Then run:
+
+```sh
+npm ci
+npm test
+npm run build
+node scripts/build-worker.mjs
+npx playwright install chromium
+npm run test:browser
+```
+
+The receipt tests use synthetic paper fixtures and device-local OCR. They do not validate a physical camera, every real grocery receipt format, or actual cross-device cloud writes. A real device acceptance is required before public launch.
+
+## Mainland availability and mobile/offline release policy
+See [project engineering rules](AGENTS.md), [mainland China access P0 assessment](docs/mainland-china-availability.md), and [household data/price architecture](docs/household-food-architecture.md). Mainland access and re-login are **not verified**; the current ChatGPT private preview is not a proven independent China production entrance. Optional trusted-device offline copies are passphrase-encrypted and account/revision-bound; the cloud remains primary. No passwords or private kitchen API responses in static caches. Every public release must use the evidence gates in the linked assessment.
+
+**Design source of truth:** [UI/UX Design System](docs/ui-ux-design-system.md). Historical design proposals are superseded for visual implementation.

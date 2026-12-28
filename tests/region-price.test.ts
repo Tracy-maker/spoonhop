@@ -9,3 +9,6 @@ test('price results are restricted to country, currency and recent verified date
 test('price lookup is narrow and cached, no network calls in test',async()=>{let calls=0;const f=async(input:RequestInfo|URL)=>{calls++;assert(String(input).includes('category_tag=en%3Atomatoes'));assert(String(input).includes('location__osm_address_country_code=au'));return Response.json({items:[]})};await lookupPrices('tomato','AU','AUD',f as typeof fetch);await lookupPrices('tomatoes','AU','AUD',f as typeof fetch);assert.equal(calls,1)});
 test('storage advice has a primary source and never invents a use-by date',()=>{assert(storageGuide('chicken','Fridge').source.includes('foodsafety.gov'));assert(storageGuide('potato','Pantry').body.includes('whole, cut or cooked'));assert(storageGuide('egg','Fridge').body.includes('local package'))});
 
+test('seven target regions suggest appropriate purchase currency without GPS',()=>{
+ for(const [zone,currency] of [['Australia/Melbourne','AUD'],['Asia/Shanghai','CNY'],['Asia/Tokyo','JPY'],['Europe/Berlin','EUR'],['America/New_York','USD'],['Asia/Singapore','SGD'],['Asia/Kolkata','INR']])assert.equal(suggestRegion(zone,'en')?.currency,currency);
+});

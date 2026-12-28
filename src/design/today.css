@@ -1,0 +1,64 @@
+/* Today owns its complete composition in the unified Living Kitchen design. */
+.today-header,.today-page{--today-paper:#fbf3e8;--today-line:#e1d1c1;--today-ink:#302522;--today-serif:Georgia,"Songti SC",serif;color:var(--today-ink);background:var(--today-paper)}
+.today-header{display:flex;align-items:center;min-height:56px;gap:10px;padding:5px 18px;border-bottom:1px solid var(--today-line)}
+.today-header button,.today-page button{cursor:pointer;font-family:var(--today-serif);color:inherit}
+.today-wordmark{font:700 26px/1 var(--today-serif);letter-spacing:-.055em;position:relative;padding-bottom:6px;white-space:nowrap}
+.today-wordmark svg{position:absolute;bottom:0;left:23%;width:42px;height:9px;color:var(--tomato)}
+.today-region{display:flex;min-height:44px;align-items:center;justify-content:flex-end;gap:4px;margin-left:auto;min-width:0;background:none;border:0;padding:0;font-size:15px}
+.today-region span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.today-region svg{flex:none}
+.today-profile{display:grid;place-items:center;flex:none;width:44px;height:44px;background:none;border:0;padding:0}
+.today-page{max-width:640px;margin:0 auto}
+.today-stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:390/468;background:#e7ccae}
+.today-room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%}
+.today-light{position:absolute;inset:0;pointer-events:none;background:transparent;transition:background .6s}
+.today-stage[data-light=dawn] .today-light{background:#ffcda815}
+.today-stage[data-light=dusk] .today-light{background:#b3673d12}
+.today-stage[data-light=night] .today-light{background:#26375f17}
+.today-hotspot{position:absolute;z-index:2;display:flex;align-items:center;gap:4px;min-height:44px;padding:6px 11px;background:#fff7ec;border:1px solid #f5e4cd;border-radius:40px;font-size:14px;font-weight:700;box-shadow:0 2px 8px #30252226}
+.today-fridge{right:9%;top:19%}.today-cook{left:47%;top:46%}
+.today-hotspot:after{content:'';position:absolute;top:100%;left:50%;height:13px;width:2px;background:#fff6ea;transform:rotate(-25deg);transform-origin:top}
+.today-hotspot:before{content:'';position:absolute;top:calc(100% + 11px);left:calc(50% + 3px);height:7px;width:7px;border-radius:50%;background:#fff6ea}
+.today-cook:after{top:auto;bottom:100%;height:17px;transform:rotate(18deg);transform-origin:bottom}
+.today-cook:before{top:auto;bottom:calc(100% + 15px);left:calc(50% + 2px)}
+.today-on-table,.today-editorial-art{position:absolute;z-index:1;border:0;background:none;padding:0;overflow:hidden}
+.today-on-table{bottom:7%;left:22%;width:72%;height:39%;filter:drop-shadow(0 7px 5px #44260f40)}
+.today-on-table img{width:100%;height:100%;object-fit:contain}
+.today-editorial-art{bottom:13%;left:26%;width:64%;height:30%;border:4px solid #f8ead8;border-radius:7px;box-shadow:0 4px 14px #42260e45;transform:rotate(-2deg)}
+.today-editorial-art img{width:100%;height:100%;object-fit:cover}
+.today-meal-ticket{position:absolute;z-index:3;bottom:10px;left:4%;width:92%;display:grid;grid-template-columns:auto minmax(0,1fr) 19px;align-items:center;gap:13px;min-height:60px;padding:9px 13px;border:1px solid #f4e3d0;border-radius:14px;background:#f9eddd;box-shadow:0 3px 10px #30252230;text-align:left}
+.today-ticket-section{color:#a72821;font-size:14px;font-weight:700;border-right:1px solid var(--today-line);padding-right:12px;max-width:90px}
+.today-meal-copy{min-width:0;display:grid;gap:3px}
+.today-meal-copy strong{font-size:20px;line-height:1.1;overflow-wrap:anywhere}
+.today-meal-copy small{font-size:13px;line-height:1.22;overflow-wrap:anywhere}
+.today-quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 15px 0}
+.today-quick button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:5px 7px;border:1px solid var(--today-line);background:none;border-radius:12px;font-size:15px;font-weight:700}
+.today-quick svg{color:var(--tomato);flex:none}
+.today-count{font:600 12px var(--font-ui);color:var(--tomato)}
+.today-use-first{padding:5px 15px 0}
+.today-section-line{display:flex;align-items:center;gap:9px}
+.today-section-line h2{font:700 18px/1.2 var(--today-serif);margin:0;white-space:nowrap}
+.today-section-line>span{height:1px;background:var(--today-line);flex:1}
+.today-section-line button{display:flex;align-items:center;gap:1px;min-height:44px;background:none;border:0;font-size:13px;padding:0}
+.today-food-strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 10px)/2);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.today-food-object{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;min-width:0;min-height:104px;scroll-snap-align:start;padding:0 3px 5px;background:none;border:0;text-align:center}
+.today-food-object img{width:100%;height:100px;object-fit:contain;object-position:center bottom;transform:scale(1.35);transform-origin:50% 83%}
+.today-food-object strong{font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.today-food-object strong svg{display:inline;vertical-align:middle}
+.today-food-object small{font:12px/1.3 var(--font-ui);color:var(--muted)}
+.today-food-object .today-expired{color:var(--tomato-dark);font-weight:600}
+.today-food-text{min-height:95px;justify-content:center;background:#f1e6d6;border-radius:10px}
+.today-no-attention{font-size:14px;color:var(--muted);margin:1px 0 12px}
+.today-sample{border:1px solid var(--today-line);background:none;border-radius:10px;min-height:44px;padding:8px 12px}
+.today-more{padding:24px 15px 0}
+@media(max-width:760px){
+ .living-app[data-surface=Today] .shell{padding-block:0 calc(79px + env(safe-area-inset-bottom));min-height:calc(100dvh - 56px)}
+ .living-app[data-surface=Today] .nav{font-family:Georgia,serif}
+ .today-page{max-width:none;margin-inline:-14px}
+ .today-stage{height:clamp(350px,55.4dvh,520px);aspect-ratio:auto}
+ .today-header{padding-top:calc(5px + env(safe-area-inset-top))}
+ .living-app[data-surface=Today] .sample{padding:2px 12px}
+ .living-app[data-surface=Today] .sync-warning,.living-app[data-surface=Today] .note.red{margin-inline:12px}
+}
+@media(max-width:350px){.today-header{gap:4px;padding-inline:10px}.today-wordmark{font-size:24px}.today-region{font-size:14px}.today-stage{height:clamp(340px,52dvh,455px)}.today-meal-ticket{gap:8px;padding:9px}.today-meal-copy strong{font-size:18px}.today-quick{margin-inline:9px}.today-use-first{padding-inline:9px}.today-quick button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.today-light{transition:none}}

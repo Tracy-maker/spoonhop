@@ -1,0 +1,252 @@
+/* The Living Kitchen — Fridge, Freezer, Pantry and Food Details.
+   Fridge scene art is only the unoccupied structure; all food and quantity labels are
+   derived from real groups. Percentages describe the photographed shelf geometry, not
+   inventory or food data. Keep this scoped to the fridge and its selected-batch sheet. */
+.living-app .fridge-unified {
+ --fridge-paper: #fbf3e8;
+ --fridge-rule: #ddcebd;
+ --fridge-selected: #a52a22;
+}
+.living-app .fridge-unified .fridge-room-header {
+ display: flex; align-items: center; gap: 0; min-height: 56px;
+ background: var(--fridge-paper); padding: 5px 10px; margin: 0;
+ border-bottom: 1px solid var(--fridge-rule);
+}
+.living-app .fridge-unified .fridge-room-header h1 {
+ flex: 1 1 auto; min-width: 0; margin: 0 8px;
+ font: 700 clamp(22px,5.65vw,27px)/1.1 Georgia,"Songti SC",serif;
+ letter-spacing: -.032em; overflow-wrap: anywhere; color: var(--cocoa);
+}
+.living-app .fridge-unified .fridge-room-header .page-icon-actions { gap: 0; flex-shrink: 0; }
+.living-app .fridge-unified .fridge-room-header .iconbtn {
+ flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; padding: 0;
+ background: transparent; border: 0; color: var(--cocoa); border-radius: 12px;
+}
+.living-app .fridge-unified .fridge-scene-toolbar { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; margin: 8px 0 10px !important; }
+.living-app .fridge-unified .fridge-storage-switch {
+ width: 100%; display: flex; align-items: center; gap: 0;
+ background: #efe2d4 !important; border: 0 !important; border-radius: 999px;
+ padding: 1px !important; min-height: 44px;
+}
+.living-app .fridge-unified .fridge-storage-switch button {
+ flex: 1; justify-content: center; color: var(--cocoa);
+ font: 700 clamp(14px,3.8vw,17px)/1.1 Georgia,"Songti SC",serif;
+ min-height: 44px; padding: 5px; border: 1px solid transparent;
+ border-radius: 999px;
+}
+.living-app .fridge-unified .fridge-storage-switch button[aria-pressed=true] {
+ color: var(--fridge-selected); background: var(--fridge-paper);
+ border-color: #c58c85; box-shadow: none;
+}
+.living-app .fridge-unified .fridge-zone-count {
+ font: 400 11px/1.3 Georgia,"Songti SC",serif; margin-left: 2px;
+}
+.living-app .fridge-unified .shelf-search[hidden] { display: none !important; }
+.living-app .fridge-unified .shelf-search.search-visible {
+ grid-column: 1; grid-row: auto; display: flex; align-items: center;
+ width: 100%; max-width: none; margin: 0; padding: 0 8px;
+ border: 1px solid var(--fridge-rule); border-radius: 12px; background: var(--milk);
+}
+.living-app .fridge-unified .fridge-search-close { flex: 0 0 44px; width: 44px; height: 44px; background: transparent; border: 0; }
+.living-app .fridge-unified .living-storage-space { position: relative; }
+.living-app .fridge-unified .living-shelf-item,
+.living-app .fridge-unified .living-storage-items[data-columns="3"] .living-shelf-item:nth-child(n) {
+ /* Correct physical drawer widths for 2/3-column shelves. Never place an object across the drawer divider. */
+ left: calc(5.6% + var(--shelf-column) * 88.8% / var(--shelf-columns));
+ width: calc(88.8% / var(--shelf-columns));
+ top: calc(8% + var(--shelf-row) * 21.1%);
+ height: 21.1%; padding: 0 2px 1px; align-items: flex-end;
+ background: transparent; border: 0; min-height: 44px;
+}
+.living-app .fridge-unified .living-shelf-item[data-shelf-row="3"],
+.living-app .fridge-unified .living-storage-items[data-columns="3"] .living-shelf-item[data-shelf-row="3"] { top: 74%; height: 21%; }
+.living-app .fridge-unified .living-shelf-item .fridge-ingredient-art {
+ position: absolute; inset: auto 4% 0%; width: 92%; height: 116%;
+ transform: none; background: transparent; border: 0; box-shadow: none;
+ max-width: none; max-height: none;
+}
+.living-app .fridge-unified .living-shelf-item .fridge-ingredient-art img {
+ width: 100%; height: 100%; object-fit: contain; object-position: center bottom;
+ transform: scale(1.07); transform-origin: center 90%;
+ /* Ground the transparent reviewed object where it meets the shelf. */
+ filter: drop-shadow(0 3px 2px rgba(48,37,34,.17));
+}
+.living-app .fridge-unified .living-shelf-item[data-shelf-row="0"] .fridge-ingredient-art { height: 124%; }
+.living-app .fridge-unified .living-stock-label {
+ z-index: 2; max-width: 100%; min-width: 0;
+ background: #fff8ef; color: var(--cocoa); border: 1px solid rgba(221,206,189,.65);
+ border-radius: 999px; padding: 4px 8px;
+ font: 700 clamp(12px,3.05vw,15px)/1.22 Georgia,"Songti SC",serif;
+ white-space: normal; overflow-wrap: anywhere; box-shadow: 0 2px 6px rgba(48,37,34,.18);
+}
+.living-app .fridge-unified .living-stock-label .fridge-object-name { text-transform: none; }
+.living-app .fridge-unified .living-stock-label small { font-size: 11px; line-height: 1.15; color: #705131; margin-top: 1px; }
+.living-app .fridge-unified .living-stock-label small.expired { color: var(--tomato-dark); }
+.living-app .fridge-unified .living-shelf-item.text-only { align-items: center; }
+.living-app .fridge-unified .living-shelf-item.text-only .living-stock-label {
+ padding: 8px 9px; border-radius: 9px; background: var(--milk);
+}
+.living-app .fridge-unified .living-empty-storage {
+ inset: auto 6% 5%; min-height: 122px; border: 1px solid var(--fridge-rule);
+ background: var(--fridge-paper); border-radius: 15px; text-align: left;
+}
+.living-app .fridge-unified .living-empty-storage h3 { font: 700 21px Georgia,"Songti SC",serif; }
+.living-app .fridge-unified .living-empty-storage p { font-size: 14px; }
+.living-app .fridge-unified .living-empty-storage .primary { border-radius: 999px; }
+.living-app .fridge-unified .living-storage-controls {
+ min-height: 45px; padding: 3px 0; display: flex; align-items: center;
+ justify-content: flex-start; flex-wrap: wrap; gap: 2px 12px;
+}
+.living-app .fridge-unified .living-storage-controls .fridge-list-switch,
+.living-app .fridge-unified .living-storage-controls .living-door-toolbar {
+ display: inline-flex; flex: 0 0 auto; align-items: center; gap: 5px;
+ width: auto; min-width: 44px; min-height: 44px; padding: 4px 9px;
+ color: var(--cocoa); background: transparent; border: 0; box-shadow: none;
+ font: 600 13px/1.2 Georgia,"Songti SC",serif;
+}
+.living-app .fridge-unified .living-storage-controls .living-shelf-pagination { margin-left: auto; gap: 4px; }
+.living-app .fridge-unified .living-storage-controls .living-shelf-pagination .iconbtn { width: 44px; height: 44px; min-width: 44px; }
+.living-app .fridge-unified .fridge-mobile-dock { display: none; }
+.living-app .fridge-unified .fridge-scene-footnote { margin-top: 0; }
+.living-app .fridge-unified .fridge-editor-actions button { display: flex; align-items: center; gap: 6px; }
+.living-app .fridge-unified .batch-select-row .fridge-ingredient-art { background: transparent; }
+
+.living-app .fridge-detail-unified .quick-batch-summary { display: grid; grid-template-columns: 40% minmax(0,1fr); gap: 10px; }
+.living-app .fridge-detail-unified .quick-batch-summary.fridge-no-art { grid-template-columns: minmax(0,1fr); }
+.living-app .fridge-detail-unified .fridge-details-copy { min-width: 0; }
+.living-app .fridge-detail-unified .quick-food-title {
+ font: 700 clamp(24px,6vw,29px)/1.08 Georgia,"Songti SC",serif;
+ text-transform: none; margin: 0 0 7px; color: var(--cocoa); overflow-wrap: anywhere;
+}
+.living-app .fridge-detail-unified .quick-batch-summary .fridge-details-copy b {
+ display: block; margin-bottom: 5px;
+ font: 400 16px/1.25 Georgia,"Songti SC",serif; overflow-wrap: anywhere;
+}
+.living-app .fridge-detail-unified .fridge-detail-date {
+ display: inline-block; background: #efe0cc; color: var(--cocoa);
+ padding: 4px 9px; border-radius: 20px; margin: 1px 2px 2px 0;
+ font: 600 13px/1.2 Georgia,"Songti SC",serif; line-break: auto;
+}
+.living-app .fridge-detail-unified .fridge-detail-date.expired { background: #f9dad4; color: var(--tomato-dark); }
+.living-app .fridge-detail-unified .fridge-expiry-warning { font-size: 12px; color: var(--tomato-dark); margin: 4px 0; }
+.living-app .fridge-detail-unified .fridge-details-artframe {
+ position: relative; height: 215px; min-width: 0; align-self: stretch;
+ overflow: hidden; border-radius: 3px;
+}
+.living-app .fridge-detail-unified .fridge-details-artframe img {
+ position: absolute; width: 100%; height: 100%; object-fit: contain; object-position: center;
+ transform: scale(1.6); transform-origin: 50% 55%;
+}
+.living-app .fridge-detail-unified .living-food-quick-actions { margin-top: 8px; }
+.living-app .fridge-detail-unified .living-food-quick-actions button {
+ display: flex; align-items: center; justify-content: center; gap: 8px;
+ min-height: 46px; width: 100%; font: 700 16px Georgia,"Songti SC",serif;
+ border-radius: 999px; color: var(--cocoa); overflow-wrap: anywhere;
+}
+.living-app .fridge-detail-unified .living-food-quick-actions .primary { color: var(--milk); background: #bc2824; }
+.living-app .fridge-detail-unified .living-food-quick-actions .secondary { background: transparent; border: 1px solid #8c7260; }
+.living-app .fridge-detail-unified .fridge-editor-actions button { align-items: center; gap: 6px; font-size: 14px; }
+.living-app .fridge-detail-unified .quick-use summary { font: 600 15px/1.2 Georgia,"Songti SC",serif; padding: 10px 0; min-height: 44px; }
+
+@media(max-width:760px) {
+ .living-app .fridge-unified .fridge-room-header { margin: 0 -14px; }
+ .living-app .fridge-unified .fridge-scene-layout { display: block; }
+ .living-app .fridge-unified .living-storage-space {
+  width: calc(100% + 28px); margin: 0 -14px;
+  aspect-ratio: 390/448; max-height: 60dvh; border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--fridge-rule);
+ }
+ .living-app .fridge-unified .fridge-mobile-dock {
+  position: relative; isolation: isolate; display: grid;
+  grid-template-columns: minmax(85px,34%) minmax(0,1fr); gap: 12px;
+  background: var(--fridge-paper); border-radius: 16px 16px 0 0;
+  margin: -2px -14px 0; padding: 25px 14px 12px; min-height: 150px;
+  border-top: 1px solid var(--fridge-rule);
+ }
+ .living-app .fridge-unified .fridge-mobile-dock:before {
+  content: ""; width: 39px; height: 4px; border-radius: 10px;
+  background: #b9a598; position: absolute; top: 10px; left: calc(50% - 19px);
+ }
+ .living-app .fridge-unified .fridge-mobile-dock:not(:has(.fridge-dock-art)) { grid-template-columns: 1fr; }
+ .living-app .fridge-unified .fridge-dock-art {
+  border: 0; background: transparent; align-self: stretch; min-height: 106px;
+  padding: 0; border-right: 1px solid #c9a99b; border-radius: 0; display: flex;
+  align-items: center; justify-content: center; overflow: hidden;
+ }
+ .living-app .fridge-unified .fridge-dock-art .fridge-ingredient-art {
+  display: block; width: 112px; height: 112px; max-width: none;
+  background: transparent; transform: scale(1.33); box-shadow: none;
+ }
+ .living-app .fridge-unified .fridge-dock-art img { width: 100%; height: 100%; object-fit: contain; }
+ .living-app .fridge-unified .fridge-dock-body { min-width: 0; }
+ .living-app .fridge-unified .fridge-dock-close {
+  position: absolute; right: 9px; top: 15px; width: 44px; height: 44px;
+  border: none; min-width: 44px; background: transparent; color: var(--cocoa);
+ }
+ .living-app .fridge-unified .fridge-dock-title {
+  display: block; text-align: left; padding: 0 43px 0 0; border: 0; background: transparent;
+  min-height: 44px; color: var(--cocoa); width: 100%;
+ }
+ .living-app .fridge-unified .fridge-dock-title h2 {
+  font: 700 clamp(20px,5.8vw,24px)/1.1 Georgia,"Songti SC",serif;
+  text-transform: none; margin: 0; overflow-wrap: anywhere;
+ }
+ .living-app .fridge-unified .fridge-dock-body p { margin: 0; font: 400 15px/1.2 Georgia,"Songti SC",serif; }
+ .living-app .fridge-unified .fridge-dock-status { display: block; font: 600 12px/1.2 Georgia,"Songti SC",serif; color: #76522c; margin: 3px 0; }
+ .living-app .fridge-unified .fridge-dock-status.expired { color: var(--tomato-dark); }
+ .living-app .fridge-unified .fridge-dock-actions {
+  display: grid; grid-template-columns: 44px minmax(24px,auto) 44px minmax(64px,1fr);
+  align-items: center; gap: 3px; margin-top: 8px;
+ }
+ .living-app .fridge-unified .fridge-dock-actions .fridge-dock-step {
+  display: grid; place-items: center; color: var(--milk); border: 0;
+  background: #bc2824; width: 44px; height: 44px; border-radius: 50%; padding: 0;
+ }
+ .living-app .fridge-unified .fridge-dock-step:disabled { opacity: .38; }
+ .living-app .fridge-unified .fridge-dock-actions span {
+  color: var(--cocoa); text-align: center; font: 700 17px/1.1 Georgia,"Songti SC",serif;
+  overflow-wrap: anywhere;
+ }
+ .living-app .fridge-unified .fridge-dock-use, .living-app .fridge-unified .fridge-dock-choose {
+  border-radius: 999px; min-height: 44px; font: 700 14px/1.15 Georgia,"Songti SC",serif;
+  padding: 4px 8px; margin: 0; background: #bc2824; color: var(--milk);
+ }
+ .living-app .fridge-unified .fridge-dock-choose { margin-top: 8px; background: transparent; color: var(--cocoa); }
+ .living-app .fridge-unified[data-detail-open=true] .fridge-scene-toolbar { display: none; }
+ .living-app .fridge-unified[data-detail-open=true] .living-storage-space { margin-top: 0; }
+ .living-app dialog.quick-batch-sheet:has(.fridge-detail-unified) {
+  max-height: min(52dvh,var(--visible-height,52dvh)); background: #fbf3e8;
+  padding: 12px 15px 12px; border-radius: 17px 17px 0 0;
+ }
+ .living-app dialog.quick-batch-sheet:has(.fridge-detail-unified)::backdrop { background: rgba(48,37,34,.035); }
+ .living-app dialog.quick-batch-sheet:has(.fridge-detail-unified) .dialoghead { right: 8px; top: 5px; z-index: 2; }
+ .living-app .fridge-detail-unified .quick-batch-summary { padding: 5px 0 10px; align-items: center; }
+ .living-app .fridge-detail-unified .quick-batch-summary .fridge-details-copy { padding-top: 10px; }
+ .living-app .fridge-detail-unified .fridge-quick-editor {
+  display: grid; grid-template-columns: minmax(65px,auto) minmax(0,1fr); align-items: center;
+  gap: 4px 12px; margin: 8px 0;
+ }
+ .living-app .fridge-detail-unified .fridge-quick-editor label { color: var(--cocoa); font: 700 15px Georgia,"Songti SC",serif; }
+ .living-app .fridge-detail-unified .fridge-quick-editor select {
+  background: transparent; border-color: #ccb9a4; font: 15px Georgia,"Songti SC",serif; min-width: 0; padding: 6px 10px;
+ }
+ .living-app .fridge-detail-unified .fridge-quantity-control { border: 0; }
+ .living-app .fridge-detail-unified .fridge-quantity-control div { flex: 0 1 auto; justify-content: center; min-width: 0; }
+ .living-app .fridge-detail-unified .fridge-editor-actions { gap: 8px; margin-top: 5px; }
+ .living-app .fridge-detail-unified .fridge-editor-actions button { color: var(--cocoa); min-width: 0; }
+}
+@media(max-width:360px) {
+ .living-app .fridge-unified .fridge-room-header { padding-inline: 5px; }
+ .living-app .fridge-unified .fridge-room-header h1 { margin: 0 5px; font-size: 21px; }
+ .living-app .fridge-unified .fridge-room-header .iconbtn { width: 44px; min-width: 44px; }
+ .living-app .fridge-unified .fridge-mobile-dock { grid-template-columns: minmax(72px,28%) minmax(0,1fr); gap: 9px; padding-inline: 9px; }
+ .living-app .fridge-unified .fridge-dock-actions { grid-template-columns: 44px minmax(22px,auto) 44px minmax(55px,1fr); gap: 3px; }
+ .living-app .fridge-unified .fridge-dock-title h2 { font-size: 20px; }
+ .living-app .fridge-detail-unified .fridge-details-artframe { height: 185px; }
+ .living-app .fridge-detail-unified .living-food-quick-actions button { font-size: 14px; gap: 4px; padding: 5px; }
+ .living-app .fridge-detail-unified .fridge-quick-editor { gap: 4px 8px; }
+}
+@media(prefers-reduced-motion: reduce) {
+ .living-app .fridge-unified .living-door,
+ .living-app .fridge-unified .living-shelf-item { transition: none !important; }
+}

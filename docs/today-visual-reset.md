@@ -1,0 +1,14 @@
+# Today P0 visual implementation reset (historical V18 candidate)
+
+Owner update 28 Dec 2026 10:41 AEDT: the sequential hold described below was superseded by explicit approval to finish all nine surfaces then perform a unified review. V18 remained a private candidate; no Main or public release is implied.
+
+Owner rejected V17 e4ffe8a; the nine original screens remain the sole accepted guide. This candidate is Today only. Fridge and the other seven surfaces are not approved for redesign yet. No Main merge or public deployment.
+
+## Deployment evidence and root cause
+- V17 GitHub tree 596612aea885c3cfcb45c06c3113ac1068f60c20 and V17 private Sites source tree were byte-compared across 196 tracked files; matching content, different internal commit identifiers. V17 deployed Sites metadata: successful; actual authenticated static assets cannot be inspected without the owner's session. Anonymous private access is protected.
+- V16 and V17 both named their CacheStorage shell spoonhop-shell-v16; the image URL /art/tabletop/ch-egg.webp changed content while the worker and cache namespace did not. V16 art SHA-256 85f6352e01d982d27cb4019548770a09798e71d7b0e46ada65a7813460215401; V17 b0cfb653f6fba259b8f78d332bf3baf9ce96d0e2554789306a198c6e83fc62f9. In an isolated persistent browser we recreated V16 cached bytes while V17 was served. This is a confirmed possible cause, not proof of the owner's individual iPhone cache.
+- Candidate uses content-derived build fingerprint, matching JS, service worker cache, image URLs, settings and build-info.json; HTML and worker no-store, no private API cache; shell precache before activation. Only versioned static CacheStorage is replaced, never inventory, IndexedDB or encrypted vault.
+- The local regression uses a real built Worker with isolated in-memory SQLite and actual authenticated API GET/PUT. Synthetic food records are independently labelled in the screenshot report; no user account data accessed. Service workers enabled. Cache transition test requires an archived V17 client build and original V16 tomato asset, and runs locally against the QA harness. No production test traffic.
+
+## Acceptance
+390×844 target with 56px header, 468px stage, integrated 61px recommendation ticket, 48px scan/shopping row, and 65px fixed navigation. Current screenshot uses actual dynamically selected recipe and stock. 320/360/430 tested; the long-name and no-art modes intentionally adapt. Native iPhone Safari, installed PWA, ChatGPT embedded and mainland China real network are still unverified. The owner must approve Today after viewing the candidate in her account; a new private release is not automatic. Differences from reference remain (room geometry and crop, dish and ingredient illustration details, visible label lengths). No design acceptance claim.

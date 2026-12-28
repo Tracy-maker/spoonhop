@@ -1,0 +1,272 @@
+/* The Living Kitchen reference composition: the mobile canvas is a food-first
+   editorial surface, with its own header per task and no dashboard chrome.
+   These rules own the nine mobile surfaces; desktop and forms outside them
+   retain their existing component semantics. */
+@media(max-width:760px){
+ .living-app{--reference-paper:#fbf3e8;--reference-line:#e1d1c1;background:var(--reference-paper)}
+ .living-app .topbar,.living-app .nav,.living-app .shell{background:var(--reference-paper)}
+ .living-app .topbar{height:57px;min-height:57px;padding:5px 15px;gap:7px;border-bottom:1px solid var(--reference-line)}
+ .living-app .topbar .brand svg{width:26px;height:26px;flex:none;background:none}
+ .living-app .topbar .brand{gap:5px;flex:none}
+ .living-app .topbar .brand b{font:700 24px/1 Georgia,serif;letter-spacing:-.065em;color:var(--cocoa)}
+ .living-app .topbar .brand b span{color:var(--cocoa)}
+ .living-app .regionbtn{border:0;background:transparent;font:400 .92rem/1.15 Georgia,serif;color:var(--cocoa);margin-left:auto;min-height:44px;padding:3px;max-width:40%;overflow:hidden;text-overflow:ellipsis}
+ .living-app .desktop-currency{display:none}
+ .living-app .personal-settings{color:var(--cocoa);border:0;background:transparent;width:40px;min-width:40px;height:44px;padding:0}
+ .living-app[data-surface=Fridge] .topbar,.living-app[data-surface=Cook] .topbar,.living-app[data-surface=Kitchen] .topbar,.living-app[data-surface=Shopping] .topbar{display:none}
+ .living-app .shell{padding:0 14px calc(80px + env(safe-area-inset-bottom));min-height:calc(100dvh - 57px)}
+ .living-app .sample{font:11px/1.2 var(--font-ui);background:transparent;color:var(--muted);padding:3px 0;margin:0;text-align:center;border-radius:0}
+ .living-app .sync-banner.sync-normal{display:none}
+ .living-app .sync-banner.sync-warning{margin:6px 0;padding:7px;gap:4px}
+ .living-app .nav{height:calc(65px + env(safe-area-inset-bottom));padding:4px 8px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--reference-line);box-shadow:none;background:var(--reference-paper)}
+ .living-app .nav button{font-family:Georgia,serif;color:var(--cocoa);font-weight:400}
+ .living-app .nav button span.tab-label{font-size:13px;font-weight:400}
+ .living-app .nav button.active{color:var(--tomato);background:transparent}
+ .living-app .scene-page-head{margin:0 -14px;padding:6px 14px;min-height:55px;border-bottom:1px solid var(--reference-line)}
+ .living-app .scene-page-head h1{font:700 clamp(21px,6vw,26px)/1.05 Georgia,serif;letter-spacing:-.035em}
+ .page-icon-actions{display:flex;align-items:center;gap:5px}
+ .living-app .scene-page-head .iconbtn{border:0;background:transparent;color:var(--cocoa);width:40px;height:44px;min-width:40px;padding:0}
+ .living-app .fridge-scene-toolbar{display:grid;grid-template-columns:1fr auto auto auto;gap:5px;margin:7px 0!important}
+ .living-app .fridge-storage-switch{grid-column:1/-1;border-radius:28px;padding:2px 0!important;border:0!important;background:#efe2d3!important;gap:2px}
+ .living-app .fridge-storage-switch button{font:700 15px Georgia,serif;min-height:40px;padding:4px 5px;border-radius:24px}
+ .living-app .fridge-zone-count{font-size:10px;font-weight:400;margin-left:3px}
+ .living-app .fridge-scene-toolbar .shelf-search-toggle{grid-column:2}
+ .living-app .fridge-scene-toolbar .shelf-search:not(.search-visible){display:none}
+ .living-app .fridge-scene-toolbar .shelf-search.search-visible{grid-column:1;grid-row:2;display:flex;min-width:0}
+ .living-app .fridge-scene-toolbar .fridge-list-switch{border:0;background:transparent;width:44px;min-width:44px;height:44px;min-height:44px}
+ .living-app .fridge-scene-toolbar .living-door-toolbar{border:0;background:transparent;width:44px;min-width:44px;height:44px;min-height:44px}
+ .living-app .living-storage-space{aspect-ratio:390/490;max-height:62dvh;border-radius:5px}
+ .living-app .living-shelf-item .fridge-ingredient-art{inset:-5% 0 8%;height:97%;width:100%}
+ .living-app .living-stock-label{font:700 12px/1.12 Georgia,serif;padding:3px 8px;background:#fbf3e8;border:0;box-shadow:0 2px 7px #30252229}
+ .living-app .living-shelf-item{height:22.4%}
+ .living-app .fridge-scene-footnote{font-size:11px;margin:5px 0}
+ .living-app .culinary-lead{margin:0 -14px}
+ .living-app .lead-recipe{padding:0!important;border:0!important;display:grid!important;grid-template-columns:1fr 42px;gap:0}
+ .living-app .lead-recipe .recipe-open{grid-column:1/-1}
+ .living-app .lead-recipe .recipe-open img{width:100%;height:min(41dvh,360px);aspect-ratio:auto;border-radius:0;object-fit:cover}
+ .living-app .lead-recipe .recipe-body{padding:9px 14px 0!important}
+ .living-app .recipe-editorial-kicker{display:flex;align-items:center;gap:10px;color:var(--tomato);font:italic 700 17px Georgia,serif}
+ .living-app .recipe-editorial-kicker:after{content:"";height:1px;background:#d8a7a0;flex:1}
+ .living-app .lead-recipe .recipe-body h3{font:700 clamp(25px,7vw,31px)/1.15 Georgia,serif!important;margin:6px 0}
+ .living-app .lead-recipe .recipe-body p{font:15px Georgia,serif;color:var(--cocoa)}
+ .living-app .lead-recipe .recipe-reason{grid-column:1/-1;margin:0 14px;min-height:36px;font:13px Georgia,serif}
+ .living-app .lead-cook-action{grid-column:1/-1;margin:2px 14px 10px;font:700 18px Georgia,serif;border-radius:15px;min-height:46px}
+ .living-app .cook-scenes{display:flex;gap:5px;overflow-x:auto;margin:2px 0 5px;scrollbar-width:none}
+ .living-app .cook-scenes button{flex:0 0 auto;min-height:44px;min-width:0;padding:4px 8px;border-radius:20px;font:12px Georgia,serif;flex-direction:row;white-space:nowrap}
+ .living-app .cook-scenes button svg{width:14px;height:14px}
+ .living-app .recipe-advanced{padding:0;margin:0}
+ .living-app .recipe-advanced summary{min-height:32px;font-size:12px}
+ .living-app .editorial-gallery .editorial-recipe{border-bottom:1px solid var(--reference-line);padding:9px 0!important;margin:0}
+ .living-app .editorial-gallery .recipe-open{display:flex;gap:12px;align-items:center;text-align:left}
+ .living-app .editorial-gallery .recipe-open img{width:40%!important;height:92px;aspect-ratio:auto;flex:none;border-radius:8px}
+ .living-app .editorial-gallery .recipe-body h3{font:700 18px Georgia,serif}
+ .living-app .editorial-gallery .recipe-reason{min-height:28px}
+ .living-app .plan-week-heading{margin:12px 0 10px;gap:6px}
+ .living-app .plan-week-heading h1{font:700 24px Georgia,serif;letter-spacing:-.045em}
+ .living-app .week-range{border:1px solid var(--reference-line);border-radius:24px;align-items:center;gap:2px;font:13px Georgia,serif;white-space:nowrap;padding:0 4px}
+ .living-app .week-range .small-icon{background:transparent;border:0;width:28px;height:40px;min-height:40px;padding:0}
+ .living-app .redesign-week{padding:0;gap:4px;border:0;background:none;margin:0 0 13px}
+ .living-app .redesign-week button{font:13px Georgia,serif;border:1px solid var(--reference-line);border-radius:9px;background:transparent;min-height:60px;padding:5px 0}
+ .living-app .redesign-week button b{font:700 17px Georgia,serif}
+ .living-app .redesign-week button.selected{background:transparent}
+ .living-app .plan-columns{margin:0;gap:6px}
+ .living-app .plan-day .compact-head{margin:0 0 5px}
+ .living-app .plan-day .compact-head h2{font:700 23px Georgia,serif}
+ .living-app .plan-day .compact-head:after{content:"";height:1px;background:#d8a7a0;flex:1}
+ .living-app .plan-day .compact-head .textbtn{order:2;font:12px Georgia,serif}
+ .living-app .mealrow:has(.living-meal-entry){grid-template-columns:minmax(0,1fr) 40px;min-height:119px;padding:6px 0;margin:0;border:0;border-bottom:1px solid var(--reference-line);background:transparent;gap:2px}
+ .living-app .living-meal-entry{gap:12px}
+ .living-app .living-meal-entry img{width:48%;height:104px;border-radius:9px}
+ .living-app .living-meal-entry strong{font:700 17px/1.12 Georgia,serif}
+ .living-app .living-meal-entry small{font:13px Georgia,serif;margin-top:4px}
+ .living-app .meal-entry-slot{font:italic 700 15px Georgia,serif}
+ .living-app .mealrow:has(.living-meal-entry)>.meal-swap{grid-column:2;grid-row:1;min-height:40px;color:var(--cocoa)}
+ .living-app .mealrow:has(.living-meal-entry)>.iconbtn:not(.meal-swap){grid-row:2;grid-column:2;min-height:36px}
+ .living-app .living-plan-shopping{padding:5px 8px;border:1px solid var(--reference-line);border-radius:12px;font:14px Georgia,serif}
+ .living-app .living-plan-shopping .textbtn{color:var(--tomato)}
+ .living-app .calendar-jump{font-size:12px}
+ .living-app .story-pass-cover:has(.passport-cover-art){margin:0 -14px;width:calc(100% + 28px);border-radius:0;aspect-ratio:390/334}
+ .living-app .living-passport-extra{margin:0;padding:0}
+ .living-app .living-passport-extra p{font-size:10px;text-align:center;margin:0}
+ .living-app .story-memory-head{margin:8px 0 2px}
+ .living-app .story-memory-head h2{font:italic 700 20px Georgia,serif;color:var(--tomato)}
+ .living-app .story-memory-head:after{content:"";height:1px;background:#d8a7a0;flex:1}
+ .living-app .story-memory-head .textbtn{order:2;font:12px Georgia,serif}
+ .living-app .story-entry{min-height:86px;padding:6px 0;margin:0;border-bottom:1px solid var(--reference-line)}
+ .living-app .story-entry{grid-template-columns:43% minmax(0,1fr) 40px;gap:10px}.living-app .story-entry img{width:100%;height:85px;object-fit:cover;border-radius:8px}.living-app .story-cook-again{max-width:40px;font-size:10px;white-space:normal;color:var(--cocoa)}
+ .living-app .story-entry-info h4{font:700 17px Georgia,serif}
+ .living-app .story-entry-info small{font:13px Georgia,serif}
+ .living-app .kitchen-essentials{margin-top:12px}
+ .living-app .kitchen-essentials h2{font:700 17px Georgia,serif}
+ .living-app .living-shopping-page{gap:10px}
+ .living-app .shopping-page-title{margin:0 -14px;padding:4px 12px;border-bottom:1px solid var(--reference-line)}
+ .living-app .shopping-segments{background:#efe2d3;border:0}
+ .living-app .shopping-segments button{font:700 16px Georgia,serif}
+ .living-app .shopping-task{grid-template-columns:26px 94px minmax(0,1fr) 44px 44px;min-height:106px;gap:4px;padding:6px 0}
+ .living-app .shopping-task-art{width:94px;height:94px}
+ .living-app .shopping-task-info b{font:700 20px Georgia,serif}
+ .living-app .shopping-task-info small{font:14px Georgia,serif;color:var(--cocoa)}
+ .living-app .shopping-buy{background:transparent;color:var(--cocoa);width:44px;min-width:44px}.living-app .shopping-remove{width:44px;min-width:44px}.living-app .shopping-price-source{font:10px var(--font-ui);color:var(--muted);overflow-wrap:anywhere}
+ .living-app .living-shopping-summary{background:#f7e9d9;border:1px solid var(--reference-line);padding:10px;border-radius:12px}
+ .living-app .living-shopping-summary h3{font:700 17px Georgia,serif}
+ .living-app .living-receipt-cta{font:700 19px Georgia,serif;border-radius:14px}
+ .living-app .shopping-secondary-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--reference-line)}
+ .living-app .shopping-secondary-actions .textbtn{font:15px Georgia,serif;color:var(--cocoa)}
+ .living-app dialog.grocery-sheet,.living-app dialog.quick-batch-sheet,.living-app dialog.cooking-sheet{background:var(--reference-paper);border:0;border-radius:15px 15px 0 0;box-shadow:0 -10px 40px #30252230;padding:12px 15px}
+ .living-app dialog.quick-batch-sheet{height:auto;max-height:min(56dvh,var(--visible-height,56dvh));min-height:0;margin:auto 0 calc(65px + env(safe-area-inset-bottom));width:100%;bottom:0;top:auto}
+ .living-app dialog.quick-batch-sheet::backdrop{background:#30252214;backdrop-filter:none}
+ .living-app dialog.quick-batch-sheet:before{content:"";display:block;width:38px;height:4px;background:#b9a598;border-radius:4px;margin:0 auto 3px}
+ .living-app dialog .dialoghead{background:var(--reference-paper);border-bottom:1px solid var(--reference-line);padding:0 0 5px;margin:0 0 6px;min-height:40px}
+ .living-app dialog .dialoghead h2{font:700 24px Georgia,serif;color:var(--cocoa);letter-spacing:-.025em}
+ .living-app dialog .dialoghead .iconbtn{color:var(--cocoa);background:transparent;border:0;padding:0;min-width:40px}
+ .living-app .quick-batch-summary{grid-template-columns:38% minmax(0,1fr);gap:10px;padding:4px 0 8px}
+ .living-app .quick-batch-summary img{width:100%;height:155px;object-fit:contain}
+ .living-app .quick-batch-summary b{font:700 18px Georgia,serif}
+ .living-app .quick-batch-summary small{font:13px Georgia,serif}
+ .living-app .living-food-quick-actions{display:flex;flex-direction:column;gap:5px;margin:6px 0 0}
+ .living-app .living-food-quick-actions button{font:700 14px Georgia,serif;border-radius:24px;min-height:44px;padding:5px}
+ .living-app .mobile-quick-batch .fridge-quick-editor{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:4px 8px;margin:7px 0}
+ .living-app .mobile-quick-batch .fridge-quantity-label{position:static;width:auto;height:auto;clip-path:none;overflow:visible;white-space:normal;font:700 15px Georgia,serif}
+ .living-app .mobile-quick-batch .fridge-quantity-control{margin:0;padding:0;border:0}
+ .living-app .mobile-quick-batch .fridge-quantity-control button,.living-app .grocery-stepper button{background:var(--tomato);color:white;min-width:44px;width:44px;height:44px}
+ .living-app .mobile-quick-batch .fridge-quantity-control input{border:0;background:transparent;font:700 20px Georgia,serif;padding:0}
+ .living-app .mobile-quick-batch .fridge-quick-editor select{min-height:44px;padding:6px}
+ .living-app .mobile-quick-batch .fridge-quick-editor .primary{grid-column:2;font:700 14px Georgia,serif;min-height:38px;border-radius:22px}
+ .living-app .mobile-quick-batch .fridge-more-details{grid-column:1/-1;min-height:36px;color:var(--cocoa)}
+ .living-app .mobile-quick-batch .quick-use{margin:0;padding:2px 0}
+ .living-app dialog.grocery-sheet{height:100dvh;max-height:var(--visible-height,100dvh);border-radius:0;margin:0;width:100%}
+ .living-app .grocery-flow{gap:7px}
+ .living-app .grocery-flow .modegrid{gap:5px}
+ .living-app .grocery-flow .modegrid button{min-height:40px;flex-direction:row;font-size:11px;padding:4px 2px;gap:3px;border-radius:8px}
+ .living-app .grocery-flow .modegrid button svg{width:15px;height:15px}
+ .living-app .grocery-product-review{padding:8px;background:#faedde;border:1px solid var(--reference-line);border-radius:14px;gap:10px}
+ .living-app .grocery-product-review .grocery-product-art{width:42%;height:145px;object-fit:contain}
+ .living-app .grocery-product-review .grocery-product-copy input{background:transparent;border:0;border-bottom:1px solid var(--reference-line);border-radius:0;padding:6px 0;font:700 20px Georgia,serif}
+ .living-app .grocery-product-copy .field label{font-size:11px}
+ .living-app .grocery-confirm-note{font-size:11px;line-height:1.3;color:var(--muted);padding:2px 0;margin:0}
+ .living-app .barcode-capture-stage{height:clamp(180px,31dvh,300px);position:relative;margin:0 -15px;overflow:hidden}
+ .living-app .barcode-capture-stage img{width:100%;height:100%;object-fit:cover}
+ .living-app .barcode-capture-stage i{position:absolute;inset:18%;border:3px solid #fff;border-radius:15px;pointer-events:none}
+ .living-app .grocery-quantity-row,.living-app .grocery-price-row{border-bottom:1px solid var(--reference-line);padding:7px 0}
+ .living-app .grocery-stepper input{font:700 20px Georgia,serif;border:0;background:transparent}
+ .living-app .grocery-storage-chips label span{border-radius:18px;font:14px Georgia,serif;background:transparent}
+ .living-app .grocery-sheet .grocery-save-action{font:700 19px Georgia,serif;border-radius:28px;min-height:52px}
+ .living-app .grocery-sheet details{margin:0;padding:3px 0}
+ .living-app .grocery-sheet details summary{font-size:13px;min-height:33px}
+ .living-app dialog.cooking-sheet{margin:0;width:100%;height:100dvh;max-height:var(--visible-height,100dvh);border-radius:0;padding:8px 14px}
+ .living-app .cooking-sheet .dialoghead{min-height:38px;padding:0;margin:0;border:0}
+ .living-app .cooking-sheet .dialoghead h2{font:700 18px Georgia,serif}
+ .living-app .session-progress-head{justify-content:center;font:700 17px Georgia,serif;margin:0}
+ .living-app .session-recipe-name{display:none}
+ .living-app .session-progress-dots{display:flex;align-items:center;justify-content:center;gap:16px;margin:7px 0 10px}
+ .living-app .session-progress-dots i{display:block;width:12px;height:12px;border:1px solid var(--cocoa);border-radius:50%;position:relative}
+ .living-app .session-progress-dots i+ i:before{content:"";position:absolute;width:16px;right:100%;top:5px;border-top:1px solid var(--reference-line)}
+ .living-app .session-progress-dots i[data-completed=true]{background:var(--tomato);border-color:var(--tomato)}
+ .living-app .cook-session .cooking-guide{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:0;width:100%}
+ .living-app .cooking-guide .step-process-art{margin:0 -14px;width:calc(100% + 28px);max-width:none;height:min(38dvh,345px);max-height:none;min-height:0;border-radius:0;object-fit:cover}
+ .living-app .cooking-guide p{font:700 24px/1.2 Georgia,serif;margin:5px 0}
+ .living-app .cooking-guide>.secondary{border:0;background:transparent;color:var(--cocoa);font:700 15px Georgia,serif;min-height:42px;justify-content:center}
+ .living-app .cook-session .session-timer{width:100%;padding:8px 12px;margin:0;background:#f6e7d8;border-radius:14px}
+ .living-app .session-timer-heading{font-size:11px;max-height:20px}
+ .living-app .session-timer-heading h3{font-size:12px}
+ .living-app .session-timer-display{gap:8px;justify-content:center}
+ .living-app .cook-session .session-timer-display strong{font:700 52px/1 Georgia,serif}
+ .living-app .timer-play{border:2px solid var(--tomato);border-radius:50%;color:var(--tomato);background:transparent;min-width:49px;min-height:49px;display:grid;place-items:center}
+ .living-app .session-timer-settings summary{font-size:12px}
+ .living-app .session-navigation{position:sticky;bottom:0;background:var(--reference-paper)!important;padding:8px 0 calc(4px + env(safe-area-inset-bottom));z-index:3}
+ .living-app .session-navigation button{font:700 17px Georgia,serif;border-radius:14px;min-height:50px}
+ .living-app .session-review-shortcut{font-size:12px;min-height:30px}
+ .living-app .living-storage-items[data-columns="3"] .living-shelf-item{left:calc(5% + var(--shelf-column)*30%);width:30%;top:calc(5% + var(--shelf-row)*22.4%);height:22.4%}
+ .living-app .living-storage-items[data-columns="3"] .living-shelf-item:nth-child(n+10){top:73%;height:23%}
+
+ .living-app .fridge-scene-toolbar{grid-template-columns:1fr auto auto auto}
+ .living-app .fridge-scene-footnote{font-size:11px}
+ .living-app .quick-restock-footer{width:100%;font:700 14px Georgia,serif;color:var(--cocoa);min-height:44px;border-radius:10px;margin:0 0 3px}
+ .living-app .mobile-quick-batch .fridge-quick-editor .primary:disabled{display:none}
+ .living-app .mobile-quick-batch .fridge-more-details{min-height:44px}
+ .living-app .quick-batch-summary b{text-transform:capitalize}
+ .living-app .quick-batch-summary img{height:155px;transform:scale(1.15)}
+ .living-app .quick-culinary-lead>img{width:100%;height:min(41dvh,360px);object-fit:cover;display:block}
+ .living-app .quick-lead-copy{padding:8px 14px 4px}
+ .living-app .quick-lead-copy h2{font:700 28px/1.1 Georgia,serif;margin:5px 0}
+ .living-app .quick-lead-copy p{font:14px Georgia,serif;margin:5px 0}
+ .living-app .quick-lead-copy .lead-cook-action{width:100%;margin:5px 0}
+ .living-app .culinary-secondary{margin:0;display:block!important}
+ .living-app .culinary-secondary .editorial-recipe{padding:5px 0!important}
+ .living-app .culinary-secondary .recipe-reason{min-height:28px;font-size:11px}
+ .living-app .story-pass-layout{gap:4px}
+ .living-app .living-passport-stamps{position:absolute;inset:0;width:auto;display:block}
+ .living-app .living-earned-stamp{position:absolute;width:32%;padding:3px;background:#f9edde;border:2px dotted currentColor;border-radius:3px;box-shadow:1px 2px 3px #30252220}
+ .living-app .living-earned-stamp:nth-child(1){left:56%;top:29%;transform:rotate(5deg)}
+ .living-app .living-earned-stamp:nth-child(2){left:16%;top:62%;transform:rotate(-8deg)}
+ .living-app .living-earned-stamp:nth-child(3){left:55%;top:55%;transform:rotate(-4deg)}
+ .living-app .living-earned-stamp img{height:53px;object-fit:cover}
+ .living-app .living-earned-stamp b{font:700 13px Georgia,serif}
+ .living-app .living-passport-extra{background:transparent;border:none}
+ .living-app .journal-spending{border:1px solid var(--reference-line);border-radius:12px;padding:9px 10px;margin-bottom:8px}
+ .living-app .journal-spending span{display:grid;gap:3px}
+ .living-app .journal-spending b{font:700 18px Georgia,serif}
+ .living-app .journal-spending small{font:13px Georgia,serif;color:var(--muted)}
+ .living-app .product-confirmed .modegrid button{min-height:38px}
+ .living-app .grocery-confirm-note{font-size:11px}
+ .living-app .cooking-sheet .dialoghead{position:absolute;top:5px;left:14px;right:14px;pointer-events:none}
+ .living-app .cooking-sheet .dialoghead h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .living-app .cooking-sheet .dialoghead button{pointer-events:auto;margin-right:auto}
+ .living-app .cooking-sheet .cook-session{padding-top:9px}
+ .living-app .session-progress-head{color:var(--cocoa)}
+ .living-app .session-timer-display{display:flex;width:100%;justify-content:center}
+ .living-app .session-timer-display strong{flex:1;text-align:center}
+ .living-app .session-timer-display>.textbtn{font-size:11px}
+ .living-app .session-timer-settings{margin-top:0}
+ .living-app .session-navigation .secondary{color:var(--cocoa);border-color:var(--reference-line)}
+ @media(max-width:350px){.living-app .shopping-task{grid-template-columns:24px 68px minmax(0,1fr) 44px 44px}.living-app .shopping-task-art{width:68px;height:78px}.living-app .plan-week-heading h1{font-size:20px}.living-app .week-range{font-size:11px}.living-app .week-range .small-icon{width:25px}.living-app .topbar .brand b{font-size:21px}}
+
+ .living-app .quick-batch-sheet .dialoghead{position:absolute;right:15px;top:9px;left:auto;border:0;padding:0;min-height:0;background:transparent}
+ .living-app .quick-batch-sheet .dialoghead h2{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .living-app .quick-food-title{font:700 25px/1.15 Georgia,serif;text-transform:capitalize;margin:0 30px 3px 0;color:var(--cocoa)}
+ .living-app .quick-batch-summary b{font:400 16px Georgia,serif}
+ .living-app .quick-batch-summary small{display:inline-block;background:#eedec9;padding:3px 8px;border-radius:18px;margin:4px 0}
+ .living-app .fridge-editor-actions{display:flex;grid-column:1/-1;gap:6px}
+ .living-app .fridge-editor-actions button{flex:1;justify-content:center;border:1px solid var(--reference-line);border-radius:10px;background:transparent;color:var(--cocoa);font:13px Georgia,serif;min-height:44px}
+ .living-app .shopping-task>*{min-width:0}
+ .living-app .shopping-task .shopping-buy,.living-app .shopping-task .shopping-remove{min-width:44px;width:44px;padding:0}
+ .living-app .shopping-task-info{overflow-wrap:anywhere}
+ .living-app .shopping-task .shopping-remove{justify-self:end}
+ .living-app .shopping-task:not(:has(.shopping-task-art)){grid-template-columns:26px minmax(0,1fr) 44px 44px}
+ .living-app .shopping-task:not(:has(.shopping-remove)){grid-template-columns:26px 94px minmax(0,1fr) 44px}
+ .living-app .shopping-task:not(:has(.shopping-remove,.shopping-task-art)){grid-template-columns:26px minmax(0,1fr) 44px}
+
+ .living-app .product-confirmed:has(.barcode-capture-stage)>.modegrid{display:none}
+ .living-app .product-confirmed:has(.barcode-capture-stage) .barcode-capture-stage{height:min(28dvh,237px)}
+ .living-app .capture-rescan{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;background:#fffdf9e8;color:var(--cocoa);border-radius:50%;border:0}
+ .living-app .grocery-product-review .grocery-product-copy textarea{width:100%;resize:none;background:transparent;border:0;border-bottom:1px solid var(--reference-line);border-radius:0;padding:4px 0;font:700 19px/1.1 Georgia,serif;color:var(--cocoa);min-height:42px}
+ .living-app .confirmed-product-flow .grocery-product-review .grocery-product-art{height:118px}
+ .living-app .confirmed-product-flow .grocery-product-review{padding:5px 8px}
+ .living-app .confirmed-product-flow .grocery-quantity-row{grid-template-columns:1fr 72px;gap:6px;padding:4px 0;align-items:center}
+ .living-app .confirmed-product-flow .grocery-quantity-row .field:first-child{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:3px}
+ .living-app .confirmed-product-flow .grocery-quantity-row .field:last-child label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .living-app .confirmed-product-flow .grocery-quantity-row select{min-height:44px;padding:4px}
+ .living-app .confirmed-product-flow .grocery-storage-row{display:flex;align-items:center;gap:4px;padding:1px 0}
+ .living-app .confirmed-product-flow .grocery-storage-row legend{float:left;width:64px;font:700 14px Georgia,serif}
+ .living-app .confirmed-product-flow .grocery-storage-chips{flex:1;min-width:0}
+ .living-app .confirmed-product-flow .grocery-price-row{grid-template-columns:64px minmax(0,1fr) 62px;gap:5px;padding:3px 0}
+ .living-app .confirmed-product-flow .grocery-skip-price{grid-column:3;grid-row:1;color:var(--tomato);font:13px Georgia,serif;justify-self:center}
+ .living-app .confirmed-product-flow .grocery-price-row label{font-size:11px}
+ .living-app .confirmed-product-flow .grocery-price-row input,.living-app .confirmed-product-flow .grocery-price-row select{min-height:44px;padding:5px;background:transparent}
+ .living-app .confirmed-product-flow .grocery-save-action{min-height:50px}
+ .living-app .cooking-sheet .dialoghead{right:auto;width:44px;background:transparent;z-index:5}
+ .living-app .session-progress-head>span:last-child{display:block;color:var(--cocoa);font:700 18px/1.15 Georgia,serif}
+ .living-app .cooking-sheet .session-progress-head{position:relative;z-index:2;padding:4px 45px 0;pointer-events:none}
+ .living-app .cooking-sheet .session-review-shortcut{position:absolute;z-index:5;right:14px;top:8px;font:11px Georgia,serif;max-width:69px;white-space:normal;line-height:1.1;color:var(--tomato);padding:2px}
+
+ .living-app .grocery-advanced-block[hidden]{display:none}
+ .living-app .confirmed-product-flow .review-advanced-toggle{font:14px Georgia,serif;color:var(--cocoa);min-height:44px;padding:0;justify-content:center;border:1px solid var(--reference-line);border-radius:10px}
+ .living-app .confirmed-product-flow:has(.barcode-capture-stage){min-height:calc(100dvh - 82px)}
+ .living-app .confirmed-product-flow .grocery-save-action{margin-top:auto}
+
+ .living-app .session-progress.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip-path:inset(50%);padding:0!important;margin:0!important;left:0;top:0;border:0}
+
+}
+@media(min-width:761px){.personal-settings{display:none}.shelf-search-toggle{display:none}}
+@media(max-width:760px){.living-app .personal-sync{border:0;background:transparent;color:var(--cocoa);width:44px;min-width:44px;height:44px;padding:0}.living-app .topbar:has(.personal-sync) .regionbtn{max-width:32%}.living-app .topbar .brand svg{display:none}.living-app .topbar .brand b{position:relative;padding-bottom:6px;letter-spacing:-.045em}.living-app .topbar .brand b:after{content:"";position:absolute;left:18%;bottom:0;width:38%;height:3px;border-bottom:3px solid var(--tomato);border-radius:90%;transform:rotate(-5deg)}}
+@media(min-width:761px){.living-app .personal-sync{display:none}.living-app .timer-play{border:2px solid var(--tomato);color:var(--tomato);border-radius:50%;background:transparent;min-width:44px;min-height:44px}.living-app .session-progress-dots{display:none}.living-app .session-progress.sr-only{position:static;width:100%;height:6px;clip-path:none}}

@@ -1,0 +1,96 @@
+/* Plan's independent editorial composition. Never style any other surface. */
+.living-app .plan-page {
+  --plan-ink:#302522;--plan-accent:#b8332d;--plan-line:#e1d1c1;
+  --plan-serif:Georgia,"Songti SC",serif;
+  width:100%;max-width:720px;margin:0 auto;color:var(--plan-ink);font-family:var(--plan-serif)
+}
+.living-app .plan-page button {font-family:inherit;color:inherit;cursor:pointer;min-height:44px;min-width:44px}
+.living-app .plan-week-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 11px}
+.living-app .plan-week-head h1 {margin:0;font:700 clamp(24px,7.6vw,30px)/1.1 var(--plan-serif);letter-spacing:-.035em;min-width:0;overflow-wrap:anywhere}
+.living-app .plan-week-range {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border:1px solid var(--plan-line);border-radius:40px;white-space:normal;gap:0;text-align:center;flex:none;max-width:59%;min-height:44px;overflow:hidden}
+.living-app .plan-week-range span {font:600 13px/1.2 var(--plan-serif);white-space:normal;overflow-wrap:normal;padding:0 1px}
+.living-app .plan-week-range button,.living-app .plan-meal-controls button {display:grid;place-items:center;min-height:44px;min-width:44px;width:44px;height:44px;background:transparent;border:0;padding:0;border-radius:9px;box-shadow:none}
+.living-app .plan-date-strip {display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px;margin:0 0 16px}
+.living-app .plan-date-strip button {display:flex;min-height:67px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--plan-line);background:none;border-radius:10px;padding:5px 2px;font:14px/1.1 var(--plan-serif)}
+.living-app .plan-date-strip button b {font-size:18px;font-weight:700}
+.living-app .plan-date-strip button.selected {border-color:var(--plan-accent);background:#fff2e7;color:#a52a24;box-shadow:inset 0 0 0 .5px var(--plan-accent)}
+.living-app .plan-meal-marker {display:block;width:8px;height:8px;border-radius:50%;background:transparent;margin-top:3px;flex:none}
+.living-app .plan-meal-marker[data-planned=true] {background:var(--porcelain)}
+.living-app .plan-date-strip button.selected .plan-meal-marker[data-planned=true] {background:var(--plan-accent)}
+.living-app .plan-day-heading {display:flex;align-items:center;gap:9px;margin:0 0 9px;min-height:35px}
+.living-app .plan-day-heading h2 {margin:0;font:700 clamp(22px,6.5vw,27px)/1.15 var(--plan-serif);letter-spacing:-.025em}
+.living-app .plan-heading-rule {height:1px;background:#d8a7a0;flex:1;min-width:8px}
+.living-app .plan-return-today {font:600 13px/1 var(--plan-serif);color:var(--plan-accent);padding:0 5px;border:0;background:none}
+.living-app .plan-page .plan-meal-row.mealrow {
+ display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:stretch;gap:0;min-height:0;
+ border:0;border-bottom:1px solid var(--plan-line);border-radius:0;box-shadow:none;background:none;margin:0;padding:7px 0;
+}
+.living-app .plan-meal-entry {
+ display:grid;grid-template-columns:minmax(0,1.63fr) minmax(0,1fr);gap:13px;align-items:start;
+ width:100%;min-width:0;min-height:125px;padding:0;border:0;background:none;box-shadow:none;text-align:left;border-radius:11px
+}
+.living-app .plan-meal-entry:not(:has(img)) {grid-template-columns:minmax(0,1fr);min-height:76px;align-content:center}
+.living-app .plan-dish-art {display:block;width:100%;height:100%;min-height:124px;max-height:148px;aspect-ratio:1.56;object-fit:cover;object-position:center;border-radius:11px}
+.living-app .plan-meal-copy {display:flex;flex-direction:column;min-width:0;gap:5px;padding:5px 0 5px 0;align-self:start}
+.living-app .plan-meal-copy em,.living-app .plan-meal-empty em {font:italic 700 16px/1.15 var(--plan-serif);color:var(--plan-accent)}
+.living-app .plan-meal-copy small {font:italic 400 14px/1.15 var(--plan-serif);color:#625448;margin-top:1px}
+.living-app .plan-meal-copy strong {font:700 19px/1.12 var(--plan-serif);letter-spacing:-.012em;color:var(--plan-ink);overflow-wrap:anywhere;hyphens:auto}
+.living-app .plan-meal-controls {display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:0}
+.living-app .plan-meal-controls .plan-remove {color:#796d60}
+.living-app .plan-meal-controls .plan-choose {color:var(--plan-accent);border:1px solid var(--plan-line);border-radius:50%}
+.living-app .plan-page .plan-meal-row[data-empty="true"],.living-app .plan-page .plan-meal-row[data-missing-recipe="true"] {min-height:82px;padding:10px 0}
+.living-app .plan-meal-empty {display:flex;flex-direction:column;align-items:start;justify-content:center;gap:6px;padding-left:2px}
+.living-app .plan-meal-empty span {font:400 15px/1.3 var(--plan-serif);color:#615246}
+.living-app .plan-shopping-link {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:8px;margin-top:10px;border:1px solid var(--plan-line);border-radius:14px;padding:4px 6px 4px 10px;background:#fff6eb}
+.living-app .plan-shopping-link>span {display:flex;gap:9px;align-items:center;min-width:0;overflow-wrap:anywhere;font:14px/1.2 var(--plan-serif)}
+.living-app .plan-shopping-link>span svg {flex:none;color:var(--plan-accent)}
+.living-app .plan-shopping-link button {display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 10px;border:1px solid var(--plan-accent);color:var(--plan-accent);background:transparent;border-radius:25px;font:700 15px/1.2 var(--plan-serif);white-space:normal;text-align:center}
+.living-app .plan-calendar-jump {margin:3px 0 0;font:14px/1.2 var(--plan-serif)}
+.living-app .plan-calendar-jump summary {min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;color:#6b554a}
+.living-app .plan-calendar-jump summary::before {content:'›';font-size:21px;line-height:1}
+.living-app .plan-calendar-jump[open] summary::before {transform:rotate(90deg)}
+.living-app .plan-calendar-jump .field {padding-bottom:8px}
+.living-app .plan-page button:focus-visible,.living-app .plan-calendar-jump summary:focus-visible {outline:2px solid var(--tomato);outline-offset:2px}
+@media(max-width:760px){
+ .living-app[data-surface=Plan] .shell {padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ .living-app[data-surface=Plan] .today-header {padding-top:calc(5px + env(safe-area-inset-top))}
+ .living-app .plan-week-head {gap:5px;margin:8px 0 10px}
+ .living-app .plan-week-range {max-width:59%}
+}
+@media(max-width:350px){
+ .living-app .plan-week-head h1 {font-size:23px}
+ .living-app .plan-week-range {grid-template-columns:44px minmax(0,1fr) 44px;max-width:60%}
+ .living-app .plan-week-range span {font-size:12px}
+ .living-app .plan-date-strip {gap:5px}
+ .living-app .plan-meal-entry {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:9px;min-height:112px}
+ .living-app .plan-dish-art {min-height:111px;max-height:146px}
+ .living-app .plan-meal-copy strong {font-size:17px}
+ .living-app .plan-meal-copy em {font-size:15px}
+ .living-app .plan-meal-copy small {font-size:13px}
+ .living-app .plan-shopping-link button {font-size:14px;padding-inline:7px}
+}
+@media(min-width:761px){
+ .living-app .plan-page {padding:18px 12px 30px}
+ .living-app .plan-meal-entry {grid-template-columns: minmax(0,2fr) minmax(0,1fr);min-height:175px}
+ .living-app .plan-dish-art {min-height:175px;max-height:210px}
+ .living-app .plan-meal-copy {gap:8px;padding:12px 0}
+ .living-app .plan-meal-copy strong {font-size:23px}
+}
+/* The existing adjustment sheet is still a real operation preview, never a
+   made-up recipe replacement. The scrollable alternative set retains manual choice. */
+.living-app .plan-adjustment {gap:12px}
+.living-app .plan-adjustment h3 {font:700 19px/1.2 Georgia,"Songti SC",serif;margin:0;color:#302522}
+.living-app .plan-adjust-intro {font:14px/1.4 var(--font-ui);margin:0}
+.living-app .plan-adjust-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.living-app .plan-adjust-filters button {padding:6px;min-height:44px;font-size:13px;white-space:normal;overflow-wrap:normal}
+.living-app .plan-alternatives {display:grid;gap:0;max-height:min(260px,35dvh);overflow-y:auto;scrollbar-width:thin}
+.living-app .plan-adjustment .plan-alt-row {display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;gap:9px;padding:7px 2px;border:0;border-bottom:1px solid #e1d1c1;border-radius:0;background:transparent;box-shadow:none;text-align:left;min-height:50px}
+.living-app .plan-adjustment .plan-alt-row:not(:has(img)) {grid-template-columns:minmax(0,1fr) auto}
+.living-app .plan-alt-row img {width:70px;height:56px;border-radius:8px;object-fit:cover}
+.living-app .plan-alt-row>span {min-width:0}
+.living-app .plan-alt-row b {display:block;font:700 16px/1.15 Georgia,"Songti SC",serif;overflow-wrap:anywhere}
+.living-app .plan-alt-row small {display:block;padding-top:4px;line-height:1.2;white-space:normal}
+.living-app .plan-alt-row[aria-pressed=true] {background:#fce9e4;color:#302522}
+.living-app .plan-alt-check {color:var(--tomato)}
+.living-app .plan-purchase-delta small {display:block;margin:5px 0;line-height:1.35}
+.living-app .plan-purchase-delta .line {display:flex;justify-content:space-between;gap:7px}

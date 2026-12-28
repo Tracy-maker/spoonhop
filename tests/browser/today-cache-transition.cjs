@@ -1,0 +1,15 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process'),crypto=require('node:crypto');
+const root='http://127.0.0.1:4184', switchPath=process.env.SPOON_QA_STATIC_ROOT_FILE, sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+(async()=>{const b=await chromium.launch({args:['--no-sandbox']});try{fs.writeFileSync(switchPath,process.env.SPOON_QA_V17_ROOT);const c=await b.newContext({viewport:{width:390,height:844},locale:'en-AU',timezoneId:'Australia/Melbourne'});
+await c.addCookies([{name:'qa-user',value:'cacheregression',domain:'127.0.0.1',path:'/'}]);const state=JSON.parse(cp.execFileSync(process.execPath,['--experimental-strip-types','tests/fixtures/today-states.mts','tabletop'],{encoding:'utf8'}));const q=await (await c.request.get(root+'/api/kitchen')).json();assert.equal((await c.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:q.scope,expectedRevision:q.revision,state}})).status(),200);
+const p=await c.newPage();await p.goto(root);await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+const v16=fs.readFileSync(process.env.SPOON_QA_V16_TOMATO);const actual=fs.readFileSync(require('node:path').join(process.env.SPOON_QA_V17_ROOT,'art/tabletop/ch-egg.webp'));assert.notEqual(sha(v16),sha(actual));
+await p.evaluate(async bytes=>{const c=await caches.open('spoonhop-shell-v16');await c.put('/art/tabletop/ch-egg.webp',new Response(new Uint8Array(bytes),{headers:{'Content-Type':'image/webp'}}))},[...v16]);
+const read=path=>p.evaluate(async u=>{const r=await fetch(u);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')},path);
+assert.equal(await read('/art/tabletop/ch-egg.webp'),sha(v16));console.log('REPRODUCED: exact old V16 artwork served while V17 server has different bytes',sha(v16).slice(0,12),sha(actual).slice(0,12));
+fs.writeFileSync(switchPath,require('node:path').resolve('dist/client'));await p.reload();await p.locator('[data-build]').waitFor();const build=await p.locator('[data-build]').getAttribute('data-build');
+await p.waitForFunction(async id=>(await caches.keys()).includes('spoonhop-shell-'+id)&&!(await caches.keys()).includes('spoonhop-shell-v16'),build);assert.equal(await read('/art/tabletop/ch-egg.webp?v='+build),sha(actual));
+assert.deepEqual((await (await c.request.get(root+'/api/kitchen')).json()).state.batches,state.batches);
+console.log('PASS: same browser and isolated authenticated cloud inventory preserved; new versioned artwork loaded',build);
+await c.setOffline(true);assert.equal(await read('/art/tabletop/ch-egg.webp?v='+build),sha(actual));await p.reload();await p.locator('[data-build]').waitFor();assert.equal(await p.locator('[data-build]').getAttribute('data-build'),build);console.log('PASS: current offline app shell and versioned art available (account vault not changed)');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
