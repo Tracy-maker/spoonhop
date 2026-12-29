@@ -1,3 +1,4 @@
+import {CataloguePicker} from './CataloguePicker.tsx';
 import {useState} from 'react';
 import {ChevronLeft,ScanLine,ShoppingCart,PlusCircle,Tag,X,Search,RefreshCw} from 'lucide-react';
 import {tr,chinese} from './i18n.ts';
@@ -59,6 +60,7 @@ export function ShoppingTasks({state,onBack,onAdd,onQuantity,onPurchase,onToggle
    <div className="shopping-secondary-actions"><button className="textbtn" onClick={()=>setAdding(x=>!x)} aria-expanded={adding}><PlusCircle size={21} strokeWidth={1.7}/>{t('Add an item')}</button><button className="textbtn" onClick={onPrices}><Tag size={21} strokeWidth={1.7}/>{t('Compare recorded prices')}</button></div>
    {adding&&<form className="shopform shopping-quick-add" onSubmit={e=>{e.preventDefault();if(name.trim()&&Number.isFinite(qty)&&qty>0){onAdd({name:name.trim(),qty,unit});setName('');setQty(1);setAdding(false)}}}>
     <input aria-label={t('Shopping ingredient')} value={name} placeholder={t('Add an item')} required onChange={e=>setName(e.target.value)}/><input aria-label={t('Shopping quantity')} value={qty} type="number" inputMode="decimal" min=".01" step="any" onChange={e=>setQty(Number(e.target.value))}/><select aria-label={t('Shopping unit')} value={unit} onChange={e=>setUnit(e.target.value as Unit)}>{units.map(u=><option key={u}>{u}</option>)}</select><button className="primary" type="submit"><PlusCircle size={17}/>{t('Add')}</button>
+   <CataloguePicker query={name} language={state.settings.language} onChoose={entry=>setName(entry.name)}/>
    </form>}
    <div className="shopping-extra-actions"><button className="textbtn" onClick={onBuild}><RefreshCw size={17}/>{t('Build from menu')}</button></div>
    <details className="shopping-price-provenance"><summary>{t('Purchase estimates use recorded receipts, not live retailer prices.')}</summary>

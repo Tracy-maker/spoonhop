@@ -5,11 +5,14 @@ Little kitchen, big world. A mobile-first progressive web application for grocer
 ## Run locally
 Node 22+. Run `npm ci`, `npm test`, `npm run build`. For development, run `npm run dev`. Build automatically prepares OCR files from pinned npm dependencies. No paid API key or account required.
 
+## Current market: Australia
+SpoonHop is focused on Australian kitchens (AUD for new purchases; historical currencies remain unchanged). The generic Australian grocery catalogue is independent of retailer SKU/price feeds: [scope and artwork status](docs/australia-catalogue.md). Phone-first, tablet and desktop remain supported; English and Simplified Chinese remain selectable.
+
 ## Current prototype
 - Five main views: Today, Fridge, Cook, Plan, Kitchen.
 - Account-isolated cloud-first D1 when enabled; legacy device storage is retained only for guest fallback and explicit migration. Import/export and PWA app shell.
 - Manual grocery entry, barcode decoding, Open Food Facts product query, receipt OCR (English, Simplified Chinese, Japanese, German), editable extracted lines and per-batch data.
-- Regional currency selection (original purchase currency retained), recipe matching with near-expiry priority, manually defined cuisines, saved recipes, serving scaling, cooking timer, ingredient deduction, meal planning, shopping list, local purchase ledger.
+- Australian AUD purchase preferences (original historical purchase currency retained), recipe matching with near-expiry priority, manually defined cuisines, saved recipes, serving scaling, cooking timer, ingredient deduction, meal planning, shopping list, local purchase ledger.
 - Recipe catalog is a small editorial starter set, not global completeness. No AI-generated recipe or live price guarantee. Dish photos can suggest a limited set of visible foods or locally read magazine titles; user confirmation is required.
 - Cloud sync uses owner-account D1 records with explicit activation and atomic revision checks. Open Prices queries published observations on demand; coverage is limited. The optional local COCO-SSD model identifies a small set of visible foods without uploading photos. No paid AI or retailer credentials.
 
@@ -45,7 +48,7 @@ npm run test:browser
 
 The receipt tests use synthetic paper fixtures and device-local OCR. They do not validate a physical camera, every real grocery receipt format, or actual cross-device cloud writes. A real device acceptance is required before public launch.
 
-## Mainland availability and mobile/offline release policy
-See [project engineering rules](AGENTS.md), [mainland China access P0 assessment](docs/mainland-china-availability.md), and [household data/price architecture](docs/household-food-architecture.md). Mainland access and re-login are **not verified**; the current ChatGPT private preview is not a proven independent China production entrance. Optional trusted-device offline copies are passphrase-encrypted and account/revision-bound; the cloud remains primary. No passwords or private kitchen API responses in static caches. Every public release must use the evidence gates in the linked assessment.
+## Mobile/offline release policy (Australia)
+See [project engineering rules](AGENTS.md) and [household data/price architecture](docs/household-food-architecture.md). The former mainland China/global release objective has been withdrawn by the owner. Optional trusted-device offline copies are passphrase-encrypted and account/revision-bound; the cloud remains primary. No passwords or private kitchen API responses in static caches. Public release still requires product, security, device and data regression acceptance.
 
 **Design source of truth:** [UI/UX Design System](docs/ui-ux-design-system.md). Historical design proposals are superseded for visual implementation.

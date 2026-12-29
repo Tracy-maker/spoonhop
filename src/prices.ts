@@ -10,7 +10,7 @@ export function normalizeObservations(data:unknown,code:string,currency:string):
   return [{id:x.id,name:x.product_name||x.product?.product_name||x.category_tag||'Recorded product',price:x.price,currency:x.currency,date:x.date,unit:x.price_per||'Unit not specified',store:x.location.osm_brand||x.location.osm_name||'Store not named',city:x.location.osm_address_city||'',productCode:typeof x.product_code==='string'?x.product_code:typeof x.product?.code==='string'?x.product.code:undefined,packLabel:typeof x.product?.quantity==='string'?x.product.quantity:undefined,country:x.location.osm_address_country_code?.toUpperCase()}]}).slice(0,15)
 }
 export async function lookupPrices(ingredient:string,code:string,currency:string,fetcher=fetch){
-  if(!/^[A-Z]{2}$/.test(code)||!/^[A-Z]{3}$/.test(currency))throw Error('Select a valid country and currency first.');
+  if(code!=='AU'||currency!=='AUD')throw Error('Community price lookup supports Australia and AUD only. Historical purchases remain unchanged.');
   const tag=ownValue(categories,key(ingredient));const barcode=/^\d{8,14}$/.test(ingredient.trim())?ingredient.trim():'';
   if(!tag&&!barcode)throw Error('Search a listed fresh-food category or enter an exact product barcode.');
   const query=new URLSearchParams({location__osm_address_country_code:code.toLowerCase(),currency,date__gte:dayOffset(-30),date__lte:dayOffset(0),size:'15',order_by:'-date',kind:'COMMUNITY',duplicate_of__isnull:'true'});if(tag)query.set('category_tag',tag);else query.set('product_code',barcode);
