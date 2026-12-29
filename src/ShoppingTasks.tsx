@@ -64,7 +64,7 @@ export function ShoppingTasks({state,onBack,onAdd,onQuantity,onPurchase,onToggle
    </form>}
    <div className="shopping-extra-actions"><button className="textbtn" onClick={onBuild}><RefreshCw size={17}/>{t('Build from menu')}</button></div>
    <details className="shopping-price-provenance"><summary>{t('Purchase estimates use recorded receipts, not live retailer prices.')}</summary>
-    {estimates.filter(x=>x.estimate).map(({item,estimate:e})=><p key={item.id}>{needDisplayName(state.settings.language,item)} · {e!.store||t('Past receipt')} · {e!.date} · {money(e!.amount,e!.currency)}</p>)}
+    {estimates.filter(x=>x.estimate).map(({item,estimate:e})=><p key={item.id}>{needDisplayName(state.settings.language,item)} · {e!.store||t('Past receipt')} · {e!.date} · {money(e!.amount,e!.currency)}{!e!.country?' · '+t('Purchase country not recorded'):''}</p>)}
    </details>
   </>}
   {kind==='bought'&&<button className="textbtn" onClick={onPrices}>{t('Compare recorded prices')}</button>}

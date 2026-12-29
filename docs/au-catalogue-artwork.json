@@ -1,9 +1,9 @@
 {
   "market": "AU",
   "currency": "AUD",
-  "total": 280,
+  "total": 373,
   "existingReviewed": 32,
-  "pending": 248,
+  "pending": 341,
   "cloudBinding": "BUCKET",
   "entries": [
     {
@@ -278,6 +278,62 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "starfruit",
+      "group": "Fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/starfruit/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "jackfruit",
+      "group": "Fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/jackfruit/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "durian",
+      "group": "Fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/durian/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "custard apple",
+      "group": "Fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/custard-apple/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "quince",
+      "group": "Fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/quince/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "feijoa",
+      "group": "Fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/feijoa/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "jujube",
+      "group": "Fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/jujube/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "mulberry",
+      "group": "Fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/mulberry/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "mixed cut fruit",
       "group": "Fruit",
       "status": "pending-generation-and-hosting",
@@ -424,6 +480,41 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "water spinach",
+      "group": "Leafy greens & Asian greens",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/water-spinach/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "mustard greens",
+      "group": "Leafy greens & Asian greens",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/mustard-greens/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "garland chrysanthemum",
+      "group": "Leafy greens & Asian greens",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/garland-chrysanthemum/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "amaranth greens",
+      "group": "Leafy greens & Asian greens",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/amaranth-greens/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "malabar spinach",
+      "group": "Leafy greens & Asian greens",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/malabar-spinach/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "potato",
       "group": "Roots, potatoes & onions",
       "status": "existing-reviewed",
@@ -543,6 +634,55 @@
       "group": "Roots, potatoes & onions",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/turmeric/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "galangal",
+      "group": "Roots, potatoes & onions",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/galangal/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "cassava",
+      "group": "Roots, potatoes & onions",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/cassava/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "celeriac",
+      "group": "Roots, potatoes & onions",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/celeriac/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "chinese yam",
+      "group": "Roots, potatoes & onions",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/chinese-yam/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "lotus root",
+      "group": "Roots, potatoes & onions",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/lotus-root/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "water chestnut",
+      "group": "Roots, potatoes & onions",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/water-chestnut/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "bamboo shoots",
+      "group": "Roots, potatoes & onions",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/bamboo-shoots/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -713,6 +853,48 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "choko",
+      "group": "Salad & cooking vegetables",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/choko/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "kohlrabi",
+      "group": "Salad & cooking vegetables",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/kohlrabi/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "bitter melon",
+      "group": "Salad & cooking vegetables",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/bitter-melon/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "winter melon",
+      "group": "Salad & cooking vegetables",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/winter-melon/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "luffa",
+      "group": "Salad & cooking vegetables",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/luffa/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "snake beans",
+      "group": "Salad & cooking vegetables",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/snake-beans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "mushroom",
       "group": "Mushrooms",
       "status": "pending-generation-and-hosting",
@@ -759,6 +941,13 @@
       "group": "Mushrooms",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/king-oyster-mushroom/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "shimeji mushroom",
+      "group": "Mushrooms",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/shimeji-mushroom/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -895,6 +1084,20 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "garlic chives",
+      "group": "Herbs, chillies & sprouts",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/garlic-chives/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "culantro",
+      "group": "Herbs, chillies & sprouts",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/culantro/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "almond",
       "group": "Nuts & dried fruit",
       "status": "pending-generation-and-hosting",
@@ -1004,6 +1207,27 @@
       "group": "Nuts & dried fruit",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/trail-mix/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "brazil nut",
+      "group": "Nuts & dried fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/brazil-nut/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "chestnut",
+      "group": "Nuts & dried fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/chestnut/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "dried mango",
+      "group": "Nuts & dried fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/dried-mango/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -1165,6 +1389,55 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "whole chicken",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/whole-chicken/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "chicken drumsticks",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/chicken-drumsticks/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "turkey",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/turkey/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "turkey mince",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/turkey-mince/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "duck",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/duck/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "snapper",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/snapper/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "smoked salmon",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/smoked-salmon/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "egg",
       "group": "Dairy & eggs",
       "status": "existing-reviewed",
@@ -1247,6 +1520,41 @@
       "group": "Dairy & eggs",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/cottage-cheese/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "ricotta",
+      "group": "Dairy & eggs",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/ricotta/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "halloumi",
+      "group": "Dairy & eggs",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/halloumi/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "gouda",
+      "group": "Dairy & eggs",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/gouda/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "milk powder",
+      "group": "Dairy & eggs",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/milk-powder/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "evaporated milk",
+      "group": "Dairy & eggs",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/evaporated-milk/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -1364,6 +1672,48 @@
       "group": "Frozen & heat-and-eat",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/ice-cream/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen corn",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-corn/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen spinach",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-spinach/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen green beans",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-green-beans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen mango",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-mango/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "spring onion pancake",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/spring-onion-pancake/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen spring roll pastry",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-spring-roll-pastry/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -1575,6 +1925,34 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "coconut cream",
+      "group": "Canned & preserved",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/coconut-cream/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "canned beetroot",
+      "group": "Canned & preserved",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/canned-beetroot/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "canned asparagus",
+      "group": "Canned & preserved",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/canned-asparagus/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "canned water chestnuts",
+      "group": "Canned & preserved",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/canned-water-chestnuts/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "kimchi",
       "group": "Pickled & preserved",
       "status": "existing-reviewed",
@@ -1775,6 +2153,188 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "barley",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/barley/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "polenta",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/polenta/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "rice noodles",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/rice-noodles/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "egg noodles",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/egg-noodles/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "udon",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/udon/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "ramen noodles",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/ramen-noodles/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "sweet potato noodles",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/sweet-potato-noodles/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "jasmine rice",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/jasmine-rice/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "sushi rice",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/sushi-rice/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "glutinous rice",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/glutinous-rice/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "glutinous rice flour",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/glutinous-rice-flour/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "dumpling wrappers",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/dumpling-wrappers/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "nori",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/nori/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "black beans",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/black-beans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "black-eyed peas",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/black-eyed-peas/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "cannellini beans",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/cannellini-beans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "red kidney beans",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/red-kidney-beans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "soybeans",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/soybeans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "split peas",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/split-peas/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "lima beans",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/lima-beans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "mung beans",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/mung-beans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "adzuki beans",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/adzuki-beans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "dried shiitake mushroom",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/dried-shiitake-mushroom/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "dried wood ear mushroom",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/dried-wood-ear-mushroom/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "dried snow fungus",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/dried-snow-fungus/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "lotus seeds",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/lotus-seeds/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "olive oil",
       "group": "Seasonings & oils",
       "status": "pending-generation-and-hosting",
@@ -1859,6 +2419,90 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "sesame oil",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/sesame-oil/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "oyster sauce",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/oyster-sauce/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "fish sauce",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/fish-sauce/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "hoisin sauce",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/hoisin-sauce/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "miso",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/miso/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "curry paste",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/curry-paste/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "sweet chilli sauce",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/sweet-chilli-sauce/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "teriyaki sauce",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/teriyaki-sauce/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "gochujang",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/gochujang/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "cooking wine",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/cooking-wine/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "wasabi",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/wasabi/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "rice vinegar",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/rice-vinegar/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "tofu",
       "group": "Plant-based",
       "status": "existing-reviewed",
@@ -1890,6 +2534,13 @@
       "group": "Plant-based",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/veggie-burger/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "fried tofu",
+      "group": "Plant-based",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/fried-tofu/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
