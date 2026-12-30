@@ -79,6 +79,9 @@ try{
    }
 
   }
+  if([390,768,1440].includes(width)){
+   await nav('Cook');const search=page.getByRole('textbox',{name:'Find a recipe or ingredient'});if(!await search.isVisible())await page.getByRole('button',{name:'Find a recipe or ingredient',exact:true}).click();await search.fill('Roasted carrot chickpea tahini bowl');const card=page.locator('.recipe-card').filter({hasText:'Roasted carrot chickpea tahini bowl'});await card.first().waitFor();assert.equal(await card.locator('img').count(),0);await card.getByRole('button',{name:'View recipe'}).click();const detail=page.locator('dialog[open]');await detail.getByText('Nutrition estimate & ingredient notes',{exact:true}).click();await detail.getByText('2601 kJ',{exact:true}).waitFor();assert(await detail.getByText('21.9 g',{exact:true}).isVisible());assert(await detail.getByText(/Ingredient signals:.*sesame/).isVisible());await detail.getByText('See exact reference food forms & IDs',{exact:true}).click();await detail.getByText(/F009076/).waitFor();await page.keyboard.press('Escape');await detail.waitFor({state:'hidden'});
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('Public Pages layout and local-only checks passed:',width);await ctx.close();
  }
 }finally{await browser.close();server.close()}

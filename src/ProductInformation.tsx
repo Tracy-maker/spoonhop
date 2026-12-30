@@ -1,3 +1,4 @@
+import {NutritionSources} from './NutritionPanel.tsx';
 import {ChevronRight,BookOpen,Info,ShieldCheck,Leaf} from 'lucide-react';
 import {chinese} from './i18n.ts';
 import {BUILD_ID,BUILD_LABEL} from './buildInfo.ts';
@@ -60,6 +61,6 @@ export function InformationContent({topic,language,onBack,onBackup,onOpen,fromFo
  {['data','backup','offline'].includes(topic)&&<button className="secondary" onClick={onBackup}>{zh?'打开备份与同步':'Open Backup & sync'}</button>}
  {topic==='credits'&&<a href="./photo-credits.html" target="_blank" rel="noreferrer">{zh?'查看素材来源':'Reference credits'}</a>}
  {topic==='safety'&&<p><a href="https://www.foodstandards.gov.au/consumer/labelling/dates" target="_blank" rel="noreferrer">{zh?'澳新食品标准局：日期标签':'FSANZ: use-by & best-before dates'}</a> · <a href="https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/food-safety-basics" target="_blank" rel="noreferrer">{zh?'食品安全基础':'Food safety basics'}</a></p>}
- {topic==='sources'&&<p><a href="https://world.openfoodfacts.org/" target="_blank" rel="noreferrer">Open Food Facts</a> · <a href="https://prices.openfoodfacts.org/" target="_blank" rel="noreferrer">Open Prices</a></p>}</>}
+ {topic==='sources'&&<NutritionSources language={language}/>}{topic==='sources'&&<p><a href="https://world.openfoodfacts.org/" target="_blank" rel="noreferrer">Open Food Facts</a> · <a href="https://prices.openfoodfacts.org/" target="_blank" rel="noreferrer">Open Prices</a></p>}</>}
  <button className="textbtn" onClick={onBack}>{fromFooter?(topic==='index'?(zh?'关闭':'Close information'):(zh?'返回产品信息':'Back to product information')):(zh?'返回设置':'Back to Settings')}</button></div>
 }

@@ -2,6 +2,8 @@ import {base,combinedNeeds,fromBase,key,localDate,needIdentity,scaled,uid,expire
 import {planAllocation,planDemand,reconcileShopping} from './business.ts';
 import {avoidedNames,recipeEligible,knownRecipeMinutes} from './recommendationPolicy.ts';
 import {calendarWeek,civilAdd,householdDate,weeklyBudgetSnapshot} from './weeklyFinance.ts';
+import {reviewedDefinition} from './reviewedRecipes.ts';
+import {nutritionEstimate} from './nutrition.ts';
 
 export const mealSlots=['Breakfast','Lunch','Dinner'] as const;
 export type Slot=typeof mealSlots[number];
@@ -15,7 +17,7 @@ export type WeekDraft={preferences:WeekPreferences;today:string;fingerprint:stri
 // verified: Phase 3 adds audited recipe metadata and completeness.
 const breakfast=new Set(['au','au-eggs','us','banana','global-omelet','cn-congee','eg','de','es']);
 const mains=new Set(['ch-egg','ch-steamed','ch-stew','jp','kr','th','vn','in','me','it','mx','br','eg','cn-tofu','jp-rice','gr','tr','mor','au','us','it-pizza','global-omelet','cn-yu','jp-miso','id','sg','in-dal','es','pt','lb','et','pe','au-eggs','ng-beans','cn-pepper','jp-tofu','de-soup']);
-function suitable(r:Recipe,slot:Slot,opts:WeekPreferences){const override=opts.slotOverrides&&Object.hasOwn(opts.slotOverrides,r.id)?opts.slotOverrides[r.id]:undefined;return override?override.includes(slot):slot==='Breakfast'?breakfast.has(r.id):mains.has(r.id);}
+function suitable(r:Recipe,slot:Slot,opts:WeekPreferences){const override=opts.slotOverrides&&Object.hasOwn(opts.slotOverrides,r.id)?opts.slotOverrides[r.id]:undefined;return override?override.includes(slot):reviewedDefinition(r)?.slots.includes(slot)??(slot==='Breakfast'?breakfast.has(r.id):mains.has(r.id));}
 const cellKey=(m:Pick<Meal,'date'|'slot'>)=>m.date+'|'+m.slot;
 const same=(a:Need,b:Need)=>needIdentity(a)===needIdentity(b);
 function extraNeeds(before:Need[],after:Need[]){return after.flatMap(n=>{const old=before.find(x=>same(x,n));const qty=fromBase(Math.max(0,base(n.qty,n.unit)-(old?base(old.qty,old.unit):0)),n.unit);return qty>0.00001?[{...n,qty}]:[]});}
@@ -55,7 +57,8 @@ export function createWeekDraft(s:State,recipes:Recipe[],prefs:WeekPreferences,t
    const urgency=Math.max(0,nextAllocation.urgency-currentAllocation.urgency);
    const repeat=used.has(r.id),recently=recent.has(r.id),priorRegions=new Set(working.filter(m=>m.date>=week.start&&m.date<=week.end).map(m=>recipes.find(x=>x.id===m.recipeId)?.region));
    const over=prefs.budget!==null&&finances.knownTotal>prefs.budget;const hasUnknown=!finances.complete;
-   const score=stockRatio*(prefs.goal==='inventory'?220:125)+urgency*16+(prefs.goal==='explore'&&!priorRegions.has(r.region)?22:0)+(s.favorites.includes(r.id)?8:0)-(repeat?45:0)-(recently?15:0)-(knownRecipeMinutes(r)||30)*(prefs.goal==='quick'?1.5:.3)-(over?120:0)-(hasUnknown?12:0)-(prefs.goal==='budget'?finances.knownPlanned*1.8:finances.knownPlanned*.08)-Math.max(0,added.length-1)*4;
+   const variety=prefs.goal==='balanced'?nutritionEstimate(r)?.groups.filter(g=>['vegetables','fruit','grains','protein','dairy'].includes(g)).length||0:0;
+   const score=variety*5+stockRatio*(prefs.goal==='inventory'?220:125)+urgency*16+(prefs.goal==='explore'&&!priorRegions.has(r.region)?22:0)+(s.favorites.includes(r.id)?8:0)-(repeat?45:0)-(recently?15:0)-(knownRecipeMinutes(r)||30)*(prefs.goal==='quick'?1.5:.3)-(over?120:0)-(hasUnknown?12:0)-(prefs.goal==='budget'?finances.knownPlanned*1.8:finances.knownPlanned*.08)-Math.max(0,added.length-1)*4;
    return {meal,r,score,finances,over,added};
   }).sort((a,b)=>b.score-a.score||a.r.id.localeCompare(b.r.id));
   let choice:typeof candidates[number]|undefined=candidates[0];
@@ -68,7 +71,7 @@ export function createWeekDraft(s:State,recipes:Recipe[],prefs:WeekPreferences,t
   working.push(choice.meal);used.add(choice.r.id);cellList.push({date,slot,status:'suggested',meal:choice.meal});
  }
  const missing=missingForWeek(s,working,recipes,week.start,week.end,today),budget=weeklyBudgetSnapshot(s,prefs.date,missing,prefs.budget,today);
- if(!budget.complete)notes.push('Prices are incomplete; known totals are not a complete cost forecast.');if(prefs.budget!==null&&budget.knownTotal>prefs.budget)notes.push('The known projected cost exceeds your weekly budget. Review before applying.');if(cellList.some(c=>c.status==='open'))notes.push('Some meals remain open because no suitable recipe was found.');notes.push('Nutrition and allergen completeness are not verified for the current recipe library. Review food labels.');
+ if(!budget.complete)notes.push('Prices are incomplete; known totals are not a complete cost forecast.');if(prefs.budget!==null&&budget.knownTotal>prefs.budget)notes.push('The known projected cost exceeds your weekly budget. Review before applying.');if(cellList.some(c=>c.status==='open'))notes.push('Some meals remain open because no suitable recipe was found.');notes.push('Food-group variety is general guidance, not a personalised nutrition assessment. Some legacy recipes lack complete composition and portion information; review food labels and allergens.');
  return {preferences:{...prefs},today,fingerprint:planFingerprint(s,recipes,today),cells:cellList,meals:working,missing,budget,reservations:reservationView(s.batches,working,recipes,today),notes};
 }
 /** Recompute against the latest kitchen and reject stale reviewed drafts. A
