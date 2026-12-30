@@ -9,7 +9,7 @@ import './design/weekly-planner.css';
 import {useWorkspaceLayout} from './DeviceCapture.tsx';
 
 export function WeeklyPlannerPanel({s,recipes,selected,onApply,onOpenChange}:{s:State;recipes:Recipe[];selected:string;onApply:(next:State)=>void;onOpenChange?:(open:boolean)=>void}){
- const zh=chinese(s.settings.language),t=(en:string,cn:string)=>zh?cn:en,txt=(en:string)=>tr(s.settings.language,en);
+ const zh=chinese(s.settings.language),t=(en:string,cn:string)=>zh?cn:tr(s.settings.language,en),txt=(en:string)=>tr(s.settings.language,en);
  const [open,setOpen]=useState(false),[draft,setDraft]=useState<WeekDraft|null>(null),[err,setErr]=useState('');
  useEffect(()=>{onOpenChange?.(open)},[open,onOpenChange]);
  const [people,setPeople]=useState(String(s.settings.household)),[budget,setBudget]=useState(s.settings.weeklyGroceryBudget?String(s.settings.weeklyGroceryBudget.amount):''),[goal,setGoal]=useState<WeeklyGoal>('inventory'),[minutes,setMinutes]=useState(''),[avoid,setAvoid]=useState(''),[cuisine,setCuisine]=useState(''),[repeats,setRepeats]=useState(false),[replace,setReplace]=useState(false),[allReservations,setAllReservations]=useState(false);

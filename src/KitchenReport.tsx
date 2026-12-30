@@ -12,7 +12,7 @@ const amounts=(values:Record<string,number>)=>Object.entries(values).map(([c,v])
 /** Period and values are identical to the default report, with consumption
  * counts recorded independently of grocery payments. */
 export function KitchenOverview({s,onSpending,onWaste}:{s:State;onSpending:()=>void;onWaste:()=>void}){
- const zh=chinese(s.settings.language),t=(en:string,cn:string)=>zh?cn:en;
+ const zh=chinese(s.settings.language),t=(en:string,cn:string)=>zh?cn:tr(s.settings.language,en);
  const today=householdDate(s.settings).date;
  const report=useMemo(()=>finance(s.logs,today.slice(0,7)+'-01',today),[s.logs,today]);
  const week=weeklyBudgetSnapshot(s,today,[],s.settings.weeklyGroceryBudget?.amount??null,today);
@@ -36,7 +36,7 @@ export function KitchenReport({s,onBudget,onWeeklyBudget,recipes=[],area='spendi
  const auToday=householdDate(s.settings).date;
  const [range,setRange]=useState('Month'),[start,setStart]=useState(civilAdd(auToday,-30)),[end,setEnd]=useState(auToday);
  const [budget,setBudget]=useState(s.settings.groceryBudget?String(s.settings.groceryBudget.amount):'');const [weeklyLimit,setWeeklyLimit]=useState(s.settings.weeklyGroceryBudget?String(s.settings.weeklyGroceryBudget.amount):'');const currentWeek=calendarWeek(auToday),weekly=weeklyBudgetSnapshot(s,auToday,missingForWeek(s,s.meals,recipes,currentWeek.start,currentWeek.end,auToday),s.settings.weeklyGroceryBudget?.amount??null,auToday);
- const zh=chinese(s.settings.language),t=(en:string,cn:string)=>zh?cn:en,label=(en:string)=>tr(s.settings.language,en);
+ const zh=chinese(s.settings.language),t=(en:string,cn:string)=>zh?cn:tr(s.settings.language,en),label=(en:string)=>tr(s.settings.language,en);
  const from=range==='Week'?currentWeek.start:range==='Month'?auToday.slice(0,7)+'-01':range==='Custom'?start:'',to=range==='Custom'?end:range==='All'?'':auToday;
  const report=useMemo(()=>finance(s.logs,from,to),[s.logs,from,to]),monthly=finance(s.logs,auToday.slice(0,7)+'-01',auToday);
  const configured=s.settings.groceryBudget, budgetCurrency=configured?.currency||s.settings.currency, budgetIncomplete=!!configured&&monthly.rows.some(l=>l.type==='Purchase'&&l.currency===configured.currency&&l.amount===null);

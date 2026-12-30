@@ -1,22 +1,33 @@
 import type {Recipe} from './model.ts';
 import {reviewedDefinition} from './reviewedRecipes.ts';
 import {additionalLabels} from './i18n-labels.ts';
-export const supportedLanguages=['English','中文'] as const;
+import {regionalLabels,regionalLanguages,type RegionalLanguage} from './i18n-regional.ts';
+export const supportedLanguages=['English','中文',...regionalLanguages] as const;
+export const languageName=(lang:SupportedLanguage)=>lang==='中文'?'简体中文':lang;
+export const partialLanguage=(lang:string)=>regionalLanguages.includes(resolvedLanguage(lang) as RegionalLanguage);
 export type SupportedLanguage=typeof supportedLanguages[number];
+const traditional=(lang:string)=>/^(zh[-_](Hant|TW|HK|MO)(?:[-_]|$)|繁體中文|繁体中文|Traditional Chinese)/i.test(lang.trim());
 const isChinese=(lang:string)=>/^(zh(?:[-_]|$)|中文|简体|Chinese)/i.test(lang.trim());
 const isEnglish=(lang:string)=>/^(en(?:[-_]|$)|English)/i.test(lang.trim());
 export function deviceLanguage(languages:readonly string[]=typeof navigator==='undefined'?[]:[navigator.language,...(navigator.languages||[])]):SupportedLanguage{
- for(const lang of languages){if(isChinese(lang))return '中文';if(isEnglish(lang))return 'English'}
+ for(const lang of languages){const resolved=matchLanguage(lang);if(resolved)return resolved}
  return 'English';
 }
+function matchLanguage(lang:string):SupportedLanguage|undefined{
+ const x=lang.trim();if(traditional(x))return '繁體中文';if(isChinese(x))return '中文';if(isEnglish(x))return 'English';
+ if(/^(ja(?:[-_]|$)|日本語|Japanese)/i.test(x))return '日本語';
+ if(/^(ko(?:[-_]|$)|한국어|Korean)/i.test(x))return '한국어';
+ if(/^(vi(?:[-_]|$)|Tiếng Việt|Vietnamese)/i.test(x))return 'Tiếng Việt';
+}
 export function resolvedLanguage(lang:string,languages?:readonly string[]):SupportedLanguage{
- return lang==='Auto'?deviceLanguage(languages):isChinese(lang)?'中文':'English';
+ return lang==='Auto'?deviceLanguage(languages):matchLanguage(lang)||'English';
 }
 export const chinese=(lang:string)=>resolvedLanguage(lang)==='中文';
 /** The browser may expose an OS/POSIX locale such as en-US@posix or en_AU.
  * Intl formatters require BCP 47 tags: never let an invalid device tag crash a page. */
 export function appLocale(lang:string,deviceLocale=typeof navigator==='undefined'?'en':navigator.language){
- if(chinese(lang))return 'zh-CN';
+ const selected=resolvedLanguage(lang);if(selected==='中文')return 'zh-CN';
+ const tags:Record<RegionalLanguage,string>={'繁體中文':'zh-Hant','日本語':'ja','한국어':'ko','Tiếng Việt':'vi'};if(regionalLanguages.includes(selected as RegionalLanguage))return tags[selected as RegionalLanguage];
  const candidate=deviceLocale.trim().split('@')[0].replace(/_/g,'-');
  if(!/^en(?:-|$)/i.test(candidate))return 'en';
  try{return Intl.getCanonicalLocales(candidate)[0]||'en'}catch{return 'en'}
@@ -25,7 +36,7 @@ const labels:Record<string,string>={
  'Today':'今日','Fridge':'冰箱','Cook':'做饭','Plan':'计划','Kitchen':'厨房','What\'s Cooking Today?':'今天吃什么？','Cook something delicious tonight.':'今晚做点好吃的。','Find my dinner':'找找今晚吃什么','Add groceries':'添加食材','Your fridge':'我的食材','Ingredients':'食材','Use soon':'尽快使用','Expired use-by':'已过食用期限','Today’s plan':'今日餐单','Tonight’s picks':'今晚推荐','Recommendation':'推荐方式','Cook what I have':'用现有食材做饭','Use it before you lose it':'优先消耗临期食材','Taste the world':'探索全球美食','My fridge':'我的冰箱','Find your next dish':'寻找下一道美食','My meal plan':'我的餐单','Open the fridge':'打开冰箱','What can I make?':'我可以做什么？','My weekly menu':'每周菜单','My kitchen':'我的厨房','Shopping list':'购物清单','Build from menu':'按菜单生成','Add to fridge':'加入冰箱','View recipe':'查看食谱','Find a dish':'寻找菜谱','Choose a recipe':'选择菜谱','Settings':'设置','Backup & sync':'备份与同步','Price history':'历史价格','Recipe book':'收藏菜谱','Grocery spending':'买菜开销','Food waste loss':'食材浪费损失','Recorded discounts':'已记录折扣','Food used in cooking':'烹饪食材成本','Kitchen diary':'厨房记录','Your kitchen, your region':'厨房与地区设置','Unpack your groceries':'录入食材','Edit ingredient':'编辑食材','Save preferences':'保存设置','Main navigation':'主要导航',
  'Manual':'手动录入','Food photo':'食材照片','Barcode':'条码扫描','Receipt':'扫描小票','Breakfast':'早餐','Lunch':'午餐','Dinner':'晚餐','Start cooking':'开始烹饪','Add to meal plan':'加入餐单','Confirm cooking & update fridge':'确认烹饪并扣减库存','No meals planned today.':'今天暂未安排餐食。'
 };
-export const tr=(lang:string,english:string)=>chinese(lang)?(Object.hasOwn(additionalLabels,english)?additionalLabels[english]:Object.hasOwn(labels,english)?labels[english]:english):english;
+export const tr=(lang:string,english:string)=>{const selected=resolvedLanguage(lang);if(selected==='中文')return Object.hasOwn(additionalLabels,english)?additionalLabels[english]:Object.hasOwn(labels,english)?labels[english]:english;if(regionalLanguages.includes(selected as RegionalLanguage)){const dict=regionalLabels[selected as RegionalLanguage];return Object.hasOwn(dict,english)?dict[english]:english}return english};
 const names:Record<string,string>={
  'ch-egg':'番茄炒蛋','ch-potato':'酸辣土豆丝','ch-steamed':'清蒸鱼','ch-stew':'鸡肉炖土豆','jp':'亲子丼','kr':'蔬菜石锅拌饭','th':'泰式炒饭','vn':'越南鲜春卷','in':'印度土豆花菜','me':'中东扁豆饭','it':'番茄意大利面','fr':'法式杂菜炖锅','de':'德式土豆煎饼','mx':'豆子甜椒塔可','br':'巴西米饭豆子','eg':'北非风味番茄炖蛋','ea':'东非风味炒羽衣甘蓝','global':'家常炒杂蔬','cn-tofu':'家常豆腐','jp-rice':'日式饭团','gr':'希腊风味鹰嘴豆沙拉','tr':'土耳其风味扁豆汤','mor':'摩洛哥风味鹰嘴豆炖菜','au':'烤蔬菜吐司','us':'芝士烤三明治','it-pizza':'蔬菜薄饼披萨','fruit':'鲜水果沙拉','banana':'香蕉燕麦煎饼','global-omelet':'蔬菜煎蛋卷','cn-cabbage':'醋溜白菜','cn-yu':'葱油拌面','cn-mushroom':'香菇青菜','cn-congee':'南瓜小米粥','jp-miso':'豆腐味噌汤','kr-potato':'韩式炒土豆丝','id':'印尼风味炒饭','sg':'新加坡风味炒米粉','in-dal':'印度红扁豆咖喱','es':'西班牙风味土豆煎蛋','pt':'葡式鹰嘴豆沙拉','lb':'柠檬香芹鹰嘴豆碗','et':'埃塞俄比亚风味扁豆炖菜','pe':'秘鲁风味土豆玉米碗','au-eggs':'牛油果鸡蛋吐司','ph-ginisang':'菲律宾风味炒小白菜','ng-beans':'尼日利亚风味番茄炖豆','jm-cabbage':'牙买加风味蒸卷心菜','cn-pepper':'青椒炒鸡蛋','jp-tofu':'日式煎豆腐','de-soup':'德式土豆汤'
 };
