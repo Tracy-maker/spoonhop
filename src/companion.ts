@@ -124,7 +124,7 @@ export function proactiveNeeds(s:State,recipes:Recipe[]){
  const needsCheck=s.batches.filter(b=>!expired(b)&&soon(b));
  const expiredBatches=s.batches.filter(b=>expired(b));
  const todaysMeals=s.meals.filter(m=>m.date===today&&!m.completedAt);
- const unavailableMeals=todaysMeals.filter(m=>!recipes.some(r=>r.id===m.recipeId));
+ const unavailableMeals=todaysMeals.filter(m=>!m.intent&&!recipes.some(r=>r.id===m.recipeId));
  const todayMissing=todaysMeals.flatMap(meal=>{
   const recipe=recipes.find(r=>r.id===meal.recipeId);if(!recipe)return [];
   const missing=mealMissing(s,recipes,meal,recipe);

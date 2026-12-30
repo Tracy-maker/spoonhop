@@ -67,6 +67,17 @@ try{
    let saved;for(let n=0;n<40;n++){saved=await state();if(saved?.logs?.some(l=>l.receipt?.startsWith('receipt-v2-')))break;await page.waitForTimeout(100)}
    const recorded=saved.logs.filter(l=>l.receipt?.startsWith('receipt-v2-'));assert.equal(recorded.length,1);assert.equal(recorded[0].amount,3);assert.equal(recorded[0].items[0].qty,600);assert.equal(recorded[0].items[0].unit,'g');assert(!JSON.stringify(saved).includes('QAPUBLIC123'));
    await page.reload();await page.locator('.today-stage').waitFor();await nav('Fridge');await enterReceipt();let warning='';page.once('dialog',d=>{warning=d.message();return d.dismiss()});await dialog.getByRole('button',{name:'Confirm 1 item',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('dialog[open] .batch-confirm-action')?.disabled);assert(warning.includes('already recorded'));assert.deepEqual((await state()).logs,saved.logs);await dialog.getByRole('button',{name:'Close',exact:true}).click();
+   if(width===390||width===1440){
+    const original=await state();await nav('Plan');
+    if(width===390){const layout=await page.evaluate(()=>({shopping:document.querySelector('.plan-shopping-link').getBoundingClientRect().bottom,nav:document.querySelector('.workspace-navigation').getBoundingClientRect().top}));assert(layout.shopping<=layout.nav+1,JSON.stringify(layout));}
+    await page.getByRole('button',{name:'Next week',exact:true}).click();await page.getByRole('button',{name:'Create My Week',exact:true}).click();await page.getByLabel('Weekly grocery budget (AUD)',{exact:true}).fill('100');await page.getByRole('button',{name:'Preview my week',exact:true}).click();await page.getByRole('heading',{name:'Your suggested menu'}).waitFor();
+    assert.deepEqual((await state()).meals,original.meals);assert.deepEqual((await state()).batches,original.batches);
+    await page.getByRole('button',{name:'Apply This Week',exact:true}).click();
+    let planned;for(let n=0;n<50;n++){planned=await state();if(planned?.settings?.weeklyGroceryBudget?.amount===100&&planned.meals.length>original.meals.length)break;await page.waitForTimeout(100)}
+    assert.equal(planned.settings.weeklyGroceryBudget.amount,100);assert(planned.meals.length>original.meals.length);assert.deepEqual(planned.logs,original.logs);assert.deepEqual(planned.batches,original.batches);
+    await page.reload();await page.locator('.today-stage').waitFor();assert.deepEqual((await state()).meals,planned.meals);
+   }
+
   }
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('Public Pages layout and local-only checks passed:',width);await ctx.close();
  }

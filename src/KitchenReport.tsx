@@ -1,8 +1,10 @@
 import React,{useMemo,useState} from 'react';
-import {dayOffset,localDate,money,type State} from './model.ts';
+import {dayOffset,localDate,money,type State,type Recipe} from './model.ts';
 import {chinese,tr} from './i18n.ts';
 import {finance} from './finance.ts';
 import {currentBudget} from './companion.ts';
+import {calendarWeek,householdDate,weeklyBudgetSnapshot} from './weeklyFinance.ts';
+import {missingForWeek} from './weeklyPlanner.ts';
 import {ChevronRight,Wallet,Leaf,Utensils} from 'lucide-react';
 export {finance} from './finance.ts';
 
@@ -28,15 +30,15 @@ export function KitchenOverview({s,onSpending,onWaste}:{s:State;onSpending:()=>v
 
 /** A journal report is a breakdown of recorded money, not a market-price dashboard.
  * Keep original purchase currencies separate, and never turn unknown into zero. */
-export function KitchenReport({s,onBudget,area='spending'}:{s:State;onBudget:(amount:number|null)=>void;area?:'spending'|'waste'}){
+export function KitchenReport({s,onBudget,onWeeklyBudget,recipes=[],area='spending'}:{s:State;onBudget:(amount:number|null)=>void;onWeeklyBudget?:(amount:number|null)=>void;recipes?:Recipe[];area?:'spending'|'waste'}){
  const [range,setRange]=useState('Month'),[start,setStart]=useState(dayOffset(-30)),[end,setEnd]=useState(localDate());
- const [budget,setBudget]=useState(s.settings.groceryBudget?String(s.settings.groceryBudget.amount):'');
+ const [budget,setBudget]=useState(s.settings.groceryBudget?String(s.settings.groceryBudget.amount):'');const [weeklyLimit,setWeeklyLimit]=useState(s.settings.weeklyGroceryBudget?String(s.settings.weeklyGroceryBudget.amount):'');const auToday=householdDate(s.settings).date,currentWeek=calendarWeek(auToday),weekly=weeklyBudgetSnapshot(s,auToday,missingForWeek(s,s.meals,recipes,currentWeek.start,currentWeek.end,auToday),s.settings.weeklyGroceryBudget?.amount??null,auToday);
  const zh=chinese(s.settings.language),t=(en:string,cn:string)=>zh?cn:en,label=(en:string)=>tr(s.settings.language,en);
- const from=range==='Week'?dayOffset(-6):range==='Month'?localDate().slice(0,7)+'-01':range==='Custom'?start:'',to=range==='Custom'?end:range==='All'?'':localDate();
+ const from=range==='Week'?currentWeek.start:range==='Month'?localDate().slice(0,7)+'-01':range==='Custom'?start:'',to=range==='Custom'?end:range==='All'?'':localDate();
  const report=useMemo(()=>finance(s.logs,from,to),[s.logs,from,to]),monthly=finance(s.logs,localDate().slice(0,7)+'-01',localDate());
  const configured=s.settings.groceryBudget, budgetCurrency=configured?.currency||s.settings.currency, budgetStatus=currentBudget(s);
  const rangeValid=range!=='Custom'||!!start&&!!end&&start<=end;
- const periodNames:Record<string,string>={Month:t('Month','本月'),Week:t('Week','过去7天'),All:t('All','全部'),Custom:t('Custom','自选日期')};
+ const periodNames:Record<string,string>={Month:t('Month','本月'),Week:t('Week','本周（周一至周日）'),All:t('All','全部'),Custom:t('Custom','自选日期')};
  const summary=(title:string,values:Record<string,number>,empty:string,help?:string,unknown?:string)=><section className="journal-report-row">
    <h2>{title}</h2>{Object.keys(values).length?amounts(values):<p>{empty}</p>}{unknown&&<small>{unknown}</small>}{help&&<p>{help}</p>}
   </section>;
@@ -53,6 +55,7 @@ export function KitchenReport({s,onBudget,area='spending'}:{s:State;onBudget:(am
   {area==='spending'&&summary(label('Food used in cooking'),report.cooking,t('No recorded cooking costs.','暂无已记录烹饪成本。'),t('Estimated from actual ingredient use, not extra spending.','根据实际食材用量估算，并非额外开销。'),report.unknownCook>0?t(`${report.unknownCook} meals with incomplete costs`,`${report.unknownCook} 次烹饪成本不完整`):undefined)}
   {area==='waste'&&summary(label('Food waste loss'),report.waste,t('No recorded waste value.','暂无已记录浪费金额。'),t('Estimated remaining purchase value.','按剩余采购价值估算。'),report.unknownWaste>0?t(`${report.unknownWaste} items with unknown cost`,`${report.unknownWaste} 项成本未知`):undefined)}
   {area==='spending'&&<>
+   {onWeeklyBudget&&<section className="journal-report-row weekly-report-summary"><h2>{t('Weekly grocery budget','每周食品预算')}</h2><p>{currentWeek.start} – {currentWeek.end} · AUD</p><div className="weekly-forecast"><div><span>{t('Known purchases','已知采购金额')}</span><strong>{money(weekly.actual,'AUD')}</strong></div><div><span>{t('Known planned shopping','已知预计采购')}</span><strong>{money(weekly.knownPlanned,'AUD')}</strong></div><div><span>{t('Known projected total','预计已知总额')}</span><strong>{money(weekly.knownTotal,'AUD')}</strong></div></div>{!weekly.complete&&<small>{t('Some actual or planned prices are unknown; totals are incomplete.','存在未知实际或预计价格，合计不完整。')}</small>}{weekly.limit!==null&&<p>{t('Remaining (known prices only)','余额（仅已知价格）')} {money(weekly.remainingKnown!,'AUD')} · {t('Projected balance','预计余额')} {money(weekly.projectedRemainingKnown!,'AUD')}</p>}<label>{t('Weekly budget (AUD)','每周食品预算（澳元）')}<input type="number" min="0" step=".01" value={weeklyLimit} onChange={e=>setWeeklyLimit(e.target.value)} /></label><button className="secondary" disabled={weeklyLimit.trim()===''||!Number.isFinite(Number(weeklyLimit))||Number(weeklyLimit)<0} onClick={()=>onWeeklyBudget(Number(weeklyLimit))}>{t('Save weekly budget','保存每周预算')}</button>{s.settings.weeklyGroceryBudget&&<button className="textbtn" onClick={()=>{onWeeklyBudget(null);setWeeklyLimit('')}}>{t('Remove weekly budget','移除每周预算')}</button>}<small>{t('Your monthly budget and original purchase records stay separate.','每月预算与原始采购记录独立保留。')}</small></section>}
    <details className="journal-report-detail"><summary>{t('Monthly grocery budget','每月买菜预算')}</summary>
     <p>{t('Budget uses one chosen purchase currency; other currencies remain separate.','预算使用选定的购买币种，其他币种分别统计。')}</p>
     <label>{t('Budget','预算')} ({budgetCurrency})<input type="number" step="any" min="0" value={budget} onChange={e=>setBudget(e.target.value)}/></label>
