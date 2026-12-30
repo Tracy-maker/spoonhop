@@ -1,4 +1,5 @@
 import type {Recipe} from './model.ts';
+import {reviewedDefinition} from './reviewedRecipes.ts';
 import {additionalLabels} from './i18n-labels.ts';
 export const supportedLanguages=['English','中文'] as const;
 export type SupportedLanguage=typeof supportedLanguages[number];
@@ -50,6 +51,7 @@ const instructions:Record<string,string[]>={
  'de-soup':['洗净蔬菜并切丁。','少油炒软洋葱，加入土豆、胡萝卜和高汤或水。','煮至软熟，按喜好搅碎部分汤料并调味。']
 };
 export function recipeName(lang:string,r:Recipe){
+ const reviewed=reviewedDefinition(r);if(reviewed)return chinese(lang)?reviewed.zh:r.name;
  // Only curated, known recipe IDs have bilingual catalogue aliases. Preserve
  // user-authored titles and stored records exactly (including punctuation).
  if(!Object.hasOwn(names,r.id))return r.name;
@@ -57,5 +59,5 @@ export function recipeName(lang:string,r:Recipe){
  const titles=r.name.split(' · ');
  return titles.length>1?titles[titles.length-1]:r.name;
 }
-export function recipeSteps(lang:string,r:Recipe){return chinese(lang)?(Object.hasOwn(instructions,r.id)?instructions[r.id]:r.steps):r.steps}
-export const translatedSteps=(lang:string,r:Recipe)=>!chinese(lang)||Object.hasOwn(instructions,r.id);
+export function recipeSteps(lang:string,r:Recipe){const reviewed=reviewedDefinition(r);if(reviewed)return chinese(lang)?reviewed.stepsZh:r.steps;return chinese(lang)?(Object.hasOwn(instructions,r.id)?instructions[r.id]:r.steps):r.steps}
+export const translatedSteps=(lang:string,r:Recipe)=>!chinese(lang)||!!reviewedDefinition(r)||Object.hasOwn(instructions,r.id);

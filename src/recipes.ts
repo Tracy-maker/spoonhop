@@ -1,4 +1,5 @@
 import type {Recipe,Need,Unit} from './model.ts';
+import {reviewedRecipes} from './reviewedRecipes.ts';
 const n=(name:string,qty:number,unit:Unit='g'):Need=>({name,qty,unit});
 const r=(id:string,name:string,region:string,emoji:string,time:number,ingredients:Need[],steps:string[]):Recipe=>({id,name,region,emoji,time,servings:2,ingredients,steps});
 export const recipes:Recipe[]=[
@@ -52,5 +53,6 @@ r('jm-cabbage','Jamaican-inspired steamed cabbage','Caribbean','',20,[n('cabbage
 r('cn-pepper','青椒炒鸡蛋 · Pepper and egg','Chinese · Home cooking','',15,[n('bell pepper',1,'pcs'),n('egg',3,'pcs')],['Wash and slice pepper; whisk eggs.','Cook eggs in a little oil until set, then transfer to a plate.','Stir-fry pepper until tender-crisp, return eggs and heat through.']),
 r('jp-tofu','Yaki tofu · Pan-fried tofu','Japanese','',15,[n('tofu',300),n('scallion',30)],['Drain firm tofu, pat dry and cut into slices.','Pan-fry with a little oil until golden and hot throughout.','Top with sliced scallion and suitable soy sauce; serve hot.']),
 r('de-soup','Kartoffelsuppe-inspired potato soup','German','',30,[n('potato',3,'pcs'),n('carrot',1,'pcs'),n('onion',1,'pcs')],['Wash and dice vegetables.','Soften onion in oil, then add potatoes, carrot and stock or water.','Simmer until tender; blend part of the soup if desired and season to taste.'])
+,...reviewedRecipes
 ];
 export const cuisines=['Any cuisine','My preferences','Chinese · Home cooking','Chinese · Sichuan','Chinese · Cantonese','Chinese · Dongbei','Japanese','Korean','Thai','Vietnamese','Indian','Middle Eastern','Italian','French','German','Mexican','Brazilian','North African','East African','Greek','Turkish','Moroccan','Australian','American','Italian-inspired','Chinese · Shandong','Chinese · Jiangnan','Indonesian','Singaporean','Spanish','Portuguese','Lebanese-inspired','Peruvian','Filipino','West African','Caribbean','Custom cuisine'];
