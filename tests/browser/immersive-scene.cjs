@@ -10,7 +10,7 @@ const local='http://127.0.0.1:4184';
  const external=[];await p.route('**/*',r=>{if(new URL(r.request().url()).origin!==local){external.push(new URL(r.request().url()).origin);return r.abort()}return r.continue()});
  await p.goto(local);
  await p.getByRole('button',{name:'Try sample kitchen'}).click();
- await p.getByRole('button',{name:'View fridge',exact:true}).click();if(await p.getByRole('button',{name:'Interactive view',exact:true}).isVisible())await p.getByRole('button',{name:'Interactive view',exact:true}).click();
+ await p.locator('.today-food-check > summary').click();assert.equal(await p.locator('.today-food-check').getAttribute('open'),'');await p.getByRole('button',{name:'View fridge',exact:true}).click();if(await p.getByRole('button',{name:'Interactive view',exact:true}).isVisible())await p.getByRole('button',{name:'Interactive view',exact:true}).click();
  const door=p.locator('.virtual-door-btn');
  assert.equal(await door.getAttribute('aria-expanded'),'true');assert(await p.locator('.living-shelf-item').count()>0);
  if(await p.getByRole('button',{name:'Open search'}).isVisible())await p.getByRole('button',{name:'Open search'}).click();await p.getByRole('searchbox',{name:'Search storage area'}).fill('carrot');assert.equal(await p.locator('.living-shelf-item').count(),1);
