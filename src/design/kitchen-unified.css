@@ -157,3 +157,11 @@
 .living-app[data-surface=Kitchen] .kitchen-journal-tools:not(.kitchen-overview){margin:6px 0}
 .living-app[data-surface=Kitchen] .journal-tools-heading{margin:14px 0 3px}
 @media(max-width:350px){.living-app[data-surface=Kitchen] .journal-spending-copy strong{font-size:20px}.living-app[data-surface=Kitchen] .journal-activity>span,.living-app[data-surface=Kitchen] .journal-activity>button{padding-inline:5px;gap:5px}}
+
+.living-app .journal-week-brief{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;margin:8px 0;color:var(--muted);font:14px/1.3 var(--font-ui)}
+.living-app .journal-week-brief strong{color:var(--cocoa);font-weight:650}.living-app .journal-week-brief small{flex-basis:100%;color:var(--muted)}
+.living-app .journal-current-budget,.living-app .journal-recorded-history{display:grid;min-width:0;gap:10px}
+.living-app .journal-current-budget{border-bottom:1px solid var(--journal-line);padding-bottom:12px}
+.living-app .journal-history-heading{font:700 21px/1.2 var(--journal-serif);margin:8px 0 0}
+.living-app .journal-current-budget .weekly-report-summary{padding-top:0}
+.living-app .journal-budget-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.living-app .journal-budget-actions button{min-height:44px}

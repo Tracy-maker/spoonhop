@@ -46,10 +46,10 @@
 .workspace-today .today-food-object strong{font:650 13px/1.25 var(--font-ui)}
 .workspace-today .today-food-strip{grid-auto-columns:minmax(110px,1fr);grid-template-columns:repeat(2,minmax(110px,1fr));grid-auto-columns:minmax(110px,1fr)}
 .workspace-storage-config{margin:0 0 10px;color:var(--muted);font-size:13px}.workspace-storage-config summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.workspace-journal-grid{display:grid;gap:18px;align-items:start;min-width:0}
-.workspace-journal-finance,.workspace-journal-story{min-width:0}
+.workspace-journal-grid{display:grid;grid-template-areas:"finance" "story" "tools";gap:18px;align-items:start;min-width:0}
+.workspace-journal-finance,.workspace-journal-story{min-width:0}.workspace-journal-finance{grid-area:finance}.workspace-journal-story{grid-area:story}.workspace-journal-grid>.kitchen-essentials{grid-area:tools;min-width:0}
 .kitchen-workspace .workspace-main .kitchen-journal-head{padding:0 0 12px;border:0;margin:0}
-.kitchen-workspace .workspace-journal-grid>.kitchen-journal-tools{grid-column:1/-1}
+.kitchen-workspace .workspace-journal-grid>.kitchen-essentials{padding:10px 0 0;border-top:1px solid var(--workspace-edge)}
 .kitchen-workspace .workspace-journal-grid .kitchen-overview{margin:0}
 .kitchen-workspace .workspace-main .recipe-advanced{margin-top:8px}
 .kitchen-workspace .workspace-main .cook-scenes{order:0}
@@ -61,7 +61,7 @@
 @media(min-width:768px){
  .workspace-header{padding:9px 22px}
  .workspace-shopping,.workspace-cloud{display:inline-flex}
- .workspace-journal-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .workspace-journal-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"finance story" "tools story"}
  .workspace-home-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
  .workspace-today .today-stage{max-height:none}
  .workspace-today .today-food-strip{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:minmax(115px,1fr)}
@@ -105,8 +105,8 @@
  .kitchen-workspace .desktop-fridge-studio .studio-directory-items{max-height:145px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(min-width:1540px){
- .kitchen-workspace .workspace-main .studio-plan-page{grid-template-columns:minmax(0,1fr) minmax(220px,0.27fr);grid-template-areas:"header header" "calendar needs" "daytoggle needs" "day needs" "jump needs"}
- .kitchen-workspace .workspace-main .studio-plan-page .plan-week-head{grid-area:header}.kitchen-workspace .workspace-main .studio-plan-page .studio-week-grid{grid-area:calendar}.kitchen-workspace .workspace-main .studio-plan-page .studio-day-disclosure{grid-area:daytoggle}.kitchen-workspace .workspace-main .studio-plan-page .plan-selected-day{grid-area:day}.kitchen-workspace .workspace-main .studio-plan-page .plan-calendar-jump{grid-area:jump}.kitchen-workspace .workspace-main .studio-plan-page .desktop-plan-needs{grid-area:needs;grid-template-columns:minmax(0,1fr)}
+ .kitchen-workspace .workspace-main .studio-plan-page{grid-template-columns:minmax(0,1fr) minmax(220px,0.27fr);grid-template-areas:"header header" "creator creator" "calendar needs" "daytoggle needs" "day needs" "jump needs"}
+ .kitchen-workspace .workspace-main .studio-plan-page .plan-week-head{grid-area:header}.kitchen-workspace .workspace-main .studio-plan-page .weekly-create-panel{grid-area:creator}.kitchen-workspace .workspace-main .studio-plan-page .studio-week-grid{grid-area:calendar}.kitchen-workspace .workspace-main .studio-plan-page .studio-day-disclosure{grid-area:daytoggle}.kitchen-workspace .workspace-main .studio-plan-page .plan-selected-day{grid-area:day}.kitchen-workspace .workspace-main .studio-plan-page .plan-calendar-jump{grid-area:jump}.kitchen-workspace .workspace-main .studio-plan-page .desktop-plan-needs{grid-area:needs;grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.kitchen-workspace *, .kitchen-workspace *::before,.kitchen-workspace *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 /* Final composition rules for production widgets within the reviewed shell. */
@@ -129,7 +129,7 @@
 .kitchen-workspace .workspace-main .studio-food-detail .secondary{max-width:100%;width:100%;word-break:normal;overflow-wrap:normal}
 .kitchen-workspace .workspace-rail{background:#f3e9dc}
 .kitchen-workspace .workspace-rail .workspace-navigation button.active{background:var(--tomato);color:white}
-.kitchen-workspace .workspace-journal-finance>.kitchen-journal-tools{margin-top:16px;padding:12px 0;border-top:1px solid var(--workspace-edge)}
+
 .kitchen-workspace .workspace-main .kitchen-journal-head h1{font:700 clamp(27px,3vw,40px)/1.1 var(--workspace-serif);color:var(--cocoa)}
 @media(min-width:768px){
  .workspace-home-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
@@ -150,8 +150,8 @@
  .kitchen-workspace .workspace-main .studio-week-grid .studio-week-open{min-height:75px}
 }
 @media(min-width:1380px){
- .kitchen-workspace .workspace-main .studio-plan-page{grid-template-columns:minmax(0,1fr) minmax(185px,.24fr);grid-template-areas:"header header" "calendar needs" "daytoggle needs" "day needs" "jump needs"}
- .kitchen-workspace .workspace-main .studio-plan-page .plan-week-head{grid-area:header}.kitchen-workspace .workspace-main .studio-plan-page .studio-week-grid{grid-area:calendar}.kitchen-workspace .workspace-main .studio-plan-page .studio-day-disclosure{grid-area:daytoggle}.kitchen-workspace .workspace-main .studio-plan-page .plan-selected-day{grid-area:day}.kitchen-workspace .workspace-main .studio-plan-page .plan-calendar-jump{grid-area:jump}.kitchen-workspace .workspace-main .studio-plan-page .desktop-plan-needs{grid-area:needs;grid-template-columns:minmax(0,1fr)}
+ .kitchen-workspace .workspace-main .studio-plan-page{grid-template-columns:minmax(0,1fr) minmax(185px,.24fr);grid-template-areas:"header header" "creator creator" "calendar needs" "daytoggle needs" "day needs" "jump needs"}
+ .kitchen-workspace .workspace-main .studio-plan-page .plan-week-head{grid-area:header}.kitchen-workspace .workspace-main .studio-plan-page .weekly-create-panel{grid-area:creator}.kitchen-workspace .workspace-main .studio-plan-page .studio-week-grid{grid-area:calendar}.kitchen-workspace .workspace-main .studio-plan-page .studio-day-disclosure{grid-area:daytoggle}.kitchen-workspace .workspace-main .studio-plan-page .plan-selected-day{grid-area:day}.kitchen-workspace .workspace-main .studio-plan-page .plan-calendar-jump{grid-area:jump}.kitchen-workspace .workspace-main .studio-plan-page .desktop-plan-needs{grid-area:needs;grid-template-columns:minmax(0,1fr)}
 }
 
 .kitchen-workspace .living-food-quick-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.kitchen-workspace .living-food-quick-actions>button{width:100%;min-width:0;min-height:44px;white-space:normal;overflow-wrap:normal}.kitchen-workspace .workspace-navigation button{flex:0 0 auto;height:auto}.kitchen-workspace .workspace-navigation button.active svg{color:inherit}.workspace-header .workspace-shopping{display:none}@media(min-width:768px) and (max-width:1023px){.workspace-header .workspace-shopping{display:inline-flex}}
@@ -199,16 +199,25 @@
  .kitchen-workspace .unified-shopping-page .shopping-task .shopping-remove{grid-column:3;grid-row:1}
 }
 
-/* A real day plan beside the kitchen on tablet and desktop. Mobile retains its
-   compact upcoming-meal flow rather than three additional rows. */
-.today-meal-workspace .today-meal-slots{display:grid;gap:0;border:1px solid var(--workspace-edge);border-radius:12px;background:var(--workspace-white);overflow:hidden}
-.today-meal-slot{display:grid;grid-template-columns:minmax(72px,.65fr) minmax(0,1.4fr) 58px;gap:10px;align-items:center;text-align:left;min-height:64px;background:none;border:0;border-radius:0;padding:8px 12px;color:var(--cocoa)}
-.today-meal-slot+.today-meal-slot{border-top:1px solid var(--workspace-edge)}
-.today-slot-label{font-size:12px;font-weight:650;color:var(--tomato)}.today-slot-content{min-width:0;display:grid;gap:3px}.today-slot-content strong{font-size:14px;overflow-wrap:anywhere}.today-slot-content small,.today-slot-empty{font-size:12px;color:var(--muted)}
-.today-meal-slot img{width:58px;height:46px;border-radius:6px;object-fit:cover}.today-meal-slot>svg{justify-self:end}.today-meal-slot:hover{background:var(--workspace-paper)}
 
-@media(min-width:768px) and (max-width:1023px){
- .workspace-today .today-stage{aspect-ratio:.94/1}
- .tablet-day-plan{margin-top:18px}
- .tablet-day-plan .today-meal-workspace .sectionhead h2{font-size:24px}
+/* One Today layout leads with an actual or explicitly suggested menu on
+   every device; the immersive scene keeps its own original aspect/hotspots. */
+.workspace-today .workspace-home-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"menu" "actions" "scene" "secondary";gap:12px;align-items:start}
+.workspace-home-menu{grid-area:menu;min-width:0}.workspace-home-actions{grid-area:actions;min-width:0}.workspace-today .workspace-scene-column{grid-area:scene}.workspace-today .workspace-home-tasks{grid-area:secondary}
+.workspace-home-actions .today-quick{margin:0}.workspace-today .today-more:empty{display:none}
+.today-menu-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;min-width:0}.today-menu-head h2{margin:0;font:700 clamp(21px,2.2vw,28px)/1.15 var(--workspace-serif);color:var(--cocoa)}.today-menu-head small{display:block;margin-top:3px;color:var(--muted);font:13px var(--font-ui)}.today-menu-head .textbtn{display:flex;min-height:44px;align-items:center;gap:4px;padding:4px 0;white-space:nowrap}
+.today-meal-workspace .today-meal-slots{display:grid;gap:0;border:1px solid var(--workspace-edge);border-radius:12px;background:var(--workspace-white);overflow:hidden}
+.today-meal-slot{display:grid;grid-template-columns:minmax(70px,.62fr) minmax(0,1.5fr) 56px;gap:9px;align-items:center;text-align:left;min-height:62px;background:none;border:0;border-radius:0;padding:7px 11px;color:var(--cocoa);min-width:0;width:100%}
+.today-meal-slot+.today-meal-slot{border-top:1px solid var(--workspace-edge)}
+.today-slot-label{font:650 12px/1.2 var(--font-ui);color:var(--tomato);display:flex;align-items:center;gap:3px;overflow-wrap:anywhere}.today-slot-content{min-width:0;display:grid;gap:3px}.today-slot-content strong{font:700 15px/1.2 var(--workspace-serif);overflow-wrap:anywhere;white-space:normal}.today-slot-content small{font:12px/1.3 var(--font-ui);color:var(--muted)}
+.today-meal-slot[data-status=suggested] .today-slot-content small{color:var(--workspace-blue)}.today-meal-slot[data-status=empty] .today-slot-content strong{font-weight:500}
+.today-meal-slot img{width:56px;height:45px;border-radius:7px;object-fit:cover}.today-meal-slot>svg{justify-self:end}.today-meal-slot:hover{background:var(--workspace-paper)}
+.today-menu-note{margin:6px 0 0;color:var(--muted);font:12px/1.35 var(--font-ui)}
+.today-food-check summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-height:44px;list-style:none}.today-food-check summary::-webkit-details-marker{display:none}.today-food-check summary span{display:grid;gap:3px;min-width:0}.today-food-check summary strong{font:700 16px/1.2 var(--workspace-serif)}.today-food-check summary small{font:12px/1.3 var(--font-ui);color:var(--muted)}.today-food-check[open] summary>svg{transform:rotate(180deg)}
+.today-food-check .today-section-line{justify-content:flex-end}.today-food-check .today-section-line button{min-height:44px}
+@media(max-width:350px){.today-meal-slot{grid-template-columns:minmax(61px,.65fr) minmax(0,1.3fr) 42px;gap:6px;padding:7px 8px}.today-meal-slot img{width:42px;height:42px}.today-slot-content strong{font-size:14px}}
+@media(min-width:768px){
+ .workspace-today .workspace-home-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"scene menu" "scene actions" "scene secondary";grid-template-rows:auto auto minmax(0,1fr);gap:12px clamp(14px,2vw,24px)}
+ .workspace-today .today-stage{aspect-ratio:1.05/1}.today-meal-slot{min-height:70px}.today-slot-content strong{font-size:16px}
 }
+@media(min-width:768px) and (max-width:1023px){.workspace-today .today-stage{aspect-ratio:.94/1}.today-meal-slot{grid-template-columns:minmax(65px,.65fr) minmax(0,1.4fr) 44px;gap:7px}.today-meal-slot img{width:44px;height:44px}}
