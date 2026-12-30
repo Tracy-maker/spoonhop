@@ -1,9 +1,9 @@
 {
   "market": "AU",
   "currency": "AUD",
-  "total": 374,
+  "total": 384,
   "existingReviewed": 32,
-  "pending": 342,
+  "pending": 352,
   "cloudBinding": "BUCKET",
   "entries": [
     {
@@ -1724,6 +1724,48 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "frozen meat pie",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-meat-pie/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen chicken schnitzel",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-chicken-schnitzel/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen battered fish",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-battered-fish/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen shortcrust pastry",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-shortcrust-pastry/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen naan",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-naan/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "frozen potato wedges",
+      "group": "Frozen & heat-and-eat",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/frozen-potato-wedges/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "ready meal",
       "group": "Convenience & deli",
       "status": "pending-generation-and-hosting",
@@ -2527,6 +2569,34 @@
       "group": "Plant-based",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/plant-milk/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "soy milk",
+      "group": "Plant-based",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/soy-milk/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "oat milk",
+      "group": "Plant-based",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/oat-milk/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "almond milk",
+      "group": "Plant-based",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/almond-milk/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "rice milk",
+      "group": "Plant-based",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/rice-milk/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {

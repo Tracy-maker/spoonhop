@@ -4,7 +4,7 @@ import {auCatalogue,searchCatalogue,type CatalogueEntry} from './auCatalogue.ts'
 import {foodCare,storageGuide,suggestedCheckDate} from './storage.ts';
 import {IngredientIllustration} from './FoodIllustration.tsx';
 import {validFoodSketch,SKETCH_LIMIT} from './foodSketch.ts';
-import {key,type Batch} from './model.ts';
+import {key,foodProductKey,type Batch,type FoodProfile} from './model.ts';
 import {chinese,tr} from './i18n.ts';
 
 export function GrocerySuggestions({query,storage,context,language,onChoose,batches=[]}:{batches?:Batch[];query:string;storage:Batch['storage'];context?:Batch['storage'];language:string;onChoose:(entry:CatalogueEntry)=>void}){
@@ -23,6 +23,18 @@ export function GrocerySuggestions({query,storage,context,language,onChoose,batc
   {results.length?<div className="grocery-suggest-list">{results.map(item=><button type="button" className="grocery-suggest-item" key={item.name} onClick={()=>choose(item)}><IngredientIllustration name={item.name} className="grocery-suggest-art"/><span><strong>{zh?item.zh:item.name}</strong><small>{tr(language,foodCare(item.name).recommended||'Storage')} {foodCare(item.name).recommended!==storage&&(zh?'· 其他储藏区':'· Other space')}</small>{batches.some(b=>key(b.name)===key(item.name)&&b.qty>0)&&<small className="grocery-in-stock">{zh?'已有：':'In your kitchen: '}{batches.filter(b=>key(b.name)===key(item.name)&&b.qty>0).map(b=>b.qty+' '+b.unit).join(' + ')}</small>}</span></button>)}</div>:<p role="status">{zh?'没有匹配食材，可以保留手动名称并画一个小图。':'No match. Keep your own name and optionally sketch it.'}</p>}
  </section>
 }
+/** A non-blocking duplicate-purchase cue; no claim about remaining safety. */
+export function ExistingStock({name,food,batches,language}:{name:string;food?:FoodProfile;batches:readonly Batch[];language:string}){
+ if(!name.trim())return null;
+ const product=food?.barcode?foodProductKey({name,food}):undefined;
+ const matches=batches.filter(b=>b.qty>0&&(product?foodProductKey(b)===product:key(b.name)===key(name)));
+ if(!matches.length)return null;
+ const zh=chinese(language);const groups=new Map<string,{qty:number;unit:Batch['unit'];storage:Batch['storage']}>();
+ for(const b of matches){const id=b.unit+'|'+b.storage,old=groups.get(id);groups.set(id,{qty:(old?.qty||0)+b.qty,unit:b.unit,storage:b.storage});}
+ const entries=[...groups.values()];
+ return <p className="grocery-existing-stock" role="status"><strong>{zh?'采购前看一看：':'Already in your kitchen: '}</strong>{entries.slice(0,3).map(g=>`${Math.round(g.qty*1000)/1000} ${g.unit} · ${tr(language,g.storage)}`).join(' / ')}{entries.length>3?' + '+(entries.length-3):''}<small>{zh?'请检查现有食品，再决定是否补货。':'Check what you have before buying more.'}</small></p>;
+}
+
 export function CareCard({batch,language,onStorage,onReminder,openGuidance=false}:{batch:Batch;language:string;onStorage?:(s:Batch['storage'])=>void;onReminder?:(date:string)=>void;openGuidance?:boolean}){
  if(!batch.name.trim())return null;
  const zh=chinese(language),g=storageGuide(batch.name,batch.storage,!!batch.openedDate),suggestion=suggestedCheckDate(batch.name,batch.storage,batch.purchaseDate,batch.date,batch.openedDate);

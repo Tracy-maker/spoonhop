@@ -252,7 +252,13 @@ frozen spinach|冷冻菠菜
 frozen green beans|冷冻四季豆
 frozen mango|冷冻芒果
 spring onion pancake|葱油饼|scallion pancake
-frozen spring roll pastry|冷冻春卷皮|spring roll sheets`],
+frozen spring roll pastry|冷冻春卷皮|spring roll sheets
+frozen meat pie|冷冻肉派|frozen savoury pie
+frozen chicken schnitzel|冷冻裹粉鸡排|frozen crumbed chicken
+frozen battered fish|冷冻裹粉鱼排|frozen battered fish fillets
+frozen shortcrust pastry|冷冻酥皮面团|frozen shortcrust pastry sheets
+frozen naan|冷冻印度烤饼|frozen naan bread
+frozen potato wedges|冷冻薯角|frozen wedges`],
   ["Convenience & deli","Convenience meals",`ready meal|即食餐
 instant noodles|方便面
 cooked rice|熟米饭
@@ -368,7 +374,11 @@ wasabi|山葵酱
 rice vinegar|米醋|rice wine vinegar`],
   ["Plant-based","Plant-based Foods",`tofu|豆腐
 tempeh|天贝
-plant milk|植物奶|soy milk;oat milk;almond milk
+plant milk|植物奶|plant-based milk
+soy milk|豆奶|soya milk;soy drink
+oat milk|燕麦奶|oat drink
+almond milk|杏仁奶|almond drink
+rice milk|米奶|rice drink
 plant meat|植物肉
 veggie burger|素汉堡
 fried tofu|炸豆腐|油炸豆腐`],
