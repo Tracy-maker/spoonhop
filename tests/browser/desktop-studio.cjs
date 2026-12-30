@@ -43,7 +43,7 @@ fs.mkdirSync(out,{recursive:true});
   await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const snap=async name=>{await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:out+'/'+mode+'-'+name+'.png'})};
   await snap('Today');
-  if(mode==='empty'){await p.locator('.today-quick').getByRole('button',{name:'Add groceries'}).click();const m=p.locator('dialog[open]');await m.getByRole('button',{name:'Food photo',exact:true}).click();await m.getByText('Camera unavailable. Upload an image or enter the details manually.').waitFor();await m.getByRole('button',{name:'Close',exact:true}).click()}
+  if(mode==='empty'){await p.locator('.today-quick').getByRole('button',{name:'Add groceries'}).click();const m=p.locator('dialog[open]');await m.getByRole('button',{name:'Upload food image',exact:true}).click();await m.getByLabel('Upload food image',{exact:true}).waitFor({state:'attached'});assert.equal(await m.locator('input[capture], .device-camera-option, video').count(),0);await m.getByRole('button',{name:'Close',exact:true}).click()}
   await p.locator('.workspace-navigation button').nth(1).click();await p.locator('.studio-food-directory').waitFor();
   if(mode==='empty'){assert.equal(await p.locator('.living-shelf-item').count(),0)}else{const item=p.locator('.studio-directory-row').filter({hasText:'unillustrated test food'});await item.click();assert.equal(await item.locator('img').count(),0)}
   await snap('Fridge');assert.deepEqual(errors,[]);await ctx.close();console.log('PASS desktop',mode);

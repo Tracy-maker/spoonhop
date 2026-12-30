@@ -31,7 +31,7 @@ const root='http://127.0.0.1:4184';
  await m.getByRole('button',{name:'Save to fridge'}).click();await saving;await m.waitFor({state:'hidden'});
  let state=await getState();assert.deepEqual(state.logs.slice(0,seed.logs.length),seed.logs);
  const apple=state.logs.find(l=>l.name==='QA apples');assert.deepEqual([apple.amount,apple.currency,apple.store,apple.food.country,apple.food.priceSource],[3,'AUD','QA independent market','AU','user-confirmed']);
- await add();await m.getByRole('button',{name:'Receipt',exact:true}).click();await m.getByText('Paste or edit receipt text',{exact:true}).click();
+ await add();await m.getByRole('button',{name:width===390?'Receipt':'Upload receipt',exact:true}).click();await m.getByText('Paste or edit receipt text',{exact:true}).click();
  const raw=m.getByLabel('Receipt text (editable or paste electronic receipt)');
  await raw.fill('CURRENCY: JPY\nAPPLE 2.50');await m.getByRole('button',{name:'Extract items from text'}).click();
  await m.getByRole('alert').filter({hasText:'foreign currency'}).waitFor();assert.equal(await m.getByLabel('Item 1',{exact:true}).count(),0);assert.equal((await getState()).logs.length,state.logs.length);

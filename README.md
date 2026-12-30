@@ -1,6 +1,6 @@
 # SpoonHop
 
-Little kitchen, big world. A mobile-first progressive web application for groceries, expiry tracking, regional cuisine discovery, cooking, meal plans, purchase prices, and reducing food waste.
+The Living Kitchen. A mobile-first progressive web application for Australian households: groceries, expiry tracking, international recipes, cooking, meal plans, purchase prices and reducing food waste. Use a phone or iPad in the kitchen and a computer for planning and management.
 
 ## Run locally
 Node 22+. Run `npm ci`, `npm test`, `npm run build`. For development, run `npm run dev`. Build automatically prepares OCR files from pinned npm dependencies. No paid API key or account required.

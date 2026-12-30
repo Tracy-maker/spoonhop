@@ -198,3 +198,17 @@
  .kitchen-workspace .unified-shopping-page .shopping-task .desktop-shopping-quantity input{width:min(90px,100%);min-height:44px}
  .kitchen-workspace .unified-shopping-page .shopping-task .shopping-remove{grid-column:3;grid-row:1}
 }
+
+/* A real day plan beside the kitchen on tablet and desktop. Mobile retains its
+   compact upcoming-meal flow rather than three additional rows. */
+.today-meal-workspace .today-meal-slots{display:grid;gap:0;border:1px solid var(--workspace-edge);border-radius:12px;background:var(--workspace-white);overflow:hidden}
+.today-meal-slot{display:grid;grid-template-columns:minmax(72px,.65fr) minmax(0,1.4fr) 58px;gap:10px;align-items:center;text-align:left;min-height:64px;background:none;border:0;border-radius:0;padding:8px 12px;color:var(--cocoa)}
+.today-meal-slot+.today-meal-slot{border-top:1px solid var(--workspace-edge)}
+.today-slot-label{font-size:12px;font-weight:650;color:var(--tomato)}.today-slot-content{min-width:0;display:grid;gap:3px}.today-slot-content strong{font-size:14px;overflow-wrap:anywhere}.today-slot-content small,.today-slot-empty{font-size:12px;color:var(--muted)}
+.today-meal-slot img{width:58px;height:46px;border-radius:6px;object-fit:cover}.today-meal-slot>svg{justify-self:end}.today-meal-slot:hover{background:var(--workspace-paper)}
+
+@media(min-width:768px) and (max-width:1023px){
+ .workspace-today .today-stage{aspect-ratio:.94/1}
+ .tablet-day-plan{margin-top:18px}
+ .tablet-day-plan .today-meal-workspace .sectionhead h2{font-size:24px}
+}
