@@ -40,7 +40,7 @@ const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
  await p.getByRole('button',{name:mode==='zh'?'消费与预算':'Spending & budget',exact:true}).click();const report=p.locator('dialog[open] .kitchen-report');assert(await report.isVisible());
  if(mode==='long'){const body=await report.innerText();assert(body.includes('AUD')&&body.includes('JPY'));assert.match(body,/purchase prices unknown/);}
  if(mode==='empty')assert.match(await report.innerText(),/No purchases recorded/);
- else if(mode!=='zh')assert.equal((await report.locator('.journal-report-row').first().locator('.bigamount').allInnerTexts()).join(' · '),visibleMonthSpend);
+ else if(mode!=='zh')assert.equal((await report.locator('.journal-recorded-history .journal-report-row').first().locator('.bigamount').allInnerTexts()).join(' · '),visibleMonthSpend);
  if(mode==='long'){await report.getByText('Monthly grocery budget',{exact:true}).click();const input=report.getByLabel('Budget (JPY)',{exact:true});assert.equal(await input.inputValue(),'1000');await input.fill('');assert(await report.getByRole('button',{name:'Save budget'}).isDisabled());await input.fill('1200');const pending=p.waitForResponse(r=>r.url().endsWith('/api/kitchen')&&r.request().method()==='PUT'&&r.ok());await report.getByRole('button',{name:'Save budget'}).click();await pending;const updated=await(await c.request.get(root+'/api/kitchen')).json();assert.deepEqual(updated.state.settings.groceryBudget,{currency:'JPY',amount:1200});}
  if(mode==='zh')assert.match(await report.innerText(),/统计周期/);
  await p.locator('dialog[open]').getByRole('button',{name:mode==='zh'?'关闭':'Close',exact:true}).click();

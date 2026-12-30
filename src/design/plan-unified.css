@@ -94,3 +94,38 @@
 .living-app .plan-alt-check {color:var(--tomato)}
 .living-app .plan-purchase-delta small {display:block;margin:5px 0;line-height:1.35}
 .living-app .plan-purchase-delta .line {display:flex;justify-content:space-between;gap:7px}
+
+/* Device-specific planning workspace: keep the actual selected meal list and
+   shopping tasks, not a second calendar, in portrait tablet view. */
+@media(min-width:768px) and (max-width:1023px){
+ .living-app .plan-page:not(.studio-plan-page){display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.42fr);grid-template-areas:"head head" "creator creator" "dates dates" "day needs" "jump needs";gap:10px;align-items:start}
+ .living-app .plan-page:not(.studio-plan-page) .plan-week-head{grid-area:head;margin:0}
+ .living-app .plan-page:not(.studio-plan-page) .weekly-create-panel{grid-area:creator;margin:0}
+ .living-app .plan-page:not(.studio-plan-page) .plan-date-strip{grid-area:dates;margin:0}
+ .living-app .plan-page:not(.studio-plan-page) .plan-shopping-link{display:none}
+ .living-app .plan-page:not(.studio-plan-page) .plan-selected-day{grid-area:day}
+ .living-app .plan-page:not(.studio-plan-page) .plan-calendar-jump{grid-area:jump}
+ .living-app .plan-page:not(.studio-plan-page) .desktop-plan-needs{display:grid;grid-area:needs;gap:8px;padding:12px;border:1px solid var(--plan-line);border-radius:12px;background:var(--milk);min-width:0}
+ .living-app .plan-page:not(.studio-plan-page) .desktop-plan-needs h2{font-size:19px;margin:0}
+ .living-app .plan-page:not(.studio-plan-page) .desktop-plan-item{display:flex;gap:8px;align-items:center;border-top:1px solid var(--plan-line);padding:6px 0;min-width:0}
+ .living-app .plan-page:not(.studio-plan-page) .desktop-plan-item img{width:46px;height:46px;object-fit:contain}
+ .living-app .plan-page:not(.studio-plan-page) .desktop-plan-item span{min-width:0;overflow-wrap:anywhere}.living-app .plan-page:not(.studio-plan-page) .desktop-plan-item small{display:block}
+ .living-app .plan-page:not(.studio-plan-page) .plan-meal-entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:112px;gap:10px}
+ .living-app .plan-page:not(.studio-plan-page) .plan-dish-art{min-height:112px;max-height:138px}
+ .living-app .plan-page:not(.studio-plan-page) .plan-meal-copy strong{font-size:19px}
+ .living-app .plan-page:not(.studio-plan-page) .plan-meal-entry:not(:has(img)){grid-template-columns:1fr;min-height:80px}
+}
+/* The smart planner is a focused review while open. The saved plan remains
+   untouched; its calendar and shopping preview return when review closes. */
+.kitchen-workspace .workspace-main .plan-page[data-weekly-open=true]{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+.kitchen-workspace .workspace-main .plan-page[data-weekly-open=true]>*{grid-area:auto}
+.kitchen-workspace .workspace-main .plan-page[data-weekly-open=true] :is(.plan-date-strip,.studio-week-grid,.studio-day-disclosure,.plan-selected-day,.desktop-plan-needs,.plan-calendar-jump){display:none}
+@media(min-width:1024px){.living-app .studio-week-open{width:100%;min-width:0;max-width:100%;white-space:normal}.living-app .studio-week-open strong{display:block;width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}}
+@media(min-width:1024px) and (max-width:1379px){.living-app .studio-week-grid .studio-week-dish{max-height:48px}.living-app .studio-week-grid .studio-week-open{min-height:60px}}
+@media(min-width:1024px){
+ .living-app .studio-week-grid .studio-week-actions{flex-wrap:wrap;justify-content:flex-start;align-items:center;width:100%;gap:2px}
+ .living-app .studio-week-grid .studio-week-actions button{flex:0 0 38px;min-width:38px;width:38px;min-height:38px}
+}
+@media(min-width:1024px) and (pointer:coarse){
+ .living-app .studio-week-grid .studio-week-actions button{flex-basis:44px;min-width:44px;width:44px;min-height:44px}
+}
