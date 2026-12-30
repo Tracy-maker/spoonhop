@@ -6,7 +6,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');const asse
  await p.goto(base);await p.getByRole('button',{name:/Melbourne.*AUD/}).waitFor();
  await p.getByRole('button',{name:'Settings',exact:true}).click();await p.locator('dialog[open]').getByRole('button',{name:'Backup & sync',exact:true}).click();await p.getByRole('button',{name:'Enable cloud sync'}).click();await p.getByText('Cloud kitchen · synced',{exact:true}).waitFor();await p.getByRole('button',{name:'Close'}).click();
  await p.getByRole('button',{name:'Fridge',exact:true}).click();
- const add=async name=>{await p.getByRole('button',{name:'Add groceries',exact:true}).first().click();const m=p.locator('dialog[open]');await m.getByLabel('Ingredient',{exact:true}).fill(name);await m.getByRole('button',{name:'Save to fridge'}).click()};
+ const add=async name=>{await p.getByRole('button',{name:'Add groceries',exact:true}).first().click();const m=p.locator('dialog[open]');await m.getByLabel('Ingredient',{exact:true}).fill(name);await m.getByRole('button',{name:/^Save to (fridge|freezer|pantry)$/i}).click()};
  const first=p.waitForResponse(r=>r.url().endsWith('/api/kitchen')&&r.request().method()==='PUT');await add('private alpha food');assert.equal((await first).status(),200);
  const initial=await(await ctx.request.get(base+'/api/kitchen')).json();assert(initial.state.batches.some(x=>x.name==='private alpha food'));
  // Swap the server session before pending edits reach the server.

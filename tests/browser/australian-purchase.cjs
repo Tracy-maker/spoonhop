@@ -28,7 +28,7 @@ const root='http://127.0.0.1:4184';
  await m.getByText('Purchase date & store',{exact:true}).click();const store=m.getByLabel('Store (optional)',{exact:true});
  assert.equal(await store.inputValue(),'');const suggestions=await store.evaluate(input=>[...input.list.options].map(o=>o.value));assert.ok(suggestions.includes('Coles')&&suggestions.includes('ALDI')&&suggestions.includes('Old Local Grocer'));assert.ok(!suggestions.includes('Tokyo test store'));
  await store.fill('QA independent market');let saving=p.waitForResponse(r=>r.url().endsWith('/api/kitchen')&&r.request().method()==='PUT'&&r.ok());
- await m.getByRole('button',{name:'Save to fridge'}).click();await saving;await m.waitFor({state:'hidden'});
+ await m.getByRole('button',{name:/^Save to (fridge|freezer|pantry)$/i}).click();await saving;await m.waitFor({state:'hidden'});
  let state=await getState();assert.deepEqual(state.logs.slice(0,seed.logs.length),seed.logs);
  const apple=state.logs.find(l=>l.name==='QA apples');assert.deepEqual([apple.amount,apple.currency,apple.store,apple.food.country,apple.food.priceSource],[3,'AUD','QA independent market','AU','user-confirmed']);
  await add();await m.getByRole('button',{name:width===390?'Receipt':'Upload receipt',exact:true}).click();await m.getByText('Paste or edit receipt text',{exact:true}).click();

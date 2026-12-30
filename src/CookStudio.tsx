@@ -39,7 +39,7 @@ export function CookStudioQuickLead({batch,language,onStart}:{batch:Batch;langua
    <h2>{title}</h2>
    {/* Package metadata has a separate confirmed source, not a synthetic cook time. */}
    <div className="studio-metadata"><span><BookOpenCheck size={18}/>{prep.source==='Confirmed ready-to-eat'?t('Ready to eat'):t('Confirmed package directions')}</span><span><StorageIcon size={18}/>{storage} · {batch.qty} {batch.unit}</span></div>
-   <button className="primary lead-cook-action studio-start" onClick={onStart}><Play fill="currentColor" size={19}/>{t('Start cooking')}</button>
+   <button className="primary lead-cook-action studio-start" onClick={onStart}><BookOpenCheck size={19}/>{t('View meal')}</button>
   </div>
  </article>
 }
@@ -52,7 +52,7 @@ export function CookStudioCard({r,s,servings,lead=false,desktop=false,onOpen,onS
  if(desktop&&lead)return <article className={'studio-feature recipe-card studio-lead studio-desktop-recipe'+(!asset?' studio-text-only':'')} data-match={m.missing.length?'missing':'ready'}>
    {asset&&<FoodIllustration asset={asset} decorative className="studio-dish-art"/>}
    <div className="studio-feature-copy"><em className="studio-kicker">{t(m.missing.length?'Taste the world':'Cook what I have')}</em><h2>{title}</h2><div className="studio-metadata">{r.time>0&&<span><Clock size={18}/>{r.time} {t('min')}</span>}<span>{status}{urgent}</span></div>
-    <div className="studio-desktop-hero-actions"><button className="primary studio-start" onClick={onStart}><Play fill="currentColor" size={19}/>{t('Start cooking')}</button><button className="secondary recipe-open" onClick={onOpen} aria-label={t('View recipe')}>{t('View recipe')}</button>{favorite}</div>
+    <div className="studio-desktop-hero-actions"><button className="primary studio-start" onClick={onOpen} aria-label={t('View recipe')}><BookOpenCheck size={19}/>{t('View meal')}</button>{favorite}</div>
    </div>
   </article>;
  return lead?<article className={'studio-feature recipe-card studio-lead'+(!asset?' studio-text-only':'')} data-match={m.missing.length?'missing':'ready'}>
@@ -64,7 +64,7 @@ export function CookStudioCard({r,s,servings,lead=false,desktop=false,onOpen,onS
       <div className="studio-metadata">{r.time>0&&<span><Clock size={18}/>{r.time} {t('min')}</span>}<span>{status}{urgent}</span></div>
     </div>
    </button>
-   <div className="studio-feature-actions"><button className="primary lead-cook-action studio-start" onClick={onStart}><Play fill="currentColor" size={19}/>{t('Start cooking')}</button>{favorite}</div>
+   <div className="studio-feature-actions"><button className="primary lead-cook-action studio-start" onClick={onOpen}><BookOpenCheck size={19}/>{t('View meal')}</button>{favorite}</div>
  </article>:<article className={'recipe-card studio-recipe-row'+(!asset?' studio-text-only':'')} data-match={m.missing.length?'missing':'ready'}>
    <button className="recipe-open studio-row-open" aria-label={t('View recipe')} onClick={onOpen}>
     {asset&&<FoodIllustration asset={asset} decorative className="studio-row-art"/>}
