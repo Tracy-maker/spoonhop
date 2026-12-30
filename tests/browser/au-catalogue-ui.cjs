@@ -22,7 +22,7 @@ try{for(const [width,height] of [[390,844],[768,1024],[1440,900]]){
   const mushroom=catalogue.getByRole('button',{name:/^shiitake mushroom(?: |$)/});
   await mushroom.waitFor();assert.equal(await mushroom.locator('img').count(),0,'unreviewed artwork must remain a text-only result');
   await mushroom.click();assert.equal(await ingredient.inputValue(),'shiitake mushroom');
-  await dialog.getByRole('button',{name:'Save to fridge'}).click();await dialog.waitFor({state:'hidden'});
+  await dialog.getByRole('button',{name:/^Save to (fridge|freezer|pantry)$/i}).click();await dialog.waitFor({state:'hidden'});
   const list=p.getByRole('button',{name:'List view',exact:true});if(await list.isVisible())await list.click();
   await p.getByText('shiitake mushroom',{exact:true}).filter({visible:true}).first().waitFor();
   assert.equal(await p.getByText('apple',{exact:true}).filter({visible:true}).count(),0,'no stale pre-search item may be purchased');

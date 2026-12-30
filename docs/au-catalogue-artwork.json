@@ -1,9 +1,9 @@
 {
   "market": "AU",
   "currency": "AUD",
-  "total": 373,
+  "total": 374,
   "existingReviewed": 32,
-  "pending": 341,
+  "pending": 342,
   "cloudBinding": "BUCKET",
   "entries": [
     {
@@ -1448,6 +1448,13 @@
       "group": "Dairy & eggs",
       "status": "existing-reviewed",
       "existingPath": "/art/ingredients/milk.webp"
+    },
+    {
+      "name": "uht milk",
+      "group": "Dairy & eggs",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/uht-milk/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
       "name": "yogurt",

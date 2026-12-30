@@ -7,6 +7,7 @@ import {PackageOpen,Utensils} from 'lucide-react';
 import {QuickEditor} from './InteractiveFridge.tsx';
 import {batchDisplayName} from './food-names.ts';
 import {ingredientIllustration} from './visualAssets.ts';
+import {CareCard,SketchArt} from './GroceryAssist.tsx';
 import {IngredientIllustration} from './FoodIllustration.tsx';
 function F({label,children}:{label:string;children:React.ReactElement<{id?:string}>}){const id=useId();return <div className="field"><label htmlFor={id}>{label}</label>{React.cloneElement(children,{id})}</div>}
 export function FoodDetails({batch,kitchen,onChange,editing}:{batch:Batch;kitchen:State;onChange:(patch:Partial<Batch>)=>void;editing:boolean}){
@@ -57,12 +58,12 @@ export function QuickBatchDetails({batch,language,desktop=false,onSave,onAdjust,
  const zh=chinese(language),t=(en:string,cn:string)=>zh?cn:en;
  const [amount,setAmount]=useState(''),[action,setAction]=useState<'Use'|'Waste'|'Adjust'>('Use'),[reason,setReason]=useState(''),[useOpen,setUseOpen]=useState(false);
  const q=Number(amount),valid=amount.trim()!==''&&Number.isFinite(q)&&q>0&&q<=batch.qty;
- const art=ingredientIllustration(batch.name,batch.food?.category),area=t(batch.storage,batch.storage==='Fridge'?'冷藏':batch.storage==='Freezer'?'冷冻':'储藏柜');
+ const art=batch.sketch||ingredientIllustration(batch.name,batch.food?.category),area=t(batch.storage,batch.storage==='Fridge'?'冷藏':batch.storage==='Freezer'?'冷冻':'储藏柜');
  const dateLabel=batch.date?new Date(batch.date+'T12:00').toLocaleDateString(appLocale(language),{day:'numeric',month:'short'}):'';
  const usable=!expired(batch),canUseOne=usable&&['pcs','pack','portion'].includes(batch.unit)&&batch.qty>=1;
  return <div className={"mobile-quick-batch fridge-detail-unified"+(desktop?" studio-food-detail":"")}>
   <div className={'quick-batch-summary'+(!art?' fridge-no-art':'')}>
-   {art&&<div className="fridge-details-artframe"><IngredientIllustration name={batch.name} category={batch.food?.category}/></div>}
+   {art&&<div className="fridge-details-artframe">{batch.sketch?<SketchArt value={batch.sketch}/>:<IngredientIllustration name={batch.name} category={batch.food?.category}/>} </div>}
    <div className="fridge-details-copy">
     <h3 className="quick-food-title">{batchDisplayName(language,batch)}</h3>
     <b>{batch.qty} {batch.unit} · {area}</b>
@@ -77,7 +78,7 @@ export function QuickBatchDetails({batch,language,desktop=false,onSave,onAdjust,
     </div>
    </div>
   </div>
-  <QuickEditor batch={batch} zh={zh} onSave={onSave} onDetails={onDetails} onRestock={onRestock}/>
+  <QuickEditor batch={batch} zh={zh} onSave={onSave} onDetails={onDetails} onRestock={onRestock}/><CareCard batch={batch} language={language} onStorage={storage=>onSave(batch.qty,storage)}/>
   <details className="quick-use" open={useOpen} onToggle={e=>setUseOpen(e.currentTarget.open)}>
    <summary>{t('Record use or waste','记录食用或浪费')}</summary>
    <div className="form">
