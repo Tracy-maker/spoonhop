@@ -168,6 +168,7 @@ macadamia|澳洲坚果|macadamias
 pecan|碧根果|pecans
 pistachio|开心果|pistachios
 peanut|花生|peanuts
+peanut butter|花生酱
 hazelnut|榛子|hazelnuts
 mixed nuts|混合坚果
 sultanas|葡萄干|raisins
@@ -186,6 +187,7 @@ chicken thigh|鸡腿肉
 chicken wings|鸡翅
 beef|牛肉
 beef mince|牛肉末
+lean beef mince|低脂牛肉末
 steak|牛排
 pork|猪肉
 pork mince|猪肉末
@@ -212,6 +214,7 @@ snapper|鲷鱼
 smoked salmon|烟熏三文鱼`],
   ["Dairy & eggs","Dairy & Eggs",`egg|鸡蛋
 milk|牛奶|fresh milk
+skim milk|脱脂牛奶
 uht milk|常温牛奶|long life milk;long-life milk;长保质期牛奶
 yogurt|酸奶|yoghurt
 cheese|奶酪
@@ -276,7 +279,8 @@ crumpet|英式松饼
 croissant|可颂
 bagel|贝果
 muffin|玛芬
-flatbread|扁面包`],
+flatbread|扁面包
+wholemeal pita|全麦皮塔饼`],
   ["Canned & preserved","Canned Food",`canned fish|鱼罐头
 canned tuna|金枪鱼罐头
 canned salmon|三文鱼罐头
@@ -310,11 +314,13 @@ muesli bar|麦片棒
 rice crackers|米饼`],
   ["Pantry staples","Grains & Dry Goods",`rice|大米
 pasta|意大利面
+wholemeal pasta|全麦意大利面
 noodles|面条
 oats|燕麦
 cereal|早餐麦片
 muesli|混合麦片
 lentils|小扁豆
+red lentils|红小扁豆
 chickpeas|鹰嘴豆
 beans|豆类
 quinoa|藜麦
@@ -353,6 +359,7 @@ cooking oil|食用油|vegetable oil;canola oil
 soy sauce|酱油
 salt|盐
 pepper|胡椒
+paprika|甜椒粉
 vinegar|醋
 tomato sauce|番茄酱
 mustard|芥末

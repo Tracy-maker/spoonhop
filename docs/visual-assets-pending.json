@@ -5,10 +5,10 @@
   "approved": 58,
   "counts": {
     "ingredients": 132,
-    "dishes": 50,
+    "dishes": 88,
     "scenes": 12,
     "processes": 14,
-    "total": 208
+    "total": 246
   },
   "ingredients": [
     {
@@ -8020,6 +8020,1926 @@
       ],
       "wave": 6,
       "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-apple-porridge",
+      "name": "Apple & yoghurt porridge",
+      "cuisine": "Australian",
+      "ingredients": [
+        "oats",
+        "milk",
+        "apple",
+        "yogurt"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-apple-porridge.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-banana-oats",
+      "name": "Banana peanut overnight oats",
+      "cuisine": "Australian",
+      "ingredients": [
+        "oats",
+        "milk",
+        "banana",
+        "peanut butter",
+        "yogurt"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-banana-oats.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-berry-yogurt",
+      "name": "Berry & oat breakfast bowl",
+      "cuisine": "Australian",
+      "ingredients": [
+        "yogurt",
+        "oats",
+        "strawberry",
+        "blueberry"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-berry-yogurt.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-pear-pita",
+      "name": "Pear & cottage cheese pita",
+      "cuisine": "Australian",
+      "ingredients": [
+        "wholemeal pita",
+        "cottage cheese",
+        "pear"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-pear-pita.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-egg-spinach-pita",
+      "name": "Spinach & egg breakfast pita",
+      "cuisine": "Australian",
+      "ingredients": [
+        "egg",
+        "spinach",
+        "wholemeal pita",
+        "olive oil",
+        "pepper"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-egg-spinach-pita.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-mushroom-egg",
+      "name": "Mushroom and cheddar egg skillet",
+      "cuisine": "Australian",
+      "ingredients": [
+        "egg",
+        "mushroom",
+        "cheddar",
+        "wholemeal pita",
+        "olive oil"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-mushroom-egg.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-pumpkin-oats",
+      "name": "Pumpkin savoury porridge",
+      "cuisine": "Chinese · Home cooking",
+      "ingredients": [
+        "oats",
+        "pumpkin",
+        "egg",
+        "spring onion",
+        "soy sauce"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-pumpkin-oats.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-kiwi-oat-bowl",
+      "name": "Kiwi and orange oat bowl",
+      "cuisine": "Australian",
+      "ingredients": [
+        "kiwifruit",
+        "orange",
+        "yogurt",
+        "oats"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-kiwi-oat-bowl.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-tofu-breakfast",
+      "name": "Tomato tofu breakfast skillet",
+      "cuisine": "Chinese · Home cooking",
+      "ingredients": [
+        "tofu",
+        "tomato",
+        "wholemeal pita",
+        "cooking oil",
+        "spring onion",
+        "soy sauce"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-tofu-breakfast.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-peanut-apple-toast",
+      "name": "Apple peanut wholemeal pockets",
+      "cuisine": "Australian",
+      "ingredients": [
+        "wholemeal pita",
+        "peanut butter",
+        "apple",
+        "milk"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-peanut-apple-toast.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-chicken-bokchoy",
+      "name": "Ginger chicken & bok choy rice",
+      "cuisine": "Chinese · Home cooking",
+      "ingredients": [
+        "chicken breast",
+        "bok choy",
+        "rice",
+        "ginger",
+        "garlic",
+        "cooking oil",
+        "soy sauce"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-chicken-bokchoy.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-dongbei-potato",
+      "name": "Dongbei-style chicken potato stew",
+      "cuisine": "Chinese · Dongbei",
+      "ingredients": [
+        "chicken breast",
+        "potato",
+        "carrot",
+        "onion",
+        "ginger",
+        "cooking oil",
+        "soy sauce"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-dongbei-potato.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-tofu-eggplant",
+      "name": "Sichuan-inspired tofu and eggplant",
+      "cuisine": "Chinese · Sichuan",
+      "ingredients": [
+        "tofu",
+        "eggplant",
+        "rice",
+        "garlic",
+        "ginger",
+        "cooking oil",
+        "soy sauce"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-tofu-eggplant.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-cantonese-salmon",
+      "name": "Cantonese-inspired ginger salmon",
+      "cuisine": "Chinese · Cantonese",
+      "ingredients": [
+        "salmon",
+        "rice",
+        "bok choy",
+        "ginger",
+        "spring onion",
+        "soy sauce",
+        "olive oil"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-cantonese-salmon.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-shandong-cabbage",
+      "name": "Shandong-inspired cabbage & egg rice",
+      "cuisine": "Chinese · Shandong",
+      "ingredients": [
+        "cabbage",
+        "egg",
+        "rice",
+        "garlic",
+        "cooking oil",
+        "soy sauce"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-shandong-cabbage.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-japanese-tofu-bowl",
+      "name": "Japanese-style tofu vegetable bowl",
+      "cuisine": "Japanese",
+      "ingredients": [
+        "tofu",
+        "rice",
+        "carrot",
+        "mushroom",
+        "spring onion",
+        "soy sauce",
+        "cooking oil"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-japanese-tofu-bowl.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-korean-vegetable-rice",
+      "name": "Korean-inspired mushroom rice bowl",
+      "cuisine": "Korean",
+      "ingredients": [
+        "rice",
+        "mushroom",
+        "carrot",
+        "spinach",
+        "egg",
+        "cooking oil",
+        "soy sauce",
+        "garlic"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-korean-vegetable-rice.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-thai-lime-chicken",
+      "name": "Thai-inspired lemon chicken rice",
+      "cuisine": "Thai",
+      "ingredients": [
+        "chicken breast",
+        "rice",
+        "cucumber",
+        "carrot",
+        "lemon",
+        "garlic",
+        "cooking oil",
+        "soy sauce"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-thai-lime-chicken.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-vietnamese-tofu-salad",
+      "name": "Vietnamese-inspired tofu and fresh vegetables",
+      "cuisine": "Vietnamese",
+      "ingredients": [
+        "tofu",
+        "wholemeal pita",
+        "carrot",
+        "cucumber",
+        "lettuce",
+        "lemon",
+        "soy sauce",
+        "cooking oil"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-vietnamese-tofu-salad.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-indian-red-dal",
+      "name": "Red lentil and spinach dal",
+      "cuisine": "Indian",
+      "ingredients": [
+        "red lentils",
+        "spinach",
+        "tomato",
+        "onion",
+        "ginger",
+        "garlic",
+        "cooking oil",
+        "rice",
+        "paprika"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-indian-red-dal.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-indian-chickpea",
+      "name": "Indian-inspired chickpea potato curry",
+      "cuisine": "Indian",
+      "ingredients": [
+        "canned chickpeas",
+        "potato",
+        "tomato",
+        "onion",
+        "ginger",
+        "garlic",
+        "cooking oil",
+        "paprika",
+        "wholemeal pita"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-indian-chickpea.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-italian-wholemeal",
+      "name": "Wholemeal tomato mushroom pasta",
+      "cuisine": "Italian",
+      "ingredients": [
+        "wholemeal pasta",
+        "tomato",
+        "mushroom",
+        "garlic",
+        "olive oil",
+        "cheddar"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-italian-wholemeal.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-italian-tuna",
+      "name": "Tomato tuna pasta",
+      "cuisine": "Italian",
+      "ingredients": [
+        "pasta",
+        "canned tuna",
+        "tomato",
+        "garlic",
+        "olive oil",
+        "parsley"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-italian-tuna.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-greek-quinoa",
+      "name": "Greek-inspired chickpea quinoa salad",
+      "cuisine": "Greek",
+      "ingredients": [
+        "quinoa",
+        "canned chickpeas",
+        "tomato",
+        "cucumber",
+        "red onion",
+        "lemon",
+        "olive oil",
+        "parsley"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-greek-quinoa.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-french-lentil",
+      "name": "French-inspired lentil vegetable soup",
+      "cuisine": "French",
+      "ingredients": [
+        "red lentils",
+        "carrot",
+        "potato",
+        "onion",
+        "tomato",
+        "olive oil",
+        "pepper"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-french-lentil.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-mexican-bean-pita",
+      "name": "Mexican-inspired chickpea pepper pockets",
+      "cuisine": "Mexican",
+      "ingredients": [
+        "wholemeal pita",
+        "canned chickpeas",
+        "capsicum",
+        "onion",
+        "tomato",
+        "paprika",
+        "cooking oil",
+        "yogurt"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-mexican-bean-pita.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-middleeast-lentil-rice",
+      "name": "Middle Eastern-inspired red lentil pilaf",
+      "cuisine": "Middle Eastern",
+      "ingredients": [
+        "rice",
+        "red lentils",
+        "onion",
+        "carrot",
+        "olive oil",
+        "yogurt",
+        "lemon"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-middleeast-lentil-rice.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-turkish-tofu-bowl",
+      "name": "Mediterranean-style tofu and roast vegetables",
+      "cuisine": "Turkish",
+      "ingredients": [
+        "tofu",
+        "eggplant",
+        "zucchini",
+        "capsicum",
+        "wholemeal pita",
+        "olive oil",
+        "lemon",
+        "paprika"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-turkish-tofu-bowl.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-australian-salmon-tray",
+      "name": "Salmon & sweet potato tray bake",
+      "cuisine": "Australian",
+      "ingredients": [
+        "salmon",
+        "sweet potato",
+        "broccoli",
+        "olive oil",
+        "lemon",
+        "pepper"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-australian-salmon-tray.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-australian-chicken-quinoa",
+      "name": "Chicken & quinoa lunch bowl",
+      "cuisine": "Australian",
+      "ingredients": [
+        "chicken breast",
+        "quinoa",
+        "broccoli",
+        "carrot",
+        "olive oil",
+        "lemon",
+        "pepper"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-australian-chicken-quinoa.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-beef-mushroom-rice",
+      "name": "Lean beef and mushroom rice",
+      "cuisine": "Australian",
+      "ingredients": [
+        "lean beef mince",
+        "rice",
+        "mushroom",
+        "carrot",
+        "onion",
+        "cooking oil",
+        "soy sauce"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-beef-mushroom-rice.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-spanish-potato-egg",
+      "name": "Spanish-style potato and capsicum eggs",
+      "cuisine": "Spanish",
+      "ingredients": [
+        "potato",
+        "capsicum",
+        "egg",
+        "onion",
+        "olive oil",
+        "wholemeal pita"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-spanish-potato-egg.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-portuguese-tuna-potato",
+      "name": "Portuguese-inspired tuna potato salad",
+      "cuisine": "Portuguese",
+      "ingredients": [
+        "canned tuna",
+        "potato",
+        "green beans",
+        "red onion",
+        "lemon",
+        "olive oil",
+        "parsley"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-portuguese-tuna-potato.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-filipino-chicken",
+      "name": "Filipino-inspired soy ginger chicken",
+      "cuisine": "Filipino",
+      "ingredients": [
+        "chicken breast",
+        "rice",
+        "cabbage",
+        "ginger",
+        "garlic",
+        "soy sauce",
+        "cooking oil",
+        "lemon"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-filipino-chicken.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-lebanese-chickpea-pita",
+      "name": "Lebanese-inspired chickpea & yoghurt pita",
+      "cuisine": "Lebanese-inspired",
+      "ingredients": [
+        "canned chickpeas",
+        "wholemeal pita",
+        "yogurt",
+        "cucumber",
+        "lemon",
+        "garlic",
+        "parsley",
+        "olive oil"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-lebanese-chickpea-pita.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-peruvian-quinoa",
+      "name": "Peruvian-inspired quinoa corn bowl",
+      "cuisine": "Peruvian",
+      "ingredients": [
+        "quinoa",
+        "canned corn",
+        "canned chickpeas",
+        "tomato",
+        "avocado",
+        "lemon",
+        "olive oil"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-peruvian-quinoa.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-moroccan-pumpkin",
+      "name": "Moroccan-inspired pumpkin chickpea stew",
+      "cuisine": "Moroccan",
+      "ingredients": [
+        "pumpkin",
+        "canned chickpeas",
+        "tomato",
+        "onion",
+        "paprika",
+        "olive oil",
+        "wholemeal pita"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-moroccan-pumpkin.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
+    },
+    {
+      "id": "p3-brazil-rice-bean",
+      "name": "Brazilian-inspired chickpea rice and greens",
+      "cuisine": "Brazilian",
+      "ingredients": [
+        "rice",
+        "canned chickpeas",
+        "spinach",
+        "onion",
+        "garlic",
+        "cooking oil",
+        "lemon"
+      ],
+      "status": "pending-review",
+      "priority": "P1",
+      "target": "/art/dishes/p3-brazil-rice-bean.webp",
+      "brief": "Accurately depict only this dish and its ingredients; serving suggestion, never a verified user photograph.",
+      "spec": {
+        "masterPx": [
+          1200,
+          800
+        ],
+        "delivery": [
+          480,
+          780,
+          1200
+        ],
+        "aspect": "3:2",
+        "alpha": false,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "maxKiB": [
+          100,
+          180,
+          250
+        ]
+      },
+      "source": "original-illustration",
+      "reviewed": false,
+      "foodCategory": "Recipe (exact recipe ID and ingredients)",
+      "uses": [
+        "Today dinner",
+        "Cook",
+        "Plan",
+        "Kitchen memory (only for matching dish)"
+      ],
+      "wave": 6,
+      "validation": "Inspect against actual recipes.ts entry; no unrelated dish or recipe assumptions."
     }
   ],
   "scenes": [
@@ -9026,10 +10946,10 @@
         "alias": "bell-pepper"
       }
     ],
-    "note": "Visual aliases are candidates only; original IDs/targets remain unique, not inventory mapping. 208 logical objects, 206 possible unique designs if two alias pairs approved. No runtime registry change. Food categories describe asset family, never infer storage, processing or safety.",
+    "note": "Visual aliases are candidates only; original IDs/targets remain unique, not inventory mapping. 208 logical objects, 206 possible unique designs if two alias pairs approved. No runtime registry change. Food categories describe asset family, never infer storage, processing or safety. Phase 3 adds 38 exact dish IDs to the pending queue; no illustration substituted or published.",
     "priorityCounts": {
       "P0": 60,
-      "P1": 113,
+      "P1": 151,
       "P2": 35
     },
     "waveCounts": {
@@ -9038,7 +10958,7 @@
       "3": 18,
       "4": 25,
       "5": 10,
-      "6": 148
+      "6": 186
     },
     "optionalBacklog": [
       "microwave process view",

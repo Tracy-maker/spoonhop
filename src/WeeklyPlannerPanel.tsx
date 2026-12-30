@@ -1,3 +1,4 @@
+import {WeeklyVariety} from './NutritionPanel.tsx';
 import React,{useEffect,useRef,useState} from 'react';
 import {CalendarDays,ChevronDown,LockKeyhole,ShoppingBasket} from 'lucide-react';
 import {chinese,recipeName,tr} from './i18n.ts';
@@ -38,7 +39,7 @@ export function WeeklyPlannerPanel({s,recipes,selected,onApply}:{s:State;recipes
     <div className="weekly-apply"><button type="button" className="secondary" onClick={()=>{setDraft(null);setOpen(false)}}>{t('Keep My Plan','保留原计划')}</button><button type="button" className="primary" disabled={!complete} onClick={apply}>{t('Apply This Week','应用一周菜单')}</button></div>
     <details><summary><ShoppingBasket size={17}/>{t('Groceries needed','待补购食材')} ({draft.missing.length})</summary>{draft.budget.lines.map(x=><div className="weekly-need" key={x.need.name+'-'+x.need.unit}><span>{x.need.name} · {x.need.qty} {x.need.unit}{x.basis==='whole pack'&&x.buyQty>x.need.qty?' → '+x.buyQty+' '+x.need.unit:''}</span><span>{x.amount===null?t('Price unknown','价格未知'):money(x.amount,'AUD')}</span></div>)}</details>
     <details className="weekly-stock-details"><summary>{t('Stock reserved for planned meals','餐单已分配库存')}</summary><small>{t('Actual, reserved and available amounts are a forecast. Your fridge is not changed until you confirm actual use.','实际库存、已分配和可用数量是规划预测，确认实际使用前不会扣减真实库存。')}</small>{[...draft.reservations].sort((a,b)=>b.reserved-a.reserved).slice(0,allReservations?draft.reservations.length:8).map(r=><div className="weekly-reservation" key={r.batchId}><strong>{r.name}</strong><span>{t('Actual','实际')} {r.actual} {r.unit}</span><span>{t('Reserved','分配')} {r.reserved} {r.unit}</span><span>{t('Available','可用')} {r.available} {r.unit}</span>{(r.reviewRequired||r.expired)&&<small>{t('Check required / not reserved','需检查／未分配')}</small>}</div>)}{draft.reservations.length>8&&<button className="textbtn" onClick={()=>setAllReservations(x=>!x)}>{allReservations?t('Show less','收起'):t('Show all','查看全部')}</button>}</details>
-    <p className="weekly-note">{t('Nutrition coverage is incomplete; this is a meal planning draft, not medical advice or an allergen-safety guarantee.','营养资料尚不完整，此为饮食计划草案，不是医疗建议或过敏原安全保证。')}</p>
+    <WeeklyVariety meals={draft.meals.filter(m=>m.date>=week.start&&m.date<=week.end)} recipes={recipes} language={s.settings.language}/>    <p className="weekly-note">{t('Nutrition coverage is incomplete; this is a meal planning draft, not medical advice or an allergen-safety guarantee.','营养资料尚不完整，此为饮食计划草案，不是医疗建议或过敏原安全保证。')}</p>
 
    </>}
    {err&&<p role="alert" className="note">{err}</p>}

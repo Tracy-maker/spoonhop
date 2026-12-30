@@ -1,9 +1,9 @@
 {
   "market": "AU",
   "currency": "AUD",
-  "total": 384,
+  "total": 391,
   "existingReviewed": 32,
-  "pending": 352,
+  "pending": 359,
   "cloudBinding": "BUCKET",
   "entries": [
     {
@@ -1147,6 +1147,13 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "peanut butter",
+      "group": "Nuts & dried fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/peanut-butter/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "hazelnut",
       "group": "Nuts & dried fruit",
       "status": "pending-generation-and-hosting",
@@ -1268,6 +1275,13 @@
       "group": "Meat & seafood",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/beef-mince/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "lean beef mince",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/lean-beef-mince/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -1448,6 +1462,13 @@
       "group": "Dairy & eggs",
       "status": "existing-reviewed",
       "existingPath": "/art/ingredients/milk.webp"
+    },
+    {
+      "name": "skim milk",
+      "group": "Dairy & eggs",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/skim-milk/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
       "name": "uht milk",
@@ -1891,6 +1912,13 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "wholemeal pita",
+      "group": "Bakery",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/wholemeal-pita/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "canned fish",
       "group": "Canned & preserved",
       "status": "existing-reviewed",
@@ -2118,6 +2146,13 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "wholemeal pasta",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/wholemeal-pasta/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "noodles",
       "group": "Pantry staples",
       "status": "pending-generation-and-hosting",
@@ -2150,6 +2185,13 @@
       "group": "Pantry staples",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/lentils/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "red lentils",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/red-lentils/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -2416,6 +2458,13 @@
       "group": "Seasonings & oils",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/pepper/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "paprika",
+      "group": "Seasonings & oils",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/paprika/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {

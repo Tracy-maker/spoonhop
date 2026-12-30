@@ -1,0 +1,20 @@
+Australian Food Composition Database (AFCD), Release 3 (December 2025)
+Copyright Food Standards Australia New Zealand (FSANZ).
+Source: https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/data-files
+FSANZ Data User Licence Agreement:
+https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement
+Based on Creative Commons Attribution-ShareAlike 3.0 Australia:
+https://creativecommons.org/licenses/by-sa/3.0/au/
+
+The bundled AFCD subset is adapted by SpoonHop: selected exact public food
+keys and selected nutrients, with measurement basis, edible portion and
+generic catalogue mapping. The subset and any derivative of that data are
+distributed under the FSANZ Data User Licence Agreement. Separate
+application code and original recipe content are not licensed by FSANZ.
+No endorsement by FSANZ is implied.
+
+Limitation of Data Statement (required by the FSANZ Data User Licence):
+There are limitations associated with food composition databases. Food composition data used in the database or databases may represent an average of the nutrient content of a particular sample of foods and ingredients, determined at a particular time. The nutrient composition of foods and ingredients can vary substantially between batches and brands because of a number of factors, including changes in season, processing practices and ingredient source, and methods of calculation.
+This Work is based on Australian data and Australian data may not be appropriate for use in other countries.
+The database is supplied as-is under the licence; see the representations,
+warranties, disclaimers and liability limitations in the agreement above.
