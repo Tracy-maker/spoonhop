@@ -1,6 +1,6 @@
 import {NutritionSources} from './NutritionPanel.tsx';
 import {ChevronRight,BookOpen,Info,ShieldCheck,Leaf} from 'lucide-react';
-import {chinese} from './i18n.ts';
+import {chinese,tr,partialLanguage} from './i18n.ts';
 import {BUILD_ID,BUILD_LABEL} from './buildInfo.ts';
 import {useHandheldCapture} from './DeviceCapture.tsx';
 
@@ -14,7 +14,7 @@ const topics=[
  ['sources','Data Sources','数据来源','Your confirmed grocery records and package labels come first. The Australian grocery catalogue uses generic food names and aliases, not retailer stock lists. Bundled recipes and local matching use your actual ingredients. Optional Open Food Facts and Open Prices provide limited product and price observations; they are not a live Coles or Woolworths price feed. Review OCR and recognition suggestions before saving.','以你确认的采购记录和包装标签为准。澳洲食品目录使用通用食品名称及别名，并非超市实时商品清单。内置菜谱和本地匹配依据实际库存。可选的 Open Food Facts 与 Open Prices 提供有限的商品及价格观察记录，并非 Coles 或 Woolworths 实时报价。保存前核对识别结果。'],
  ['safety','Food Safety','食品安全与过敏原','Use-by, best-before and your own check date mean different things. Follow the actual package instructions and Australian food safety advice. SpoonHop cannot determine whether food is safe to eat, or whether a recipe is free of allergens or cross-contact. Always check labels and storage yourself.','食用期限、最佳食用日期和自定义检查日期含义不同。请以实际包装说明和澳洲食品安全指引为准。SpoonHop 无法判断食品是否安全、菜谱是否无过敏原或交叉接触风险。请自行核对标签与储存条件。'],
  ['price','Price Transparency','价格透明度','A paid price is your confirmed purchase amount. A historical price is a past purchase, not today’s supermarket price. A reference or estimate is labelled separately. Unknown prices remain unknown, not $0. New purchases use AUD; older records keep their original currencies and amounts.','实付价格是你确认的采购金额。历史价格是过去的采购，并非今日超市售价。参考价或估算价单独标注。未知价格保持未知，不等于 $0。新采购使用澳元，历史记录保留原币种与金额。'],
- ['regions','Australian Market','澳洲市场','SpoonHop is made for Australian households. Record purchases in AUD, choose your Australian city, and use English or Simplified Chinese. International cuisines remain available. Store names and grocery aliases reflect Australian shopping; online lookup coverage varies.','SpoonHop 专注澳大利亚家庭厨房。以澳元记录新采购，选择澳洲城市，使用英文或简体中文。继续保留各国菜系。商店名称与食品别名贴合澳洲采购习惯，在线查询覆盖不一。'],
+ ['regions','Australian Market','澳洲市场','SpoonHop is made for Australian households. Record purchases in AUD, choose your Australian state or territory and local area (optional), and select your interface language independently. Additional languages cover everyday screens; remaining content falls back to English. International cuisines remain available. Store names and grocery aliases reflect Australian shopping; online lookup coverage varies.','SpoonHop 专注澳大利亚家庭厨房。以澳元记录新采购，可选州、领地及所在城市或区，可独立选择界面语言。新增语言涵盖常用界面；其他内容回退英语。继续保留各国菜系。商店名称与食品别名贴合澳洲采购习惯，在线查询覆盖不一。'],
  ['terms','Terms of Use','使用条款','SpoonHop is a household kitchen organiser, not a retailer, medical service or professional financial adviser. Check the actual products, labels, prices and ingredients before acting. These usage notes are a draft for formal review and do not claim legal compliance.','SpoonHop 是家庭厨房管理工具，并非零售商、医疗服务或专业财务顾问。使用前请核对真实商品、标签、价格和配料。本使用说明为待正式审阅草案，不代表法律合规认证。'],
  ['help','Help & User Guide','帮助与使用指南','From grocery shopping to tonight’s meal, here is how to use your kitchen.','从买菜到今晚做饭，下面是你的厨房使用方法。'],
  ['credits','Illustration & Content Credits','插画与内容鸣谢','Food illustrations are generic visual guides, not photos of specific packaged products. The app reuses its reviewed illustrations. Product data, OCR and recognition dependencies have their own source credits and licences.','食品插画为通用视觉参考，不代表特定包装商品照片。应用复用已审核插画。商品数据、文字与图像识别组件有各自的来源和许可。'],
@@ -23,7 +23,7 @@ const topics=[
 ] as const;
 export type InfoTopic=typeof topics[number][0] | 'index';
 type ArticleTopic=Exclude<InfoTopic,'index'>;
-export const infoTitle=(topic:InfoTopic,lang:string)=>topic==='index'?(chinese(lang)?'厨房手册与产品信息':'Kitchen guide & product information'):(chinese(lang)?topics.find(t=>t[0]===topic)![2]:topics.find(t=>t[0]===topic)![1]);
+export const infoTitle=(topic:InfoTopic,lang:string)=>topic==='index'?(chinese(lang)?'厨房手册与产品信息':tr(lang,'Kitchen guide & product information')):(chinese(lang)?topics.find(t=>t[0]===topic)![2]:tr(lang,topics.find(t=>t[0]===topic)![1]));
 
 const groups:[string,string,ArticleTopic[]][]=[
  ['Account, privacy & security','账号、隐私与数据安全',['privacy','security','data','permissions','backup','offline']],
@@ -35,7 +35,7 @@ export function ProductFooter({language,onOpen}:{language:string;onOpen:(t:InfoT
  if(handheld)return null;
  return <footer className="product-footer" aria-label={zh?'产品信息':'Product information'}>
   <div className="footer-signature"><small>{zh?'澳洲家庭厨房 · SpoonHop':'SpoonHop · Australian kitchens'}</small></div>
-  <div className="product-footer-links"><button onClick={()=>onOpen('help')}><BookOpen size={17}/>{infoTitle('help',language)}</button><button onClick={()=>onOpen('index')}><Info size={17}/>{zh?'产品与数据':'Product & data'}</button></div>
+  <div className="product-footer-links"><button onClick={()=>onOpen('help')}><BookOpen size={17}/>{infoTitle('help',language)}</button><button onClick={()=>onOpen('index')}><Info size={17}/>{zh?'产品与数据':tr(language,'Product & data')}</button></div>
  </footer>;
 }
 export function SettingsInformation({language,onOpen,index=false}:{language:string;onOpen:(t:InfoTopic)=>void;index?:boolean}){
@@ -55,6 +55,7 @@ const guide=[
 export function InformationContent({topic,language,onBack,onBackup,onOpen,fromFooter=false}:{topic:InfoTopic;language:string;onBack:()=>void;onBackup:()=>void;onOpen:(t:InfoTopic)=>void;fromFooter?:boolean}){
  const zh=chinese(language),item=topics.find(t=>t[0]===topic);
  return <div className="product-information-content">
+ {partialLanguage(language)&&<p className="muted small">{tr(language,'Additional languages translate common screens. Some text and recipe instructions are shown in English.')}</p>}
  {topic==='index'?<><p>{zh?'厨房之外的信息都在这里，日常操作不受影响。':'Everything about your kitchen, its data and how to use it, in one place.'}</p><SettingsInformation language={language} onOpen={onOpen} index/></>:<><p>{zh?item?.[4]:item?.[3]}</p>
  {topic==='help'&&<div className="kitchen-guide">{guide.map(([en,cn,steps,stepsZh],i)=><details key={en} open={i===0||undefined}><summary><span className="guide-step">{i+1}</span>{zh?cn:en}</summary><ol>{(zh?stepsZh:steps).map(step=><li key={step}>{step}</li>)}</ol></details>)}</div>}
  {topic==='version'&&<p><b>{BUILD_LABEL}</b><br/><code>{BUILD_ID}</code></p>}
