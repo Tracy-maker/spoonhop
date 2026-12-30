@@ -8,9 +8,9 @@ import {recipeDishIllustration} from './visualAssets.ts';
 import type {Meal,Recipe,State} from './model.ts';
 
 export function TodayMealPlan({s,recipes,ready,onPlan,onSaved,onIdea,onChoose}:{s:State;recipes:Recipe[];ready:boolean;onPlan:(date:string)=>void;onSaved:(r:Recipe,m:Meal)=>void;onIdea:(r:Recipe,date:string,slot:Meal['slot'])=>void;onChoose:(date:string,slot:Meal['slot'])=>void}){
- const zh=chinese(s.settings.language),t=(en:string,cn:string)=>zh?cn:en,tx=(key:string)=>tr(s.settings.language,key);
+ const zh=chinese(s.settings.language),t=(en:string,cn:string)=>zh?cn:tr(s.settings.language,en),tx=(key:string)=>tr(s.settings.language,key);
  const [today,setToday]=useState(()=>householdDate(s.settings).date);
- useEffect(()=>{const refresh=()=>setToday(householdDate(s.settings).date);refresh();const timer=setInterval(refresh,60_000);document.addEventListener('visibilitychange',refresh);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh)}},[s.settings.city]);
+ useEffect(()=>{const refresh=()=>setToday(householdDate(s.settings).date);refresh();const timer=setInterval(refresh,60_000);document.addEventListener('visibilitychange',refresh);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh)}},[s.settings.city,s.settings.stateOrTerritory]);
  const menu=useMemo(()=>ready?todayMeals(s,recipes,today):[],[s,recipes,ready,today]);
  const date=new Date(today+'T12:00:00').toLocaleDateString(appLocale(s.settings.language),{weekday:'short',day:'numeric',month:'short'});
  return <section className="today-meal-workspace" aria-labelledby="today-menu-title">
