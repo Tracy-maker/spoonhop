@@ -1,5 +1,6 @@
+import {CataloguePicker} from './CataloguePicker.tsx';
 import {useState} from 'react';
-import {ChevronLeft,ScanLine,ShoppingCart,PlusCircle,Tag,X,Search,RefreshCw} from 'lucide-react';
+import {ChevronLeft,ScanLine,Upload,ShoppingCart,PlusCircle,Tag,X,Search,RefreshCw} from 'lucide-react';
 import {tr,chinese} from './i18n.ts';
 import {ingredientIllustration} from './visualAssets.ts';
 import {IngredientIllustration} from './FoodIllustration.tsx';
@@ -7,13 +8,13 @@ import {needDisplayName} from './food-names.ts';
 import {estimateShoppingItem} from './business.ts';
 import {money,type Shop,type State,type Unit,type Need} from './model.ts';
 import './design/shopscan-unified.css';
-import {useWorkspaceLayout} from './DeviceCapture.tsx';
+import {useWorkspaceLayout,useHandheldCapture} from './DeviceCapture.tsx';
 
 const units:Unit[]=['pcs','g','kg','ml','L','portion','pack'];
 type Props={state:State;onBack:()=>void;onAdd:(n:Need)=>void;onQuantity:(s:Shop,qty:number)=>boolean;onPurchase:(s:Shop)=>void;onToggle:(s:Shop,bought:boolean)=>void;onRemove:(s:Shop)=>void;onScan:()=>void;onPrices:()=>void;onBuild:()=>void};
 
 export function ShoppingTasks({state,onBack,onAdd,onQuantity,onPurchase,onToggle,onRemove,onScan,onPrices,onBuild}:Props){
- const t=(x:string)=>tr(state.settings.language,x),wide=useWorkspaceLayout();
+ const t=(x:string)=>tr(state.settings.language,x),wide=useWorkspaceLayout(),capture=useHandheldCapture();
  const [adding,setAdding]=useState(false),[editingQty,setEditingQty]=useState<{id:string;qty:string}|null>(null);
  const [searching,setSearching]=useState(false),[query,setQuery]=useState('');
  const [kind,setKind]=useState<'pending'|'bought'>('pending'),[name,setName]=useState(''),[qty,setQty]=useState(1),[unit,setUnit]=useState<Unit>('pcs');
@@ -55,14 +56,15 @@ export function ShoppingTasks({state,onBack,onAdd,onQuantity,onPurchase,onToggle
   {kind==='bought'&&<p className="muted">{t('Complete purchase history is kept in My kitchen. Plan needs disappear when fulfilled.')}</p>}
   </div><aside className="shopping-desktop-summary">{kind==='pending'&&<>
    <div className="living-shopping-summary"><ShoppingCart size={27} strokeWidth={1.6}/><div className="shopping-summary-copy"><div><h3>{t('Known estimated subtotal')}</h3>{[...totals].map(([c,v])=><strong key={c}>{money(v,c)}</strong>)}{!totals.size&&<strong>{pending.length?t('Price unknown'):t('No items to buy')}</strong>}</div>{unknown>0&&<small>{unknown} {t('item(s) with unknown price')}</small>}</div></div>
-   <button className="primary living-receipt-cta" onClick={onScan}><ScanLine size={23} strokeWidth={1.8}/>{t(wide?'Upload receipt':'Scan receipt')}</button>
+   <button className="primary living-receipt-cta" onClick={onScan}>{capture?<ScanLine size={23} strokeWidth={1.8}/>:<Upload size={23} strokeWidth={1.8}/>} {t(capture?'Scan receipt':'Upload receipt')}</button>
    <div className="shopping-secondary-actions"><button className="textbtn" onClick={()=>setAdding(x=>!x)} aria-expanded={adding}><PlusCircle size={21} strokeWidth={1.7}/>{t('Add an item')}</button><button className="textbtn" onClick={onPrices}><Tag size={21} strokeWidth={1.7}/>{t('Compare recorded prices')}</button></div>
    {adding&&<form className="shopform shopping-quick-add" onSubmit={e=>{e.preventDefault();if(name.trim()&&Number.isFinite(qty)&&qty>0){onAdd({name:name.trim(),qty,unit});setName('');setQty(1);setAdding(false)}}}>
     <input aria-label={t('Shopping ingredient')} value={name} placeholder={t('Add an item')} required onChange={e=>setName(e.target.value)}/><input aria-label={t('Shopping quantity')} value={qty} type="number" inputMode="decimal" min=".01" step="any" onChange={e=>setQty(Number(e.target.value))}/><select aria-label={t('Shopping unit')} value={unit} onChange={e=>setUnit(e.target.value as Unit)}>{units.map(u=><option key={u}>{u}</option>)}</select><button className="primary" type="submit"><PlusCircle size={17}/>{t('Add')}</button>
+   <CataloguePicker query={name} language={state.settings.language} onChoose={entry=>setName(entry.name)}/>
    </form>}
    <div className="shopping-extra-actions"><button className="textbtn" onClick={onBuild}><RefreshCw size={17}/>{t('Build from menu')}</button></div>
    <details className="shopping-price-provenance"><summary>{t('Purchase estimates use recorded receipts, not live retailer prices.')}</summary>
-    {estimates.filter(x=>x.estimate).map(({item,estimate:e})=><p key={item.id}>{needDisplayName(state.settings.language,item)} · {e!.store||t('Past receipt')} · {e!.date} · {money(e!.amount,e!.currency)}</p>)}
+    {estimates.filter(x=>x.estimate).map(({item,estimate:e})=><p key={item.id}>{needDisplayName(state.settings.language,item)} · {e!.store||t('Past receipt')} · {e!.date} · {money(e!.amount,e!.currency)}{!e!.country?' · '+t('Purchase country not recorded'):''}</p>)}
    </details>
   </>}
   {kind==='bought'&&<button className="textbtn" onClick={onPrices}>{t('Compare recorded prices')}</button>}

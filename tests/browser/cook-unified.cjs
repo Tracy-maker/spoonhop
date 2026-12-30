@@ -13,7 +13,7 @@ fixture.customRecipes.push({id:'qa-unillustrated-cook',name:'Unillustrated famil
   const write=await c.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:old.scope,expectedRevision:old.revision,state:fixture}});assert.equal(write.status(),200);
   const p=await c.newPage();await p.goto(root);
   await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  const tab=n=>p.locator('.nav').getByRole('button',{name:n,exact:true}).click(),m=p.locator('dialog[open]');
+  const tab=n=>p.locator('.workspace-navigation').getByRole('button',{name:n,exact:true}).click(),m=p.locator('dialog[open]');
   const capture=async(name)=>{await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.getBoundingClientRect().top<innerHeight&&x.getBoundingClientRect().height>0).map(x=>x.decode().catch(()=>{})))});await p.screenshot({path:out+'/'+name+'.png'});};
   const noOverflow=async()=>assert(await p.evaluate(()=>{const d=document.querySelector('dialog[open]');return document.documentElement.scrollWidth<=innerWidth+1&&(!d||d.scrollWidth<=d.clientWidth+2)}));
   await tab('Cook');await p.locator('.quick-culinary-lead').getByRole('heading',{name:'Pan-fried dumplings'}).waitFor();

@@ -7,10 +7,11 @@ import {match,type Batch,type Recipe,type State} from './model.ts';
 import {chinese,recipeName,tr} from './i18n.ts';
 import {quickDishIllustration,recipeDishIllustration} from './visualAssets.ts';
 import './design/cook-unified.css';
+import {useHandheldCapture} from './DeviceCapture.tsx';
 
 export function CookStudioHeader({language,onBack,onSearch,onPhoto,searchOpen,query,onQuery,desktop=false}:{language:string;onBack:()=>void;onSearch:()=>void;onPhoto:()=>void;searchOpen:boolean;query:string;onQuery:(q:string)=>void;desktop?:boolean}){
- const t=(x:string)=>tr(language,x);
- if(desktop)return <header className="studio-header desktop-cook-header"><div><span className="studio-kicker">{chinese(language)?'料理工作室':'THE CULINARY GALLERY'}</span><h1>{t('What shall we eat?')}</h1></div><div className="studio-search" id="studio-search"><div className="recipe-search"><Search size={20}/><input aria-label={t('Find a recipe or ingredient')} value={query} onChange={e=>onQuery(e.target.value)} placeholder={t('Find a dish, ingredient or cuisine')}/></div><button className="secondary studio-upload-dish" onClick={onPhoto}><Upload size={19}/>{chinese(language)?'上传菜品图片':'Upload dish image'}</button></div></header>;
+ const t=(x:string)=>tr(language,x),capture=useHandheldCapture();
+ if(desktop)return <header className="studio-header desktop-cook-header"><div><span className="studio-kicker">{chinese(language)?'料理工作室':'THE CULINARY GALLERY'}</span><h1>{t('What shall we eat?')}</h1></div><div className="studio-search" id="studio-search"><div className="recipe-search"><Search size={20}/><input aria-label={t('Find a recipe or ingredient')} value={query} onChange={e=>onQuery(e.target.value)} placeholder={t('Find a dish, ingredient or cuisine')}/></div>{capture&&<button className="secondary studio-upload-dish" onClick={onPhoto}><Camera size={19}/>{t('Find a dish')}</button>}</div></header>;
  return <>
   <header className="studio-header">
    <button className="studio-icon" onClick={onBack} aria-label={chinese(language)?'返回今日':'Back to Today'}><ChevronLeft size={24}/></button>
@@ -19,7 +20,7 @@ export function CookStudioHeader({language,onBack,onSearch,onPhoto,searchOpen,qu
   </header>
   {(searchOpen||query)&&<div className="studio-search" id="studio-search">
     <div className="recipe-search"><Search size={20} aria-hidden="true"/><input aria-label={t('Find a recipe or ingredient')} value={query} onChange={e=>onQuery(e.target.value)} placeholder={t('Find a dish, ingredient or cuisine')}/></div>
-    <button className="studio-icon" onClick={onPhoto} aria-label={t('Find a dish')} title={t('Find a dish')}><Camera size={23}/></button>
+    {capture&&<button className="studio-icon" onClick={onPhoto} aria-label={t('Find a dish')} title={t('Find a dish')}><Camera size={23}/></button>}
   </div>}
  </>
 }

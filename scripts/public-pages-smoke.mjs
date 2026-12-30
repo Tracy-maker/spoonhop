@@ -16,13 +16,17 @@ await new Promise(r=>server.listen(4188,'127.0.0.1',r));
 const browser=await chromium.launch();
 try{
  const base='http://127.0.0.1:4188/spoonhop/';
- for(const [width,height] of [[320,700],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]]){
-  const ctx=await browser.newContext({viewport:{width,height},locale:'en-AU',timezoneId:'Australia/Melbourne'});
+ for(const [width,height] of [[320,700],[390,844],[430,932],[768,1024],[1180,820],[1024,768],[1280,800],[1440,900],[1920,1080]]){
+  const handheld=width<=768||width===1180;
+  const ctx=await browser.newContext({viewport:{width,height},screen:{width,height},hasTouch:handheld,isMobile:handheld,locale:'en-AU',timezoneId:'Australia/Melbourne'});
   const page=await ctx.newPage(),errors=[],external=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(base))external.push(r.url())});
   await page.addInitScript(()=>Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:undefined}));
   await page.goto(base);await page.locator('.today-stage').waitFor();
+  assert(await page.getByRole('button',{name:/Melbourne.*AUD/}).first().isVisible());
+  assert.equal(await page.locator('.today-quick').getByRole('button',{name:handheld?'Scan groceries':'Add groceries',exact:true}).count(),1);
+  if(handheld)assert.equal(await page.locator('.product-footer').count(),0);
   const nav=name=>page.locator('.workspace-navigation').getByRole('button',{name,exact:true}).click();
   for(const tab of ['Today','Fridge','Cook','Plan','Kitchen']){
    await nav(tab);
@@ -46,6 +50,13 @@ try{
    await page.locator('.living-shelf-item').filter({hasText:'apple'}).waitFor();
    await page.reload();await page.locator('.today-stage').waitFor();await nav('Fridge');
    await page.locator('.living-shelf-item').filter({hasText:'apple'}).waitFor();
+  }
+  if(width===390||width===1180||width===1440){
+   await nav('Today');await page.locator('.today-quick').getByRole('button',{name:handheld?'Scan groceries':'Add groceries',exact:true}).click();const dialog=page.locator('dialog[open]');
+   if(handheld){await dialog.getByLabel('Upload barcode image',{exact:true}).waitFor({state:'attached'});}
+   else{await dialog.getByRole('button',{name:'Enter barcode',exact:true}).click();assert.equal(await dialog.locator('input[capture], .barcode-input-stage, video').count(),0);await dialog.getByLabel('Barcode digits').fill('4006381333931');await dialog.getByRole('button',{name:'Lookup product'}).click();await dialog.getByText(/Online product lookup is disabled on this public site/).waitFor();await dialog.getByRole('button',{name:'Upload receipt',exact:true}).click();await dialog.getByLabel('Upload existing receipt image',{exact:true}).waitFor({state:'attached'});assert.equal(await dialog.locator('input[capture]').count(),0);await dialog.getByText('Paste or edit receipt text',{exact:true}).click();await dialog.getByLabel('Receipt text (editable or paste electronic receipt)').fill('TEST GROCER\nTOMATO 3.00\nTOTAL 3.00');await dialog.getByRole('button',{name:'Extract items from text'}).click();await dialog.getByLabel('Item 1',{exact:true}).waitFor();}
+   await dialog.getByRole('button',{name:'Close',exact:true}).click();await dialog.waitFor({state:'hidden'});
+   if(width===390||width===1440){await nav('Fridge');await page.getByRole('button',{name:'Add groceries',exact:true}).first().click();await dialog.getByLabel('Ingredient',{exact:true}).fill('apple');await dialog.getByRole('button',{name:'Browse Australian groceries'}).click();const cat=dialog.getByRole('region',{name:'Australian grocery catalogue'});await cat.getByLabel('Search groceries').fill('shiitake');const item=cat.getByRole('button',{name:/^shiitake mushroom(?: |$)/});await item.waitFor();assert.equal(await item.locator('img').count(),0);await item.click();assert.equal(await dialog.getByLabel('Ingredient',{exact:true}).inputValue(),'shiitake mushroom');await dialog.getByRole('button',{name:'Save to fridge'}).click();await dialog.waitFor({state:'hidden'});}
   }
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('Public Pages layout and local-only checks passed:',width);await ctx.close();
  }

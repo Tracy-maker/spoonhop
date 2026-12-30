@@ -12,8 +12,8 @@ const state=mode=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
  await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(x=>x.getBoundingClientRect().top<innerHeight).map(x=>x.decode().catch(()=>{})))});
  const build=await p.locator('[data-build]').getAttribute('data-build');assert.equal((await (await c.request.get(root+'/build-info.json')).json()).build,build);
  assert(await p.evaluate(async id=>(await caches.keys()).includes('spoonhop-shell-'+id),build));
- const measures=await p.evaluate(()=>Object.fromEntries(['.today-header','.today-stage','.today-meal-ticket','.today-quick','.today-use-first','.today-food-strip','.nav'].flatMap(k=>{const el=document.querySelector(k);if(!el)return [];const r=el.getBoundingClientRect();return [[k,[r.x,r.y,r.width,r.height]]]})));
- assert(measures['.today-header'][3]>=44&&measures['.today-quick'][3]>=44);assert(measures['.today-quick'][1]+measures['.today-quick'][3]<measures['.nav'][1]);assert(measures['.today-use-first'][1]<measures['.nav'][1]);
+ const measures=await p.evaluate(()=>Object.fromEntries(['.workspace-header','.today-stage','.today-meal-ticket','.today-quick','.today-use-first','.today-food-strip','.workspace-navigation'].flatMap(k=>{const el=document.querySelector(k);if(!el)return [];const r=el.getBoundingClientRect();return [[k,[r.x,r.y,r.width,r.height]]]})));
+ assert(measures['.workspace-header'][3]>=44&&measures['.today-quick'][3]>=44);assert(measures['.today-quick'][1]+measures['.today-quick'][3]<measures['.workspace-navigation'][1]);assert(measures['.today-use-first'][1]<measures['.workspace-navigation'][1]);
  if(mode==='tabletop'){assert(await p.locator('.today-on-table img').isVisible());assert.equal(await p.locator('.today-food-object').count(),2)}
  if(mode==='editorial')assert(await p.locator('.today-editorial-art img').isVisible());
  if(mode==='text'){assert.equal(await p.locator('.today-on-table,.today-editorial-art').count(),0);assert.match(await p.locator('.today-meal-copy').innerText(),/very long family/);}

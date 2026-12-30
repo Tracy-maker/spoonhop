@@ -8,11 +8,11 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';fs.mkdirSync(out,{
  for(const width of [320,360,390,430,768,1440]){
   await p.setViewportSize({width,height:844});
   for(const name of ['Today','Fridge','Cook','Plan','Kitchen']){
-   await p.getByRole('button',{name,exact:true}).click();await p.getByRole('button',{name,exact:true}).getAttribute('aria-current');await p.waitForFunction(n=>document.querySelector('.nav button.active')?.textContent?.trim()===n,name);await p.waitForTimeout(60);
+   await p.getByRole('button',{name,exact:true}).click();await p.getByRole('button',{name,exact:true}).getAttribute('aria-current');await p.waitForFunction(n=>document.querySelector('.workspace-navigation button.active')?.textContent?.trim()===n,name);await p.waitForTimeout(60);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+name+' overflow');
-   assert.equal(await p.locator('.nav button').count(),5);
-   const computed=await p.evaluate(()=>({bg:getComputedStyle(document.querySelector('.redesign-app')).backgroundColor,heading:getComputedStyle(document.querySelector('h1')).fontFamily,active:getComputedStyle(document.querySelector('.nav button.active')).color}));
-   assert.equal(computed.bg,width<=760?'rgb(251, 243, 232)':'rgb(255, 253, 249)');assert.equal(computed.active,'rgb(184, 51, 45)');assert(!/Fraunces|Nunito/.test(computed.heading));
+   assert.equal(await p.locator('.workspace-navigation button').count(),5);
+   const computed=await p.evaluate(()=>({bg:getComputedStyle(document.querySelector('.redesign-app')).backgroundColor,heading:getComputedStyle(document.querySelector('h1')).fontFamily,active:getComputedStyle(document.querySelector('.workspace-navigation button.active')).color}));
+   assert.equal(computed.bg,'rgb(250, 246, 238)');assert.equal(computed.active,width>=1024?'rgb(255, 255, 255)':'rgb(168, 47, 41)');assert(!/Fraunces|Nunito/.test(computed.heading));
    if(width===390)await p.screenshot({path:out+'/brand-v13-'+name.toLowerCase()+'.png'});
   }
  }

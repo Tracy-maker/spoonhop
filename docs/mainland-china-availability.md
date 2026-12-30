@@ -1,3 +1,5 @@
+> **Historical only — withdrawn by owner on 29 December 2026.** Mainland China and VPN compatibility are no longer product requirements. Active market: Australia. See [Australia scope](australia-catalogue.md).
+
 # Mainland China access — P0 decision and verification
 ## Known facts, not actual mainland measurements
 - Current owner-only URL is https://spoonhop-kitchen.ritayix.chatgpt.site/ . Sites manages the outer identity/session and forwards a trusted authenticated account header to the Worker. SpoonHop has no independent standalone registration, email/password recovery or production login provider. D1 isolates rows by server-authorized account; do not expose user data or replace this with client-supplied identity.

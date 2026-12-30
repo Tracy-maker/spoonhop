@@ -9,7 +9,7 @@ import {groupFridgeBatches,batchPriority} from './fridgeGroups.ts';
 import {ingredientIllustration,sceneIllustration} from './visualAssets.ts';
 import {IngredientIllustration,FoodIllustration} from './FoodIllustration.tsx';
 import './design/fridge-unified.css';
-import {useWorkspaceLayout} from './DeviceCapture.tsx';
+import {useWorkspaceLayout,useHandheldCapture} from './DeviceCapture.tsx';
 import {FridgeSetup,ProfileCabinet,SetupLink} from './FridgeSetup.tsx';
 import {visualStorageRows,visualPositions,type FridgeProfile} from './fridgeProfile.ts';
 
@@ -35,7 +35,7 @@ export function QuickEditor({batch,zh,onSave,onDetails,onRestock}:{batch:Batch;z
  </form>
 }
 export function InteractiveFridge({batches,onEdit,onAdd,onList,onQuickEdit,onMobileQuick,onBack,onScan,onUse,desktopDetails,desktopRenderDetails,desktopDetailId,onDesktopClear,detailOpen=false,language='English',storage,onStorageChange,profile,onProfileChange}:{batches:Batch[];onEdit:(b:Batch)=>void;onAdd:()=>void;onList?:()=>void;onQuickEdit?:(batch:Batch,qty:number,storage:Storage)=>void;onMobileQuick?:(batch:Batch)=>void;onBack?:()=>void;onScan?:()=>void;onUse?:(batch:Batch,amount:number)=>void;desktopDetails?:React.ReactNode;desktopRenderDetails?:(b:Batch)=>React.ReactNode;desktopDetailId?:string|null;onDesktopClear?:()=>void;detailOpen?:boolean;language?:string;storage?:Storage;onStorageChange?:(s:Storage)=>void;profile?:FridgeProfile;onProfileChange?:(profile:FridgeProfile|undefined)=>void}){
- const desktop=useWorkspaceLayout(768),wide=useWorkspaceLayout(),zh=chinese(language),tr=(en:string,cn:string)=>zh?cn:en,id=useId();
+ const capture=useHandheldCapture(),desktop=useWorkspaceLayout(768),wide=useWorkspaceLayout(),zh=chinese(language),tr=(en:string,cn:string)=>zh?cn:en,id=useId();
  const [setupOpen,setSetupOpen]=useState(false);
  const [searchOpen,setSearchOpen]=useState(false),[dockDismissed,setDockDismissed]=useState(false);const [open,setOpen]=useState(true),[chosen,setChosen]=useState<Storage>('Fridge'),[q,setQ]=useState(''),[selectedId,setSelectedId]=useState<string>(''),[shelfPage,setShelfPage]=useState(0),[groupId,setGroupId]=useState<string|null>(null);const groupDialog=useRef<HTMLDialogElement>(null);
  const current=storage||chosen;
@@ -69,7 +69,7 @@ useEffect(()=>{const el=groupDialog.current;if(activeGroup&&el&&!el.open)el.show
     {onBack&&<button type="button" className="iconbtn fridge-back" onClick={onBack} aria-label={tr('Back to Today','返回今日')}><ChevronLeft size={22} strokeWidth={1.6}/></button>}
     <h1>{detailOpen?tr('Food details','食材详情'):tr('My fridge','我的冰箱')}</h1>
     <div className="page-icon-actions">
-     {!desktop&&onScan&&<button className="iconbtn" type="button" onClick={onScan} aria-label={tr('Scan groceries','扫描食材')}><ScanLine size={23}/></button>}
+     {capture&&onScan&&<button className="iconbtn" type="button" onClick={onScan} aria-label={tr('Scan groceries','扫描食材')}><ScanLine size={23}/></button>}
      <button className={desktop?"primary studio-add-groceries":"iconbtn"} type="button" onClick={onAdd} aria-label={tr('Add groceries','添加食材')}><Plus size={24} strokeWidth={1.6}/>{desktop&&tr('Add groceries','添加食材')}</button>
      {!wide&&<button type="button" className="iconbtn shelf-search-toggle" onClick={()=>setSearchOpen(x=>!x)} aria-expanded={searchOpen||!!q} aria-controls={id+'-search'} aria-label={tr('Open search','打开搜索')}><Search size={21} strokeWidth={1.7}/></button>}
     </div>

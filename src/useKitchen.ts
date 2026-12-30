@@ -31,7 +31,7 @@ export function useKitchen(prepare:(s:State)=>State){
    if(!cloud.state)throw Error('Original cloud kitchen could not be verified. Keep this tab open.');
    const dirty=isDirty()&&JSON.stringify(ref.current)!==JSON.stringify(cloud.state),conflict=dirty&&revision.current!==cloud.revision;
    if(dirty){saved.current=JSON.stringify(cloud.state);if(!conflict)revision.current=cloud.revision;}
-   else{revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(cloud.state);}
+   else{revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(prepare(cloud.state));}
    modeRef.current='cloud';setMode('cloud');setPaused(conflict);failure.current=conflict?'conflict':null;setSaveErr(conflict?'Unsaved edits retained. Export before choosing the newer cloud version.':'');setSyncStatus(conflict?'Conflict · another device changed this kitchen':dirty?'Changes waiting to sync':'Cloud kitchen · synced');setLastSync(Date.now());
   }catch(e){setSaveErr((e as Error).message)}finally{busy.current=false;setTick(x=>x+1)}
  },[]);
@@ -55,7 +55,7 @@ export function useKitchen(prepare:(s:State)=>State){
   if(!scope.current||scope.current!==cloud.scope){lockAccount();return;}
   if(modeRef.current==='available')return;
   if(!cloud.state)throw Error('Cloud kitchen no longer exists');if(!force&&isDirty())return;
-  scope.current=cloud.scope;if(cloud.revision!==revision.current||force){revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(cloud.state);}setPaused(false);setSaveErr('');setSyncStatus('Cloud kitchen · synced')
+  scope.current=cloud.scope;if(cloud.revision!==revision.current||force){revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(prepare(cloud.state));}setPaused(false);setSaveErr('');setSyncStatus('Cloud kitchen · synced')
  }catch(e){if(identityFailure(e))lockAccount();else{setSyncStatus('Unable to refresh cloud kitchen');setSaveErr((e as Error).message)}}finally{busy.current=false;setTick(x=>x+1)}},[lockAccount]);
  useEffect(()=>{if(mode!=='cloud'&&mode!=='available')return;let last=0;const wake=()=>{if(document.visibilityState!=='visible'){last=0;return;}if(Date.now()-last>15_000){last=Date.now();void pull()}};window.addEventListener('focus',wake);document.addEventListener('visibilitychange',wake);return()=>{window.removeEventListener('focus',wake);document.removeEventListener('visibilitychange',wake)}},[mode,pull]);
  useEffect(()=>{if(mode!=='cloud'&&mode!=='offline'&&mode!=='locked')return;const guard=(e:BeforeUnloadEvent)=>{if(isDirty()&&(mode==='cloud'||mode==='locked'||lastVault.current!==JSON.stringify(ref.current))){e.preventDefault();e.returnValue=''}};window.addEventListener('beforeunload',guard);return()=>window.removeEventListener('beforeunload',guard)},[mode]);
@@ -81,9 +81,9 @@ export function useKitchen(prepare:(s:State)=>State){
    if((modeRef.current as Mode)==='locked')throw Error('Verify the original account before unlocking.');
    vault.current=session;setVaultUnlocked(true);lastVault.current=JSON.stringify(payload.state);lastVaultFingerprint.current=JSON.stringify([payload.revision,payload.dirty,lastVault.current]);
    if(modeRef.current==='cloud'){
-    if(payload.dirty){const mismatch=payload.revision!==revision.current;revision.current=payload.revision;setS(payload.state);setPaused(mismatch);failure.current=mismatch?'conflict':null;setSyncStatus(mismatch?'Conflict · another device changed this kitchen':'Offline changes waiting to sync');if(mismatch)setSaveErr('Offline edits retained. Export a backup before choosing the newer cloud version.')}
+    if(payload.dirty){const mismatch=payload.revision!==revision.current;revision.current=payload.revision;setS(prepare(payload.state));setPaused(mismatch);failure.current=mismatch?'conflict':null;setSyncStatus(mismatch?'Conflict · another device changed this kitchen':'Offline changes waiting to sync');if(mismatch)setSaveErr('Offline edits retained. Export a backup before choosing the newer cloud version.')}
     else setTick(x=>x+1);
-   }else{scope.current=undefined;revision.current=payload.revision;saved.current=payload.dirty?'':JSON.stringify(payload.state);setS(payload.state);setMode('offline');setPaused(false);setSyncStatus('Offline kitchen · not connected to cloud');setSaveErr('')}
+   }else{scope.current=undefined;revision.current=payload.revision;saved.current=payload.dirty?'':JSON.stringify(payload.state);setS(prepare(payload.state));setMode('offline');setPaused(false);setSyncStatus('Offline kitchen · not connected to cloud');setSaveErr('')}
    setOfflineStatus('Encrypted offline copy unlocked')
   }catch(e){setOfflineStatus((e as Error).message)}finally{vaultAction.current=false;setOfflineBusy(false)}
  };
@@ -93,7 +93,7 @@ export function useKitchen(prepare:(s:State)=>State){
    if(cloud.scope!==session.scope||!cloud.state)throw Error('Sign in with the original cloud account to sync. Offline records remain on this device.');
    scope.current=cloud.scope;const dirty=isDirty()&&JSON.stringify(ref.current)!==JSON.stringify(cloud.state),mismatch=dirty&&cloud.revision!==revision.current;
    if(dirty){saved.current=JSON.stringify(cloud.state);if(!mismatch)revision.current=cloud.revision;setPaused(mismatch);failure.current=mismatch?'conflict':null;setSyncStatus(mismatch?'Conflict · another device changed this kitchen':'Offline changes waiting to sync');if(mismatch)setSaveErr('Offline edits retained. Export before choosing the newer cloud version.')}
-   else{revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(cloud.state);setPaused(false);failure.current=null;setSyncStatus('Cloud kitchen · synced');setSaveErr('')}
+   else{revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(prepare(cloud.state));setPaused(false);failure.current=null;setSyncStatus('Cloud kitchen · synced');setSaveErr('')}
    setMode('cloud');
   }catch(e){scope.current=undefined;setSyncStatus('Offline kitchen · sign in to the original account to sync');setSaveErr((e as Error).message)}
   finally{busy.current=false;setTick(x=>x+1)}

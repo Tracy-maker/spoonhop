@@ -1,3 +1,4 @@
+import {catalogueCanonical} from './auCatalogue.ts';
 import {validFridgeProfile,type FridgeProfile} from './fridgeProfile.ts';
 export type Unit='g'|'kg'|'ml'|'L'|'pcs'|'portion'|'pack';
 export type Processing='Unknown'|'Fresh / raw'|'Frozen / unprepared'|'Semi-prepared'|'Heat and eat'|'Ready to eat'|'Shelf-stable';
@@ -21,7 +22,7 @@ export const dayOffset=(n:number)=>{const d=new Date();d.setDate(d.getDate()+n);
 export const normalize=(s:string)=>s.trim().toLocaleLowerCase().replace(/\s+/g,' ');
 const synonyms:Record<string,string>={'tomatoes':'tomato','番茄':'tomato','西红柿':'tomato','eggs':'egg','鸡蛋':'egg','potatoes':'potato','土豆':'potato','马铃薯':'potato','洋葱':'onion','onions':'onion','胡萝卜':'carrot','carrots':'carrot','大米':'rice','米饭':'rice','鸡肉':'chicken','豆腐':'tofu','菠菜':'spinach','西兰花':'broccoli','大蒜':'garlic','面条':'noodles','姜':'ginger','蘑菇':'mushroom','mushrooms':'mushroom'};
 export function ownValue<T>(record:Record<string,T>,name:string):T|undefined{return Object.hasOwn(record,name)?record[name]:undefined;}
-export const key=(s:string)=>{const n=normalize(s);return ownValue(synonyms,n)||n};
+export const key=(s:string)=>{const n=normalize(s);return catalogueCanonical(ownValue(synonyms,n)||n)};
 // Separate generic matching, exact product/specification identity and physical batch IDs.
 // Existing non-GTIN keys (three fields) remain readable; package count is a
 // purchase amount, not identity. A missing/ambiguous legacy spec is never guessed.
@@ -105,7 +106,7 @@ export function match(batches:Batch[],r:Recipe,servings:number){const needs=comb
 export function assertAllocated(result:{missing:Need[]}){if(result.missing.length)throw Error('Not enough usable '+result.missing[0].name+' in your kitchen. Review the actual amount.');}
 export function deduct(batches:Batch[],needs:Need[]){const result=allocateInventory(batches,needs);assertAllocated(result);return result.batches;}
 export function estimatedCost(batches:Batch[],needs:Need[]){return allocateInventory(batches,needs).costs;}
-export const regions=[['Australia','AUD','English'],['China','CNY','中文'],['Japan','JPY','日本語'],['Germany','EUR','Deutsch'],['United States','USD','English'],['United Kingdom','GBP','English'],['South Korea','KRW','한국어'],['Singapore','SGD','English'],['India','INR','English'],['Thailand','THB','ไทย'],['France','EUR','Français'],['Italy','EUR','Italiano'],['Egypt','EGP','العربية'],['Brazil','BRL','Português'],['Mexico','MXN','Español'],['South Africa','ZAR','English'],['Malaysia','MYR','English'],['Indonesia','IDR','Bahasa Indonesia'],['Canada','CAD','English'],['New Zealand','NZD','English'],['Other','','English']] as const;
+export const regions=[['Australia','AUD','English']] as const;
 export const initial=():State=>({version:1,batches:[],logs:[],meals:[],shopping:[],favorites:[],customRecipes:[],demo:false,settings:{country:'',city:'',currency:'',language:'Auto',household:2,cuisine:'Any cuisine',customCuisine:'',allergens:''}});
 /** History keeps the purchase evidence, not a duplicated instruction manual. */
 export function purchaseFoodSnapshot(f?:FoodProfile):FoodProfile|undefined{

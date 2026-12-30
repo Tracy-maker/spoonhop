@@ -24,6 +24,14 @@ export function receiptMetadata(raw:string){
  const currency=raw.match(/^\s*(?:CURRENCY|币种)\s*[:：]\s*([A-Z]{3})\s*$/im)?.[1]?.toUpperCase();
  return {store,date:verified,currency};
 }
+/** Explicit foreign currency is incompatible with a NEW AU/AUD purchase. Do
+ * not silently reparse a foreign receipt as AUD; a plain dollar sign alone
+ * does not identify a currency and remains for the user's AUD confirmation. */
+export function hasForeignReceiptCurrency(raw:string){
+ const codes=raw.matchAll(/^\s*(?:CURRENCY|币种)\s*[:：]\s*([A-Z]{3})\s*$/gim);
+ if([...codes].some(code=>code[1].toUpperCase()!=='AUD'))return true;
+ return /(?:[¥￥€£]\s*\d|\d\s*(?:円|€|£|¥|￥)|(?<![A-Za-z])(?:US|NZ|CA|HK|SG|C|S)\s*\$\s*\d)/i.test(raw);
+}
 export function parseReceipt(raw:string,currency='AUD'):ReceiptLine[]{
  const places=new Intl.NumberFormat('en',{style:'currency',currency}).resolvedOptions().maximumFractionDigits??2;
  const itemPrice=new RegExp('^(.+?)\\s+(?:[$¥￥€£“”]\\s*)?(\\d+'+(places?'[.,]\\d{'+places+'}':'')+')\\s*(?:円|€)?\\s*$');

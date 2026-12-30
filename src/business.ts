@@ -1,5 +1,5 @@
-import {countryCode} from './locale.ts';
-import {addBatch,base,compatible,fromBase,key,localDate,foodProductKey,needIdentity,resolveProductNeed,purchaseFoodSnapshot,scaled,uid,allocateInventory,assertAllocated,type Batch,type Log,type CookingFeedback,type Meal,type Need,type Recipe,type Shop,type State} from './model.ts';
+import {countryCode,marketCountryCode,marketCurrency} from './locale.ts';
+import {addBatch,base,compatible,fromBase,key,localDate,foodProductKey,needIdentity,resolveProductNeed,purchaseFoodSnapshot,scaled,uid,allocateInventory,assertAllocated,validCalendarDate,type Batch,type Log,type CookingFeedback,type Meal,type Need,type Recipe,type Shop,type State} from './model.ts';
 
 const EPS=0.00001;
 const round=(v:number)=>Math.round(v*100000)/100000;
@@ -153,8 +153,15 @@ export function finishMeal(s:State,recipe:Recipe,used:Need[],leftovers:number,co
  return reconcileShopping({...s,batches,logs:[...s.logs,log],meals:s.meals.map(m=>m.id===mealId?{...m,completedAt:localDate(),cookId}:m)},recipes);
 }
 export function estimateShoppingItem(s:State,item:Shop){
- const resolved=resolveProductNeed(item,s.batches);if(!resolved)return null;
- const last=[...s.logs].reverse().sort((a,b)=>b.date.localeCompare(a.date)).find(l=>l.type==='Purchase'&&l.amount!==null&&l.items?.length===1&&(item.productKey?group({...l.items[0],productKey:l.food?foodProductKey({name:l.name,food:l.food}):l.items[0].productKey})===group(resolved)&&l.currency===s.settings.currency&&l.food?.country===countryCode(s.settings.country):key(l.items[0].name)===key(item.name)&&compatible(l.items[0].unit,item.unit)&&(!l.food?.country||l.food.country===countryCode(s.settings.country))));
- if(!last||last.amount===null||!last.items?.[0]||!last.items[0].qty)return null;
- return {amount:last.amount*base(item.qty,item.unit)/base(last.items[0].qty,last.items[0].unit),currency:last.currency,store:last.store||'',date:last.date};
+ const resolved=resolveProductNeed(item,s.batches);if(!resolved||countryCode(s.settings.country)!==marketCountryCode||s.settings.currency!==marketCurrency)return null;
+ const today=localDate();
+ const candidates=[...s.logs].reverse().filter(l=>l.type==='Purchase'&&l.currency===marketCurrency&&l.amount!==null&&Number.isFinite(l.amount)&&l.amount>=0&&l.date&&validCalendarDate(l.date)&&l.date<=today&&l.items?.length===1&&Number.isFinite(l.items[0].qty)&&l.items[0].qty>0&&
+  (item.productKey?
+   l.food?.country===marketCountryCode&&group({...l.items[0],productKey:l.food?foodProductKey({name:l.name,food:l.food}):l.items[0].productKey})===group(resolved):
+   key(l.items[0].name)===key(item.name)&&compatible(l.items[0].unit,item.unit)&&(!l.food?.country||l.food.country===marketCountryCode)&&(item.source==='manual'||!['Heat and eat','Semi-prepared'].includes(l.food?.processing||''))));
+ // Keep old AUD receipts without country available as clearly labelled
+ // personal history, but prefer known Australian observations to that weaker evidence.
+ const last=candidates.sort((a,b)=>Number(b.food?.country===marketCountryCode)-Number(a.food?.country===marketCountryCode)||b.date.localeCompare(a.date))[0];
+ if(!last||last.amount===null||!last.items?.[0])return null;
+ return {amount:last.amount*base(item.qty,item.unit)/base(last.items[0].qty,last.items[0].unit),currency:last.currency,store:last.store||'',date:last.date,country:last.food?.country||''};
 }

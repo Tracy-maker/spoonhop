@@ -9,6 +9,6 @@ for(const file of await readdir('dist'))if(!['client','server','.openai'].includ
 for(const legacy of ['dish-photos','fridge-food','dishes','kitchen-table-v3.jpg'])await rm('dist/client/'+legacy,{recursive:true,force:true});
 await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});
 await build({entryPoints:['worker/index.ts'],bundle:true,format:'esm',platform:'browser',target:'es2022',outfile:'dist/server/index.js'});
-await writeFile('dist/server/wrangler.json',JSON.stringify({name:'spoonhop',main:'index.js',compatibility_date:'2026-12-01',assets:{directory:'../client',binding:'ASSETS',run_worker_first:true},d1_databases:[{binding:'DB',database_name:'spoonhop',database_id:'00000000-0000-4000-8000-000000000000'}]},null,2));
+await writeFile('dist/server/wrangler.json',JSON.stringify({name:'spoonhop',main:'index.js',compatibility_date:'2026-12-01',assets:{directory:'../client',binding:'ASSETS',run_worker_first:true},d1_databases:[{binding:'DB',database_name:'spoonhop',database_id:'00000000-0000-4000-8000-000000000000'}],...(hosting.r2==='BUCKET'?{r2_buckets:[{binding:'BUCKET',bucket_name:'spoonhop-catalogue-art'}]}:{})},null,2));
 await writeFile('dist/.openai/hosting.json',JSON.stringify(hosting,null,2));
 await cp('drizzle','dist/.openai/drizzle',{recursive:true});
