@@ -6,8 +6,8 @@ import {ingredientIllustration} from '../src/visualAssets.ts';
 import {foodProductKey,initial,stock,type Batch} from '../src/model.ts';
 import {approvedCatalogueAsset} from '../src/catalogueArt.ts';
 test('AU catalogue has distinct generic foods and comprehensive produce categories',()=>{
- assert.equal(auCatalogue.length,374);assert.equal(new Set(auCatalogue.map(x=>x.name)).size,374);assert.equal(catalogueGroups.length,19);
- for(const name of ['swede','silverbeet','wombok','choy sum','nashi pear','beetroot','fennel','portobello mushroom','thai basil','rockmelon','passionfruit','frozen pizza','tangyuan','canned tuna','biscuit','cheddar','chicken wings'])assert(catalogueEntry(name),name);
+ assert.equal(auCatalogue.length,384);assert.equal(new Set(auCatalogue.map(x=>x.name)).size,384);assert.equal(catalogueGroups.length,19);
+ for(const name of ['swede','silverbeet','wombok','choy sum','nashi pear','beetroot','fennel','portobello mushroom','thai basil','rockmelon','passionfruit','frozen pizza','tangyuan','canned tuna','biscuit','cheddar','chicken wings','frozen meat pie','frozen chicken schnitzel','frozen battered fish','frozen shortcrust pastry','frozen naan','frozen potato wedges','soy milk','oat milk','almond milk','rice milk'])assert(catalogueEntry(name),name);
  assert.equal(searchCatalogue('granny smith')[0].name,'apple');assert.equal(searchCatalogue('organic apples')[0].name,'apple');assert.equal(searchCatalogue('香菇')[0].name,'shiitake mushroom');assert.equal(searchCatalogue('YOGHURT')[0].name,'yogurt');assert.equal(searchCatalogue('not in catalogue').length,0);assert.equal(searchCatalogue('','Fruit',500).length,48);
 });
 
@@ -45,10 +45,10 @@ test('exact spelling equivalents work without replacing branded or different phy
 test('public catalogue artwork plan is exact and unapproved hosted art is never mapped',()=>{
  const manifest=JSON.parse(readFileSync('docs/au-catalogue-artwork.json','utf8'));
  assert.equal(manifest.entries.length,auCatalogue.length);assert.deepEqual(manifest.entries.map((x:{name:string})=>x.name),auCatalogue.map(x=>x.name));
- assert.equal(manifest.total,374);assert.equal(manifest.existingReviewed,32);assert.equal(manifest.pending,342);assert.equal(manifest.existingReviewed+manifest.pending,manifest.total);
+ assert.equal(manifest.total,384);assert.equal(manifest.existingReviewed,32);assert.equal(manifest.pending,352);assert.equal(manifest.existingReviewed+manifest.pending,manifest.total);
  assert.equal(manifest.entries.filter((x:{status:string})=>x.status==='existing-reviewed').length,32);
  const pending=manifest.entries.filter((x:{status:string})=>x.status==='pending-generation-and-hosting');
- assert.equal(new Set(pending.map((x:{objectKeyPrefix:string})=>x.objectKeyPrefix)).size,342);
+ assert.equal(new Set(pending.map((x:{objectKeyPrefix:string})=>x.objectKeyPrefix)).size,352);
  for(const n of ['shiitake mushroom','lotus root','garlic chives','frozen mango','dumpling wrappers']){assert.equal(approvedCatalogueAsset(n),undefined);assert.equal(ingredientIllustration(n),undefined);}
 
 });

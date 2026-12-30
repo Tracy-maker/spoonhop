@@ -57,6 +57,17 @@ try{
    await dialog.getByRole('button',{name:'Close',exact:true}).click();await dialog.waitFor({state:'hidden'});
    if(width===390||width===1440){await nav('Fridge');await page.getByRole('button',{name:'Add groceries',exact:true}).first().click();await dialog.getByLabel('Ingredient',{exact:true}).fill('apple');await dialog.getByRole('button',{name:'Browse Australian groceries'}).click();const cat=dialog.getByRole('region',{name:'Australian grocery catalogue'});await cat.getByLabel('Search groceries').fill('shiitake');const item=cat.getByRole('button',{name:/^shiitake mushroom(?: |$)/});await item.waitFor();assert.equal(await item.locator('img').count(),0);await item.click();assert.equal(await dialog.getByLabel('Ingredient',{exact:true}).inputValue(),'shiitake mushroom');await dialog.getByRole('button',{name:/^Save to (fridge|freezer|pantry)$/i}).click();await dialog.waitFor({state:'hidden'});}
   }
+  if(width===390||width===1440){
+   await nav('Fridge');
+   const dialog=page.locator('dialog[open]');
+   const receipt='COLES 0283\nDATE 30/12/2026\nReceipt No: QAPUBLIC123\nTOMATOES 3.00\n600 g @ $5.00/kg\nTOTAL 3.00';
+   const enterReceipt=async()=>{await page.getByRole('button',{name:'Add groceries',exact:true}).first().click();await dialog.getByRole('button',{name:handheld?'Receipt':'Upload receipt',exact:true}).click();await dialog.getByText('Paste or edit receipt text',{exact:true}).click();await dialog.getByLabel('Receipt text (editable or paste electronic receipt)').fill(receipt);await dialog.getByRole('button',{name:'Extract items from text'}).click();await dialog.getByLabel('Apply storage to all').selectOption('Fridge');assert.equal(await dialog.getByLabel('Quantity',{exact:true}).inputValue(),'600');};
+   const state=()=>page.evaluate(()=>new Promise((resolve,reject)=>{const o=indexedDB.open('spoonhop-pages-demo',1);o.onerror=()=>reject(o.error);o.onsuccess=()=>{const db=o.result;const r=db.transaction('kitchen').objectStore('kitchen').get('state');r.onsuccess=()=>{db.close();resolve(r.result)};r.onerror=()=>{db.close();reject(r.error)}}}));
+   await enterReceipt(); await dialog.getByRole('button',{name:'Confirm 1 item',exact:true}).click();await dialog.waitFor({state:'hidden'});
+   let saved;for(let n=0;n<40;n++){saved=await state();if(saved?.logs?.some(l=>l.receipt?.startsWith('receipt-v2-')))break;await page.waitForTimeout(100)}
+   const recorded=saved.logs.filter(l=>l.receipt?.startsWith('receipt-v2-'));assert.equal(recorded.length,1);assert.equal(recorded[0].amount,3);assert.equal(recorded[0].items[0].qty,600);assert.equal(recorded[0].items[0].unit,'g');assert(!JSON.stringify(saved).includes('QAPUBLIC123'));
+   await page.reload();await page.locator('.today-stage').waitFor();await nav('Fridge');await enterReceipt();let warning='';page.once('dialog',d=>{warning=d.message();return d.dismiss()});await dialog.getByRole('button',{name:'Confirm 1 item',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('dialog[open] .batch-confirm-action')?.disabled);assert(warning.includes('already recorded'));assert.deepEqual((await state()).logs,saved.logs);await dialog.getByRole('button',{name:'Close',exact:true}).click();
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('Public Pages layout and local-only checks passed:',width);await ctx.close();
  }
 }finally{await browser.close();server.close()}
