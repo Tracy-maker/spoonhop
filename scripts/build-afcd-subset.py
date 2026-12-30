@@ -72,6 +72,25 @@ peanut|peanut butter|F006579|g|protein
 parsley|parsley|F006321|g|other
 paprika|paprika|F006316|g|other
 pepper|pepper|F006618|g|other
+bread|wholemeal bread|F001553|g|grains
+brownrice|brown rice|F007648|g|grains
+millet|millet|F005692|g|grains
+barley|barley|F000379|g|grains
+couscous|couscous|F003239|g|grains
+soba|soba noodles|F006043|g|grains
+pork|lean pork fillet|F006899|g|protein
+kidney|canned kidney beans|F000448|g|protein
+tomatocan|canned tomatoes|F010071|g|vegetables
+almond|almond|F006081|g|protein
+walnut|walnut|F006116|g|protein
+tahini|tahini|F009076|g|protein
+coconutmilk|coconut milk|F002990|g|other
+barramundi|barramundi|F000386|g|protein
+mackerel|mackerel|F005268|g|protein
+prawn|prawn|F007433|g|protein
+peas|frozen peas|F006538|g|vegetables
+tortilla|tortilla|F001669|g|grains
+lowfatmilk|low fat milk|F005614|ml|dairy
 '''
 food=openpyxl.load_workbook(args.food,read_only=True,data_only=True)['Food details']
 details={r[0]:r for r in food.iter_rows(min_row=4,values_only=True) if isinstance(r[0],str)}

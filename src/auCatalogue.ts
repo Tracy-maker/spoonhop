@@ -169,6 +169,7 @@ pecan|碧根果|pecans
 pistachio|开心果|pistachios
 peanut|花生|peanuts
 peanut butter|花生酱
+tahini|芝麻酱
 hazelnut|榛子|hazelnuts
 mixed nuts|混合坚果
 sultanas|葡萄干|raisins
@@ -190,6 +191,7 @@ beef mince|牛肉末
 lean beef mince|低脂牛肉末
 steak|牛排
 pork|猪肉
+lean pork fillet|瘦猪里脊
 pork mince|猪肉末
 pork belly|五花肉
 lamb|羊肉
@@ -199,6 +201,7 @@ bacon|培根
 ham|火腿
 fish|鱼
 salmon|三文鱼
+mackerel|鲭鱼
 barramundi|尖吻鲈|asian sea bass
 tuna|金枪鱼
 prawn|虾|shrimp;prawns
@@ -215,6 +218,7 @@ smoked salmon|烟熏三文鱼`],
   ["Dairy & eggs","Dairy & Eggs",`egg|鸡蛋
 milk|牛奶|fresh milk
 skim milk|脱脂牛奶
+low fat milk|低脂牛奶
 uht milk|常温牛奶|long life milk;long-life milk;长保质期牛奶
 yogurt|酸奶|yoghurt
 cheese|奶酪
@@ -272,6 +276,7 @@ sandwich|三明治
 hummus|鹰嘴豆泥
 deli salad|熟食沙拉`],
   ["Bakery","Bakery",`bread|面包
+wholemeal bread|全麦面包
 sourdough|酸面包
 bread roll|小面包
 wrap|薄饼卷
@@ -280,13 +285,15 @@ croissant|可颂
 bagel|贝果
 muffin|玛芬
 flatbread|扁面包
-wholemeal pita|全麦皮塔饼`],
+wholemeal pita|全麦皮塔饼
+tortilla|小麦薄饼`],
   ["Canned & preserved","Canned Food",`canned fish|鱼罐头
 canned tuna|金枪鱼罐头
 canned salmon|三文鱼罐头
 canned sardines|沙丁鱼罐头
 canned tomatoes|番茄罐头
 canned beans|豆子罐头
+canned kidney beans|红腰豆罐头
 canned chickpeas|鹰嘴豆罐头
 canned corn|玉米罐头
 canned fruit|水果罐头
@@ -313,6 +320,8 @@ popcorn|爆米花
 muesli bar|麦片棒
 rice crackers|米饼`],
   ["Pantry staples","Grains & Dry Goods",`rice|大米
+brown rice|糙米
+millet|小米
 pasta|意大利面
 wholemeal pasta|全麦意大利面
 noodles|面条
@@ -333,6 +342,7 @@ polenta|玉米粗粉
 rice noodles|米粉|rice vermicelli;rice sticks;河粉
 egg noodles|鸡蛋面
 udon|乌冬面
+soba noodles|荞麦面
 ramen noodles|拉面
 sweet potato noodles|红薯粉条|sweet potato glass noodles;红薯粉丝
 jasmine rice|茉莉香米

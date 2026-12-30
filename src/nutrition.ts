@@ -13,7 +13,7 @@ export const afcdSource={
 };
 type Nutrient=keyof typeof data.tomato.nutrients;
 export type FoodGroup='vegetables'|'fruit'|'grains'|'protein'|'dairy'|'other';
-const commonSignals:Partial<Record<keyof typeof data,readonly string[]>>={oats:['oats'],milk:['milk'],skim:['milk'],yogurt:['milk'],cheddar:['milk'],cottage:['milk'],egg:['egg'],tofu:['soy'],soy:['soy','wheat (check label)'],pasta:['wheat'],wholemealpasta:['wheat'],pita:['wheat'],peanut:['peanut'],salmon:['fish'],tuna:['fish']};
+const commonSignals:Partial<Record<keyof typeof data,readonly string[]>>={oats:['oats'],milk:['milk'],skim:['milk'],yogurt:['milk'],cheddar:['milk'],cottage:['milk'],egg:['egg'],tofu:['soy'],soy:['soy','wheat (check label)'],pasta:['wheat'],wholemealpasta:['wheat'],pita:['wheat'],peanut:['peanut'],salmon:['fish'],tuna:['fish'],bread:['wheat'],barley:['barley'],couscous:['wheat'],soba:['wheat (check label)'],tortilla:['wheat'],almond:['almond','tree nuts'],walnut:['walnut','tree nuts'],tahini:['sesame'],barramundi:['fish'],mackerel:['fish'],prawn:['crustacean'],lowfatmilk:['milk']};
 export const recipeIngredientSignals=(recipe:Recipe)=>{const d=reviewedDefinition(recipe);return d?[...new Set(d.inputs.flatMap(([token])=>commonSignals[token]||[]))]:null};
 export const nutrientUnits:Record<Nutrient,string>={energyKJ:'kJ',proteinG:'g',fatG:'g',fibreG:'g',sugarsG:'g',carbsG:'g',sodiumMg:'mg'};
 /** Ingredient estimates only, based on the exact measured edible raw/cooked

@@ -3,7 +3,7 @@ import {afcdSource,nutritionEstimate,recipeIngredientSignals,nutrientUnits,type 
 import {reviewedDefinition} from './reviewedRecipes.ts';
 import type {Recipe,Meal} from './model.ts';
 type Lang={language:string};
-const signalsZh:Record<string,string>={oats:'燕麦',milk:'乳类',egg:'蛋',soy:'大豆',wheat:'小麦','wheat (check label)':'小麦（核对标签）',peanut:'花生',fish:'鱼类'};
+const signalsZh:Record<string,string>={oats:'燕麦',milk:'乳类',egg:'蛋',soy:'大豆',wheat:'小麦','wheat (check label)':'小麦（核对标签）',peanut:'花生',fish:'鱼类',barley:'大麦',almond:'杏仁',walnut:'核桃','tree nuts':'树坚果',sesame:'芝麻',crustacean:'甲壳类'};
 const groups:Record<FoodGroup,[string,string]>={vegetables:['Vegetables','蔬菜'],fruit:['Fruit','水果'],grains:['Grains','谷物'],protein:['Protein foods','蛋白质类食物'],dairy:['Dairy','乳制品'],other:['Other','其他']};
 export function NutritionSources({language}:Lang){
  const zh=chinese(language);

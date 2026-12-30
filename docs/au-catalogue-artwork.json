@@ -1,9 +1,9 @@
 {
   "market": "AU",
   "currency": "AUD",
-  "total": 391,
+  "total": 401,
   "existingReviewed": 32,
-  "pending": 359,
+  "pending": 369,
   "cloudBinding": "BUCKET",
   "entries": [
     {
@@ -1154,6 +1154,13 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "tahini",
+      "group": "Nuts & dried fruit",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/tahini/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "hazelnut",
       "group": "Nuts & dried fruit",
       "status": "pending-generation-and-hosting",
@@ -1298,6 +1305,13 @@
       "existingPath": "/art/ingredients/pork.webp"
     },
     {
+      "name": "lean pork fillet",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/lean-pork-fillet/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "pork mince",
       "group": "Meat & seafood",
       "status": "pending-generation-and-hosting",
@@ -1358,6 +1372,13 @@
       "group": "Meat & seafood",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/salmon/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "mackerel",
+      "group": "Meat & seafood",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/mackerel/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -1468,6 +1489,13 @@
       "group": "Dairy & eggs",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/skim-milk/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "low fat milk",
+      "group": "Dairy & eggs",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/low-fat-milk/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -1856,6 +1884,13 @@
       "existingPath": "/art/ingredients/bread.webp"
     },
     {
+      "name": "wholemeal bread",
+      "group": "Bakery",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/wholemeal-bread/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "sourdough",
       "group": "Bakery",
       "status": "pending-generation-and-hosting",
@@ -1919,6 +1954,13 @@
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
+      "name": "tortilla",
+      "group": "Bakery",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/tortilla/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "canned fish",
       "group": "Canned & preserved",
       "status": "existing-reviewed",
@@ -1957,6 +1999,13 @@
       "group": "Canned & preserved",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/canned-beans/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "canned kidney beans",
+      "group": "Canned & preserved",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/canned-kidney-beans/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {
@@ -2139,6 +2188,20 @@
       "existingPath": "/art/ingredients/rice.webp"
     },
     {
+      "name": "brown rice",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/brown-rice/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "millet",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/millet/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
       "name": "pasta",
       "group": "Pantry staples",
       "status": "pending-generation-and-hosting",
@@ -2276,6 +2339,13 @@
       "group": "Pantry staples",
       "status": "pending-generation-and-hosting",
       "objectKeyPrefix": "au/udon/",
+      "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
+    },
+    {
+      "name": "soba noodles",
+      "group": "Pantry staples",
+      "status": "pending-generation-and-hosting",
+      "objectKeyPrefix": "au/soba-noodles/",
       "style": "mature semi-realistic original food cutout, transparent background, natural warm light, no logo/brand/text"
     },
     {

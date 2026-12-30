@@ -11,7 +11,7 @@ export function avoidsName(name:string,avoid:string[]){
  return avoid.some(a=>normalized===a||words.includes(a));
 }
 export function recipeEligible(recipe:Recipe,avoid:string[]){
- const signals=recipeIngredientSignals(recipe)||[];const avoidConcepts:Record<string,string[]>={milk:['milk','dairy','乳制品','奶'],egg:['egg','鸡蛋'],soy:['soy','soybean','soybeans','大豆','黄豆'],wheat:['wheat','gluten','小麦','麸质'],oats:['oats','gluten','燕麦','麸质'],peanut:['peanut','peanuts','花生'],fish:['fish','鱼']};
+ const signals=recipeIngredientSignals(recipe)||[];const avoidConcepts:Record<string,string[]>={milk:['milk','dairy','乳制品','奶'],egg:['egg','鸡蛋'],soy:['soy','soybean','soybeans','大豆','黄豆'],wheat:['wheat','gluten','小麦','麸质'],oats:['oats','gluten','燕麦','麸质'],peanut:['peanut','peanuts','花生'],fish:['fish','鱼'],barley:['barley','gluten','大麦','麸质'],almond:['almond','almonds','杏仁'],walnut:['walnut','walnuts','核桃'],'tree nuts':['tree nuts','tree nut','坚果'],sesame:['sesame','芝麻'],crustacean:['crustacean','crustaceans','shellfish','prawn','虾','甲壳类']};
  const matchesSignal=signals.some(signal=>{const concept=signal.replace(/ \(check label\)$/,'');return (avoidConcepts[concept]||[concept]).some(a=>avoid.includes(key(a)));});
  return !recipe.quick&&recipe.ingredients.length>0&&recipe.steps.length>0&&!avoidsName(recipe.name,avoid)&&!recipe.ingredients.some(n=>avoidsName(n.name,avoid))&&!matchesSignal;
 }
