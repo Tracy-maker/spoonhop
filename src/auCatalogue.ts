@@ -211,7 +211,8 @@ duck|鸭肉
 snapper|鲷鱼
 smoked salmon|烟熏三文鱼`],
   ["Dairy & eggs","Dairy & Eggs",`egg|鸡蛋
-milk|牛奶
+milk|牛奶|fresh milk
+uht milk|常温牛奶|long life milk;long-life milk;长保质期牛奶
 yogurt|酸奶|yoghurt
 cheese|奶酪
 cheddar|切达奶酪
@@ -404,7 +405,7 @@ export function searchCatalogue(query:string,group?:string,limit=12):CatalogueEn
  if(!q)return candidates.slice(0,limit);
  const ranked=(term:string)=>{
   const canonical=catalogueCanonical(term);
-  return candidates.map(x=>{const terms=[x.name,x.zh,...x.aliases].map(normalize);return {x,score:x.name===canonical||terms.includes(term)?0:terms.some(t=>t.startsWith(term))?1:terms.some(t=>t.includes(term))?2:99}}).filter(x=>x.score<99).sort((a,b)=>a.score-b.score||a.x.name.localeCompare(b.x.name));
+  return candidates.map(x=>{const terms=[x.name,x.zh,...x.aliases].map(normalize);return {x,score:x.name===canonical||terms.includes(term)?0:normalize(x.name).startsWith(term)||normalize(x.zh).startsWith(term)?1:terms.some(t=>t.startsWith(term))?2:terms.some(t=>t.includes(term))?3:99}}).filter(x=>x.score<99).sort((a,b)=>a.score-b.score||a.x.name.localeCompare(b.x.name));
  };
  // Only fall back to stripped marketing/packaging prefixes if the full query
  // matches nothing, preserving meaningful words in fresh dates, fresh herbs etc.

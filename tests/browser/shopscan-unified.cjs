@@ -39,7 +39,7 @@ const root=process.env.SPOON_QA_ORIGIN||'http://127.0.0.1:4184';
   await m.getByLabel('Paid price (original purchase total)').fill('0');await m.getByRole('button',{name:'Skip price',exact:true}).click();
   assert.equal(await m.getByLabel('Paid price (original purchase total)').inputValue(),'');
   for(const width of [320,360,430,390]){await p.setViewportSize({width,height:844});assert(await m.evaluate(el=>el.scrollWidth<=el.clientWidth+2),'scan width '+width)}
-  await m.getByRole('button',{name:'Save to fridge',exact:true}).click();await m.waitFor({state:'hidden'});
+  await m.getByRole('button',{name:/^Save to (fridge|freezer|pantry)$/i,exact:true}).click();await m.waitFor({state:'hidden'});
   const done=await saved(s=>s.batches.some(x=>x.name==='Unlisted freezer product'));const item=done.batches.find(x=>x.name==='Unlisted freezer product');
   assert.equal(item.storage,'Freezer');assert.equal(item.qty,2);assert.equal(item.unit,'pack');assert.equal(item.paid,null);assert.equal(item.food.barcode,'4006381333931');
   assert.equal(done.logs.length,seed.logs.length+1);assert.equal(done.logs[done.logs.length-1].amount,null);

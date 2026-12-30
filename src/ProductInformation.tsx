@@ -46,7 +46,7 @@ export function SettingsInformation({language,onOpen,index=false}:{language:stri
 const guide=[
  ['Bring groceries home','采购入库','Today → Add groceries. On a phone or iPad, scan a barcode or receipt; on a computer, choose foods, enter quantities, upload a receipt image or paste the receipt text. Check the results and save to Fridge, Freezer or Pantry.','在 Today 添加食品。手机或 iPad 可扫描条码或小票；电脑可选食品、录入数量、上传小票图片或粘贴电子小票文字。核对后存入冷藏、冷冻或储藏柜。'],
  ['See what you have','查看库存','Open Fridge and choose a storage area. Select a food to use, move or edit it. Search or switch to the list when your kitchen is full.','进入 Fridge，选择储藏区域。点击食品即可食用、移动或修改。食品较多时可搜索或切换列表。'],
- ['Cook tonight','今晚做什么','Open Cook, choose a recipe that matches your stock, review ingredients and servings, then start cooking. Confirm what you actually used when you finish.','打开 Cook，选择符合现有库存的菜谱，核对食材和份数后开始烹饪。完成时确认实际使用量。'],
+ ['Cook tonight','今晚做什么','Open Cook, choose a cuisine or meal idea, and check the ingredients and servings. Add it to your meal plan or record the food you actually used.','打开 Cook，选择菜系或餐食，查看食材与份数。添加到餐单，或记录实际用量。'],
  ['Plan the week & shop','安排餐单与购物','Pick a day and meal in Plan. On a large screen use the weekly calendar; on a phone, select a day. The shopping list shows outstanding needs. Confirm purchases to update the kitchen.','在 Plan 选择日期和餐食。大屏使用周历，手机可切换每日餐单。购物清单展示待购买食材，确认采购后更新厨房。'],
  ['Keep a kitchen journal','厨房手账','Open Kitchen to see cooking memories, recorded spending, food use and waste. Check Settings for backup, privacy and product information.','打开 Kitchen 查看烹饪记忆、已记录消费、食材使用和浪费。在设置中找到备份、隐私与产品信息。'],
 ] as const;

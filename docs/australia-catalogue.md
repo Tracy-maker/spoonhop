@@ -2,7 +2,7 @@
 This phase supersedes previous worldwide market and mainland China/VPN commitments. Mobile first, tablet and desktop retained, with the same account, sync, receipt, stock, cooking, planning and shopping contracts. English and Simplified Chinese remain optional UI languages. Existing purchases retain original currency, location, price and other evidence; new Australian purchase preferences and community price queries use AU/AUD. No currency conversion or historical relabelling.
 
 ## Catalogue basis
-The 373 entries in `src/auCatalogue.ts` are original generic food types, not a retailer product database. Categories and example produce cross-checked against:
+The 374 entries in `src/auCatalogue.ts` are original generic food types, not a retailer product database. Categories and example produce cross-checked against:
 - Coles fruit and vegetables: https://www.coles.com.au/browse/fruit-vegetables
 - Coles vegetables: https://www.coles.com.au/browse/fruit-vegetables/vegetables
 - Coles fruit: https://www.coles.com.au/browse/fruit-vegetables/fruit
@@ -25,7 +25,7 @@ Generic food labels are original and independent of individual retail listings. 
 The coverage includes the public vegetable category families (Asian greens, roots, leafy greens, mushrooms, salad and cooking vegetables, alliums, legumes, herbs/chillies/sprouts) plus fruit families, prepared produce, nuts/dried fruit, household food staples and convenience products. Seasonal produce and retailer assortment vary by store. Organic/loose/packaged and branded variants can be recorded independently, not separate fictitious food types. Cultivar names are search terms, not stock/price identity or claimed exact cultivar images. No claim every individual SKU is present. No prices, photographs, retailer descriptions, brand artwork or availability are copied. Manual custom entries remain unlimited by the catalogue. The catalogue works without external calls; original barcode/OCR pathways are retained.
 
 ## Artwork, cloud storage and release gate
-See `docs/au-catalogue-artwork.json` (one row per generic food, 32 existing approved illustrations; 341 pending).
+See `docs/au-catalogue-artwork.json` (one row per generic food, 32 existing approved illustrations; 342 pending).
 - Preserve existing reviewed illustrations and offline visual regression. Existing artwork is packaged as same-origin cloud-hosted static files; it is not a separately verified object-store library. No new images are added to the Git repository or client build.
 - The new optional R2-compatible cloud read adapter uses the existing Sites Worker and logical `BUCKET` binding only when authorised and configured. It serves exact content-addressed WebP keys from the review allowlist in `src/catalogueArt.ts`; read-only, no user data, no storage listing, no arbitrary object keys. No new service/account/billing is enabled in this PR.
 - Generate original semi-realistic cutouts in reviewed batches, verify artwork/transparent edge and WebP bytes, compute SHA-256, upload to `au/<slug>/<first 16 SHA256 hex>.webp` in approved cloud storage, verify served bytes and then populate `reviewedCatalogueArt`. Existing missing images remain text-only and never masquerade as complete. No need for retailer product photos or an image API at runtime. No paid API, invoice or card.

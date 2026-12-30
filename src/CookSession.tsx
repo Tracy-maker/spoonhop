@@ -5,7 +5,7 @@ import {substitutes} from './substitutions.ts';
 import {chinese} from './i18n.ts';
 import {CookingStep,stepAction} from './CookingStep.tsx';
 
-export type CookSessionProps={r:Recipe;servings:number;avoid:string;language:string;onFinish:(n:Need[],leftovers:number,feedback?:CookingFeedback)=>void};
+export type CookSessionProps={r:Recipe;servings:number;avoid:string;language:string;reviewOnly?:boolean;onFinish:(n:Need[],leftovers:number,feedback?:CookingFeedback)=>void};
 
 function Field({label,children}:{label:string;children:React.ReactElement<{id?:string}>}){
  const id=useId();
@@ -14,12 +14,12 @@ function Field({label,children}:{label:string;children:React.ReactElement<{id?:s
 
 function contextualTimer(text:string){return stepAction(text)==='Cook'||/\b(?:minute|minutes|mins?|seconds?|rest|marinate|soak|chill|rise|proof|bake|simmer)\b|分钟|秒|静置|腌制|冷藏|浸泡|发酵/.test(text.toLowerCase())}
 
-export function CookSession({r,servings,onFinish,avoid,language}:CookSessionProps){
+export function CookSession({r,servings,onFinish,avoid,language,reviewOnly=false}:CookSessionProps){
  const zh=chinese(language);
  const t=(en:string,cn:string)=>zh?cn:en;
  const steps=r.steps.length?r.steps:[t('Follow your own recipe.','请按照自己的食谱制作。')];
  const [step,setStep]=useState(0);
- const [review,setReview]=useState(false);
+ const [review,setReview]=useState(reviewOnly);
  const [seconds,setSeconds]=useState(0);
  const [running,setRunning]=useState(false);
  const [deadline,setDeadline]=useState<number|null>(null);
@@ -61,7 +61,7 @@ export function CookSession({r,servings,onFinish,avoid,language}:CookSessionProp
   try{onFinish(used.filter(n=>n.qty>0),leftovers,feedback)}
   finally{guard.current=setTimeout(()=>{finishing.current=false;setBusy(false)},700)}
  }
- const showTimer=timerOpen||running||seconds>0||timerFinished;
+ const showTimer=!reviewOnly&&(timerOpen||running||seconds>0||timerFinished);
  const timer=<section className={'session-timer'+(running||seconds>0||timerFinished?' session-timer-live':'')} aria-label={t('Kitchen timer','厨房计时器')}>
   <div className="session-timer-heading">
    <Clock size={18} aria-hidden="true"/><h3>{t('Manual timer','手动计时')}</h3>
@@ -83,8 +83,8 @@ export function CookSession({r,servings,onFinish,avoid,language}:CookSessionProp
   </div></details>
  </section>;
  return <div className="cook-session" data-phase={review?'review':'step'}>
-  <div className="session-progress-head"><span className="session-recipe-name">{r.name}</span><span>{review?t('Review','确认'):t('Step '+(activeStep+1)+' of '+steps.length,'第 '+(activeStep+1)+' 步，共 '+steps.length+' 步')}</span></div>
-  <progress className="session-progress sr-only" value={review?steps.length:activeStep+1} max={steps.length} aria-label={t('Cooking progress','烹饪进度')}/><div className="session-progress-dots" data-many={steps.length>10} aria-hidden="true">{steps.length>10?<span className="session-progress-track"><span style={{width:((review?steps.length:activeStep+1)/steps.length*100)+'%'}}/></span>:steps.map((_,i)=><i key={i} data-completed={review||i<=activeStep}/>)}</div>
+  {!reviewOnly&&<><div className="session-progress-head"><span className="session-recipe-name">{r.name}</span><span>{review?t('Review','确认'):t('Step '+(activeStep+1)+' of '+steps.length,'第 '+(activeStep+1)+' 步，共 '+steps.length+' 步')}</span></div>
+  <progress className="session-progress sr-only" value={review?steps.length:activeStep+1} max={steps.length} aria-label={t('Cooking progress','烹饪进度')}/><div className="session-progress-dots" data-many={steps.length>10} aria-hidden="true">{steps.length>10?<span className="session-progress-track"><span style={{width:((review?steps.length:activeStep+1)/steps.length*100)+'%'}}/></span>:steps.map((_,i)=><i key={i} data-completed={review||i<=activeStep}/>)}</div></>}
   {!review?<section className="session-step">
    <h3 ref={stageHeading} tabIndex={-1} className="session-stage-heading sr-only">{t('Step '+(activeStep+1),'第 '+(activeStep+1)+' 步')}</h3>
    <CookingStep key={activeStep} text={steps[activeStep]} language={language}>
@@ -121,7 +121,7 @@ export function CookSession({r,servings,onFinish,avoid,language}:CookSessionProp
    </details>
    <div className="session-confirm">
     <button className="primary" disabled={busy} aria-busy={busy} onClick={submit}><Check size={18} aria-hidden="true"/>{t('Confirm cooking & update fridge','确认烹饪并扣减库存')}</button>
-    <button className="textbtn" disabled={busy} onClick={()=>navigate(activeStep)}><ChevronLeft size={17} aria-hidden="true"/>{t('Back to steps','返回烹饪步骤')}</button>
+    {!reviewOnly&&<button className="textbtn" disabled={busy} onClick={()=>navigate(activeStep)}><ChevronLeft size={17} aria-hidden="true"/>{t('Back to steps','返回烹饪步骤')}</button>}
    </div>
   </section>}
  </div>;
