@@ -56,6 +56,10 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
       <button type="button" aria-label={t('Next week')} onClick={()=>onDate(civilAdd(selectedDate,7))}><ChevronRight size={19} strokeWidth={1.8}/></button>
     </div>
   </header>
+  <section className="plan-shopping-link" aria-label={t('Shopping list')}>
+    <span><ShoppingBasket size={23} strokeWidth={1.7}/><strong>{countLabel}</strong></span>
+    <button type="button" onClick={onShopping} aria-label={t('Shopping list')}>{t('Shopping list')}<ChevronRight size={16} strokeWidth={1.8}/></button>
+  </section>
   <WeeklyPlannerPanel key={week.start} s={state} recipes={recipes} selected={selectedDate} onApply={onWeeklyApply}/>
   <div className="plan-date-strip" ref={dateRange} aria-label={chinese(language)?'本周日期':'Week dates'}>
     {week.days.map(d=>{
@@ -107,10 +111,6 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
     })}
     </div>
   </section>}
-  <section className="plan-shopping-link" aria-label={t('Shopping list')}>
-    <span><ShoppingBasket size={23} strokeWidth={1.7}/><strong>{countLabel}</strong></span>
-    <button type="button" onClick={onShopping} aria-label={t('Shopping list')}>{t('Shopping list')}<ChevronRight size={16} strokeWidth={1.8}/></button>
-  </section>
   <aside className="desktop-plan-needs" aria-label={t('Shopping list')}>
     <h2>{t('Shopping list')}</h2>
     <p>{countLabel}</p>
