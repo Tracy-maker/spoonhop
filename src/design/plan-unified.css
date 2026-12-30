@@ -41,7 +41,7 @@
 .living-app .plan-page .plan-meal-row[data-empty="true"],.living-app .plan-page .plan-meal-row[data-missing-recipe="true"] {min-height:82px;padding:10px 0}
 .living-app .plan-meal-empty {display:flex;flex-direction:column;align-items:start;justify-content:center;gap:6px;padding-left:2px}
 .living-app .plan-meal-empty span {font:400 15px/1.3 var(--font-ui);color:#615246}
-.living-app .plan-shopping-link {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:8px;margin-top:10px;border:1px solid var(--plan-line);border-radius:14px;padding:4px 6px 4px 10px;background:#fff6eb}
+.living-app .plan-shopping-link {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:8px;margin:0 0 10px;border:1px solid var(--plan-line);border-radius:14px;padding:4px 6px 4px 10px;background:#fff6eb}
 .living-app .plan-shopping-link>span {display:flex;gap:9px;align-items:center;min-width:0;overflow-wrap:anywhere;font:14px/1.2 var(--plan-serif)}
 .living-app .plan-shopping-link>span svg {flex:none;color:var(--plan-accent)}
 .living-app .plan-shopping-link button {display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 10px;border:1px solid var(--plan-accent);color:var(--plan-accent);background:transparent;border-radius:25px;font:700 15px/1.2 var(--plan-serif);white-space:normal;text-align:center}

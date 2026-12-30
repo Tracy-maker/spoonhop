@@ -123,8 +123,9 @@
  .living-app .grocery-sheet .grocery-flow[data-entry-mode="Multiple items"] .unified-grocery-review-row>.textbtn{grid-column:3}
 }
 @media(min-width:1440px){
- .living-app .studio-plan-page{grid-template-columns:minmax(0,1fr) minmax(238px,0.26fr);grid-template-areas:"header header" "calendar needs" "daytoggle needs" "day needs" "jump needs"}
+ .living-app .studio-plan-page{grid-template-columns:minmax(0,1fr) minmax(238px,0.26fr);grid-template-areas:"header header" "creator creator" "calendar needs" "daytoggle needs" "day needs" "jump needs"}
  .living-app .studio-plan-page .plan-week-head{grid-area:header}
+ .living-app .studio-plan-page .weekly-create-panel{grid-area:creator}
  .living-app .studio-plan-page .studio-week-grid{grid-area:calendar}
  .living-app .studio-plan-page .studio-day-disclosure{grid-area:daytoggle}
  .living-app .studio-plan-page .plan-selected-day{grid-area:day}

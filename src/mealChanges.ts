@@ -2,10 +2,10 @@ import {reconcileShopping} from './business.ts';
 import {avoidedNames,recipeEligible,knownRecipeMinutes} from './recommendationPolicy.ts';
 import {base,needIdentity,key,fromBase,localDate,match,estimatedCost,scaled,type State,type Meal,type Recipe,type Need} from './model.ts';
 export function changeMeal(s:State,id:string,changes:Pick<Meal,'date'|'slot'|'recipeId'|'servings'>,recipes:Recipe[]):State {
- const old=s.meals.find(m=>m.id===id); if(!old||old.completedAt)throw Error('Only an uncompleted meal can be changed.');
+ const old=s.meals.find(m=>m.id===id); if(!old||old.completedAt||old.locked||old.intent)throw Error('Only an unlocked, uncompleted recipe meal can be changed.');
  if(!/^\d{4}-\d{2}-\d{2}$/.test(changes.date)||changes.date<localDate()||!['Breakfast','Lunch','Dinner'].includes(changes.slot)||!Number.isInteger(changes.servings)||changes.servings<1||changes.servings>20||!recipes.some(r=>r.id===changes.recipeId))throw Error('Choose a valid future meal and serving count.');
  const target=s.meals.find(m=>m.id!==id&&m.date===changes.date&&m.slot===changes.slot);
- if(target?.completedAt)throw Error('A cooked meal cannot be moved or replaced.');
+ if(target?.completedAt||target?.locked||target?.intent)throw Error('A completed, locked or deliberately skipped meal cannot be moved or replaced.');
  // Swap dates/slots if occupied; preserve each recipe, serving count and id.
  return reconcileShopping({...s,meals:s.meals.map(m=>m.id===id?{...m,...changes}:m.id===target?.id?{...m,date:old.date,slot:old.slot}:m)},recipes);
 }
