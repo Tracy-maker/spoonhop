@@ -29,7 +29,7 @@ const mealSlots=['Breakfast','Lunch','Dinner'] as const;
 
 export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onChange,onRemove,onMove,onChoose,onShopping,onWeeklyApply,onLock,onDisposition}:Props){
  const [dragging,setDragging]=useState<string|null>(null);
- const language=state.settings.language,wide=useWorkspaceLayout(),[dayDetails,setDayDetails]=useState(false);
+ const language=state.settings.language,wide=useWorkspaceLayout(),[dayDetails,setDayDetails]=useState(false),[weeklyOpen,setWeeklyOpen]=useState(false);
  const t=(key:string)=>tr(language,key);
  const locale=appLocale(language);
  const dateText=(date:string,options:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(locale,options);
@@ -47,7 +47,7 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
  },[selectedDate]);
  const count=state.shopping.filter(item=>!item.bought).length;
  const countLabel=chinese(language)?`${count} 项待采购`:`${count} ${count===1?'item':'items'} to buy`;
- return <article className={"plan-page"+(wide?" studio-plan-page":"")} aria-labelledby="plan-title">
+ return <article className={"plan-page"+(wide?" studio-plan-page":"")} aria-labelledby="plan-title" data-weekly-open={weeklyOpen}>
   <header className="plan-week-head">
     <h1 id="plan-title">{t(week.start===calendarWeek(today).start?'This week':'My weekly menu')}</h1>
     <div className="plan-week-range">
@@ -60,7 +60,7 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
     <span><ShoppingBasket size={23} strokeWidth={1.7}/><strong>{countLabel}</strong></span>
     <button type="button" onClick={onShopping} aria-label={t('Shopping list')}>{t('Shopping list')}<ChevronRight size={16} strokeWidth={1.8}/></button>
   </section>
-  <WeeklyPlannerPanel key={week.start} s={state} recipes={recipes} selected={selectedDate} onApply={onWeeklyApply}/>
+  <WeeklyPlannerPanel key={week.start} s={state} recipes={recipes} selected={selectedDate} onApply={onWeeklyApply} onOpenChange={setWeeklyOpen}/>
   <div className="plan-date-strip" ref={dateRange} aria-label={chinese(language)?'本周日期':'Week dates'}>
     {week.days.map(d=>{
       const planned=state.meals.some(m=>m.date===d),current=d===selectedDate;
@@ -115,7 +115,7 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
     <h2>{t('Shopping list')}</h2>
     <p>{countLabel}</p>
     {state.shopping.filter(i=>!i.bought).slice(0,6).map(i=><div key={i.id} className="desktop-plan-item"><IngredientIllustration name={i.name}/><span><strong>{needDisplayName(language,i)}</strong><small>{i.qty} {i.unit}</small></span></div>)}
-    <button className="secondary" onClick={onShopping}>{t('Open shopping list')}<ChevronRight size={17}/></button>
+    <button className="secondary" aria-label={t(wide?'Open shopping list':'Shopping list')} onClick={onShopping}>{t('Open shopping list')}<ChevronRight size={17}/></button>
   </aside>
   <details className="plan-calendar-jump">
     <summary>{t('Jump to date')}</summary>

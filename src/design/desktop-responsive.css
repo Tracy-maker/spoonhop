@@ -40,7 +40,7 @@
 }
 @media(min-width:1024px){
  .living-app .shell{min-height:calc(100vh - 200px)}
- .living-app .product-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;max-width:none;margin:0;padding:12px clamp(16px,2.1vw,34px);border-top:1px solid var(--wide-line);color:var(--muted);background:transparent}
+ .living-app .product-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;max-width:none;margin:0;padding:5px clamp(16px,2.1vw,34px);border-top:1px solid var(--wide-line);color:var(--muted);background:transparent}
  .footer-signature{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.product-footer strong{font:700 19px Georgia,serif;color:var(--wide-ink)}
  .product-footer small{font-size:12px}
  .product-footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}
@@ -80,3 +80,5 @@
 .product-information-content .information-index{border:0;padding:0;margin:6px 0 12px}.information-index details{margin:8px 0;padding:0 10px;background:var(--milk);border:1px solid var(--line);border-radius:10px}.kitchen-guide details{margin:8px 0;border-bottom:1px solid var(--line)}.kitchen-guide summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-weight:650}.kitchen-guide summary::after{content:"+";margin-left:auto;color:var(--muted)}.kitchen-guide details[open] summary::after{content:"−"}.guide-step{display:grid;place-items:center;width:26px;height:26px;flex:none;background:var(--paper-shade);color:var(--cocoa);border-radius:50%}.kitchen-guide details p{padding:0 0 4px 36px;margin:4px 0 12px}
 
 .capture-pair:has(> :only-child){grid-template-columns:1fr}
+
+.settings-information .settings-guide-entry{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--cocoa);padding:8px 0;font-weight:650}.settings-guide-entry svg:last-child{margin-left:auto}.kitchen-guide ol{padding-left:1.4rem;margin:.4rem 0 .8rem}.kitchen-guide li{margin:.35rem 0;line-height:1.45}

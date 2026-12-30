@@ -39,7 +39,7 @@ export function useKitchen(prepare:(s:State)=>State){
  const open=useCallback(async()=>{try{
   const cloud=await readCloud();scope.current=cloud.scope;
   if(cloud.state){revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(prepare(cloud.state));setMode('cloud');setSyncStatus('Cloud kitchen · synced');setLastSync(Date.now());failure.current=null;}
-  else{const legacy=await loadState().catch(()=>initial());setLegacyExists(hasKitchen(legacy));setS(prepare(initial()));setMode('available');setSyncStatus('Cloud sync available · not enabled');}
+  else{const legacy=await loadState().catch(()=>initial());const empty=prepare(initial());saved.current=JSON.stringify(empty);setLegacyExists(hasKitchen(legacy));setS(empty);setMode('available');setSyncStatus('Cloud sync available · not enabled');}
  }catch(e){
   scope.current=undefined;const code=e instanceof SyncError?e.status:503;
   if(code===404||code===401||code===405){try{setS(prepare(await loadState()));setMode('local');setSyncStatus('Public demo · browser only, no cloud account');}catch{setS(prepare(initial()));setMode('unavailable');setSaveErr('Storage unavailable. Export any new data before leaving.')}}
@@ -51,13 +51,43 @@ export function useKitchen(prepare:(s:State)=>State){
   revision.current=await writeCloud(snapshot,revision.current,scope.current);saved.current=serialized;setSyncStatus('Cloud kitchen · synced');setLastSync(Date.now());failure.current=null;setSaveErr('')
  }catch(e){if(identityFailure(e)){lockAccount();return;}setPaused(true);failure.current=e instanceof SyncError&&e.status===409?'conflict':e instanceof SyncError&&[400,413].includes(e.status)?'invalid':'network';setSyncStatus(e instanceof SyncError&&e.status===409?'Conflict · another device changed this kitchen':'Cloud save paused · retry when connected');setSaveErr((e as Error).message)}finally{busy.current=false;setTick(x=>x+1)}},[lockAccount]);
  useEffect(()=>{if(mode!=='cloud'||paused||!isDirty())return;setSyncStatus('Changes waiting to sync');const t=setTimeout(()=>void flush(),1100);return()=>clearTimeout(t)},[s,mode,paused,tick,flush]);
- const pull=useCallback(async(force=false)=>{if(busy.current||!['cloud','available'].includes(modeRef.current))return;busy.current=true;try{const cloud=await readCloud();
-  if(!scope.current||scope.current!==cloud.scope){lockAccount();return;}
-  if(modeRef.current==='available')return;
-  if(!cloud.state)throw Error('Cloud kitchen no longer exists');if(!force&&isDirty())return;
-  scope.current=cloud.scope;if(cloud.revision!==revision.current||force){revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(prepare(cloud.state));}setPaused(false);setSaveErr('');setSyncStatus('Cloud kitchen · synced')
- }catch(e){if(identityFailure(e))lockAccount();else{setSyncStatus('Unable to refresh cloud kitchen');setSaveErr((e as Error).message)}}finally{busy.current=false;setTick(x=>x+1)}},[lockAccount]);
- useEffect(()=>{if(mode!=='cloud'&&mode!=='available')return;let last=0;const wake=()=>{if(document.visibilityState!=='visible'){last=0;return;}if(Date.now()-last>15_000){last=Date.now();void pull()}};window.addEventListener('focus',wake);document.addEventListener('visibilitychange',wake);return()=>{window.removeEventListener('focus',wake);document.removeEventListener('visibilitychange',wake)}},[mode,pull]);
+ const pull=useCallback(async(force=false)=>{if(busy.current||!['cloud','available'].includes(modeRef.current))return false;busy.current=true;try{const cloud=await readCloud();
+  if(!scope.current||scope.current!==cloud.scope){lockAccount();return false;}
+  if(modeRef.current==='available'){
+   // Another signed-in device may activate this kitchen after this tab opened.
+   // Adopt it only when clean; otherwise retain the unsaved local edits and
+   // explicitly resolve the conflict. Revision zero cannot overwrite the cloud.
+   if(!cloud.state)return true;
+   const dirty=isDirty()&&JSON.stringify(ref.current)!==JSON.stringify(cloud.state);
+   modeRef.current='cloud';setMode('cloud');setLegacyExists(false);
+   if(dirty&&!force){setPaused(true);failure.current='conflict';setSyncStatus('Conflict · another device changed this kitchen');setSaveErr('Unsaved edits retained. Export before choosing the newer cloud version.');return true;}
+   revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(prepare(cloud.state));setPaused(false);failure.current=null;setSaveErr('');setSyncStatus('Cloud kitchen · synced');setLastSync(Date.now());return true;
+  }
+  if(!cloud.state)throw Error('Cloud kitchen no longer exists');if(!force&&isDirty())return true;
+  scope.current=cloud.scope;if(cloud.revision!==revision.current||force){revision.current=cloud.revision;saved.current=JSON.stringify(cloud.state);setS(prepare(cloud.state));}setPaused(false);failure.current=null;setSaveErr('');setSyncStatus('Cloud kitchen · synced');setLastSync(Date.now());return true;
+ }catch(e){if(identityFailure(e))lockAccount();else{setSyncStatus('Unable to refresh cloud kitchen');setSaveErr((e as Error).message)}return false}finally{busy.current=false;setTick(x=>x+1)}},[lockAccount]);
+ // No subscription or new provider: refresh the existing account-bound endpoint
+ // only in a visible, online, recently active cloud tab. Stop background/idle
+ // polling, bound automatic reads and back off after a connection failure.
+ useEffect(()=>{
+  if(mode!=='cloud'&&mode!=='available')return;
+  let lastAttempt=0,lastActivity=Date.now(),nextAttempt=0,autoReads=0,disposed=false;
+  const active=()=>{lastActivity=Date.now()};
+  const refresh=async(automatic:boolean)=>{
+   const now=Date.now();
+   if(disposed||document.visibilityState!=='visible'||!navigator.onLine||busy.current||now<nextAttempt||now-lastAttempt<15_000)return;
+   if(automatic&&(isDirty()||now-lastActivity>10*60_000||autoReads>=120))return;
+   lastAttempt=now;if(automatic)autoReads++;
+   const ok=await pull();if(!ok&&!disposed)nextAttempt=Date.now()+3*60_000;
+  };
+  const wake=()=>{if(document.visibilityState!=='visible')return;active();void refresh(false)};
+  const online=()=>{nextAttempt=0;wake()};
+  const timer=window.setInterval(()=>void refresh(true),45_000);
+  window.addEventListener('focus',wake);window.addEventListener('online',online);
+  window.addEventListener('pointerdown',active);window.addEventListener('keydown',active);
+  document.addEventListener('visibilitychange',wake);
+  return()=>{disposed=true;clearInterval(timer);window.removeEventListener('focus',wake);window.removeEventListener('online',online);window.removeEventListener('pointerdown',active);window.removeEventListener('keydown',active);document.removeEventListener('visibilitychange',wake)};
+ },[mode,pull]);
  useEffect(()=>{if(mode!=='cloud'&&mode!=='offline'&&mode!=='locked')return;const guard=(e:BeforeUnloadEvent)=>{if(isDirty()&&(mode==='cloud'||mode==='locked'||lastVault.current!==JSON.stringify(ref.current))){e.preventDefault();e.returnValue=''}};window.addEventListener('beforeunload',guard);return()=>window.removeEventListener('beforeunload',guard)},[mode]);
  const enable=async(importLegacy=false)=>{if(modeRef.current!=='available'||busy.current)return;busy.current=true;try{const before=ref.current;let state=before;if(importLegacy){const legacy=await loadState();if(!hasKitchen(legacy))throw Error('No previous device kitchen found');state=prepare(legacy)}revision.current=await writeCloud(state,0,scope.current);saved.current=JSON.stringify(state);const changed=ref.current!==before;if(!changed)setS(state);setMode('cloud');setSyncStatus(changed?'Cloud activated · additional local edits retained':'Cloud kitchen · synced');if(changed&&importLegacy){setPaused(true);setSaveErr('Local edits changed during backup import. Export or review before replacing cloud records.')}else setSaveErr('');setLegacyExists(false)}catch(e){if(identityFailure(e))lockAccount();else{setSaveErr((e as Error).message);setSyncStatus('Cloud activation not confirmed')}}finally{busy.current=false}};
  // Explicit, encrypted trusted-device copy. Snapshot writes are serialized so

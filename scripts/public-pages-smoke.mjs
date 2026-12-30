@@ -25,6 +25,9 @@ try{
   await page.addInitScript(()=>Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:undefined}));
   await page.goto(base);await page.locator('.today-stage').waitFor();
   assert(await page.getByRole('button',{name:/Melbourne.*AUD/}).first().isVisible());
+  assert.equal(await page.locator('.today-meal-workspace .today-meal-slot').count(),3);
+  for(const meal of ['Breakfast','Lunch','Dinner'])assert(await page.locator('.today-meal-workspace .today-meal-slot').filter({hasText:meal}).isVisible());
+  if([390,768,1440].includes(width)){await page.getByRole('button',{name:'Settings',exact:true}).click();await page.locator('.settings-information').getByRole('button',{name:'Help & User Guide',exact:true}).click();const help=page.locator('dialog[open]');await help.getByText(/Choose today’s meals/).waitFor();await help.getByText(/Review spending and keep your data/).click();assert.match(await help.innerText(),/this browser only/);await page.keyboard.press('Escape');await help.waitFor({state:'hidden'});}
   assert.equal(await page.locator('.today-quick').getByRole('button',{name:handheld?'Scan groceries':'Add groceries',exact:true}).count(),1);
   if(handheld)assert.equal(await page.locator('.product-footer').count(),0);
   const nav=name=>page.locator('.workspace-navigation').getByRole('button',{name,exact:true}).click();
