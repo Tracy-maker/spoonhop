@@ -2,7 +2,7 @@ const BUILD='__SPOONHOP_BUILD_ID__';
 const CACHE='spoonhop-shell-'+BUILD;
 const currentMatch=async request=>{try{return await (await caches.open(CACHE)).match(request)}catch{return undefined}};
 const shell=['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest','/art/scenes/food-passport-cover.webp','/art/scenes/freezer-door.webp','/art/scenes/freezer-interior.webp','/art/scenes/fridge-door.webp','/art/scenes/fridge-interior.webp','/art/scenes/kitchen-counter.webp','/art/scenes/pantry-cabinet.webp','/art/scenes/pantry-door.webp'];
-const assetPath=p=>p.startsWith('/assets/')||p.startsWith('/art/')||p.startsWith('/vision/')||p.startsWith('/ocr/')||['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest','/photo-credits.html'].includes(p);
+const assetPath=p=>p.startsWith('/assets/')||p.startsWith('/art/')||p.startsWith('/catalogue-art/')||p.startsWith('/vision/')||p.startsWith('/ocr/')||['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest','/photo-credits.html'].includes(p);
 const appAssets=html=>html.includes('<title>SpoonHop | Little kitchen, big world</title>')&&html.includes('id="root"')?[...new Set([...html.matchAll(/(?:src|href)="(\/assets\/index-[A-Za-z0-9_-]+\.(?:js|css))"/g)].map(m=>m[1]))]:[];
 async function installShell(){
  const r=await fetch('/',{cache:'no-store',credentials:'same-origin'});
@@ -23,5 +23,5 @@ self.addEventListener('fetch',e=>{
   e.respondWith(fetch(e.request,{cache:'no-store'}).then(async r=>{if(r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html')){const html=await r.clone().text(),assets=appAssets(html);if(assets.length>=2){const cache=await caches.open(CACHE);try{await cache.addAll(assets);await cache.put('/',r.clone())}catch{}}}return r}).catch(async()=>await currentMatch('/')||Response.error()));return;
  }
  if(!assetPath(u.pathname))return;
- e.respondWith(currentMatch(e.request).then(c=>c||fetch(e.request).then(r=>{if(r.ok&&!r.redirected&&r.type!=='opaque'&&!r.headers.get('content-type')?.includes('text/html'))caches.open(CACHE).then(async cache=>{await cache.put(e.request,r.clone());if(u.pathname.startsWith('/art/')){const optional=(await cache.keys()).filter(k=>new URL(k.url).pathname.startsWith('/art/')&&!shell.includes(new URL(k.url).pathname));if(optional.length>96)await Promise.all(optional.slice(0,optional.length-96).map(k=>cache.delete(k)))}}).catch(()=>{});return r})));
+ e.respondWith(currentMatch(e.request).then(c=>c||fetch(e.request).then(r=>{if(r.ok&&!r.redirected&&r.type!=='opaque'&&!r.headers.get('content-type')?.includes('text/html'))caches.open(CACHE).then(async cache=>{await cache.put(e.request,r.clone());if(u.pathname.startsWith('/art/')||u.pathname.startsWith('/catalogue-art/')){const optional=(await cache.keys()).filter(k=>{const p=new URL(k.url).pathname;return (p.startsWith('/art/')||p.startsWith('/catalogue-art/'))&&!shell.includes(p)});if(optional.length>96)await Promise.all(optional.slice(0,optional.length-96).map(k=>cache.delete(k)))}}).catch(()=>{});return r})));
 });

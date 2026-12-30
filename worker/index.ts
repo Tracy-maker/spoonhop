@@ -1,9 +1,11 @@
 // The Sites dispatcher injects the authenticated visitor identity; never accept it from JSON.
+import {approvedCatalogueObject} from '../src/catalogueArt.ts';
 import { validState, validWritableState } from '../src/model.ts';
 const MAX_BYTES = 600_000;
 type Row = { revision:number; state:string; updated_at:number };
 type Statement = {bind(...args:unknown[]):Statement; first<T>():Promise<T|null>; run():Promise<{meta:{changes:number}}>};
-type Env = {DB: {prepare(sql:string):Statement}; ASSETS?: {fetch(request:Request):Promise<Response>}};
+type CatalogueBucket={get(key:string):Promise<{body:ReadableStream;size:number}|null>};
+type Env = {BUCKET?:CatalogueBucket;DB: {prepare(sql:string):Statement}; ASSETS?: {fetch(request:Request):Promise<Response>}};
 const safe = (data:unknown,status=200) => Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
 async function readBody(request:Request) {
  const reader=request.body?.getReader(); if(!reader)throw new Error('No body');
@@ -54,9 +56,20 @@ export async function kitchenApi(request:Request,env:Env):Promise<Response>{
   return safe({revision:expected+1,updatedAt:now,scope});
  }catch{return safe({error:'Cloud sync temporarily unavailable; keep or export your unsaved changes'},503)}
 }
+export async function catalogueArtResponse(request:Request,env:Pick<Env,'BUCKET'>):Promise<Response>{
+ const path=new URL(request.url).pathname, key=path.slice('/catalogue-art/'.length);
+ // The same versioned allowlist is shared by the client and server. No listing,
+ // writes, arbitrary storage keys, personal uploads, redirects or fallback photos.
+ if(request.method!=='GET'&&request.method!=='HEAD')return new Response(null,{status:405,headers:{'Cache-Control':'no-store','Allow':'GET, HEAD'}});
+ if(!approvedCatalogueObject(key)||!env.BUCKET)return new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});
+ try{const object=await env.BUCKET.get(key);if(!object||object.size<12||object.size>1000000)return new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});
+ return new Response(request.method==='HEAD'?null:object.body,{headers:{'Content-Type':'image/webp','Content-Length':String(object.size),'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'}});
+ }catch{return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}})}
+}
 export default {async fetch(request:Request,env:Env){
  const url=new URL(request.url);
  if(url.pathname.startsWith('/api/'))return kitchenApi(request,env);
+ if(url.pathname.startsWith('/catalogue-art/'))return catalogueArtResponse(request,env);
  if(!env.ASSETS)return new Response('Site assets unavailable',{status:503});
  const response=await env.ASSETS.fetch(request);
  const headers=new Headers(response.headers);

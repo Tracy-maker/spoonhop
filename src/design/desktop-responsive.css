@@ -4,7 +4,7 @@
 .shopping-desktop-rows,.shopping-desktop-summary{display:contents}
 .settings-information{border-top:1px solid var(--line);margin:18px 0;padding-top:8px}
 .settings-information details{border-bottom:1px solid var(--line)}
-.settings-information summary{padding:12px 0;cursor:pointer;font-weight:650;min-height:44px}
+.settings-information summary{padding:12px 0;cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;gap:9px}.settings-information summary:after{content:"+";margin-left:auto;color:var(--muted)}.settings-information details[open] summary:after{content:"−"}
 .settings-information details button{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;gap:12px;border:0;background:transparent;color:var(--cocoa);padding:9px 4px;min-height:44px}
 .product-information-content{line-height:1.65;overflow-wrap:anywhere}
 .product-information-content p{margin:0 0 16px}
@@ -40,11 +40,11 @@
 }
 @media(min-width:1024px){
  .living-app .shell{min-height:calc(100vh - 200px)}
- .living-app .product-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:var(--wide-limit);margin:0 auto;padding:16px var(--wide-pad);border-top:1px solid var(--wide-line);color:var(--muted);background:var(--wide-paper)}
- .product-footer strong{font:700 21px Georgia,serif;color:var(--wide-ink)}
- .product-footer small{font-size:11px;margin-top:4px}
+ .living-app .product-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;max-width:none;margin:0;padding:12px clamp(16px,2.1vw,34px);border-top:1px solid var(--wide-line);color:var(--muted);background:transparent}
+ .footer-signature{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.product-footer strong{font:700 19px Georgia,serif;color:var(--wide-ink)}
+ .product-footer small{font-size:12px}
  .product-footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}
- .product-footer-links button{background:none;border:0;padding:4px 0;font-size:13px;min-height:44px;color:var(--wide-ink)}
+ .product-footer-links button{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:4px 0;font-size:13px;min-height:44px;color:var(--wide-ink)}
  .product-footer-links button:hover{text-decoration:underline;color:var(--tomato)}
  /* Today combines the immersive scene and useful task rail. Maintain precise
     scene hot-spot geometry rather than stretching the portrait illustration. */
@@ -72,8 +72,11 @@
  .living-app .capture-pair>.device-drop-zone{order:-1}
  .living-app .device-drop-zone label{min-height:96px;border:1px dashed var(--wide-line);background:var(--wide-paper);color:var(--wide-ink);flex-direction:column;justify-content:center;gap:5px}
  .living-app .device-drop-zone label small{color:var(--muted);font-weight:400}
- .living-app .device-camera-option video{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--wide-ink);border-radius:9px}
- .living-app .device-camera-option>button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px}
+
 }
 
 
+
+.product-information-content .information-index{border:0;padding:0;margin:6px 0 12px}.information-index details{margin:8px 0;padding:0 10px;background:var(--milk);border:1px solid var(--line);border-radius:10px}.kitchen-guide details{margin:8px 0;border-bottom:1px solid var(--line)}.kitchen-guide summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-weight:650}.kitchen-guide summary::after{content:"+";margin-left:auto;color:var(--muted)}.kitchen-guide details[open] summary::after{content:"−"}.guide-step{display:grid;place-items:center;width:26px;height:26px;flex:none;background:var(--paper-shade);color:var(--cocoa);border-radius:50%}.kitchen-guide details p{padding:0 0 4px 36px;margin:4px 0 12px}
+
+.capture-pair:has(> :only-child){grid-template-columns:1fr}

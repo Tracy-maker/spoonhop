@@ -1,5 +1,10 @@
 # SpoonHop engineering rules
 
+## 29 December 2026 — Australia-only scope (latest owner decision)
+- Owner withdrew global kitchen and mainland China/VPN compatibility requirements. Australia is the sole supported market; use AUD for new purchases, keep original historical currencies/countries and multilingual UI. The preceding global/China gates below are historical and superseded where inconsistent. Retain mobile-first, iPad/tablet and desktop, and existing business/account/offline functions.
+- Expand generic grocery coverage against Coles/Woolworths public produce categories; maintain exact product/batch distinctions and support custom/manual entry. New reviewed food illustrations must be stored separately in authorised cloud object storage, not committed as binary assets. No paid services, unverified images or fabricated prices. See docs/australia-catalogue.md. Work in isolated catalogue branch based on latest UX development; no Main or production/private deployment until owner approval.
+
+
 ## 29 December 2026 — Product-level Living Kitchen UX reset (latest owner decision)
 - Owner approved the isolated clickable review (commit 3e5b4e3) and authorised Phase 4 on `design/living-kitchen-ux-rebuild` only. The prototype and [audit](docs/living-kitchen-ux-rebuild-audit.md) supersede the older visual baseline where they differ. Keep existing Main, GitHub Pages and private kitchen untouched; no merge or formal release before separate approval.
 - Use a shared workspace shell, mobile bottom navigation, tablet split view and desktop rail with five destinations. Keep actual user data, account, cloud and offline architecture, structured price provenance, and transaction rules unchanged. Withdraw duplicate UI entries and move optional appliance configuration to Settings.

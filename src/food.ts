@@ -1,3 +1,4 @@
+import {catalogueEntry} from './auCatalogue.ts';
 import {base,compatible,expired,soon,foodProductKey,key,localDate,dayOffset,stock,uid,type Batch,type FoodProfile,type Need,type PackageInfo,type PriceReference,type PrepMethod,type ProductEntry,type Recipe,type State,type Unit} from './model.ts';
 import {lookupPrices,type Observation} from './prices.ts';
 import {avoidedNames,avoidsName} from './recommendationPolicy.ts';
@@ -9,7 +10,7 @@ export const prepMethods=['Direct','Reheat','Steam','Boil','Microwave','Air frye
 export const packKinds=['pack','bag','box','bottle','can','jar','tray'] as const;
 export function emptyFood(country?:string,source:FoodProfile['source']='manual'):FoodProfile{return {category:'Unclassified',tags:[],processing:'Unknown',...(country?{country}:{}),source}}
 export function allFoodCategories(s:State){return [...new Set([...foodCategories,...s.batches.flatMap(b=>b.food?.category?[b.food.category]:[]),...(s.products||[]).map(p=>p.food.category)])]}
-export function foodSearch(b:Batch,q:string){const search=key(q);return !search||[b.name,b.food?.brand,b.food?.barcode,b.food?.category,b.food?.processing,...(b.food?.tags||[])].some(x=>typeof x==='string'&&key(x).includes(search))}
+export function foodSearch(b:Batch,q:string){const search=key(q);return !search||[b.name,b.food?.brand,b.food?.barcode,b.food?.category,b.food?.processing,catalogueEntry(b.name)?.zh,...(catalogueEntry(b.name)?.aliases||[]),...(b.food?.tags||[])].some(x=>typeof x==='string'&&key(x).includes(search))}
 export function packageQuantity(p:PackageInfo):{qty:number;unit:Unit}{
  if(!Number.isFinite(p.count)||p.count<=0||p.count>100000)throw Error('Enter a positive package count.');
  if(p.perPack===undefined&&p.unit===undefined)return {qty:p.count,unit:'pack'};
@@ -34,7 +35,7 @@ export function shoppingProductPrefill(s:State,n:Need,country?:string):Partial<B
  const product=n.productKey?s.products?.find(p=>p.key===n.productKey):undefined;
  const batch=n.productKey?s.batches.find(b=>foodProductKey(b)===n.productKey&&b.food):undefined;
  const profile=product?.food||batch?.food;
- if(!profile)return {name:n.name,qty:n.qty,unit:n.unit,food:emptyFood(country)};
+ if(!profile)return {name:n.name,qty:n.qty,unit:n.unit,food:{...emptyFood(country),category:catalogueEntry(n.name)?.category||'Unclassified'}};
  const food:FoodProfile={...profile,country,source:'manual',priceSource:undefined,reference:undefined,stockLevel:undefined};
  const storage=product?.storage||batch?.storage;
  if(food.package){
@@ -98,6 +99,6 @@ export function communityReference(rows:Observation[],b:Batch,city=''){
  const seen=new Set<string>();const unique=selected.filter(x=>{const k=JSON.stringify([x.store,x.date,x.price]);if(seen.has(k))return false;seen.add(k);return true});
  return range(unique,b,'Open Prices')
 }
-export const openPricesProvider:FoodPriceProvider={name:'Open Prices',async reference(s,b){const f=b.food;if(!f?.barcode||!f.country||!f.packLabel||!f.package)return;return communityReference(await lookupPrices(f.barcode,f.country,b.currency),b,s.settings.city)}};
+export const openPricesProvider:FoodPriceProvider={name:'Open Prices',async reference(s,b){const f=b.food;if(!f?.barcode||f.country!=='AU'||b.currency!=='AUD'||!f.packLabel||!f.package)return;return communityReference(await lookupPrices(f.barcode,f.country,b.currency),b,s.settings.city)}};
 export function referenceComparable(b:Batch,r:PriceReference){return !!b.food?.package&&r.productKey===foodProductKey(b)&&r.spec===spec(b.food.packLabel)&&r.currency===b.currency&&r.country===b.food.country&&r.checkedAt>=dayOffset(-30)&&r.checkedAt<=localDate()}
 export function outsideReference(b:Batch,r:PriceReference){if(b.paid===null||!referenceComparable(b,r))return false;const paid=b.paid/b.food!.package!.count;return paid<r.low-.01||paid>r.high+.01}
