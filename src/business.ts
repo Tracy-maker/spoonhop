@@ -1,3 +1,4 @@
+import {duplicateReceipt} from './receiptIdentity.ts';
 import {countryCode,marketCountryCode,marketCurrency} from './locale.ts';
 import {addBatch,base,compatible,fromBase,key,localDate,foodProductKey,needIdentity,resolveProductNeed,purchaseFoodSnapshot,scaled,uid,allocateInventory,assertAllocated,validCalendarDate,type Batch,type Log,type CookingFeedback,type Meal,type Need,type Recipe,type Shop,type State} from './model.ts';
 
@@ -47,7 +48,12 @@ export function updateManualShoppingQuantity(s:State,id:string,qty:number,recipe
  if(!Number.isFinite(qty)||qty<=0||qty>1e9)throw Error('Enter a valid ingredient and quantity.');
  return reconcileShopping({...s,shopping:s.shopping.map(i=>i.id===id?{...i,qty}:i)},recipes);
 }
-export function purchaseGroceries(s:State,rows:Batch[],recipes:Recipe[],linkedShopId?:string):State{
+export function purchaseGroceries(s:State,rows:Batch[],recipes:Recipe[],linkedShopId?:string,allowDuplicateReceipt=false):State{
+ // Domain-level duplicate protection also covers callers outside the receipt
+ // UI. Retrying the exact same operation IDs stays idempotent.
+ const fresh=rows.filter(row=>!s.logs.some(l=>l.id===row.id)&&!s.batches.some(b=>b.id===row.id));
+ const receipts=new Map<string,Batch[]>();for(const row of fresh)if(row.receipt){const group=receipts.get(row.receipt)||[];group.push(row);receipts.set(row.receipt,group);}
+ if(!allowDuplicateReceipt&&[...receipts.values()].some(group=>duplicateReceipt(s.logs,group)))throw Error('This receipt may already be recorded. Confirm a separate purchase before adding it again.');
  let next=s;
  for(const row of rows){
   const saved=addBatch(next,row);

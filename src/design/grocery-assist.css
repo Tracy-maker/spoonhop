@@ -37,3 +37,14 @@
  .living-app .grocery-sheet .grocery-entry-care .grocery-advanced-block>.calm-disclosure{margin:0;padding:5px 0}
  .living-app .grocery-sheet .grocery-entry-care .grocery-advanced-block>.calm-disclosure>summary{min-height:41px;padding:8px 0}
 }
+
+/* Capture uses three quick options and two full, thumb-friendly fallback choices. */
+.living-app .grocery-sheet .grocery-flow .grocery-existing-stock{background:var(--milk);border-left:3px solid var(--porcelain);padding:8px 10px;margin:4px 0;color:var(--cocoa);font-size:.85rem;overflow-wrap:anywhere;text-align:left}
+.living-app .grocery-sheet .grocery-flow .grocery-existing-stock small{margin-top:3px}
+@media(max-width:1023px){
+ .living-app .grocery-sheet .grocery-flow[data-entry-workflow="capture"]>.modegrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ .living-app .grocery-sheet .grocery-flow[data-entry-workflow="capture"]>.modegrid button{grid-column:span 2;min-height:48px;white-space:normal;flex-wrap:wrap;overflow-wrap:anywhere}
+ .living-app .grocery-sheet .grocery-flow[data-entry-workflow="capture"]>.modegrid button:nth-child(n+4){grid-column:span 3}
+}
+@media(min-width:1024px){.living-app .grocery-sheet .grocery-flow[data-entry-workflow="capture"]>.modegrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.living-app .grocery-sheet .grocery-price-unknown{grid-column:1/-1;color:var(--muted);margin:0;text-align:right}
