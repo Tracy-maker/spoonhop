@@ -12,7 +12,7 @@ const sum=(needs:Need[])=>{
  for(const n of needs){if(!Number.isFinite(n.qty)||n.qty<=0||!n.name.trim())continue;const id=group(n),old=groups.get(id);if(old)old.qty=round(old.qty+fromBase(base(n.qty,n.unit),old.unit));else groups.set(id,{...n});}
  return [...groups.values()];
 };
-export function planDemand(meals:Meal[],recipes:Recipe[],batches:Batch[],today=localDate()){
+export function planAllocation(meals:Meal[],recipes:Recipe[],batches:Batch[],today=localDate()){
  // Use the same constrained reservation as cooking. All exact products
  // are reserved before generic needs, including a later exact plan; dates
  // still govern eligibility and same-specificity chronological allocation.
@@ -21,8 +21,9 @@ export function planDemand(meals:Meal[],recipes:Recipe[],batches:Batch[],today=l
  for(const m of [...meals].filter(m=>!m.completedAt&&m.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||slots[a.slot]-slots[b.slot])){
   const r=recipes.find(r=>r.id===m.recipeId);if(r)demand.push(...sum(scaled(r,m.servings)).map(n=>({...n,date:m.date})));
  }
- return sum(allocateInventory(batches,demand,today).missing);
+ return allocateInventory(batches,demand,today,'plan');
 }
+export function planDemand(meals:Meal[],recipes:Recipe[],batches:Batch[],today=localDate()){return sum(planAllocation(meals,recipes,batches,today).missing);}
 export function reconcileShopping(s:State,recipes:Recipe[],today=localDate()):State{
  const manual=s.shopping.filter(i=>i.source!=='plan'); // legacy records are preserved as user-created
  const planned:Shop[]=[];
@@ -69,9 +70,11 @@ export function purchaseGroceries(s:State,rows:Batch[],recipes:Recipe[],linkedSh
  return reconcileShopping(next,recipes);
 }
 export function putMeal(s:State,meal:Meal,recipes:Recipe[]):State{
+ const old=s.meals.find(m=>m.date===meal.date&&m.slot===meal.slot);if(old?.locked)throw Error('Unlock this meal before changing it.');
  return reconcileShopping({...s,meals:[...s.meals.filter(m=>m.date!==meal.date||m.slot!==meal.slot),meal]},recipes);
 }
 export function removeMeal(s:State,id:string,recipes:Recipe[]):State{
+ if(s.meals.find(m=>m.id===id)?.locked)throw Error('Unlock this meal before removing it.');
  return reconcileShopping({...s,meals:s.meals.filter(m=>m.id!==id)},recipes);
 }
 export function editPurchaseForm(s:State,b:Batch):Batch{
@@ -158,9 +161,8 @@ export function finishMeal(s:State,recipe:Recipe,used:Need[],leftovers:number,co
  if(leftovers)batches.push({id:uid(),name:recipe.name,qty:leftovers,unit:'portion',storage:'Fridge',date:'',label:'Unknown',paid:null,original:null,currency:s.settings.currency,store:'',purchaseDate:localDate(),preparedDate:localDate()});
  return reconcileShopping({...s,batches,logs:[...s.logs,log],meals:s.meals.map(m=>m.id===mealId?{...m,completedAt:localDate(),cookId}:m)},recipes);
 }
-export function estimateShoppingItem(s:State,item:Shop){
+export function shoppingPurchaseEvidence(s:State,item:Shop,today=localDate()){
  const resolved=resolveProductNeed(item,s.batches);if(!resolved||countryCode(s.settings.country)!==marketCountryCode||s.settings.currency!==marketCurrency)return null;
- const today=localDate();
  const candidates=[...s.logs].reverse().filter(l=>l.type==='Purchase'&&l.currency===marketCurrency&&l.amount!==null&&Number.isFinite(l.amount)&&l.amount>=0&&l.date&&validCalendarDate(l.date)&&l.date<=today&&l.items?.length===1&&Number.isFinite(l.items[0].qty)&&l.items[0].qty>0&&
   (item.productKey?
    l.food?.country===marketCountryCode&&group({...l.items[0],productKey:l.food?foodProductKey({name:l.name,food:l.food}):l.items[0].productKey})===group(resolved):
@@ -168,6 +170,9 @@ export function estimateShoppingItem(s:State,item:Shop){
  // Keep old AUD receipts without country available as clearly labelled
  // personal history, but prefer known Australian observations to that weaker evidence.
  const last=candidates.sort((a,b)=>Number(b.food?.country===marketCountryCode)-Number(a.food?.country===marketCountryCode)||b.date.localeCompare(a.date))[0];
- if(!last||last.amount===null||!last.items?.[0])return null;
+ return last&&last.amount!==null&&last.items?.[0]?last:null;
+}
+export function estimateShoppingItem(s:State,item:Shop){
+ const last=shoppingPurchaseEvidence(s,item);if(!last||last.amount===null||!last.items?.[0])return null;
  return {amount:last.amount*base(item.qty,item.unit)/base(last.items[0].qty,last.items[0].unit),currency:last.currency,store:last.store||'',date:last.date,country:last.food?.country||''};
 }

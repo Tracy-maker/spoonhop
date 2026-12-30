@@ -6,6 +6,7 @@ import {ingredientIllustration} from './visualAssets.ts';
 import {IngredientIllustration} from './FoodIllustration.tsx';
 import {needDisplayName} from './food-names.ts';
 import {estimateShoppingItem} from './business.ts';
+import {estimatePlannedPurchase} from './weeklyFinance.ts';
 import {money,type Shop,type State,type Unit,type Need} from './model.ts';
 import './design/shopscan-unified.css';
 import {useWorkspaceLayout,useHandheldCapture} from './DeviceCapture.tsx';
@@ -20,28 +21,30 @@ export function ShoppingTasks({state,onBack,onAdd,onQuantity,onPurchase,onToggle
  const [kind,setKind]=useState<'pending'|'bought'>('pending'),[name,setName]=useState(''),[qty,setQty]=useState(1),[unit,setUnit]=useState<Unit>('pcs');
  const pending=state.shopping.filter(i=>!i.bought),bought=state.shopping.filter(i=>i.bought),totals=new Map<string,number>();
  let unknown=0;
- const estimates=pending.map(item=>({item,estimate:estimateShoppingItem(state,item)}));
+ const estimate=(item:Shop)=>{const observed=estimateShoppingItem(state,item);if(!observed)return null;const projected=item.source==='plan'?estimatePlannedPurchase(state,item):undefined;return {...observed,amount:projected?.amount??observed.amount,buyQty:projected?.buyQty??item.qty,basis:projected?.basis||'recorded rate'};};
+ const estimates=pending.map(item=>({item,estimate:estimate(item)}));
  for(const {estimate:e} of estimates){if(!e){unknown++;continue}totals.set(e.currency,(totals.get(e.currency)||0)+e.amount)}
  const allRows=kind==='pending'?pending:bought;
  const rows=allRows.filter(i=>!query.trim()||(i.name+' '+needDisplayName(state.settings.language,i)).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
  const render=(i:Shop)=>{
-  const est=estimateShoppingItem(state,i),canPurchase=!i.bought||!i.purchasedQty;
+  const est=estimate(i),buyRow=est?.basis==='whole pack'&&!i.bought?{...i,qty:est.buyQty}:i,canPurchase=!i.bought||!i.purchasedQty;
   const name=needDisplayName(state.settings.language,i);
   const content=<>
    {ingredientIllustration(i.name)&&<div className="shopping-art-wrap"><IngredientIllustration name={i.name} className="shopping-task-art"/></div>}
    <span className="shopping-task-info"><b>{name}</b>
     <small>{i.qty} {i.unit}{i.purchasedQty?' · '+t('Purchased')+' '+i.purchasedQty+' '+i.unit:''}</small>
+    {kind==='pending'&&est?.basis==='whole pack'&&est.buyQty>i.qty&&<small>{chinese(state.settings.language)?'建议购买整包：':'Suggested pack purchase: '}{est.buyQty} {i.unit}</small>}
     {kind==='pending'&&<small className={est?'shopping-estimate':'shopping-estimate shopping-price-unknown'}>{est?t('Est.')+' '+money(est.amount,est.currency):t('Price unknown')}</small>}
     {i.bought&&!i.purchasedQty&&<small>{t('Marked bought; no purchase amount recorded.')}</small>}
    </span></>;
   return <article className="foodrow shopping-task" aria-label={name} key={i.id}>
    <label className="shopping-check">
     <input type="checkbox" aria-label={i.source==='plan'&&!i.bought?t('Add to fridge')+' '+name:name+' '+t('Purchased')} checked={i.bought} disabled={i.bought&&!!i.purchasedQty} onChange={e=>{
-     if(i.source==='plan'&&!i.bought){onPurchase(i);return}
+     if(i.source==='plan'&&!i.bought){onPurchase(buyRow);return}
      onToggle(i,e.target.checked);
     }}/>
    </label>
-   {canPurchase?<button type="button" className="shopping-row-entry" onClick={()=>onPurchase(i)} aria-label={t('Add to fridge')} title={t('Add to fridge')}>{content}</button>:<div className="shopping-row-entry shopping-row-readonly">{content}</div>}
+   {canPurchase?<button type="button" className="shopping-row-entry" onClick={()=>onPurchase(buyRow)} aria-label={t('Add to fridge')} title={t('Add to fridge')}>{content}</button>:<div className="shopping-row-entry shopping-row-readonly">{content}</div>}
    {i.source!=='plan'&&!i.bought&&<div className="desktop-shopping-quantity">{editingQty?.id===i.id?<form onSubmit={e=>{e.preventDefault();if(onQuantity(i,Number(editingQty.qty)))setEditingQty(null)}}><input type="number" min=".01" max="1000000000" step="any" required aria-label={t('Shopping quantity')} value={editingQty.qty} onChange={e=>setEditingQty({id:i.id,qty:e.target.value})}/><button className="secondary" type="submit">{t('Save')}</button><button className="textbtn" type="button" onClick={()=>setEditingQty(null)}>{t('Cancel')}</button></form>:<button type="button" className="textbtn" onClick={()=>setEditingQty({id:i.id,qty:String(i.qty)})}>{t('Edit quantity')}</button>}</div>}
    {i.source!=='plan'&&<button className="iconbtn shopping-remove" aria-label={(chinese(state.settings.language)?'删除':'Delete')+' '+name} onClick={()=>onRemove(i)}><X size={17}/></button>}
   </article>

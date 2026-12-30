@@ -13,9 +13,9 @@ export type Need={name:string;qty:number;unit:Unit;productKey?:string};
 export type Recipe={id:string;name:string;region:string;time:number;servings:number;ingredients:Need[];steps:string[];emoji:string;quick?:{method:PrepMethod;instructions:string;source:'Confirmed package'|'Confirmed ready-to-eat'};};
 export type CookingFeedback={like:'like'|'dislike'|'neutral';again?:boolean;difficulty?:'easy'|'right'|'hard';minutes?:number};
 export type Log={id:string;date:string;type:'Purchase'|'Cook'|'Waste'|'Use'|'Adjust';name:string;amount:number|null;currency:string;items?:Need[];savings?:number;receipt?:string;store?:string;reason?:string;costs?:Record<string,number>;costUnknown?:boolean;servings?:number;mealId?:string;cookId?:string;recipeId?:string;feedback?:CookingFeedback;food?:FoodProfile;quickMeal?:boolean;};
-export type Meal={id:string;date:string;slot:'Breakfast'|'Lunch'|'Dinner';recipeId:string;servings:number;completedAt?:string;cookId?:string};
+export type Meal={id:string;date:string;slot:'Breakfast'|'Lunch'|'Dinner';recipeId:string;servings:number;completedAt?:string;cookId?:string;locked?:boolean;intent?:'skip'|'dine-out'};
 export type Shop={id:string;name:string;qty:number;unit:Unit;bought:boolean;source?:'manual'|'plan';purchasedQty?:number;productKey?:string};
-export type Settings={country:string;city:string;currency:string;language:string;household:number;cuisine:string;customCuisine:string;allergens:string;groceryBudget?:{currency:string;amount:number};fridgeProfile?:FridgeProfile;};
+export type Settings={country:string;city:string;currency:string;language:string;household:number;cuisine:string;customCuisine:string;allergens:string;groceryBudget?:{currency:string;amount:number};weeklyGroceryBudget?:{currency:'AUD';amount:number};fridgeProfile?:FridgeProfile;};
 export type State={version:1;batches:Batch[];logs:Log[];meals:Meal[];shopping:Shop[];favorites:string[];customRecipes:Recipe[];settings:Settings;demo:boolean;products?:ProductEntry[]};
 export const uid=()=>crypto.randomUUID();
 export const localDate=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -72,7 +72,7 @@ const orderedBatch=(a:Batch,b:Batch)=>(a.date||a.reminder||'9999').localeCompare
 // shopping. Exact identities reserve first; chronological expiry is evaluated
 // at each need's date. Generic needs may use only what remains. Shared keys
 // can never allocate the same physical volume twice.
-export function allocateInventory(batches:readonly Batch[],needs:readonly DatedNeed[],today=localDate()){
+export function allocateInventory(batches:readonly Batch[],needs:readonly DatedNeed[],today=localDate(),policy:'actual'|'plan'='actual'){
  const next=batches.map(b=>({...b})),remaining=new Map(batches.map(b=>[b.id,Math.max(0,base(b.qty,b.unit))]));
  const grouped=new Map<string,DatedNeed>();
  for(const n of needs){if(!Number.isFinite(n.qty)||n.qty<=0||!n.name.trim())continue;const k=JSON.stringify([n.date||today,needIdentity(n)]),previous=grouped.get(k);if(previous)previous.qty=fromBase(base(previous.qty,previous.unit)+base(n.qty,n.unit),previous.unit);else grouped.set(k,{...n});}
@@ -86,7 +86,7 @@ export function allocateInventory(batches:readonly Batch[],needs:readonly DatedN
    let left=base(n.qty,n.unit);const {date,...plain}=n;
    if(resolved)for(const b of candidates){
       if(left<=stockEps)break;
-      const free=remaining.get(b.id)||0;if(free<=stockEps||expired(b,date||today)||!compatible(b.unit,resolved.unit))continue;
+      const free=remaining.get(b.id)||0;if(free<=stockEps||expired(b,date||today)||policy==='plan'&&b.label==='Best before'&&!!b.date&&b.date<(date||today)||!compatible(b.unit,resolved.unit))continue;
       // Already resolved against the original universe; avoid reevaluating an
       // old identity after reservations emptied some competing batches.
       if(resolved.productKey?foodProductKey(b)!==resolved.productKey:!matchesNeed(b,resolved))continue;
@@ -103,7 +103,7 @@ export function allocateInventory(batches:readonly Batch[],needs:readonly DatedN
    if(b.paid!==null)b.paid*=ratio;if(b.original!==null)b.original*=ratio;}
  return {batches:next.filter(b=>b.qty>0),missing:combinedNeeds(missing),costs:{totals,unknown},allocations,urgency:urgent.size};
 }
-export function match(batches:Batch[],r:Recipe,servings:number){const needs=combinedNeeds(scaled(r,servings)),allocated=allocateInventory(batches,needs);return {missing:allocated.missing,available:needs.length-allocated.missing.length,total:needs.length,urgency:allocated.urgency};}
+export function match(batches:Batch[],r:Recipe,servings:number){const needs=combinedNeeds(scaled(r,servings)),allocated=allocateInventory(batches,needs,localDate(),'plan');return {missing:allocated.missing,available:needs.length-allocated.missing.length,total:needs.length,urgency:allocated.urgency};}
 export function assertAllocated(result:{missing:Need[]}){if(result.missing.length)throw Error('Not enough usable '+result.missing[0].name+' in your kitchen. Review the actual amount.');}
 export function deduct(batches:Batch[],needs:Need[]){const result=allocateInventory(batches,needs);assertAllocated(result);return result.batches;}
 export function estimatedCost(batches:Batch[],needs:Need[]){return allocateInventory(batches,needs).costs;}
@@ -144,10 +144,10 @@ export function validState(v:unknown):v is State{
  if(!obj(v)||v.version!==1||typeof v.demo!=='boolean'||!obj(v.settings))return false;
  const q=v.settings;
  if(q.fridgeProfile!==undefined&&!validFridgeProfile(q.fridgeProfile))return false;
- if(!text(q.country)||!text(q.city)||!(currency(q.currency)||q.currency==='')||!text(q.language)||!finite(q.household,1,20)||!Number.isInteger(q.household)||!text(q.cuisine)||!text(q.customCuisine)||!text(q.allergens,1000)||(q.groceryBudget!==undefined&&(!obj(q.groceryBudget)||!currency(q.groceryBudget.currency)||!finite(q.groceryBudget.amount))))return false;
+ if(!text(q.country)||!text(q.city)||!(currency(q.currency)||q.currency==='')||!text(q.language)||!finite(q.household,1,20)||!Number.isInteger(q.household)||!text(q.cuisine)||!text(q.customCuisine)||!text(q.allergens,1000)||(q.groceryBudget!==undefined&&(!obj(q.groceryBudget)||!currency(q.groceryBudget.currency)||!finite(q.groceryBudget.amount)))||(q.weeklyGroceryBudget!==undefined&&(!obj(q.weeklyGroceryBudget)||q.weeklyGroceryBudget.currency!=='AUD'||!finite(q.weeklyGroceryBudget.amount))))return false;
  if(!list(v.batches,3000,b=>obj(b)&&id(b.id)&&need(b)&&enumValue(['Fridge','Freezer','Pantry'],b.storage)&&date(b.date)&&enumValue(['Use by','Best before','Unknown'],b.label)&&(b.label==='Unknown'||!!b.date)&&moneyValue(b.paid)&&moneyValue(b.original)&&currency(b.currency)&&text(b.store)&&date(b.purchaseDate)&&(b.reminder===undefined||date(b.reminder))&&[b.openedDate,b.frozenDate,b.preparedDate].every(d=>d===undefined||date(d))&&(b.receipt===undefined||text(b.receipt,200))&&(b.sketch===undefined||validFoodSketch(b.sketch))&&(b.food===undefined||foodValid(b.food))))return false;
  if(!list(v.logs,4000,l=>obj(l)&&id(l.id)&&date(l.date)&&enumValue(['Purchase','Cook','Waste','Use','Adjust'],l.type)&&text(l.name,500)&&moneyValue(l.amount)&&currency(l.currency)&&(l.savings===undefined||finite(l.savings))&&(l.receipt===undefined||text(l.receipt,200))&&(l.items===undefined||list(l.items,100,need))&&(l.store===undefined||text(l.store))&&(l.reason===undefined||text(l.reason))&&(l.costs===undefined||obj(l.costs)&&Object.entries(l.costs).length<=100&&Object.entries(l.costs).every(([c,n])=>currency(c)&&finite(n)))&&(l.costUnknown===undefined||typeof l.costUnknown==='boolean')&&(l.servings===undefined||finite(l.servings,1,20))&&(l.mealId===undefined||id(l.mealId))&&(l.cookId===undefined||id(l.cookId))&&(l.recipeId===undefined||id(l.recipeId))&&(l.food===undefined||foodValid(l.food))&&(l.quickMeal===undefined||typeof l.quickMeal==='boolean')&&(l.feedback===undefined||obj(l.feedback)&&enumValue(['like','dislike','neutral'],l.feedback.like)&&(l.feedback.again===undefined||typeof l.feedback.again==='boolean')&&(l.feedback.difficulty===undefined||enumValue(['easy','right','hard'],l.feedback.difficulty))&&(l.feedback.minutes===undefined||finite(l.feedback.minutes,0,1440)))))return false;
- if(!list(v.meals,1500,m=>obj(m)&&id(m.id)&&date(m.date)&&enumValue(['Breakfast','Lunch','Dinner'],m.slot)&&id(m.recipeId)&&finite(m.servings,1,20)&&(m.completedAt===undefined||date(m.completedAt))&&(m.cookId===undefined||id(m.cookId))))return false;
+ if(!list(v.meals,1500,m=>obj(m)&&id(m.id)&&date(m.date)&&enumValue(['Breakfast','Lunch','Dinner'],m.slot)&&(m.intent===undefined?id(m.recipeId):enumValue(['skip','dine-out'],m.intent)&&m.recipeId===''&&m.completedAt===undefined&&m.cookId===undefined)&&finite(m.servings,1,20)&&(m.completedAt===undefined||date(m.completedAt))&&(m.cookId===undefined||id(m.cookId))&&(m.locked===undefined||typeof m.locked==='boolean')))return false;
  if(!list(v.shopping,2000,m=>obj(m)&&id(m.id)&&need(m)&&typeof m.bought==='boolean'&&(m.source===undefined||m.source==='manual'||m.source==='plan')&&(m.purchasedQty===undefined||finite(m.purchasedQty))&&(m.productKey===undefined||text(m.productKey,600))))return false;
  if(!list(v.favorites,1000,x=>id(x)))return false;
  if(!list(v.customRecipes,500,r=>obj(r)&&id(r.id)&&text(r.name)&&text(r.region)&&finite(r.time,r.quick?0:1,1440)&&(r.quick===undefined||obj(r.quick)&&method(r.quick.method)&&text(r.quick.instructions,2000)&&enumValue(['Confirmed package','Confirmed ready-to-eat'],r.quick.source))&&finite(r.servings,1,20)&&text(r.emoji,40)&&list(r.ingredients,100,need)&&list(r.steps,100,x=>text(x,2000))))return false;
@@ -168,12 +168,12 @@ const foodFields=(f:FoodProfile)=>only(f,'category tags processing source priceS
  (!f.reference||only(f.reference,'low high count currency country checkedAt newest source basis spec productKey')&&validCalendarDate(f.reference.checkedAt)&&validCalendarDate(f.reference.newest));
 export function validWritableState(v:unknown):v is State{
  if(!validState(v)||!only(v,'version batches logs meals shopping favorites customRecipes settings demo products')||
- !only(v.settings,'country city currency language household cuisine customCuisine allergens groceryBudget fridgeProfile')||
- (v.settings.groceryBudget&&!only(v.settings.groceryBudget,'currency amount')))return false;
+ !only(v.settings,'country city currency language household cuisine customCuisine allergens groceryBudget weeklyGroceryBudget fridgeProfile')||
+ (v.settings.groceryBudget&&!only(v.settings.groceryBudget,'currency amount'))||(v.settings.weeklyGroceryBudget&&!only(v.settings.weeklyGroceryBudget,'currency amount')))return false;
  const dates=(...values:(string|undefined)[])=>values.every(x=>x===undefined||validCalendarDate(x));
  return v.batches.every(b=>only(b,'id name qty unit storage date label paid original currency store purchaseDate receipt reminder openedDate frozenDate preparedDate sketch food')&&dates(b.date,b.purchaseDate,b.reminder,b.openedDate,b.frozenDate,b.preparedDate)&&(!b.food||foodFields(b.food)))&&
  v.logs.every(l=>only(l,'id date type name amount currency items savings receipt store reason costs costUnknown servings mealId cookId recipeId feedback food quickMeal')&&dates(l.date)&&(!l.items||l.items.every(needFields))&&(!l.food||foodFields(l.food))&&(!l.feedback||only(l.feedback,'like again difficulty minutes')))&&
- v.meals.every(m=>only(m,'id date slot recipeId servings completedAt cookId')&&dates(m.date,m.completedAt))&&
+ v.meals.every(m=>only(m,'id date slot recipeId servings completedAt cookId locked intent')&&dates(m.date,m.completedAt))&&
  v.shopping.every(m=>only(m,'id name qty unit bought source purchasedQty productKey'))&&
  v.customRecipes.every(r=>only(r,'id name region time servings ingredients steps emoji quick')&&r.ingredients.every(needFields)&&(!r.quick||only(r.quick,'method instructions source')))&&
  (!v.products||v.products.every(p=>only(p,'key name food storage unit confirmedAt')&&dates(p.confirmedAt)&&foodFields(p.food)));
