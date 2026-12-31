@@ -150,3 +150,9 @@ all genuine links. All prior business/account/safety and artwork references
 are preserved. Visual review is based on actual browser screenshots and
 recordings from synthetic households, not hardware or user data. User visual
 approval remains required before any Main/Pages publication.
+
+The final art-direction pass uses a bounded native RGBA depth shadow map with
+soft 3×3 sampling and cached light projection (recomputed only for changing
+hinges/textures), warm ambient bounce, original plant/cushion details, and
+lighter distinct 3D-viewpoint accessible pins. The framebuffer is optional;
+lighting still works without it. No imported models or image-generation calls.
