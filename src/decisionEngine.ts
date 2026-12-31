@@ -8,7 +8,7 @@ import {nutritionEstimate} from './nutrition.ts';
 export const mealSlots=['Breakfast','Lunch','Dinner'] as const;
 export type Slot=typeof mealSlots[number];
 export type WeeklyGoal='balanced'|'budget'|'inventory'|'quick'|'explore';
-export type WeekPreferences={date:string;servings:number;goal:WeeklyGoal;budget:number|null;maxMinutes?:number;avoid?:string;cuisines?:string[];allowRepeats?:boolean;replaceUnlocked?:boolean;preserveCells?:readonly string[];forcedRecipes?:Record<string,string>;reviewedAllergenRecipeIds?:readonly string[];slotOverrides?:Record<string,readonly Slot[]>};
+export type WeekPreferences={date:string;servings:number;goal:WeeklyGoal;budget:number|null;maxMinutes?:number;avoid?:string;cuisines?:string[];allowRepeats?:boolean;replaceUnlocked?:boolean;preserveCells?:readonly string[];forcedRecipes?:Record<string,string>;reviewedAllergenRecipeIds?:readonly string[];slotOverrides?:Record<string,readonly Slot[]>;retainMealServings?:boolean;useSpecials?:boolean;basketPolicy?:'balanced'|'budget'|'pantry'};
 // Explicit meal suitability of reviewed built-ins and grandfathered recipes.
 // Never guess from a title, promote a snack, or classify a custom recipe.
 const breakfast=new Set(['au','au-eggs','us','banana','global-omelet','cn-congee','eg','de','es']);
@@ -49,7 +49,7 @@ export const decisionLimits={candidateEvaluations:5000,workUnits:450000} as cons
  * alternatives and baskets can use evaluate() without inventing stock,
  * cost, nutrition or another persistent state model. */
 export function createDecisionEngine(s:State,recipes:Recipe[],prefs:WeekPreferences,today:string){
- const week=calendarWeek(prefs.date),forecast=createWeeklyBudgetEvaluator(s,prefs.date,prefs.budget,today);
+ const week=calendarWeek(prefs.date),forecast=createWeeklyBudgetEvaluator(s,prefs.date,prefs.budget,today,prefs.useSpecials);
  const eligible=new Map(mealSlots.map(slot=>[slot,usableRecipes(s,recipes,prefs,slot)]));
  const byId=new Map<string,Recipe>();for(const r of recipes)if(!byId.has(r.id))byId.set(r.id,r);
  const nutrition=new Map<string,ReturnType<typeof nutritionEstimate>>();
@@ -89,7 +89,7 @@ export function createDecisionEngine(s:State,recipes:Recipe[],prefs:WeekPreferen
   const priorGroups=new Set(priorRecipes.flatMap(r=>info(r)?.groups||[]));
   return choices.map(r=>{
    const meal=makeMeal(r),evaluation=evaluate([...working,meal]),finances=evaluation.budget;
-   const added=extraNeeds(current.allocation.missing,evaluation.allocation.missing),needs=combinedNeeds(scaled(r,prefs.servings));
+   const added=extraNeeds(current.allocation.missing,evaluation.allocation.missing),needs=combinedNeeds(scaled(r,meal.servings));
    const addedWeek=extraNeeds(current.missing,evaluation.missing),outsideAdded=extraNeeds(current.outsideMissing,evaluation.outsideMissing);
    const stockRatio=Math.max(0,1-added.reduce((n,x)=>{const target=needs.find(y=>same(x,y));return n+(target?Math.min(1,base(x.qty,x.unit)/base(target.qty,target.unit)):1)},0)/Math.max(1,needs.length));
    const newUnknownCount=addedWeek.filter(n=>finances.lines.some(l=>same(n,l.need)&&l.amount===null)).length,newUnknown=newUnknownCount>0;
@@ -107,7 +107,14 @@ export function createDecisionEngine(s:State,recipes:Recipe[],prefs:WeekPreferen
    const preference=hasPreference&&(key(r.region)===key(preferred)||key(r.region).startsWith(key(preferred)+' · '))?8:0;
    const fitWeight=prefs.goal==='inventory'?220:125;
    const pricePenalty=knownDelta===null?(prefs.goal==='budget'?18+newUnknownCount*4:8+newUnknownCount*2):knownDelta*(prefs.goal==='budget'?1.8:.08);
-   const score=variety+stockRatio*fitWeight+urgency*16+(newCuisine?(prefs.goal==='explore'?22:prefs.goal==='balanced'?6:0):0)+(favourite?8:0)+preference+(f?.again===true?6:f?.again===false?-16:0)+(f?.like==='dislike'?-25:0)
+   // Basket policies share the exact allocator and cost evidence but give
+   // distinct weights to price uncertainty, reusable packs and stock fit.
+   // The ordinary weekly-planner priorities stay unchanged.
+   const knownPart=Math.max(0,finances.knownPlanned-current.budget.knownPlanned);
+   const surplusRatio=(e:Evaluation)=>e.budget.lines.reduce((n,l)=>n+(l.basis==='whole pack'&&l.buyQty>0?Math.max(0,l.buyQty-l.need.qty)/l.buyQty:0),0);
+   const extraSurplus=prefs.basketPolicy?Math.max(0,surplusRatio(evaluation)-surplusRatio(current)):0;
+   const basketScore=prefs.basketPolicy==='budget'?-(knownPart*10+newUnknownCount*28+newGroups*5+extraSurplus*7):prefs.basketPolicy==='pantry'?stockRatio*100-added.length*11+urgency*9-extraSurplus*5:prefs.basketPolicy==='balanced'?groups.length*10+(n?.complete?20:0)+groups.filter(g=>!priorGroups.has(g)).length*8-newUnknownCount*5-extraSurplus*5:0;
+   const score=basketScore+variety+stockRatio*fitWeight+urgency*16+(newCuisine?(prefs.goal==='explore'?22:prefs.goal==='balanced'?6:0):0)+(favourite?8:0)+preference+(f?.again===true?6:f?.again===false?-16:0)+(f?.like==='dislike'?-25:0)
     -(repeat?45:0)-(recent.has(r.id)?15:0)-(knownRecipeMinutes(r)||30)*(prefs.goal==='quick'?1.5:.3)-(over?120:0)-(monthOver?25:0)-pricePenalty-Math.max(0,added.length-1)*4-newGroups*(prefs.goal==='inventory'?6:4)-outsideAdded.length*20;
    const why:DecisionExplanation={stockFit:stockRatio>=.999?'full':stockRatio>0?'partial':'groceries',newUnknownPrices:newUnknown,wholePackForecast:addedWeek.some(n=>finances.lines.some(l=>same(n,l.need)&&l.basis==='whole pack')),moreDemandOutsideWeek:outsideAdded.length>0,favourite,reviewedNutrition:!!n?.complete,newCuisine};
    return {meal,r,evaluation,score,over,added,priceComparable,why};

@@ -1,0 +1,24 @@
+.smart-basket-panel{min-width:0;border:1px solid #e0d7ca;border-radius:12px;padding:14px;background:var(--milk,#fffdf8);display:grid;gap:10px}
+.smart-basket-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.smart-basket-heading h3{display:flex;align-items:center;gap:7px;margin:0;font-size:1.1rem}
+.smart-basket-heading p,.basket-content p,.basket-content h3,.basket-content h4{margin:0}
+.smart-basket-heading p,.basket-content>small,.basket-line small{color:#6e6055;font-size:.9rem;line-height:1.4}
+.basket-content{display:grid;gap:12px;min-width:0}
+.basket-content h3[tabindex]{scroll-margin-top:84px;font-size:1.25rem}
+.basket-content .checklabel{display:flex;gap:8px;align-items:center;justify-content:flex-start}
+.basket-original{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 0;border-block:1px solid #e0d7ca}
+.basket-original small{flex-basis:100%}
+.basket-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.basket-choice{display:grid;gap:6px;text-align:left;align-content:start;min-width:0;border:1px solid #ddd1c3;border-radius:10px;background:#faf5ed;padding:12px;font:inherit;color:inherit;cursor:pointer;overflow-wrap:anywhere}
+.basket-choice[aria-pressed=true]{border:2px solid #a52a24;background:#fff1e5;padding:11px}
+.basket-choice b{font-size:1.1rem}.basket-choice small{line-height:1.35;color:#67584e}
+.basket-selected{display:grid;gap:10px}
+.basket-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;border-bottom:1px solid #ddd5ca;padding:8px 0;min-width:0}
+.basket-line div{display:grid;gap:3px;min-width:0}
+.basket-line>small{grid-column:1/-1;overflow-wrap:anywhere}
+.basket-line b{text-align:right}
+.basket-detail,.basket-message{display:flex;gap:8px;justify-content:space-between;align-items:center;min-width:0;padding:6px 0}
+.basket-change{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid #ddd5ca}
+.basket-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.basket-actions button,.smart-basket-heading button{min-height:44px}
+@media(max-width:700px){.basket-choices{grid-template-columns:1fr}.basket-choice{grid-template-columns:minmax(0,1fr) auto;align-items:center}.basket-choice strong{grid-column:1}.basket-choice b{grid-column:2;grid-row:1}.basket-choice small{grid-column:1/-1}.basket-actions .primary{flex-basis:100%}.smart-basket-heading button{width:100%}}
