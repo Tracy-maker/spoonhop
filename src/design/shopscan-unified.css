@@ -119,3 +119,6 @@
  .living-app .grocery-sheet .confirmed-product-flow .grocery-storage-chips label span svg{width:13px;flex-basis:13px}
  .living-app .grocery-sheet .confirmed-product-flow .grocery-price-row{grid-template-columns:56px minmax(0,1fr) 67px;gap:4px}
 }
+
+/* Avoid an empty image column when a public illustration cannot load. */
+.unified-shopping-page .shopping-art-wrap:empty{display:none}

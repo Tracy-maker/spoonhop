@@ -1,0 +1,3215 @@
+{
+  "origin": "https://spoonhop-australia.web.app",
+  "assets": {
+    "adzuki beans": {
+      "key": "au/adzuki-beans/d2036b4112249b39.webp",
+      "alt": "adzuki beans",
+      "sha256": "d2036b4112249b39efdf500e416790cffd7c08b87e8941315c1e746b89e717e6",
+      "bytes": 42850
+    },
+    "alfalfa sprouts": {
+      "key": "au/alfalfa-sprouts/482182e3fa7aa265.webp",
+      "alt": "alfalfa sprouts",
+      "sha256": "482182e3fa7aa2650d9eebfde3c7be492742cd1989da3733b8f1e604141a906e",
+      "bytes": 56102
+    },
+    "almond": {
+      "key": "au/almond/1889e115ba0e9f00.webp",
+      "alt": "almond",
+      "sha256": "1889e115ba0e9f00d6a4ce8024b6bf3e0f6657a002eb7d4403d219869cc244cd",
+      "bytes": 37408
+    },
+    "almond milk": {
+      "key": "au/almond-milk/5285915c77e3c7ff.webp",
+      "alt": "almond milk",
+      "sha256": "5285915c77e3c7ff40c5edbbbab7cf453bb9ad8caaa475e9e5d7aebd6509fcb2",
+      "bytes": 23360
+    },
+    "amaranth greens": {
+      "key": "au/amaranth-greens/75a685f3560adfb0.webp",
+      "alt": "amaranth greens",
+      "sha256": "75a685f3560adfb05cf493b86baa15f7b789cba9fe303c8093947f273aed0a98",
+      "bytes": 56258
+    },
+    "apricot": {
+      "key": "au/apricot/b142c60281f1a5f4.webp",
+      "alt": "apricot",
+      "sha256": "b142c60281f1a5f47a7db3aaa0d38d59f8e91a2f8d541effad0dbd4d398948dd",
+      "bytes": 43892
+    },
+    "artichoke": {
+      "key": "au/artichoke/8686fd2603df6ac0.webp",
+      "alt": "artichoke",
+      "sha256": "8686fd2603df6ac082e0d51c3d0dd67e8bbe73dd32991f1eeb0992db35a6a34e",
+      "bytes": 55214
+    },
+    "asparagus": {
+      "key": "au/asparagus/42e27c4e7a49b58c.webp",
+      "alt": "asparagus",
+      "sha256": "42e27c4e7a49b58cdc3a560c85d76f46e61a4bf40876b9449c5f6b09f1b5e21c",
+      "bytes": 27748
+    },
+    "avocado": {
+      "key": "au/avocado/a726d9abd3f680e1.webp",
+      "alt": "avocado",
+      "sha256": "a726d9abd3f680e1e5688abbd733e67c0e642677acccec5c5c602bdccdd3d8a4",
+      "bytes": 45686
+    },
+    "baby corn": {
+      "key": "au/baby-corn/9833216495640435.webp",
+      "alt": "baby corn",
+      "sha256": "98332164956404358913ced1e49fe21b00014eabf76d4289a24b3d12e5b22ee4",
+      "bytes": 36080
+    },
+    "bacon": {
+      "key": "au/bacon/b5688eb885acf946.webp",
+      "alt": "bacon",
+      "sha256": "b5688eb885acf946165bd3cf6d80b2fb1b3ed5b25ee82b14302ba466e50807fe",
+      "bytes": 33522
+    },
+    "bagel": {
+      "key": "au/bagel/79799c1e2d931f12.webp",
+      "alt": "bagel",
+      "sha256": "79799c1e2d931f12019a3417f973bd0c7ded936124293fc5e2a2a4e73cbf0b12",
+      "bytes": 48294
+    },
+    "bamboo shoots": {
+      "key": "au/bamboo-shoots/ffb5c2cbc5e774ed.webp",
+      "alt": "bamboo shoots",
+      "sha256": "ffb5c2cbc5e774edadc22bc670e34ed5f0e6327bcad3d53849c03793756f3062",
+      "bytes": 36062
+    },
+    "barley": {
+      "key": "au/barley/b84071378214492a.webp",
+      "alt": "barley",
+      "sha256": "b84071378214492ab7ae514bffe5309597c86bdeaf2b37671a27e25f383d07cc",
+      "bytes": 47452
+    },
+    "barramundi": {
+      "key": "au/barramundi/478c0edb96646b8c.webp",
+      "alt": "barramundi",
+      "sha256": "478c0edb96646b8c6a1058df6388dd46b52fa70cf6efba594f34372c9ed3a958",
+      "bytes": 35236
+    },
+    "basil": {
+      "key": "au/basil/6084bb9a91afaaac.webp",
+      "alt": "basil",
+      "sha256": "6084bb9a91afaaac30fe1203ff943d7f711942cd7e923f7036f068b23407f674",
+      "bytes": 42884
+    },
+    "bay leaf": {
+      "key": "au/bay-leaf/0fba259ecc880308.webp",
+      "alt": "bay leaf",
+      "sha256": "0fba259ecc880308e2464ea0ac93e714adc1618a335f8f442c0a1b0991fb02c6",
+      "bytes": 33300
+    },
+    "bean sprouts": {
+      "key": "au/bean-sprouts/1ca21f2cde0e4abc.webp",
+      "alt": "bean sprouts",
+      "sha256": "1ca21f2cde0e4abc1e3a3c69df7f422466fce1245c2a4f582f643bea99b4d7e2",
+      "bytes": 32348
+    },
+    "beans": {
+      "key": "au/beans/0424485d71b45481.webp",
+      "alt": "beans",
+      "sha256": "0424485d71b4548173feaad7ff31411adbfe0d2250c18c4f71ac73af404a9d3b",
+      "bytes": 56252
+    },
+    "beef mince": {
+      "key": "au/beef-mince/a680e0a09499244f.webp",
+      "alt": "beef mince",
+      "sha256": "a680e0a09499244f056365478504b7719ff59fa62f25004842c4ed8b20a1966c",
+      "bytes": 45464
+    },
+    "beetroot": {
+      "key": "au/beetroot/76ba64e28e717ff8.webp",
+      "alt": "beetroot",
+      "sha256": "76ba64e28e717ff8229b43b309eda73ad1c66de15d8b8e6d20c6713df245b7df",
+      "bytes": 52264
+    },
+    "bitter melon": {
+      "key": "au/bitter-melon/c7a23ee3e2c1b349.webp",
+      "alt": "bitter melon",
+      "sha256": "c7a23ee3e2c1b349b90926d443ab3e2267e2f0f3a25fd34bd03898192ae145c9",
+      "bytes": 46490
+    },
+    "black beans": {
+      "key": "au/black-beans/16629ff2ee7dfdd4.webp",
+      "alt": "black beans",
+      "sha256": "16629ff2ee7dfdd468d4b30c934b6f6cc3da11c7d91e3126bf384da1d61e2825",
+      "bytes": 47408
+    },
+    "black-eyed peas": {
+      "key": "au/black-eyed-peas/d414b0f926c5e8d7.webp",
+      "alt": "black-eyed peas",
+      "sha256": "d414b0f926c5e8d766dc0993c8fc9eaaf536c0be0535068bd6810d64eeadb6a4",
+      "bytes": 43526
+    },
+    "blackberry": {
+      "key": "au/blackberry/422665f331748084.webp",
+      "alt": "blackberry",
+      "sha256": "422665f3317480845820b33ac3129dbd009937fb64fde1774606ab823c08aaa6",
+      "bytes": 55596
+    },
+    "blueberry": {
+      "key": "au/blueberry/e1cfd858ed98c160.webp",
+      "alt": "blueberry",
+      "sha256": "e1cfd858ed98c1609098b7110c811b5005551a07cbbb29b6e81dd76260baccf8",
+      "bytes": 36432
+    },
+    "bok choy": {
+      "key": "au/bok-choy/c7001425982b1be6.webp",
+      "alt": "bok choy",
+      "sha256": "c7001425982b1be6ed5ac619abbdbe04f9386f9729622f2d5fe75f07629b2e1f",
+      "bytes": 34002
+    },
+    "brazil nut": {
+      "key": "au/brazil-nut/02c967492fd7fce0.webp",
+      "alt": "brazil nut",
+      "sha256": "02c967492fd7fce05a5e60703fde1dfd3bcbb975b492d642d1e3e6c2b8679ad2",
+      "bytes": 31806
+    },
+    "bread roll": {
+      "key": "au/bread-roll/048580eb1e088002.webp",
+      "alt": "bread roll",
+      "sha256": "048580eb1e088002ad78c6a725f8af7d50743882273435088e9ba3450c5b48b8",
+      "bytes": 52732
+    },
+    "broad beans": {
+      "key": "au/broad-beans/d8153815cc47cf11.webp",
+      "alt": "broad beans",
+      "sha256": "d8153815cc47cf110523b842a47ecac1e279c331c1850915c9efc4bb717f0d05",
+      "bytes": 36362
+    },
+    "broccolini": {
+      "key": "au/broccolini/30ce7bf3ed90ed38.webp",
+      "alt": "broccolini",
+      "sha256": "30ce7bf3ed90ed383a88179a042e1b078c201d9dfe9617601f6e3ce048107d1d",
+      "bytes": 46374
+    },
+    "brown mushroom": {
+      "key": "au/brown-mushroom/3962e77bd861384c.webp",
+      "alt": "brown mushroom",
+      "sha256": "3962e77bd861384ca14eaf3a42542ca331798b772912807871cf473101738f4b",
+      "bytes": 38902
+    },
+    "brown rice": {
+      "key": "au/brown-rice/cb95c565ceafad81.webp",
+      "alt": "brown rice",
+      "sha256": "cb95c565ceafad810fdcfa5534e131f4876f7d18ee0103147743be9b9b5d17af",
+      "bytes": 51100
+    },
+    "brussels sprouts": {
+      "key": "au/brussels-sprouts/cced65a56e771411.webp",
+      "alt": "brussels sprouts",
+      "sha256": "cced65a56e7714110ac16fc0325f2e644b272ecf132994d691da2359c85661b9",
+      "bytes": 48638
+    },
+    "cabbage": {
+      "key": "au/cabbage/d652298402dbbfac.webp",
+      "alt": "cabbage",
+      "sha256": "d652298402dbbfac5a0d4faee5ec781fe558cfadb03cbb8d34333db400a827b5",
+      "bytes": 45844
+    },
+    "canned asparagus": {
+      "key": "au/canned-asparagus/fa96273e6f915ec6.webp",
+      "alt": "canned asparagus",
+      "sha256": "fa96273e6f915ec6c7ec91f73df2e3f4d33c7368650e3db633bb21d09a500de1",
+      "bytes": 26068
+    },
+    "canned beans": {
+      "key": "au/canned-beans/0e8d838cd0d820af.webp",
+      "alt": "canned beans",
+      "sha256": "0e8d838cd0d820af95558aa250279549aa153fe309628e81f0edae0af3910a98",
+      "bytes": 29258
+    },
+    "canned beetroot": {
+      "key": "au/canned-beetroot/5d6f7210b559ec70.webp",
+      "alt": "canned beetroot",
+      "sha256": "5d6f7210b559ec704450a499f9f51fc714e2d10c45f1ee3bbf463f29c758ca5a",
+      "bytes": 28898
+    },
+    "canned chickpeas": {
+      "key": "au/canned-chickpeas/fc6de812f4d30803.webp",
+      "alt": "canned chickpeas",
+      "sha256": "fc6de812f4d30803082e007f9bc745661db03e24dd582db26c9afb2e627cdde0",
+      "bytes": 35024
+    },
+    "canned corn": {
+      "key": "au/canned-corn/199d1358a0fcfacd.webp",
+      "alt": "canned corn",
+      "sha256": "199d1358a0fcfacda9d7ede093eba0c49ca143f246044a07d44f3475a7b3158a",
+      "bytes": 31924
+    },
+    "canned fruit": {
+      "key": "au/canned-fruit/35fb129d9244a7f9.webp",
+      "alt": "canned fruit",
+      "sha256": "35fb129d9244a7f96956b3096d947700f8910905e072ce06846e7a190d8b3964",
+      "bytes": 24984
+    },
+    "canned kidney beans": {
+      "key": "au/canned-kidney-beans/a2786037c7c4ccd6.webp",
+      "alt": "canned kidney beans",
+      "sha256": "a2786037c7c4ccd65839c21a56018c32a98cd0671847faacbbaeeacb865ab221",
+      "bytes": 32712
+    },
+    "canned salmon": {
+      "key": "au/canned-salmon/bf9af4f5fc32f7a9.webp",
+      "alt": "canned salmon",
+      "sha256": "bf9af4f5fc32f7a97625dd799e2173e637fc3ed65b53c23cd19157be51af44b2",
+      "bytes": 43366
+    },
+    "canned sardines": {
+      "key": "au/canned-sardines/81fc876c3078f6c0.webp",
+      "alt": "canned sardines",
+      "sha256": "81fc876c3078f6c0b35441fede3fb526544d1d1694c651298556565bdd2ed2b2",
+      "bytes": 48036
+    },
+    "canned soup": {
+      "key": "au/canned-soup/251271f617e9d7af.webp",
+      "alt": "canned soup",
+      "sha256": "251271f617e9d7af3185556b5d62208cbded537e298270f2d0cc382cb380fcc1",
+      "bytes": 28156
+    },
+    "canned tomatoes": {
+      "key": "au/canned-tomatoes/9378215b4b53b1bb.webp",
+      "alt": "canned tomatoes",
+      "sha256": "9378215b4b53b1bb7a1777a54d54552cf41598a0237f1336f7e083ce853524b0",
+      "bytes": 32438
+    },
+    "canned tuna": {
+      "key": "au/canned-tuna/b4792d2d949d3af8.webp",
+      "alt": "canned tuna",
+      "sha256": "b4792d2d949d3af846866fd46760ebb8156115968392228024dcd219f1e600a7",
+      "bytes": 37970
+    },
+    "canned water chestnuts": {
+      "key": "au/canned-water-chestnuts/1bce12babbbb5dee.webp",
+      "alt": "canned water chestnuts",
+      "sha256": "1bce12babbbb5dee3b051c3aec816de7ae5e8fb548094577fc014d9ecef24fa0",
+      "bytes": 30134
+    },
+    "cannellini beans": {
+      "key": "au/cannellini-beans/1145e24d68a19319.webp",
+      "alt": "cannellini beans",
+      "sha256": "1145e24d68a19319c7946374f00d686869afff4104225e69ea2693e7bd036bd2",
+      "bytes": 35204
+    },
+    "capsicum": {
+      "key": "au/capsicum/6bb32d4959c0fe68.webp",
+      "alt": "capsicum",
+      "sha256": "6bb32d4959c0fe688742e6b7a0a28b6554b927d32945800407dd531807d60c73",
+      "bytes": 34998
+    },
+    "cashew": {
+      "key": "au/cashew/2863bab5f97287ee.webp",
+      "alt": "cashew",
+      "sha256": "2863bab5f97287ee0e7051396cb605f1b247640bf6b068ee2792d0b2fc23b11a",
+      "bytes": 31552
+    },
+    "cassava": {
+      "key": "au/cassava/0745d5cbe0a7ffec.webp",
+      "alt": "cassava",
+      "sha256": "0745d5cbe0a7ffec8afc965b77b01d1afe5032a80d4f0481743d18ffc8a9a4ff",
+      "bytes": 43826
+    },
+    "cauliflower": {
+      "key": "au/cauliflower/26c4e2ac38fb4f2a.webp",
+      "alt": "cauliflower",
+      "sha256": "26c4e2ac38fb4f2ada439db22b090aedcfefca7971e4f2ced7abd79cb9a0585f",
+      "bytes": 44008
+    },
+    "celeriac": {
+      "key": "au/celeriac/3e7ed7f73c3f8a1e.webp",
+      "alt": "celeriac",
+      "sha256": "3e7ed7f73c3f8a1e338ceb9ec7661f6acd4caf562dceb2a6a6a2c27d8c79e2ab",
+      "bytes": 50386
+    },
+    "celery": {
+      "key": "au/celery/bafd471dfd7023b5.webp",
+      "alt": "celery",
+      "sha256": "bafd471dfd7023b5548962a69fdc5e07c592071a7d57f203a0cf90dbcce1a0e7",
+      "bytes": 49542
+    },
+    "cereal": {
+      "key": "au/cereal/ef9c92780a19e6f4.webp",
+      "alt": "cereal",
+      "sha256": "ef9c92780a19e6f456c2dc3e55a829c5a3e3791b8c57354598450a07009209ff",
+      "bytes": 28226
+    },
+    "cheddar": {
+      "key": "au/cheddar/f579de504506f088.webp",
+      "alt": "cheddar",
+      "sha256": "f579de504506f0888c4805b915de66c7cbd7798cf49499d348c1561e354428b2",
+      "bytes": 22874
+    },
+    "cherry": {
+      "key": "au/cherry/15f963cd43541136.webp",
+      "alt": "cherry",
+      "sha256": "15f963cd435411364d792df6c8c5b907729c4a08503fc049344df474719c7a9b",
+      "bytes": 40334
+    },
+    "cherry tomato": {
+      "key": "au/cherry-tomato/9962c1cec53ae127.webp",
+      "alt": "cherry tomato",
+      "sha256": "9962c1cec53ae127005779fccccfa1b64602bf41f118009e77cfcd31dc7f7e17",
+      "bytes": 51704
+    },
+    "chestnut": {
+      "key": "au/chestnut/9879d59f5432997f.webp",
+      "alt": "chestnut",
+      "sha256": "9879d59f5432997fe4f9abc106bd328de5feaed8d957af7d4e80409c4a3bd54c",
+      "bytes": 42210
+    },
+    "chicken breast": {
+      "key": "au/chicken-breast/b1f08f1c579d3623.webp",
+      "alt": "chicken breast",
+      "sha256": "b1f08f1c579d36233df18678f6cdb04b336ae4f6d4b47385b104afa808fc3139",
+      "bytes": 31316
+    },
+    "chicken drumsticks": {
+      "key": "au/chicken-drumsticks/07986ae9ce026ffb.webp",
+      "alt": "chicken drumsticks",
+      "sha256": "07986ae9ce026ffb6fcf72242cf3a35e204ff36db1a146b04137e84971fab713",
+      "bytes": 34544
+    },
+    "chicken thigh": {
+      "key": "au/chicken-thigh/e9bb99494f64da8c.webp",
+      "alt": "chicken thigh",
+      "sha256": "e9bb99494f64da8c0e5eecf688c6e34016e6ed90d69ee0587a1d18b808e492d7",
+      "bytes": 34222
+    },
+    "chicken wings": {
+      "key": "au/chicken-wings/6fe880be155999df.webp",
+      "alt": "chicken wings",
+      "sha256": "6fe880be155999df7b20ed4b455a9f33da4fce456b3b4f5c2b122d923e3e0eff",
+      "bytes": 39548
+    },
+    "chickpeas": {
+      "key": "au/chickpeas/4d48771d35c668d7.webp",
+      "alt": "chickpeas",
+      "sha256": "4d48771d35c668d71284d0b54fc88ee28662dd4a9c52b73cbd45717f682c792a",
+      "bytes": 42806
+    },
+    "chilli": {
+      "key": "au/chilli/d1a72ad45dcacb24.webp",
+      "alt": "chilli",
+      "sha256": "d1a72ad45dcacb24844560c180f61163f4b00a45a7aef72372b08cafae8082af",
+      "bytes": 37772
+    },
+    "chinese yam": {
+      "key": "au/chinese-yam/3d55c946fce14389.webp",
+      "alt": "chinese yam",
+      "sha256": "3d55c946fce143894ddc532702a8a931425449d20d6e7db86cd57bef059076f5",
+      "bytes": 39080
+    },
+    "chips": {
+      "key": "au/chips/ec35b4648ed7dd99.webp",
+      "alt": "chips",
+      "sha256": "ec35b4648ed7dd994ebd4179d508cb53dcdfc32fe096e5bda2b1f04a0460f7b6",
+      "bytes": 30540
+    },
+    "chives": {
+      "key": "au/chives/fb026ee4ba764a16.webp",
+      "alt": "chives",
+      "sha256": "fb026ee4ba764a16e4849e5dbd626b1971e6a5ed982ebedb86fd53d5ad9d6495",
+      "bytes": 40920
+    },
+    "chocolate": {
+      "key": "au/chocolate/f0395794bff257a5.webp",
+      "alt": "chocolate",
+      "sha256": "f0395794bff257a53c34807785ef3d3512646c0f1cb2b1297868cd74eac6bdf7",
+      "bytes": 29354
+    },
+    "choko": {
+      "key": "au/choko/a7711ce285167bb2.webp",
+      "alt": "choko",
+      "sha256": "a7711ce285167bb254142549e80139694cf714bd490a640c879afa46548654a4",
+      "bytes": 29750
+    },
+    "choy sum": {
+      "key": "au/choy-sum/4d7635dcb1bb4116.webp",
+      "alt": "choy sum",
+      "sha256": "4d7635dcb1bb4116dc345815b9310edd559d241ee56c341d2fa74515189cb549",
+      "bytes": 41124
+    },
+    "coconut": {
+      "key": "au/coconut/adf61c53b8196867.webp",
+      "alt": "coconut",
+      "sha256": "adf61c53b8196867f0210d0502dc88d16215a26bb5e4dab471b8156ec0d67599",
+      "bytes": 58486
+    },
+    "coconut cream": {
+      "key": "au/coconut-cream/eb59de34d49f2fbc.webp",
+      "alt": "coconut cream",
+      "sha256": "eb59de34d49f2fbc985a0f1d941754b178704cf3bcf866441adcc2cfeba1d5af",
+      "bytes": 33882
+    },
+    "coconut milk": {
+      "key": "au/coconut-milk/f4629891f98b816f.webp",
+      "alt": "coconut milk",
+      "sha256": "f4629891f98b816f10992889f8436c07e31d2561d95704bb00edd3f357634444",
+      "bytes": 33214
+    },
+    "coffee": {
+      "key": "au/coffee/0e3fb97e613c9253.webp",
+      "alt": "coffee",
+      "sha256": "0e3fb97e613c92538ac3570d143eda318a4b28e307e2b7f7b4af2212d98d1875",
+      "bytes": 37520
+    },
+    "coleslaw": {
+      "key": "au/coleslaw/762c3484cc32bf44.webp",
+      "alt": "coleslaw",
+      "sha256": "762c3484cc32bf44076a908899f1826318139970770ddb5b448a21a5afee38e8",
+      "bytes": 40684
+    },
+    "cooked rice": {
+      "key": "au/cooked-rice/8796070d55ac0b42.webp",
+      "alt": "cooked rice",
+      "sha256": "8796070d55ac0b427f8214ed7e1dd27b5e91965a1f3015babb83ddf92beedbab",
+      "bytes": 42876
+    },
+    "cooking oil": {
+      "key": "au/cooking-oil/7d41b737809abb36.webp",
+      "alt": "cooking oil",
+      "sha256": "7d41b737809abb36cbd728ee07046ec3631ee2446afeea04a18a8780fa25c573",
+      "bytes": 26504
+    },
+    "cooking wine": {
+      "key": "au/cooking-wine/e5c05e03f3575193.webp",
+      "alt": "cooking wine",
+      "sha256": "e5c05e03f35751933a294c40257f4e64a3f77fc49a310af5e469379f84ccc745",
+      "bytes": 17290
+    },
+    "coriander": {
+      "key": "au/coriander/d5998ab2ee4c5cb4.webp",
+      "alt": "coriander",
+      "sha256": "d5998ab2ee4c5cb4a42206bc3cf616722f42f2fbd6dd606ff409c451744ed962",
+      "bytes": 50826
+    },
+    "corn": {
+      "key": "au/corn/fc8a1b3701f1ab22.webp",
+      "alt": "corn",
+      "sha256": "fc8a1b3701f1ab22e6eb6594b4f9bd57fb3610e3e0a8638b1469764a45d5475d",
+      "bytes": 40346
+    },
+    "cottage cheese": {
+      "key": "au/cottage-cheese/1aafbab60337a1ae.webp",
+      "alt": "cottage cheese",
+      "sha256": "1aafbab60337a1aee2d729c69214d8f7f00629769af98394de424eebb3773ec0",
+      "bytes": 30370
+    },
+    "couscous": {
+      "key": "au/couscous/de374dd1103b96b9.webp",
+      "alt": "couscous",
+      "sha256": "de374dd1103b96b917fedbd45c023fb3c183d42c6db6dae791e50a5f05d23aaf",
+      "bytes": 45216
+    },
+    "crackers": {
+      "key": "au/crackers/44f1e8ddf7aa3bbd.webp",
+      "alt": "crackers",
+      "sha256": "44f1e8ddf7aa3bbde9a129e811d20682017846c22bfb041abb2dde1bddcbf8ee",
+      "bytes": 45760
+    },
+    "cream cheese": {
+      "key": "au/cream-cheese/a2b6a74224f71d26.webp",
+      "alt": "cream cheese",
+      "sha256": "a2b6a74224f71d26f6caba2808b2b8e2c9a7cd78b336ac0c523d7b8251d20cdf",
+      "bytes": 26182
+    },
+    "croissant": {
+      "key": "au/croissant/5e42e87b08f240b5.webp",
+      "alt": "croissant",
+      "sha256": "5e42e87b08f240b554ff68ad83eb85bda3a959eb29d0ff542bb2ddcb6988b901",
+      "bytes": 56436
+    },
+    "crumpet": {
+      "key": "au/crumpet/6f32e127ac224d11.webp",
+      "alt": "crumpet",
+      "sha256": "6f32e127ac224d116da5e6614207b888c317e0c3e7d98a693f16993dff354329",
+      "bytes": 50766
+    },
+    "cucumber": {
+      "key": "au/cucumber/74a84a3cb20595c1.webp",
+      "alt": "cucumber",
+      "sha256": "74a84a3cb20595c179d51265ecaba5cd6f3a127c5bdda53a0971e3842cba906c",
+      "bytes": 40922
+    },
+    "culantro": {
+      "key": "au/culantro/91617a57f72dbdcc.webp",
+      "alt": "culantro",
+      "sha256": "91617a57f72dbdcc96d6040124f6156868ea955e12721d90e30dbf1b06f06ce3",
+      "bytes": 43406
+    },
+    "curry paste": {
+      "key": "au/curry-paste/04362933abc82f55.webp",
+      "alt": "curry paste",
+      "sha256": "04362933abc82f55a591f57ea954452584d26766711f180b089e7996a29e1d12",
+      "bytes": 51750
+    },
+    "custard apple": {
+      "key": "au/custard-apple/1549e3a72ed5b7da.webp",
+      "alt": "custard apple",
+      "sha256": "1549e3a72ed5b7da522a1fa300fb4e6fd472c708c7ed89e6129aa5a1ee9d3d45",
+      "bytes": 52274
+    },
+    "daikon": {
+      "key": "au/daikon/4e7a8697c44cb0be.webp",
+      "alt": "daikon",
+      "sha256": "4e7a8697c44cb0beec251754206fb39a20899d79b977490e78d0319df422c944",
+      "bytes": 31796
+    },
+    "deli salad": {
+      "key": "au/deli-salad/bf109ea291620cce.webp",
+      "alt": "deli salad",
+      "sha256": "bf109ea291620cce98151e5de96ca7837102ed97e76cd6a93dff32c6fe406fca",
+      "bytes": 49240
+    },
+    "dill": {
+      "key": "au/dill/c34611d7955e15c8.webp",
+      "alt": "dill",
+      "sha256": "c34611d7955e15c8d4ad560b12419c38cc8d8d943e6b520afb47df705f69a18e",
+      "bytes": 57848
+    },
+    "dragon fruit": {
+      "key": "au/dragon-fruit/00dbf6c5dfac98a5.webp",
+      "alt": "dragon fruit",
+      "sha256": "00dbf6c5dfac98a5058a5249f0cfb3398a0854f1b3128531f55108f0de5e3c5d",
+      "bytes": 49024
+    },
+    "dried apricot": {
+      "key": "au/dried-apricot/1c866a8ad5fdb3ad.webp",
+      "alt": "dried apricot",
+      "sha256": "1c866a8ad5fdb3ad10bef24160c0d693e9a3ce6a8890947026b24af983a75409",
+      "bytes": 33882
+    },
+    "dried cranberries": {
+      "key": "au/dried-cranberries/6ca5a1f36b6523eb.webp",
+      "alt": "dried cranberries",
+      "sha256": "6ca5a1f36b6523eb0f75a1b7753ed17e7685590e5c434d0fc47ecf5f446ed987",
+      "bytes": 40188
+    },
+    "dried dates": {
+      "key": "au/dried-dates/25b6d05d11583965.webp",
+      "alt": "dried dates",
+      "sha256": "25b6d05d1158396545ddb4b10ad882be7bd0ecd672f6af361671e79dbd263603",
+      "bytes": 52454
+    },
+    "dried figs": {
+      "key": "au/dried-figs/99ab582d2e3a3efb.webp",
+      "alt": "dried figs",
+      "sha256": "99ab582d2e3a3efbb7d4d6016aa0f18e5e294792bd50eb7bba4378365f330ce5",
+      "bytes": 57344
+    },
+    "dried mango": {
+      "key": "au/dried-mango/ade486e82cd6ca8d.webp",
+      "alt": "dried mango",
+      "sha256": "ade486e82cd6ca8db35c7a1363cb4ae972ed8355965c29c97b03840d2928f507",
+      "bytes": 31292
+    },
+    "dried shiitake mushroom": {
+      "key": "au/dried-shiitake-mushroom/ff071d5aa9ce3bfc.webp",
+      "alt": "dried shiitake mushroom",
+      "sha256": "ff071d5aa9ce3bfc3f367154333d44d5cb2698186828ee3f7f4ba22cb8caa603",
+      "bytes": 57124
+    },
+    "dried snow fungus": {
+      "key": "au/dried-snow-fungus/6294b9d67b0d9510.webp",
+      "alt": "dried snow fungus",
+      "sha256": "6294b9d67b0d9510693ce0e29ab5654a35bbd6e9400d3662dbeb337bd439bed6",
+      "bytes": 44438
+    },
+    "dried wood ear mushroom": {
+      "key": "au/dried-wood-ear-mushroom/1bb25bb789467344.webp",
+      "alt": "dried wood ear mushroom",
+      "sha256": "1bb25bb7894673444ebdb8af98e240e57bc1e3be4b5d92d3ab637410fd5d0320",
+      "bytes": 33322
+    },
+    "duck": {
+      "key": "au/duck/58bc5b4f983332d7.webp",
+      "alt": "duck",
+      "sha256": "58bc5b4f983332d7eaec1704f6b7e73463faca184a4ceac651a016ffdaf3963c",
+      "bytes": 36230
+    },
+    "dumpling wrappers": {
+      "key": "au/dumpling-wrappers/8303a250ffa03705.webp",
+      "alt": "dumpling wrappers",
+      "sha256": "8303a250ffa03705bd2135a31dc66893c785245a32a692ea89e58e5880ffac68",
+      "bytes": 48552
+    },
+    "durian": {
+      "key": "au/durian/c28e5e0defcb8347.webp",
+      "alt": "durian",
+      "sha256": "c28e5e0defcb8347f2712fccfde2990c247b737728e2391b2d18c657cdbeb2f1",
+      "bytes": 48806
+    },
+    "edamame": {
+      "key": "au/edamame/e2e3816f8145dc70.webp",
+      "alt": "edamame",
+      "sha256": "e2e3816f8145dc70d750ddf78ded459b7ce9195806c92d9a5d42aab2f313e6b4",
+      "bytes": 35660
+    },
+    "egg noodles": {
+      "key": "au/egg-noodles/ef1b21d9d9b63567.webp",
+      "alt": "egg noodles",
+      "sha256": "ef1b21d9d9b6356706d9c9a3f8342a8ee1b3fcc5f3bf7a9109f9390db84c4538",
+      "bytes": 50180
+    },
+    "eggplant": {
+      "key": "au/eggplant/ced76c2bc5773dcf.webp",
+      "alt": "eggplant",
+      "sha256": "ced76c2bc5773dcfb4dd3e195b0e3d46d47d65a83e636ae57dfeab99f8f80e9c",
+      "bytes": 39116
+    },
+    "endive": {
+      "key": "au/endive/6a7209535d057413.webp",
+      "alt": "endive",
+      "sha256": "6a7209535d057413265e6007dc8bd9b77572593211cbef79d0e95306de48ad1c",
+      "bytes": 37810
+    },
+    "enoki mushroom": {
+      "key": "au/enoki-mushroom/c353f709705db068.webp",
+      "alt": "enoki mushroom",
+      "sha256": "c353f709705db06895ebff00514ca90aff071a690b0664ad34c9f6c56915450e",
+      "bytes": 39848
+    },
+    "evaporated milk": {
+      "key": "au/evaporated-milk/99cbf8ae84946148.webp",
+      "alt": "evaporated milk",
+      "sha256": "99cbf8ae84946148f75cea93e47d88015bcf1140c32ccce0bcc1f2fda13d59f2",
+      "bytes": 28108
+    },
+    "feijoa": {
+      "key": "au/feijoa/1f4eadf1b2c7bd7d.webp",
+      "alt": "feijoa",
+      "sha256": "1f4eadf1b2c7bd7d04e408fcd89356e6914c853a10de2502d73df3806ac73e1f",
+      "bytes": 41018
+    },
+    "fennel": {
+      "key": "au/fennel/fe4be0d3d1e9ddfc.webp",
+      "alt": "fennel",
+      "sha256": "fe4be0d3d1e9ddfc1244f275e2d37c4f43a3be97e50b4fde58a8efc9fbf87602",
+      "bytes": 71364
+    },
+    "feta": {
+      "key": "au/feta/f0d7b4ab8bf40ae8.webp",
+      "alt": "feta",
+      "sha256": "f0d7b4ab8bf40ae8d431c47bf5a4fcd7072e7e11fc2a252e4b15f752ac5a7bf4",
+      "bytes": 38282
+    },
+    "fig": {
+      "key": "au/fig/b44e2df7680583f6.webp",
+      "alt": "fig",
+      "sha256": "b44e2df7680583f67130dce87d580c0dbfca4a373ab68c98dc43caa45f284455",
+      "bytes": 55314
+    },
+    "fish": {
+      "key": "au/fish/e19ada5dfde1d318.webp",
+      "alt": "fish",
+      "sha256": "e19ada5dfde1d318afdd190701b7d8d9f2734b4892ef4bc0f011e98014d48a63",
+      "bytes": 22284
+    },
+    "fish sauce": {
+      "key": "au/fish-sauce/32a5781bf352f1ff.webp",
+      "alt": "fish sauce",
+      "sha256": "32a5781bf352f1ffe8d253d3f1aed12973380e6b445d0d7d3db70be71fbacbb5",
+      "bytes": 19296
+    },
+    "flatbread": {
+      "key": "au/flatbread/71b20538d094c9fe.webp",
+      "alt": "flatbread",
+      "sha256": "71b20538d094c9fe93ea3f282cd074686409c31ac0cabba01d77d65c535ec851",
+      "bytes": 41182
+    },
+    "flour": {
+      "key": "au/flour/83858a09126db37d.webp",
+      "alt": "flour",
+      "sha256": "83858a09126db37d2024b5f2de5ab34e55322aa638917d040e7128f3857129ee",
+      "bytes": 45278
+    },
+    "fresh dates": {
+      "key": "au/fresh-dates/ec9e6ca10d6d9f8f.webp",
+      "alt": "fresh dates",
+      "sha256": "ec9e6ca10d6d9f8fe74c318463e8dd6b42c5eacaa4bd5d532b6be5d47fae289f",
+      "bytes": 30376
+    },
+    "fried tofu": {
+      "key": "au/fried-tofu/0f54f822e4877b44.webp",
+      "alt": "fried tofu",
+      "sha256": "0f54f822e4877b44eb77b15f9eb15bf4547367e5d46608fa868fe2b82eb09b01",
+      "bytes": 48708
+    },
+    "frozen battered fish": {
+      "key": "au/frozen-battered-fish/5ac9d8ed42a80500.webp",
+      "alt": "frozen battered fish",
+      "sha256": "5ac9d8ed42a80500a779fe1d2a5a4d81ffe7ae9a0bc1117ee1840040fa021aab",
+      "bytes": 40084
+    },
+    "frozen berries": {
+      "key": "au/frozen-berries/1d9050ed2226355a.webp",
+      "alt": "frozen berries",
+      "sha256": "1d9050ed2226355a25eaadcb04db725ed3984313775031fff5336bb69c4af580",
+      "bytes": 56852
+    },
+    "frozen chicken schnitzel": {
+      "key": "au/frozen-chicken-schnitzel/b9bbc65e93d36d5a.webp",
+      "alt": "frozen chicken schnitzel",
+      "sha256": "b9bbc65e93d36d5ab94bde4a7922409b9a6b53dee54e94bc939c124c6936a7f5",
+      "bytes": 44452
+    },
+    "frozen chips": {
+      "key": "au/frozen-chips/20cba51a22b0d65c.webp",
+      "alt": "frozen chips",
+      "sha256": "20cba51a22b0d65c2961cf5994ac828cb95328f6b07564c16ffe980e158fc33b",
+      "bytes": 49044
+    },
+    "frozen corn": {
+      "key": "au/frozen-corn/bb4552cd891f67fc.webp",
+      "alt": "frozen corn",
+      "sha256": "bb4552cd891f67fc139524255af36a9bfea1cb27a31757b794ee8816813c438a",
+      "bytes": 52902
+    },
+    "frozen fish fillets": {
+      "key": "au/frozen-fish-fillets/66dbff60bc5874c9.webp",
+      "alt": "frozen fish fillets",
+      "sha256": "66dbff60bc5874c93823d1c018857d7aab6bf59ea2a415c0d4da149d0a180946",
+      "bytes": 53174
+    },
+    "frozen fried chicken": {
+      "key": "au/frozen-fried-chicken/9a711deaaee4a8be.webp",
+      "alt": "frozen fried chicken",
+      "sha256": "9a711deaaee4a8bef2877b25696d8d9bd5d379dff7ca32d74532069a6663418f",
+      "bytes": 63044
+    },
+    "frozen green beans": {
+      "key": "au/frozen-green-beans/97af783d9bbee2ed.webp",
+      "alt": "frozen green beans",
+      "sha256": "97af783d9bbee2ed4196ff41899ac71e83cccf110f9a27384641fe2b555f4b01",
+      "bytes": 48330
+    },
+    "frozen mango": {
+      "key": "au/frozen-mango/8d39d649530a2770.webp",
+      "alt": "frozen mango",
+      "sha256": "8d39d649530a2770f9f80195b4f0ad0765e7484f258888dfe99fb68b3679c7fd",
+      "bytes": 42660
+    },
+    "frozen meat pie": {
+      "key": "au/frozen-meat-pie/3b280f707a6e99ca.webp",
+      "alt": "frozen meat pie",
+      "sha256": "3b280f707a6e99caee36a52de967c6f4feb4e635238fc7b5ec04a6656e4c124b",
+      "bytes": 37326
+    },
+    "frozen mixed vegetables": {
+      "key": "au/frozen-mixed-vegetables/6d5816e40eed34ac.webp",
+      "alt": "frozen mixed vegetables",
+      "sha256": "6d5816e40eed34acb3372354f111af802cd57984e7d13a1c1fa62c4b97496093",
+      "bytes": 64242
+    },
+    "frozen naan": {
+      "key": "au/frozen-naan/94ecf6cdf0bfdef0.webp",
+      "alt": "frozen naan",
+      "sha256": "94ecf6cdf0bfdef03c2806bdddef128923e505773f74348799d128c6e9809aed",
+      "bytes": 49158
+    },
+    "frozen peas": {
+      "key": "au/frozen-peas/343144e33cd721c8.webp",
+      "alt": "frozen peas",
+      "sha256": "343144e33cd721c81355cd35e4b6e145939b71c48e95e7c359481a7c77661c6d",
+      "bytes": 61704
+    },
+    "frozen potato wedges": {
+      "key": "au/frozen-potato-wedges/ea55b6f1d9709565.webp",
+      "alt": "frozen potato wedges",
+      "sha256": "ea55b6f1d9709565cee90d54ba2e66e90928e74b37ec3efef578b0705cca2b79",
+      "bytes": 44042
+    },
+    "frozen shortcrust pastry": {
+      "key": "au/frozen-shortcrust-pastry/c9614a227c01223e.webp",
+      "alt": "frozen shortcrust pastry",
+      "sha256": "c9614a227c01223ef542c961779c5405517d4972b2d72266e87602694ed10cb4",
+      "bytes": 29402
+    },
+    "frozen spinach": {
+      "key": "au/frozen-spinach/4368958788a9e993.webp",
+      "alt": "frozen spinach",
+      "sha256": "4368958788a9e993b1572424a06c9c3f8ca411a7027203b851fb769e4df0348e",
+      "bytes": 60020
+    },
+    "frozen spring roll pastry": {
+      "key": "au/frozen-spring-roll-pastry/e9d00669f63415ba.webp",
+      "alt": "frozen spring roll pastry",
+      "sha256": "e9d00669f63415ba2c759fb2b52a4ad34aecdef6a9a7f5e2fdc913c77c47c7be",
+      "bytes": 29086
+    },
+    "gai lan": {
+      "key": "au/gai-lan/284bd54c5a8610f7.webp",
+      "alt": "gai lan",
+      "sha256": "284bd54c5a8610f76dee379289e58964765001304bcb6384e53f664582ba398e",
+      "bytes": 41666
+    },
+    "galangal": {
+      "key": "au/galangal/db2ac4e2be4b288c.webp",
+      "alt": "galangal",
+      "sha256": "db2ac4e2be4b288ca5788a901a65dc8850cd2334e4e573793afd8713bca51411",
+      "bytes": 38118
+    },
+    "garland chrysanthemum": {
+      "key": "au/garland-chrysanthemum/f6cc9ca5e8dd4951.webp",
+      "alt": "garland chrysanthemum",
+      "sha256": "f6cc9ca5e8dd495145ef7af6c9845b78696770eeaffab93001b8a614afe97ec1",
+      "bytes": 56698
+    },
+    "garlic chives": {
+      "key": "au/garlic-chives/da05880f0dd5eb53.webp",
+      "alt": "garlic chives",
+      "sha256": "da05880f0dd5eb53e28be8f56d0ec4fe422146b40d8894a51bc4809e24368b4f",
+      "bytes": 46688
+    },
+    "ginger": {
+      "key": "au/ginger/8be9ac8b6e48a9a7.webp",
+      "alt": "ginger",
+      "sha256": "8be9ac8b6e48a9a741c019f1d8529cffd08a381aee56374f9424afe572d6fd82",
+      "bytes": 47508
+    },
+    "glutinous rice": {
+      "key": "au/glutinous-rice/400a402b8d9ab0c1.webp",
+      "alt": "glutinous rice",
+      "sha256": "400a402b8d9ab0c143d846a142d8570e1754380008024f99021379d69bd195fe",
+      "bytes": 41942
+    },
+    "glutinous rice flour": {
+      "key": "au/glutinous-rice-flour/fdbd633ac1ce2bce.webp",
+      "alt": "glutinous rice flour",
+      "sha256": "fdbd633ac1ce2bcec22c874947232bb19ba43fa8839b3f58bcbe20960966f3f7",
+      "bytes": 40874
+    },
+    "gochujang": {
+      "key": "au/gochujang/161907792351f46a.webp",
+      "alt": "gochujang",
+      "sha256": "161907792351f46a5cc595e28b264ea71df94e9f16560658e20beac287f82183",
+      "bytes": 36462
+    },
+    "gouda": {
+      "key": "au/gouda/22208e4df4944a3c.webp",
+      "alt": "gouda",
+      "sha256": "22208e4df4944a3ce86034ee4c55bf3133734ff6c5eb0f019f8cbff5566a03dd",
+      "bytes": 29324
+    },
+    "grape": {
+      "key": "au/grape/d2d5c3ea4a0199a4.webp",
+      "alt": "grape",
+      "sha256": "d2d5c3ea4a0199a47f0a9ad5121a613422af5d39edc437fb40c942a73f375d02",
+      "bytes": 45720
+    },
+    "grapefruit": {
+      "key": "au/grapefruit/926fa1fcd57cd869.webp",
+      "alt": "grapefruit",
+      "sha256": "926fa1fcd57cd86968bef87d8a3ed1663f81e051ff7e3d63dede124ce73b3a81",
+      "bytes": 60164
+    },
+    "green beans": {
+      "key": "au/green-beans/ddc16649941a141a.webp",
+      "alt": "green beans",
+      "sha256": "ddc16649941a141accbc9de5edeb8ab8059553161ae6d430325f429ec29868b4",
+      "bytes": 34424
+    },
+    "guava": {
+      "key": "au/guava/a2c29b3cd4dc6cd0.webp",
+      "alt": "guava",
+      "sha256": "a2c29b3cd4dc6cd0b19262fc116d452af05b378081a02d98dfef845f63d6fdf1",
+      "bytes": 49806
+    },
+    "halloumi": {
+      "key": "au/halloumi/6e324dca866020c7.webp",
+      "alt": "halloumi",
+      "sha256": "6e324dca866020c7d68b618408b79870fd9a396f7a2bae3846fcda8f555318e7",
+      "bytes": 29898
+    },
+    "ham": {
+      "key": "au/ham/4bfb996c73d18976.webp",
+      "alt": "ham",
+      "sha256": "4bfb996c73d18976f6844df9fc31648dbbf3a02397f4c7c1f6f4d1ea22f93066",
+      "bytes": 27658
+    },
+    "hazelnut": {
+      "key": "au/hazelnut/77082368a028daab.webp",
+      "alt": "hazelnut",
+      "sha256": "77082368a028daab39be83fe1990e930e9c91d973f812dac2927da2559270dcc",
+      "bytes": 43684
+    },
+    "hoisin sauce": {
+      "key": "au/hoisin-sauce/3f7cc0168a8c506c.webp",
+      "alt": "hoisin sauce",
+      "sha256": "3f7cc0168a8c506c014304f483c2b4abcaa392dcdcd7e9de1df11a454e14071e",
+      "bytes": 31526
+    },
+    "honey": {
+      "key": "au/honey/8376e011d0f3cf1a.webp",
+      "alt": "honey",
+      "sha256": "8376e011d0f3cf1a16998a02253fca7959282c168164f5ea0a06fad853459615",
+      "bytes": 39756
+    },
+    "honeydew melon": {
+      "key": "au/honeydew-melon/63f16ca062f0cc7e.webp",
+      "alt": "honeydew melon",
+      "sha256": "63f16ca062f0cc7edf1c2c22731672e393fff4d24522250a6bc3eedf34dbbe25",
+      "bytes": 32766
+    },
+    "hummus": {
+      "key": "au/hummus/c3dfad2506d22abf.webp",
+      "alt": "hummus",
+      "sha256": "c3dfad2506d22abf3f37e90b5e9a711cb9d50d6a1f0d0768c0884214b3923057",
+      "bytes": 26114
+    },
+    "ice cream": {
+      "key": "au/ice-cream/8b4bc77e2813277f.webp",
+      "alt": "ice cream",
+      "sha256": "8b4bc77e2813277f328e93c912969f2a52d1859a0b99298cc6a7d152e5506328",
+      "bytes": 47500
+    },
+    "instant noodles": {
+      "key": "au/instant-noodles/fae8f806de108b06.webp",
+      "alt": "instant noodles",
+      "sha256": "fae8f806de108b06edccd3ecda7b393aae668db6e1224379c3f9a9ea9234c055",
+      "bytes": 36130
+    },
+    "jackfruit": {
+      "key": "au/jackfruit/bf56ea88f6877f68.webp",
+      "alt": "jackfruit",
+      "sha256": "bf56ea88f6877f6842cab0a5e7116f303672745b7f89df0da19f9d9b34770dd9",
+      "bytes": 47430
+    },
+    "jam": {
+      "key": "au/jam/168fad5324b26f59.webp",
+      "alt": "jam",
+      "sha256": "168fad5324b26f59f0a2662e0468239a4f84556ca2851461e8c68f48067043ba",
+      "bytes": 45562
+    },
+    "jasmine rice": {
+      "key": "au/jasmine-rice/84136d0054d47dc3.webp",
+      "alt": "jasmine rice",
+      "sha256": "84136d0054d47dc3f5b8ba10e87c7b8fe4cd040340bc86741ea6296016d5c601",
+      "bytes": 36250
+    },
+    "juice": {
+      "key": "au/juice/0031a8522e189f95.webp",
+      "alt": "juice",
+      "sha256": "0031a8522e189f9595f4f9f66daca9d1094179389333734e68089ea2fe97e348",
+      "bytes": 32456
+    },
+    "jujube": {
+      "key": "au/jujube/42b97f4392bf754c.webp",
+      "alt": "jujube",
+      "sha256": "42b97f4392bf754c2a4a4ba4b89586ce5d5cdb6906dfb6b49b13913153474a70",
+      "bytes": 61340
+    },
+    "kale": {
+      "key": "au/kale/4ea96c7bfc0e39ba.webp",
+      "alt": "kale",
+      "sha256": "4ea96c7bfc0e39ba9df24a35a16702e1f430d286c1f042f0263499efa6420e4f",
+      "bytes": 60682
+    },
+    "king oyster mushroom": {
+      "key": "au/king-oyster-mushroom/b4d34af6eab7f671.webp",
+      "alt": "king oyster mushroom",
+      "sha256": "b4d34af6eab7f6717536e8b290f2ad2f8db68565c7008174da5d5b9ae9aa0236",
+      "bytes": 34306
+    },
+    "kiwifruit": {
+      "key": "au/kiwifruit/efa563556cbc928b.webp",
+      "alt": "kiwifruit",
+      "sha256": "efa563556cbc928bab8fa2b4a2e512ae4b0817486965c18eb6386bfd51db40e9",
+      "bytes": 66290
+    },
+    "kohlrabi": {
+      "key": "au/kohlrabi/f8a24b585b78fbb6.webp",
+      "alt": "kohlrabi",
+      "sha256": "f8a24b585b78fbb641b027a2662c68ec3960f4a4fe0099b846ac06c7df6e35e0",
+      "bytes": 45532
+    },
+    "lamb": {
+      "key": "au/lamb/5ac112f338299eb1.webp",
+      "alt": "lamb",
+      "sha256": "5ac112f338299eb1bfa3ae253335d2a8e54a39b2d2c96337f9fccb6274ff98f7",
+      "bytes": 32800
+    },
+    "lamb chops": {
+      "key": "au/lamb-chops/7026572fba406d47.webp",
+      "alt": "lamb chops",
+      "sha256": "7026572fba406d470e159c6bdaf30e6000d78114a8e98ec0933a803af591d844",
+      "bytes": 39932
+    },
+    "lean beef mince": {
+      "key": "au/lean-beef-mince/3779086a7d7f7889.webp",
+      "alt": "lean beef mince",
+      "sha256": "3779086a7d7f7889616cbe5ea5338ffd8466190504020678b3676b3f97007d5c",
+      "bytes": 39442
+    },
+    "lean pork fillet": {
+      "key": "au/lean-pork-fillet/b459dd7b5ec57b02.webp",
+      "alt": "lean pork fillet",
+      "sha256": "b459dd7b5ec57b0266cabb03d687b9d7ca884c2402348196ff53d6b820c1df20",
+      "bytes": 30102
+    },
+    "leek": {
+      "key": "au/leek/9e028676729f6263.webp",
+      "alt": "leek",
+      "sha256": "9e028676729f62633e03281f87c1621a0c9ba58efaa4d105778cc9aa8d91e459",
+      "bytes": 31470
+    },
+    "lemon": {
+      "key": "au/lemon/537e408d0b232794.webp",
+      "alt": "lemon",
+      "sha256": "537e408d0b23279480a5d17d460897c43a1670f90860bc17aa026c3ffe139e95",
+      "bytes": 49138
+    },
+    "lemongrass": {
+      "key": "au/lemongrass/01d6d81292b4406c.webp",
+      "alt": "lemongrass",
+      "sha256": "01d6d81292b4406c11afec664616027f1a5416dd2e1b5184e1e261eb518b7661",
+      "bytes": 29524
+    },
+    "lentils": {
+      "key": "au/lentils/d854dda53234d4f9.webp",
+      "alt": "lentils",
+      "sha256": "d854dda53234d4f9315c780c27ff333b8ebb1b8ddddd489a0d79527090c5a6d7",
+      "bytes": 48366
+    },
+    "lettuce": {
+      "key": "au/lettuce/d8a7e3514444857f.webp",
+      "alt": "lettuce",
+      "sha256": "d8a7e3514444857f9c1c871df1d13a172a6c1b9e347e39c3da8b95613b2e99a7",
+      "bytes": 44504
+    },
+    "lima beans": {
+      "key": "au/lima-beans/029e42e36402211d.webp",
+      "alt": "lima beans",
+      "sha256": "029e42e36402211d40b02b8a81cc36a6b5e3f122178262bcc36ff9973df243b7",
+      "bytes": 32596
+    },
+    "lime": {
+      "key": "au/lime/5c1d15101e201a13.webp",
+      "alt": "lime",
+      "sha256": "5c1d15101e201a134199d6fc439dfe017f2eef6578bffa5eb15410720996edc3",
+      "bytes": 55154
+    },
+    "lollies": {
+      "key": "au/lollies/7628b8d15e9af677.webp",
+      "alt": "lollies",
+      "sha256": "7628b8d15e9af677a6d48eeae9540f45411b98084ed3e5328e81b2cac766032b",
+      "bytes": 62302
+    },
+    "longan": {
+      "key": "au/longan/afcd6a9a2693cf67.webp",
+      "alt": "longan",
+      "sha256": "afcd6a9a2693cf6769af2b54ced0c6f49f6792723c14a3bb922bc1e145921dbb",
+      "bytes": 58232
+    },
+    "lotus root": {
+      "key": "au/lotus-root/e8b27528bb29a0b0.webp",
+      "alt": "lotus root",
+      "sha256": "e8b27528bb29a0b0f3c38f05ae580b51e28715729e99ae400675a90792972b51",
+      "bytes": 42380
+    },
+    "lotus seeds": {
+      "key": "au/lotus-seeds/c23363147d9f765c.webp",
+      "alt": "lotus seeds",
+      "sha256": "c23363147d9f765c0dbfd1e58272f0b48df131e062b8c027cb09b024571ce296",
+      "bytes": 40104
+    },
+    "low fat milk": {
+      "key": "au/low-fat-milk/9782fa8a9ebafbd9.webp",
+      "alt": "low fat milk",
+      "sha256": "9782fa8a9ebafbd98b753604d65f3c59a37ca70746fe7d8060c0b48f9d7c9cde",
+      "bytes": 17576
+    },
+    "luffa": {
+      "key": "au/luffa/bd3efc2d510f28a9.webp",
+      "alt": "luffa",
+      "sha256": "bd3efc2d510f28a98389ffda2818f311fc171a07d0f48ea49271831a722c19ad",
+      "bytes": 32456
+    },
+    "luncheon meat": {
+      "key": "au/luncheon-meat/8c10a3ff6e854ed9.webp",
+      "alt": "luncheon meat",
+      "sha256": "8c10a3ff6e854ed950ac2c5f36089ea49ac9a63e81924ad9f39010a7db8b27e1",
+      "bytes": 42808
+    },
+    "lychee": {
+      "key": "au/lychee/25803afb9220838e.webp",
+      "alt": "lychee",
+      "sha256": "25803afb9220838eab4e9cea7048a33cedeee11e1e185cb2f24c917c2ee646c2",
+      "bytes": 62998
+    },
+    "macadamia": {
+      "key": "au/macadamia/bfc2b3a4bbebf17c.webp",
+      "alt": "macadamia",
+      "sha256": "bfc2b3a4bbebf17c12c934a9086188ef2d18b8185cd643753cc626126599f185",
+      "bytes": 44430
+    },
+    "mackerel": {
+      "key": "au/mackerel/f38a01ba18aa637e.webp",
+      "alt": "mackerel",
+      "sha256": "f38a01ba18aa637eb360dfa89db4f19c1b78d3dcf43b4b4067a55e9657ab3016",
+      "bytes": 21834
+    },
+    "malabar spinach": {
+      "key": "au/malabar-spinach/bce07f11581ebf67.webp",
+      "alt": "malabar spinach",
+      "sha256": "bce07f11581ebf67785e089e8f79dba58795f81be8b50f0fc515a797a2ca2c57",
+      "bytes": 70136
+    },
+    "mandarin": {
+      "key": "au/mandarin/194840de0f0565a3.webp",
+      "alt": "mandarin",
+      "sha256": "194840de0f0565a3b8acb10c8c399f0e6e30ddf6990aac16918b177e7ef987a0",
+      "bytes": 55026
+    },
+    "mango": {
+      "key": "au/mango/774917d835843c8e.webp",
+      "alt": "mango",
+      "sha256": "774917d835843c8e98d7ded6c3f9384d9064b058386049074bc4b3aeb389704d",
+      "bytes": 42934
+    },
+    "mashed potato": {
+      "key": "au/mashed-potato/eb42e381205d90fe.webp",
+      "alt": "mashed potato",
+      "sha256": "eb42e381205d90fe6439593f65578f89097dc0560505814034acf24199cbe1ca",
+      "bytes": 37206
+    },
+    "mayonnaise": {
+      "key": "au/mayonnaise/b7a1755d0c611a50.webp",
+      "alt": "mayonnaise",
+      "sha256": "b7a1755d0c611a5046ca77fbf45b5d62231824f8340c5db32031ddeddbde6981",
+      "bytes": 31152
+    },
+    "microgreens": {
+      "key": "au/microgreens/83d1ce5315dbcc54.webp",
+      "alt": "microgreens",
+      "sha256": "83d1ce5315dbcc541da2d4a95f770ec1ce1912809d6dcc2371629e81781cb915",
+      "bytes": 39566
+    },
+    "milk powder": {
+      "key": "au/milk-powder/2c1594a474f530f6.webp",
+      "alt": "milk powder",
+      "sha256": "2c1594a474f530f6a214ff3dbe4ccb629deddd1335b4f5ee960bc97b9a047807",
+      "bytes": 28822
+    },
+    "millet": {
+      "key": "au/millet/a4a0d676e8729fe3.webp",
+      "alt": "millet",
+      "sha256": "a4a0d676e8729fe3e1867cfdc57b1ad29a7a32eecf4c4ffeb687f72b75b1e41a",
+      "bytes": 55586
+    },
+    "mint": {
+      "key": "au/mint/478e41262bd615f5.webp",
+      "alt": "mint",
+      "sha256": "478e41262bd615f56b7233e79a89b0b54de642fcef337e9a62706f02e9ede47e",
+      "bytes": 55858
+    },
+    "miso": {
+      "key": "au/miso/351d001cf25b7c7b.webp",
+      "alt": "miso",
+      "sha256": "351d001cf25b7c7b3dc553a55fcd1c9e0d952338999c40305065e0e13c2dc5aa",
+      "bytes": 46746
+    },
+    "mixed cut fruit": {
+      "key": "au/mixed-cut-fruit/215aa68b9101d1f6.webp",
+      "alt": "mixed cut fruit",
+      "sha256": "215aa68b9101d1f69f09afa5e5c5b8f5f12646be6c57d9eb5feab4cb7da92de2",
+      "bytes": 44922
+    },
+    "mixed mushrooms": {
+      "key": "au/mixed-mushrooms/d86ebf12b1d36238.webp",
+      "alt": "mixed mushrooms",
+      "sha256": "d86ebf12b1d36238b42a45c0d38a088195c385fffd0b2ce84a0de99346e34adc",
+      "bytes": 42372
+    },
+    "mixed nuts": {
+      "key": "au/mixed-nuts/d02f3468b7f7c55c.webp",
+      "alt": "mixed nuts",
+      "sha256": "d02f3468b7f7c55c178b0c6d20976146c565ee551bc150314a335dbcaa0deb5b",
+      "bytes": 46496
+    },
+    "mixed salad leaves": {
+      "key": "au/mixed-salad-leaves/c72b5585d9f90f51.webp",
+      "alt": "mixed salad leaves",
+      "sha256": "c72b5585d9f90f51f76ccb125777dafde5aaafe8f62769e91bea4f771e6f171a",
+      "bytes": 49918
+    },
+    "mozzarella": {
+      "key": "au/mozzarella/0f11049388d59f89.webp",
+      "alt": "mozzarella",
+      "sha256": "0f11049388d59f8996ec0c6025988794e3145280b7138f166cb5d0d87428b772",
+      "bytes": 29552
+    },
+    "muesli": {
+      "key": "au/muesli/2ed3149b2f1cc2c9.webp",
+      "alt": "muesli",
+      "sha256": "2ed3149b2f1cc2c93979e5a8fce139cf4e025d5613b92d838a77e2d16649fcd7",
+      "bytes": 55474
+    },
+    "muesli bar": {
+      "key": "au/muesli-bar/013677c5e0c83312.webp",
+      "alt": "muesli bar",
+      "sha256": "013677c5e0c83312d3a0a533d967e4f187b07fe86e2ba68ac032dabfddc4811e",
+      "bytes": 52880
+    },
+    "muffin": {
+      "key": "au/muffin/3bdee1101bcb5fab.webp",
+      "alt": "muffin",
+      "sha256": "3bdee1101bcb5fab47a028151a493227c56d4f96b462297b5bc9af40dd655bff",
+      "bytes": 51024
+    },
+    "mulberry": {
+      "key": "au/mulberry/302ba89e650eb3ed.webp",
+      "alt": "mulberry",
+      "sha256": "302ba89e650eb3edfffda421ee554911b6006ab87615d4795ecc319c7713bce7",
+      "bytes": 52982
+    },
+    "mung beans": {
+      "key": "au/mung-beans/3af366795a1ee1ba.webp",
+      "alt": "mung beans",
+      "sha256": "3af366795a1ee1ba306fc732fe1222bb011e0b1e63a100603ab439f9db1f739d",
+      "bytes": 41686
+    },
+    "mushroom": {
+      "key": "au/mushroom/1ae308dce9dcb669.webp",
+      "alt": "mushroom",
+      "sha256": "1ae308dce9dcb669d968d081bb1438d3c99d486f81267a8668ca8e1f07ac0c11",
+      "bytes": 42384
+    },
+    "mussels": {
+      "key": "au/mussels/2481d3c161020b0d.webp",
+      "alt": "mussels",
+      "sha256": "2481d3c161020b0d0946c0514fd81f8b471aabb3ecf289c1a1954b472b241107",
+      "bytes": 42968
+    },
+    "mustard": {
+      "key": "au/mustard/de0f8c7a46d90335.webp",
+      "alt": "mustard",
+      "sha256": "de0f8c7a46d9033500089bda45a820892a13ddf668ffb812a0ed9263cdbebb82",
+      "bytes": 40312
+    },
+    "mustard greens": {
+      "key": "au/mustard-greens/d7b102c0d7875f2a.webp",
+      "alt": "mustard greens",
+      "sha256": "d7b102c0d7875f2af7059804311bb91ea82aafe2ea87fba73af0354323b24b5b",
+      "bytes": 52700
+    },
+    "nashi pear": {
+      "key": "au/nashi-pear/4d184381218205d2.webp",
+      "alt": "nashi pear",
+      "sha256": "4d184381218205d2ec34e6ece73f41919e9ada748e8e1868c441c6c12cf7ffb1",
+      "bytes": 49528
+    },
+    "nectarine": {
+      "key": "au/nectarine/37e6eebc9af9b7b1.webp",
+      "alt": "nectarine",
+      "sha256": "37e6eebc9af9b7b1bc26df890a5931da6a7de452d56025c3c8358796d2d842de",
+      "bytes": 49544
+    },
+    "noodles": {
+      "key": "au/noodles/9fa98b154a5ef4c0.webp",
+      "alt": "noodles",
+      "sha256": "9fa98b154a5ef4c0f80bb3c9e64b2652640b40b3b1a3654ca52da41eab926639",
+      "bytes": 43448
+    },
+    "nori": {
+      "key": "au/nori/d9854cb7c8f46c6d.webp",
+      "alt": "nori",
+      "sha256": "d9854cb7c8f46c6da280bb6325a165fcdad768ee1b04b564da43ef991a9eea62",
+      "bytes": 55926
+    },
+    "oat milk": {
+      "key": "au/oat-milk/c65655d20351f3a4.webp",
+      "alt": "oat milk",
+      "sha256": "c65655d20351f3a4c6182c1a11ebad32fbb039f42f2bc769b42977d6ce576c16",
+      "bytes": 27910
+    },
+    "oats": {
+      "key": "au/oats/d3268909a982833c.webp",
+      "alt": "oats",
+      "sha256": "d3268909a982833cfccb3a311d9bc80756b7da6772d903579a0c07c6498a534e",
+      "bytes": 51162
+    },
+    "okra": {
+      "key": "au/okra/778344ee89bd3e32.webp",
+      "alt": "okra",
+      "sha256": "778344ee89bd3e32e06383758dc7574527efb537e4ac8842f9a4fa156d23deb4",
+      "bytes": 32578
+    },
+    "olive oil": {
+      "key": "au/olive-oil/4561e176dea28a3a.webp",
+      "alt": "olive oil",
+      "sha256": "4561e176dea28a3aac639fd8a137ef4264b8ce07898c85f7f21fc3b2fde31a36",
+      "bytes": 19730
+    },
+    "olives": {
+      "key": "au/olives/fd7f8fe2a529519f.webp",
+      "alt": "olives",
+      "sha256": "fd7f8fe2a529519f03565fb30b46d385f8ad73a1fd0bd14877d68f86d4414d7e",
+      "bytes": 39846
+    },
+    "orange": {
+      "key": "au/orange/5abc653345b15080.webp",
+      "alt": "orange",
+      "sha256": "5abc653345b150808e6a1854285027cdc16dfe7f90491c463d3fceed0248616c",
+      "bytes": 43894
+    },
+    "oregano": {
+      "key": "au/oregano/93b9a480ea0384d5.webp",
+      "alt": "oregano",
+      "sha256": "93b9a480ea0384d56c73b6e88717a240a10a64ded53af8136da61336ac0cd132",
+      "bytes": 63680
+    },
+    "oyster": {
+      "key": "au/oyster/4fecc7a8139c6007.webp",
+      "alt": "oyster",
+      "sha256": "4fecc7a8139c6007be57945ee1daf71ffb9c49ba28677ac8acc50642f77ce6a1",
+      "bytes": 52088
+    },
+    "oyster mushroom": {
+      "key": "au/oyster-mushroom/5d86d7309a787e8d.webp",
+      "alt": "oyster mushroom",
+      "sha256": "5d86d7309a787e8d162f12977700f60656ff70949a426cf7fe7ccb3a311a6bb7",
+      "bytes": 37724
+    },
+    "oyster sauce": {
+      "key": "au/oyster-sauce/e7306785ec8da716.webp",
+      "alt": "oyster sauce",
+      "sha256": "e7306785ec8da71661e34a59aa1b06f198418436a8c78ac990f3e96c90b9b5a4",
+      "bytes": 37294
+    },
+    "papaya": {
+      "key": "au/papaya/c1e185cd583c8e75.webp",
+      "alt": "papaya",
+      "sha256": "c1e185cd583c8e752b7f6ff3fc6cee38567bf516ee9967fd2a62939c6ac4082e",
+      "bytes": 50080
+    },
+    "paprika": {
+      "key": "au/paprika/444d5b34380fa884.webp",
+      "alt": "paprika",
+      "sha256": "444d5b34380fa8848b76a3e73abd20916d36a40af9666b9c770cbb5956bb750d",
+      "bytes": 53898
+    },
+    "parmesan": {
+      "key": "au/parmesan/ebcbd208cc71286c.webp",
+      "alt": "parmesan",
+      "sha256": "ebcbd208cc71286c06e92782fba74c430276b2c2bc5aeaa901c9b47950c27276",
+      "bytes": 55354
+    },
+    "parsley": {
+      "key": "au/parsley/dcc833fed25528a7.webp",
+      "alt": "parsley",
+      "sha256": "dcc833fed25528a7c92eed1c0ce0b305d9283ef512131e2dd7c2594ce301dfab",
+      "bytes": 46044
+    },
+    "parsnip": {
+      "key": "au/parsnip/03227cc55aa19aee.webp",
+      "alt": "parsnip",
+      "sha256": "03227cc55aa19aee60bb1d0b2d8f0894f61915946cdfe3960e0df4335c5daed9",
+      "bytes": 36968
+    },
+    "passionfruit": {
+      "key": "au/passionfruit/e054c61c4863490c.webp",
+      "alt": "passionfruit",
+      "sha256": "e054c61c4863490c074f2ea23265043345d76792aec60ccb3b6816d809e92616",
+      "bytes": 54056
+    },
+    "pasta": {
+      "key": "au/pasta/7b920851c6719020.webp",
+      "alt": "pasta",
+      "sha256": "7b920851c67190201a8647e8ba61d5f323bb6c6d1b283ed0e797ae3d63d81fb1",
+      "bytes": 31566
+    },
+    "pasta meal": {
+      "key": "au/pasta-meal/77f94cd3edd34762.webp",
+      "alt": "pasta meal",
+      "sha256": "77f94cd3edd34762220536a7ccc82090837911400c01301c70ac2eaa37f0adf7",
+      "bytes": 40102
+    },
+    "peach": {
+      "key": "au/peach/ef7f1db0aab7c195.webp",
+      "alt": "peach",
+      "sha256": "ef7f1db0aab7c195e4fe34464591bc98ec487fef4dab0997ed843c1c36e52e1d",
+      "bytes": 50054
+    },
+    "peanut": {
+      "key": "au/peanut/779568ef962000ab.webp",
+      "alt": "peanut",
+      "sha256": "779568ef962000aba563e6cc082adbb692effe2dfad25c60f11e3667eea2e758",
+      "bytes": 43342
+    },
+    "peanut butter": {
+      "key": "au/peanut-butter/d58a1b187bbcc0fa.webp",
+      "alt": "peanut butter",
+      "sha256": "d58a1b187bbcc0fa3c56701c77be2cd4cba1de0470a3d719c09fb1fcee619e6f",
+      "bytes": 35380
+    },
+    "pear": {
+      "key": "au/pear/4da20e46daf589ea.webp",
+      "alt": "pear",
+      "sha256": "4da20e46daf589eacacac3d11bc17d5f7aa74ccb9338a22df3578f0a6379e1a5",
+      "bytes": 39804
+    },
+    "peas": {
+      "key": "au/peas/ecd2da71739f9ec4.webp",
+      "alt": "peas",
+      "sha256": "ecd2da71739f9ec4b655900340a821c370a24917f84e28349b88cabcdd70b881",
+      "bytes": 41878
+    },
+    "pecan": {
+      "key": "au/pecan/207b513c5d75f457.webp",
+      "alt": "pecan",
+      "sha256": "207b513c5d75f4571ffed7ffb88a5ff0965671dcd61f0e5ca6b474130de1a587",
+      "bytes": 49598
+    },
+    "pepper": {
+      "key": "au/pepper/e508da75969e2d4d.webp",
+      "alt": "pepper",
+      "sha256": "e508da75969e2d4d88709986ed3bf5c460873c4fcf2c949e212ffd56c99024e0",
+      "bytes": 32466
+    },
+    "persimmon": {
+      "key": "au/persimmon/17dfa2af8d2f10b5.webp",
+      "alt": "persimmon",
+      "sha256": "17dfa2af8d2f10b5d4dcf54bdb33d15a7a6cda756b159fa07e4fa2d30a49f179",
+      "bytes": 41200
+    },
+    "pickled cucumber": {
+      "key": "au/pickled-cucumber/f08fe84d885eed60.webp",
+      "alt": "pickled cucumber",
+      "sha256": "f08fe84d885eed6004fd6ca69c5fd9b353fc56c53f49b4ac21b99b085e2fa64b",
+      "bytes": 42982
+    },
+    "pickled vegetables": {
+      "key": "au/pickled-vegetables/16a434071157db81.webp",
+      "alt": "pickled vegetables",
+      "sha256": "16a434071157db8178b9177b707e5eb055a9c07ac7315a56e062d4f9dca2c2f0",
+      "bytes": 35550
+    },
+    "pineapple": {
+      "key": "au/pineapple/746b29eb632d3f10.webp",
+      "alt": "pineapple",
+      "sha256": "746b29eb632d3f10a94007055785ef24c058965f00df214ab310a5d6b576d35d",
+      "bytes": 48910
+    },
+    "pistachio": {
+      "key": "au/pistachio/83b4817d2f4d3653.webp",
+      "alt": "pistachio",
+      "sha256": "83b4817d2f4d3653062997d071801494a9fbc1919ac1dfbe5e3a5f8edb62df7b",
+      "bytes": 40522
+    },
+    "plant meat": {
+      "key": "au/plant-meat/e71f7517410c7d80.webp",
+      "alt": "plant meat",
+      "sha256": "e71f7517410c7d80be7163cf43e58794ed83946a6db8dad97cb75a748911458c",
+      "bytes": 44822
+    },
+    "plant milk": {
+      "key": "au/plant-milk/4e4f5d7c7dd735cb.webp",
+      "alt": "plant milk",
+      "sha256": "4e4f5d7c7dd735cb7e7d1db45b0c96d0692c7646721776deaba21e0f69cf77f6",
+      "bytes": 19118
+    },
+    "plum": {
+      "key": "au/plum/7ce5394e8fe621bd.webp",
+      "alt": "plum",
+      "sha256": "7ce5394e8fe621bda39c521e684f627c5c79ffc27b003158c8786deaf9f27b01",
+      "bytes": 53998
+    },
+    "polenta": {
+      "key": "au/polenta/94db8f6edeb669ba.webp",
+      "alt": "polenta",
+      "sha256": "94db8f6edeb669bae031c6f52ff7902f729993d2186559180c56f9bc33eb202d",
+      "bytes": 51498
+    },
+    "pomegranate": {
+      "key": "au/pomegranate/daa6d5d12e737859.webp",
+      "alt": "pomegranate",
+      "sha256": "daa6d5d12e737859e1fd3cc1984340e5fee0606385283fb57b35637da05c2cce",
+      "bytes": 57840
+    },
+    "pomelo": {
+      "key": "au/pomelo/69ace752e76ce03a.webp",
+      "alt": "pomelo",
+      "sha256": "69ace752e76ce03a7f61efff93f1398f2bc9ac824859b52fb0159b07f49c98b0",
+      "bytes": 53918
+    },
+    "popcorn": {
+      "key": "au/popcorn/92499ee5e0d5b97e.webp",
+      "alt": "popcorn",
+      "sha256": "92499ee5e0d5b97e773793871f2c31ba388e7f920e58d322006121b46f6bc785",
+      "bytes": 35874
+    },
+    "pork belly": {
+      "key": "au/pork-belly/e0d4b235670f96c5.webp",
+      "alt": "pork belly",
+      "sha256": "e0d4b235670f96c522b0310c1263a6d2ed42e0aaffa22245c0de3f4c8708c13c",
+      "bytes": 38070
+    },
+    "pork mince": {
+      "key": "au/pork-mince/38cb754593241a79.webp",
+      "alt": "pork mince",
+      "sha256": "38cb754593241a793ab67b956c8872a081307af0f2eca3262c2b8f5f1919b5d0",
+      "bytes": 39524
+    },
+    "portobello mushroom": {
+      "key": "au/portobello-mushroom/4007a17b7dcd9246.webp",
+      "alt": "portobello mushroom",
+      "sha256": "4007a17b7dcd924660215c1d25b8d8485cf2481b4af56cfb8b59f6f5e0289d7d",
+      "bytes": 44630
+    },
+    "prawn": {
+      "key": "au/prawn/221b2c51b5fd2c73.webp",
+      "alt": "prawn",
+      "sha256": "221b2c51b5fd2c733053dfffec098ec67370443889f840c33933785839d187c0",
+      "bytes": 69336
+    },
+    "prepared soup": {
+      "key": "au/prepared-soup/652e9a7ae6275c62.webp",
+      "alt": "prepared soup",
+      "sha256": "652e9a7ae6275c620f12e2390a5414e47f5b4f2191b733376f25bc144be164df",
+      "bytes": 36496
+    },
+    "prepared vegetables": {
+      "key": "au/prepared-vegetables/071a060abf26e7a6.webp",
+      "alt": "prepared vegetables",
+      "sha256": "071a060abf26e7a6c20a2f908f16f8b0ae81b65a1731e5dce305838c0ce37093",
+      "bytes": 46264
+    },
+    "preserved lemon": {
+      "key": "au/preserved-lemon/af183a9e7455c9c8.webp",
+      "alt": "preserved lemon",
+      "sha256": "af183a9e7455c9c8fee08041ded0c5230ef4531967108e46902b63daf7532b93",
+      "bytes": 38542
+    },
+    "prunes": {
+      "key": "au/prunes/3eeeecc7c586f496.webp",
+      "alt": "prunes",
+      "sha256": "3eeeecc7c586f49647361a7c0630fd3d4bd19aaa7f04174d1f0497344ffa697c",
+      "bytes": 41220
+    },
+    "pumpkin": {
+      "key": "au/pumpkin/5d5340b247973617.webp",
+      "alt": "pumpkin",
+      "sha256": "5d5340b247973617b6a0be12230ea2f95c5ac247205899f60d1b8ed8c0d6b7e7",
+      "bytes": 63788
+    },
+    "quince": {
+      "key": "au/quince/2cd233ab172f46f7.webp",
+      "alt": "quince",
+      "sha256": "2cd233ab172f46f73b5d59bee18d5088c74589b3b81b02d4729af10fc25914ba",
+      "bytes": 44422
+    },
+    "quinoa": {
+      "key": "au/quinoa/4aa250d2667d7687.webp",
+      "alt": "quinoa",
+      "sha256": "4aa250d2667d768781befdbd6f34ba3331fb1242c0dabbabdbec3e9461288ab4",
+      "bytes": 61126
+    },
+    "radicchio": {
+      "key": "au/radicchio/94e4f9da0fa6e355.webp",
+      "alt": "radicchio",
+      "sha256": "94e4f9da0fa6e355edd66ceadf5da4b7cad9ed9cf3b471479b823050617a710f",
+      "bytes": 52492
+    },
+    "radish": {
+      "key": "au/radish/27527703bd9af00b.webp",
+      "alt": "radish",
+      "sha256": "27527703bd9af00b7c0ecb5d4357aa9be8d1cb587c28000b491abd95050e99be",
+      "bytes": 51574
+    },
+    "rambutan": {
+      "key": "au/rambutan/189942a5d5ac4906.webp",
+      "alt": "rambutan",
+      "sha256": "189942a5d5ac490674632ebc047aaf8b333f6395ba89d2174e3bd98ba3d8838c",
+      "bytes": 90254
+    },
+    "ramen noodles": {
+      "key": "au/ramen-noodles/5d19001b51d0fabe.webp",
+      "alt": "ramen noodles",
+      "sha256": "5d19001b51d0fabe22b2fd7074198711c256a614c84b45906bb327b4dae7745c",
+      "bytes": 41026
+    },
+    "raspberry": {
+      "key": "au/raspberry/7691bdb9f50f3a8d.webp",
+      "alt": "raspberry",
+      "sha256": "7691bdb9f50f3a8de0c4e88f24f25d5ef0d1ceb912f6a2c5f7d2b4ebe0a5409e",
+      "bytes": 55772
+    },
+    "ready meal": {
+      "key": "au/ready-meal/0163c3bde57b6b0c.webp",
+      "alt": "ready meal",
+      "sha256": "0163c3bde57b6b0cf99b07f77f0576d62e2959061a5efead0e5e132f88ae0b5d",
+      "bytes": 43918
+    },
+    "red cabbage": {
+      "key": "au/red-cabbage/f6c8bf286c27cd56.webp",
+      "alt": "red cabbage",
+      "sha256": "f6c8bf286c27cd56bb6212003d853763c59cecf94ff075e40a8a7cd72cfc7fdf",
+      "bytes": 56474
+    },
+    "red kidney beans": {
+      "key": "au/red-kidney-beans/ea17384dd92a0839.webp",
+      "alt": "red kidney beans",
+      "sha256": "ea17384dd92a0839103d5d54e8634011224c4df9f9367d6c96448b9e2fe99fdc",
+      "bytes": 58436
+    },
+    "red lentils": {
+      "key": "au/red-lentils/0ac13076c2e0aad1.webp",
+      "alt": "red lentils",
+      "sha256": "0ac13076c2e0aad1f2265982b723893e020d25d80f0747e2f095d5b0b941361b",
+      "bytes": 57474
+    },
+    "red onion": {
+      "key": "au/red-onion/b3200353b9a25305.webp",
+      "alt": "red onion",
+      "sha256": "b3200353b9a2530587f3fd7255ed4b5da829f8984957f7742c0eea5cc3be3872",
+      "bytes": 44118
+    },
+    "rhubarb": {
+      "key": "au/rhubarb/81d07db68013f3f2.webp",
+      "alt": "rhubarb",
+      "sha256": "81d07db68013f3f26cedf4419b10ee5a9800a0d3e010daf2874444262de796a9",
+      "bytes": 43506
+    },
+    "rice crackers": {
+      "key": "au/rice-crackers/13062e591c5e76cf.webp",
+      "alt": "rice crackers",
+      "sha256": "13062e591c5e76cf0c5388f5a589b11eafa2697088f4fc1d0b1f6b85fd50099f",
+      "bytes": 52834
+    },
+    "rice milk": {
+      "key": "au/rice-milk/82dfc19efc266022.webp",
+      "alt": "rice milk",
+      "sha256": "82dfc19efc2660229acfcdb1186c50df8c6f96a508f00a962aff8ca8a1d08834",
+      "bytes": 35738
+    },
+    "rice noodles": {
+      "key": "au/rice-noodles/447c1abdd9de94b6.webp",
+      "alt": "rice noodles",
+      "sha256": "447c1abdd9de94b6233d6c53d4e762918ad0926741252b833e1ec52dc9acd2bf",
+      "bytes": 23564
+    },
+    "rice paper": {
+      "key": "au/rice-paper/d0aa4115de132230.webp",
+      "alt": "rice paper",
+      "sha256": "d0aa4115de1322309432a7f2d11cedec320d475c8577f92f534aedf6f937ba9e",
+      "bytes": 34120
+    },
+    "rice vinegar": {
+      "key": "au/rice-vinegar/913672cb077ba0d0.webp",
+      "alt": "rice vinegar",
+      "sha256": "913672cb077ba0d0589387fa7ea25acb8defb4216c7ed4c56e4de6230af47308",
+      "bytes": 19038
+    },
+    "ricotta": {
+      "key": "au/ricotta/1ac7f56ab5918177.webp",
+      "alt": "ricotta",
+      "sha256": "1ac7f56ab591817732670518b3c69a4cd471119d06a5078f88401cbf35d45e0e",
+      "bytes": 33864
+    },
+    "rocket": {
+      "key": "au/rocket/2382e270c7b70174.webp",
+      "alt": "rocket",
+      "sha256": "2382e270c7b7017407232070b7cd303574b8ee555030930c45ef5c60be787162",
+      "bytes": 62690
+    },
+    "rockmelon": {
+      "key": "au/rockmelon/77252755718f28fe.webp",
+      "alt": "rockmelon",
+      "sha256": "77252755718f28feb188963ca87f40ac1ea19753526071d5f81d6d9310d11629",
+      "bytes": 55856
+    },
+    "rosemary": {
+      "key": "au/rosemary/0450367e2aeceb7b.webp",
+      "alt": "rosemary",
+      "sha256": "0450367e2aeceb7b2feb21ac5811ab9cb1e3712de712562fb9890b4b5a71d786",
+      "bytes": 65022
+    },
+    "rotisserie chicken": {
+      "key": "au/rotisserie-chicken/3d739609fbbe15fb.webp",
+      "alt": "rotisserie chicken",
+      "sha256": "3d739609fbbe15fbc3fd266aadee1ff86d81cf749a97f53da0db37412c8c4950",
+      "bytes": 43930
+    },
+    "sage": {
+      "key": "au/sage/7ac2ee11fc824b47.webp",
+      "alt": "sage",
+      "sha256": "7ac2ee11fc824b471f8922db1bf01127cec200a47d246161701a3e1b605d8d15",
+      "bytes": 56156
+    },
+    "salmon": {
+      "key": "au/salmon/6655894086911fd9.webp",
+      "alt": "salmon",
+      "sha256": "6655894086911fd93100264d97c7a93fa3df35da8d8396c25e17b9efb468badd",
+      "bytes": 32082
+    },
+    "salt": {
+      "key": "au/salt/48640eda3a75dfe1.webp",
+      "alt": "salt",
+      "sha256": "48640eda3a75dfe10d39d67741014b090e633f1069614e51986c77f8150fd468",
+      "bytes": 33206
+    },
+    "sandwich": {
+      "key": "au/sandwich/de1948748d402e9e.webp",
+      "alt": "sandwich",
+      "sha256": "de1948748d402e9ee3f6019d08acc13b93526496c312d24b59f3ff5b32429062",
+      "bytes": 53988
+    },
+    "sauerkraut": {
+      "key": "au/sauerkraut/79a68e3309635039.webp",
+      "alt": "sauerkraut",
+      "sha256": "79a68e330963503912e12cce6c66ee21b4d65c1a0a9dbefd47f282761c7b7cc8",
+      "bytes": 48054
+    },
+    "sausages": {
+      "key": "au/sausages/f63eca341572239d.webp",
+      "alt": "sausages",
+      "sha256": "f63eca341572239da56f2897bf912beba538955c7400cdc864b1c099ca1f539c",
+      "bytes": 36508
+    },
+    "sesame oil": {
+      "key": "au/sesame-oil/706eace8e5ecddee.webp",
+      "alt": "sesame oil",
+      "sha256": "706eace8e5ecddeea06e99cfbdcb20e3e99b39b78851dc034647842a76d88833",
+      "bytes": 23356
+    },
+    "shallot": {
+      "key": "au/shallot/24f6864741997555.webp",
+      "alt": "shallot",
+      "sha256": "24f6864741997555ddfecdf2412e3c26754cb71a93fc335bf68379c6ce2ec498",
+      "bytes": 37162
+    },
+    "shiitake mushroom": {
+      "key": "au/shiitake-mushroom/8b7485a8b11a557e.webp",
+      "alt": "shiitake mushroom",
+      "sha256": "8b7485a8b11a557e140c0ff6d4c4bac548e3778d66f6f363dee1bfe2bbcfb59d",
+      "bytes": 49360
+    },
+    "shimeji mushroom": {
+      "key": "au/shimeji-mushroom/7fc9c2c30ecff6f2.webp",
+      "alt": "shimeji mushroom",
+      "sha256": "7fc9c2c30ecff6f2fe2be139ec4d2cb173ec2224e82a3f115e0d06cafa21b946",
+      "bytes": 46834
+    },
+    "silverbeet": {
+      "key": "au/silverbeet/16595e6d4a168a09.webp",
+      "alt": "silverbeet",
+      "sha256": "16595e6d4a168a0974bd3f05d5afcc3dc8d6a81e205ad372d69d1866f72c7837",
+      "bytes": 46052
+    },
+    "siu mai": {
+      "key": "au/siu-mai/100f084400d06a94.webp",
+      "alt": "siu mai",
+      "sha256": "100f084400d06a94a709fc063f09f41cada2c0404797c5ee34db952028b9238a",
+      "bytes": 46908
+    },
+    "skim milk": {
+      "key": "au/skim-milk/a85051124d0b3756.webp",
+      "alt": "skim milk",
+      "sha256": "a85051124d0b37569eaa8b2591d841539fa68bf1db58e1faa2e283ff397e2f3b",
+      "bytes": 20050
+    },
+    "smoked salmon": {
+      "key": "au/smoked-salmon/e1902f81196ee0e8.webp",
+      "alt": "smoked salmon",
+      "sha256": "e1902f81196ee0e83161ed1f2833dcd647ea1e533a7e555a1dc99dbd99173cb5",
+      "bytes": 30264
+    },
+    "snake beans": {
+      "key": "au/snake-beans/9fcfe45ee943138a.webp",
+      "alt": "snake beans",
+      "sha256": "9fcfe45ee943138ad9b91686487ce158c90099126828810429a48f15a0e5fc2e",
+      "bytes": 53122
+    },
+    "snapper": {
+      "key": "au/snapper/0dddb42bd29393c7.webp",
+      "alt": "snapper",
+      "sha256": "0dddb42bd29393c72812f60c4f0d5519775e625ecfefa6058032d3fde204edd4",
+      "bytes": 37194
+    },
+    "snow peas": {
+      "key": "au/snow-peas/3cbd26c76f7c41a2.webp",
+      "alt": "snow peas",
+      "sha256": "3cbd26c76f7c41a233af5080b0b3787c8485a3540f98ee9a371e0db94e39b1bc",
+      "bytes": 35182
+    },
+    "soba noodles": {
+      "key": "au/soba-noodles/8d3535db30ca3f97.webp",
+      "alt": "soba noodles",
+      "sha256": "8d3535db30ca3f97b878e136a22f22a1f125a38d3de4e0a8e7cc8636ce5aabc4",
+      "bytes": 48428
+    },
+    "soft drink": {
+      "key": "au/soft-drink/7a45b5aa22a62bce.webp",
+      "alt": "soft drink",
+      "sha256": "7a45b5aa22a62bce4fbf223651448ce03d4a4264bbd0ada9b46167c05d38b30a",
+      "bytes": 47830
+    },
+    "sour cream": {
+      "key": "au/sour-cream/b1fc4bf057e47513.webp",
+      "alt": "sour cream",
+      "sha256": "b1fc4bf057e4751396b2754b22d641ecd2da853fc16698a6c38f4c134f53fc6f",
+      "bytes": 21992
+    },
+    "sourdough": {
+      "key": "au/sourdough/42dab5318a97b4e5.webp",
+      "alt": "sourdough",
+      "sha256": "42dab5318a97b4e5898d7d4a361a53cef3b88edc653677448e1b12bb9e48923f",
+      "bytes": 61644
+    },
+    "soy milk": {
+      "key": "au/soy-milk/d85a343665323e44.webp",
+      "alt": "soy milk",
+      "sha256": "d85a343665323e447ce6a05eb5c2f00eba8dccab4a0c98bbdcfe3e3b2c56956e",
+      "bytes": 26434
+    },
+    "soy sauce": {
+      "key": "au/soy-sauce/5b0c5299e398c8ef.webp",
+      "alt": "soy sauce",
+      "sha256": "5b0c5299e398c8ef70cdeadf1cd898e9940172eb46add54f291cf74e37e533dc",
+      "bytes": 26272
+    },
+    "soybeans": {
+      "key": "au/soybeans/38c68a245f6ed13b.webp",
+      "alt": "soybeans",
+      "sha256": "38c68a245f6ed13ba07ff79815ff8c836c29e319e6b71a76112e105b02a0ce45",
+      "bytes": 36346
+    },
+    "sparkling water": {
+      "key": "au/sparkling-water/1b39c3628e5de414.webp",
+      "alt": "sparkling water",
+      "sha256": "1b39c3628e5de4145eec2c63d8b8f6d6644b2b2fb667a10f3986dc4170ccfd44",
+      "bytes": 32318
+    },
+    "spice": {
+      "key": "au/spice/0bcdb2f34c86a413.webp",
+      "alt": "spice",
+      "sha256": "0bcdb2f34c86a41317bd7e6a20184a364d500d7a8da921f20130608c38f5b13a",
+      "bytes": 51788
+    },
+    "spinach": {
+      "key": "au/spinach/80dff78bc01074d4.webp",
+      "alt": "spinach",
+      "sha256": "80dff78bc01074d43cd28cd34728e91c8aab957adea6cb942a2eb48da1e6ef54",
+      "bytes": 43056
+    },
+    "split peas": {
+      "key": "au/split-peas/3012e2a06a7ba0ba.webp",
+      "alt": "split peas",
+      "sha256": "3012e2a06a7ba0ba32fd2bfdde1f167b20f2d20725097cb7aff3bc0c0f5629d0",
+      "bytes": 51312
+    },
+    "spring onion": {
+      "key": "au/spring-onion/9cfe710faa9d86d6.webp",
+      "alt": "spring onion",
+      "sha256": "9cfe710faa9d86d6097ebe6d1beb5668deb7eac9417b8a5c3d7c944339f10467",
+      "bytes": 33680
+    },
+    "spring onion pancake": {
+      "key": "au/spring-onion-pancake/14eddb6fa0b3f9e1.webp",
+      "alt": "spring onion pancake",
+      "sha256": "14eddb6fa0b3f9e18628a78010214abf9290a8d6c4279e5829d169bce581f893",
+      "bytes": 64834
+    },
+    "spring roll": {
+      "key": "au/spring-roll/8a333333a9b7f07b.webp",
+      "alt": "spring roll",
+      "sha256": "8a333333a9b7f07bc0f17866d3517617eac716d8be709655122fb9b8aff8f948",
+      "bytes": 44170
+    },
+    "squash": {
+      "key": "au/squash/850582255b675ab4.webp",
+      "alt": "squash",
+      "sha256": "850582255b675ab4e0c421e538bf4155d89a878326ab2de930a89ca852389538",
+      "bytes": 44456
+    },
+    "squid": {
+      "key": "au/squid/5bf4b4cd52c63cc9.webp",
+      "alt": "squid",
+      "sha256": "5bf4b4cd52c63cc9345094969952b736ce839685f8a7984cf1ec760905ffed2a",
+      "bytes": 49774
+    },
+    "starfruit": {
+      "key": "au/starfruit/acd153f873814427.webp",
+      "alt": "starfruit",
+      "sha256": "acd153f873814427baf7ebcc7070a6ec2b98b8429ba6a0a882983b0e44151c6e",
+      "bytes": 46686
+    },
+    "steak": {
+      "key": "au/steak/bdc04abcfb4b2213.webp",
+      "alt": "steak",
+      "sha256": "bdc04abcfb4b22135dd0783083e5335c192b5381c586e20feaf0346472e86b2f",
+      "bytes": 39728
+    },
+    "stock": {
+      "key": "au/stock/ecd55caa01561b9e.webp",
+      "alt": "stock",
+      "sha256": "ecd55caa01561b9e732a807ab2273dfa8c05363d02f7df46fc21720bb6d6b631",
+      "bytes": 25922
+    },
+    "strawberry": {
+      "key": "au/strawberry/1f6f34b7d331e36d.webp",
+      "alt": "strawberry",
+      "sha256": "1f6f34b7d331e36d7cde2cd706eac20e9aba7411c76d84073386be8e3abe0ac2",
+      "bytes": 48714
+    },
+    "sugar": {
+      "key": "au/sugar/b9a6ec77971c89aa.webp",
+      "alt": "sugar",
+      "sha256": "b9a6ec77971c89aa36e4c50d5da835fa5e702779cf6ab5e2f9be8d2d95e34edd",
+      "bytes": 39022
+    },
+    "sugar snap peas": {
+      "key": "au/sugar-snap-peas/a4fa9bbd849adbd9.webp",
+      "alt": "sugar snap peas",
+      "sha256": "a4fa9bbd849adbd90d4add8d199e2bc8d40607ba5d811c3e3a51893546a55e3b",
+      "bytes": 45076
+    },
+    "sultanas": {
+      "key": "au/sultanas/8f7180e1c9bd3ef7.webp",
+      "alt": "sultanas",
+      "sha256": "8f7180e1c9bd3ef7134e1fa06f504a255034f182ca1e6415584803dfd0b622ec",
+      "bytes": 37182
+    },
+    "sushi rice": {
+      "key": "au/sushi-rice/fda5856a1f3c9b7e.webp",
+      "alt": "sushi rice",
+      "sha256": "fda5856a1f3c9b7e12029a9d3e48239c1ae9600c5b313dac2d607c2dc85f006b",
+      "bytes": 44334
+    },
+    "swede": {
+      "key": "au/swede/e7fde4cadaf6c48f.webp",
+      "alt": "swede",
+      "sha256": "e7fde4cadaf6c48f6c54c2b710faa620f808ffd3c13d06d4fd9777cce2460685",
+      "bytes": 49308
+    },
+    "sweet chilli sauce": {
+      "key": "au/sweet-chilli-sauce/2530fa6e3fcc100e.webp",
+      "alt": "sweet chilli sauce",
+      "sha256": "2530fa6e3fcc100e64ac063366646f2235f3c59842d02ded1783ca88954044ca",
+      "bytes": 19318
+    },
+    "sweet potato": {
+      "key": "au/sweet-potato/822ae3a454857c20.webp",
+      "alt": "sweet potato",
+      "sha256": "822ae3a454857c20ed96b852c6ed807766694d8b1bd57b97647df079ba982b7f",
+      "bytes": 35876
+    },
+    "sweet potato noodles": {
+      "key": "au/sweet-potato-noodles/838f2a58af982332.webp",
+      "alt": "sweet potato noodles",
+      "sha256": "838f2a58af982332cb7422c47d6f86722bf07fc85a356a8a74d643a670aac0e7",
+      "bytes": 33688
+    },
+    "tahini": {
+      "key": "au/tahini/acb1065e589c5864.webp",
+      "alt": "tahini",
+      "sha256": "acb1065e589c58643996ff5d1c5f57eaca00781491b5bb94f9067259412e685e",
+      "bytes": 40384
+    },
+    "taro": {
+      "key": "au/taro/353e849125e46a64.webp",
+      "alt": "taro",
+      "sha256": "353e849125e46a6425b74a772b7b7e0752e7e6075d1a6af1355ab331e8850e6c",
+      "bytes": 63708
+    },
+    "tarragon": {
+      "key": "au/tarragon/896f377acc071583.webp",
+      "alt": "tarragon",
+      "sha256": "896f377acc071583e649c5f3fbb0318b607ab46095fc461229129400282a320a",
+      "bytes": 64514
+    },
+    "tea": {
+      "key": "au/tea/bfe2ba9f467a0153.webp",
+      "alt": "tea",
+      "sha256": "bfe2ba9f467a01536868f50396cbf80b1f68e7bdcf317dcc1a264df179b0b7d0",
+      "bytes": 42184
+    },
+    "tempeh": {
+      "key": "au/tempeh/8d056ff51dd160df.webp",
+      "alt": "tempeh",
+      "sha256": "8d056ff51dd160dfd65768f2cbc9e62f5def5c991814645f22b71a9eba578d6b",
+      "bytes": 37902
+    },
+    "teriyaki sauce": {
+      "key": "au/teriyaki-sauce/c1c9d338b1d88705.webp",
+      "alt": "teriyaki sauce",
+      "sha256": "c1c9d338b1d887055501ace150a5d5b6cd8f9b2796941112d637470a9c162b88",
+      "bytes": 20784
+    },
+    "thai basil": {
+      "key": "au/thai-basil/255c5acaaea19885.webp",
+      "alt": "thai basil",
+      "sha256": "255c5acaaea198850c36f3805def797005aeb9dead6fa2a2be46a66b1b635055",
+      "bytes": 50670
+    },
+    "thyme": {
+      "key": "au/thyme/510afcce88abe6bd.webp",
+      "alt": "thyme",
+      "sha256": "510afcce88abe6bd7a39b69aa2b15454e8391d3e69e2dd5815db8064e3424add",
+      "bytes": 78122
+    },
+    "tomato sauce": {
+      "key": "au/tomato-sauce/1ed4fa1b4cd38085.webp",
+      "alt": "tomato sauce",
+      "sha256": "1ed4fa1b4cd38085a0ca92ec7493889c28fbb8bb5c83201fb22801b7db7de851",
+      "bytes": 21554
+    },
+    "tortilla": {
+      "key": "au/tortilla/f82a927ec667e219.webp",
+      "alt": "tortilla",
+      "sha256": "f82a927ec667e2191a45edc5e9777181d07baa6c9752306a17400ed8ce7dcee4",
+      "bytes": 40314
+    },
+    "trail mix": {
+      "key": "au/trail-mix/8fe72259533d92c6.webp",
+      "alt": "trail mix",
+      "sha256": "8fe72259533d92c64cffd22f82d0977be55d85eab2be6a93e6bc0c2dbc22e0fc",
+      "bytes": 44086
+    },
+    "tuna": {
+      "key": "au/tuna/5de8e9e078a09c0f.webp",
+      "alt": "tuna",
+      "sha256": "5de8e9e078a09c0f459a0ade1cdfe9d15e752a54188e1cd761720d45822b7740",
+      "bytes": 34858
+    },
+    "turkey": {
+      "key": "au/turkey/fdebee3c8327d497.webp",
+      "alt": "turkey",
+      "sha256": "fdebee3c8327d4972876014c555ea182864c83df5adab4f194ce970921c92708",
+      "bytes": 40748
+    },
+    "turkey mince": {
+      "key": "au/turkey-mince/e4816a846e9e551f.webp",
+      "alt": "turkey mince",
+      "sha256": "e4816a846e9e551fdae3faff07bb57109cab82407e6db6d33e783999e8a6c55e",
+      "bytes": 30960
+    },
+    "turmeric": {
+      "key": "au/turmeric/ad6661fb0e1489e2.webp",
+      "alt": "turmeric",
+      "sha256": "ad6661fb0e1489e2e17eee5feb047ddc30c9922a4f4f44cd85dc062408d56d41",
+      "bytes": 44362
+    },
+    "turnip": {
+      "key": "au/turnip/960bd24d17be6730.webp",
+      "alt": "turnip",
+      "sha256": "960bd24d17be6730b10ecc266f43234f53ad0bdfdfd2d59b51c1c23a03688bf7",
+      "bytes": 42136
+    },
+    "udon": {
+      "key": "au/udon/7e7bed2c465e268d.webp",
+      "alt": "udon",
+      "sha256": "7e7bed2c465e268dd4f4475837463fadd0112eb4de20e3edb1811b02604c0c02",
+      "bytes": 42250
+    },
+    "uht milk": {
+      "key": "au/uht-milk/6cbd6904185feaf5.webp",
+      "alt": "uht milk",
+      "sha256": "6cbd6904185feaf58911a64252df8759836d5456cdf44731a3c9acae0212eb5d",
+      "bytes": 20022
+    },
+    "veggie burger": {
+      "key": "au/veggie-burger/792f688c4293c3ce.webp",
+      "alt": "veggie burger",
+      "sha256": "792f688c4293c3ce45eac58508699b3f085108cf0f693f0aea102af29f1ce734",
+      "bytes": 42092
+    },
+    "vinegar": {
+      "key": "au/vinegar/d7fdd5c4d19470d8.webp",
+      "alt": "vinegar",
+      "sha256": "d7fdd5c4d19470d8cbe1cfdab89027b239deff317a99f96e57e2825d9b23ff96",
+      "bytes": 20788
+    },
+    "walnut": {
+      "key": "au/walnut/2a10631fb667352d.webp",
+      "alt": "walnut",
+      "sha256": "2a10631fb667352d3e17fcf031ea14c44739f6f93036deffecb4511028724afb",
+      "bytes": 59426
+    },
+    "wasabi": {
+      "key": "au/wasabi/36b191cae3aee035.webp",
+      "alt": "wasabi",
+      "sha256": "36b191cae3aee0350b9039aa5f07b7d11899ba3b18e81b2a715cbb6da9d87258",
+      "bytes": 29108
+    },
+    "water": {
+      "key": "au/water/3305a1f9364ebef7.webp",
+      "alt": "water",
+      "sha256": "3305a1f9364ebef7038e36625844f9c8fcb4bd898945043128335393ed56d16a",
+      "bytes": 22708
+    },
+    "water chestnut": {
+      "key": "au/water-chestnut/8d61db8464e23d23.webp",
+      "alt": "water chestnut",
+      "sha256": "8d61db8464e23d23791e4f6e8ddda2fad40a39f4aebbb0174614fec7f6829b5b",
+      "bytes": 47212
+    },
+    "water spinach": {
+      "key": "au/water-spinach/479f84c09b6b462f.webp",
+      "alt": "water spinach",
+      "sha256": "479f84c09b6b462ff78012e7efcd600ca07493ee7d880e874b926eb10839b3a1",
+      "bytes": 56174
+    },
+    "watercress": {
+      "key": "au/watercress/327fd4bb8417d62f.webp",
+      "alt": "watercress",
+      "sha256": "327fd4bb8417d62ff84fbda0f7d245762976056e3ef17bbe2c5dd70855140b8b",
+      "bytes": 62812
+    },
+    "watermelon": {
+      "key": "au/watermelon/55746adffcdacc64.webp",
+      "alt": "watermelon",
+      "sha256": "55746adffcdacc6459ecdb44aea9472b8f0b0b93fe9f335329a89b351b50885f",
+      "bytes": 52400
+    },
+    "whole chicken": {
+      "key": "au/whole-chicken/8ab58866e6b04bf1.webp",
+      "alt": "whole chicken",
+      "sha256": "8ab58866e6b04bf15e1c60f6f20ad9d0b72aeadb782230de84b16601789c827d",
+      "bytes": 38694
+    },
+    "wholemeal bread": {
+      "key": "au/wholemeal-bread/1b2c2d57ed80c019.webp",
+      "alt": "wholemeal bread",
+      "sha256": "1b2c2d57ed80c01964351457d57fbadb926b1f373dfe6ce3cd6dfc002c3e63ba",
+      "bytes": 44488
+    },
+    "wholemeal pasta": {
+      "key": "au/wholemeal-pasta/8bf70f72cbfc5c98.webp",
+      "alt": "wholemeal pasta",
+      "sha256": "8bf70f72cbfc5c98b2c7156935a88200312a7212d0cf9f9b48c2d749e2be3fb7",
+      "bytes": 43482
+    },
+    "wholemeal pita": {
+      "key": "au/wholemeal-pita/72ee98d5977588dc.webp",
+      "alt": "wholemeal pita",
+      "sha256": "72ee98d5977588dc8720cda6fe6e52aa80fdedbb6f01d7a7cceb1a46f791322a",
+      "bytes": 49686
+    },
+    "winter melon": {
+      "key": "au/winter-melon/1b2d93ba93ef9557.webp",
+      "alt": "winter melon",
+      "sha256": "1b2d93ba93ef95574992d63d5dfb0319ac1d87a0ef752b63864ae7f7631c7217",
+      "bytes": 43282
+    },
+    "wombok": {
+      "key": "au/wombok/67f04b20065cff20.webp",
+      "alt": "wombok",
+      "sha256": "67f04b20065cff205cdc28f70c4502a1103ef691ffcdbc319b34097ed508673e",
+      "bytes": 49968
+    },
+    "wrap": {
+      "key": "au/wrap/7b6c35cb9a6eb49f.webp",
+      "alt": "wrap",
+      "sha256": "7b6c35cb9a6eb49f65c91af4d3943a63eb2bfa780935dc644fac56e4c3c3b501",
+      "bytes": 48454
+    },
+    "zucchini": {
+      "key": "au/zucchini/c5d60ac7030af312.webp",
+      "alt": "zucchini",
+      "sha256": "c5d60ac7030af312b2c9ceef46decfa658f2ded32e80618dcb70afe2b06f3487",
+      "bytes": 45550
+    }
+  },
+  "recipes": {
+    "p3-peanut-apple-toast": {
+      "key": "recipes/p3-peanut-apple-toast/93bcd08c3336f4b3.webp",
+      "alt": "Apple peanut wholemeal pockets",
+      "sha256": "93bcd08c3336f4b3c3e563c2a6a794c274ac53483ed9085bae78b7dcb648255e",
+      "bytes": 67406,
+      "signature": "[\"p3-peanut-apple-toast\",\"Apple peanut wholemeal pockets\",[[\"wholemeal pita\",140,\"g\"],[\"peanut butter\",40,\"g\"],[\"apple\",200,\"g\"],[\"milk\",300,\"ml\"]],[\"Core the apple, retaining the peel; slice thinly.\",\"Warm wholemeal pita and spread measured unsweetened unsalted peanut butter.\",\"Fill with apple slices and serve with regular cow milk.\"]]"
+    },
+    "p3-mushroom-egg": {
+      "key": "recipes/p3-mushroom-egg/96f5380bbecf3e8e.webp",
+      "alt": "Mushroom and cheddar egg skillet",
+      "sha256": "96f5380bbecf3e8e64a39947e9d7cddb71d5b0a660fc60c485838b0d3f4ccd06",
+      "bytes": 96126,
+      "signature": "[\"p3-mushroom-egg\",\"Mushroom and cheddar egg skillet\",[[\"egg\",180,\"g\"],[\"mushroom\",180,\"g\"],[\"cheddar\",40,\"g\"],[\"wholemeal pita\",120,\"g\"],[\"olive oil\",10,\"ml\"]],[\"Slice mushrooms and grate regular cheddar. Beat eggs after weighing without shells.\",\"Sauté mushrooms in olive oil until their liquid evaporates. Pour in beaten egg over medium-low heat.\",\"Scatter cheddar and cover until the egg is fully set. Divide and serve with warm wholemeal pita.\"]]"
+    },
+    "p3c-pea-tuna-pasta": {
+      "key": "recipes/p3c-pea-tuna-pasta/6234019b92a01e07.webp",
+      "alt": "Tuna pea pasta with yoghurt",
+      "sha256": "6234019b92a01e07842cc70eecfcfad48277a157a68f3bea7e62e9a9d7b7cd1d",
+      "bytes": 75780,
+      "signature": "[\"p3c-pea-tuna-pasta\",\"Tuna pea pasta with yoghurt\",[[\"pasta\",180,\"g\"],[\"canned tuna\",200,\"g\"],[\"frozen peas\",160,\"g\"],[\"yogurt\",120,\"g\"],[\"lemon\",60,\"g\"],[\"pepper\",1,\"g\"]],[\"Cook dry pasta, reserve a little cooking water. Boil frozen peas, drain and weigh.\",\"Drain canned tuna. Mix plain natural yoghurt with lemon and pepper.\",\"Toss hot pasta with peas, tuna and yoghurt off heat, adding cooking water if needed; serve immediately.\"]]"
+    },
+    "p3-berry-yogurt": {
+      "key": "recipes/p3-berry-yogurt/8145d8c532aa4128.webp",
+      "alt": "Berry & oat breakfast bowl",
+      "sha256": "8145d8c532aa4128bd05ea174a0a7ec1f641de8e50902534f57485425ffef063",
+      "bytes": 64588,
+      "signature": "[\"p3-berry-yogurt\",\"Berry & oat breakfast bowl\",[[\"yogurt\",300,\"g\"],[\"oats\",80,\"g\"],[\"strawberry\",150,\"g\"],[\"blueberry\",100,\"g\"]],[\"Wash the strawberries and blueberries; remove strawberry tops.\",\"Split natural plain yoghurt and rolled oats between two bowls.\",\"Top with sliced berries. If a softer texture is preferred, chill the covered bowls briefly before eating.\"]]"
+    },
+    "p3-chicken-bokchoy": {
+      "key": "recipes/p3-chicken-bokchoy/6853f5abd05847b4.webp",
+      "alt": "Ginger chicken & bok choy rice",
+      "sha256": "6853f5abd05847b4e0cf45bf527cbefb48a1f23def78c46fdf855294a537094b",
+      "bytes": 83516,
+      "signature": "[\"p3-chicken-bokchoy\",\"Ginger chicken & bok choy rice\",[[\"chicken breast\",300,\"g\"],[\"bok choy\",250,\"g\"],[\"rice\",140,\"g\"],[\"ginger\",12,\"g\"],[\"garlic\",8,\"g\"],[\"cooking oil\",12,\"ml\"],[\"soy sauce\",15,\"ml\"]],[\"Cook measured dry white rice according to the packet. Slice lean skinless chicken breast separately from washed vegetables.\",\"Heat canola oil and sauté ginger and garlic; add chicken and stir-fry until it reaches 75°C internally.\",\"Add bok choy stems then leaves, cook until tender, toss with soy sauce and serve over rice.\"]]"
+    },
+    "p3-australian-salmon-tray": {
+      "key": "recipes/p3-australian-salmon-tray/8e75474a7e10054b.webp",
+      "alt": "Salmon & sweet potato tray bake",
+      "sha256": "8e75474a7e10054b7427d4661be07a687dd847a6c1f351550dbc388dbe1a7fd3",
+      "bytes": 88080,
+      "signature": "[\"p3-australian-salmon-tray\",\"Salmon & sweet potato tray bake\",[[\"salmon\",300,\"g\"],[\"sweet potato\",300,\"g\"],[\"broccoli\",240,\"g\"],[\"olive oil\",15,\"ml\"],[\"lemon\",60,\"g\"],[\"pepper\",1,\"g\"]],[\"Preheat oven to 200°C. Peel orange sweet potato and cube; wash broccoli and cut into florets.\",\"Toss sweet potato in half the olive oil and roast 15 minutes. Add broccoli and Atlantic salmon fillets, then remaining oil.\",\"Roast until vegetables are tender and salmon reaches 63°C in the thickest part on a clean thermometer; season with pepper and lemon flesh/juice.\"]]"
+    },
+    "p3-banana-oats": {
+      "key": "recipes/p3-banana-oats/82532b92a6a0d29f.webp",
+      "alt": "Banana peanut overnight oats",
+      "sha256": "82532b92a6a0d29fbcceae556fc08247a6ae29d641c59bb2e810dc6fa1c3a181",
+      "bytes": 58854,
+      "signature": "[\"p3-banana-oats\",\"Banana peanut overnight oats\",[[\"oats\",100,\"g\"],[\"milk\",250,\"ml\"],[\"banana\",180,\"g\"],[\"peanut butter\",30,\"g\"],[\"yogurt\",100,\"g\"]],[\"Combine oats, regular milk and natural yoghurt in two clean lidded bowls.\",\"Stir in unsweetened unsalted peanut butter. Refrigerate promptly overnight (at or below 5°C).\",\"Add fresh peeled sliced banana just before serving; keep refrigerated until eaten.\"]]"
+    },
+    "p3-egg-spinach-pita": {
+      "key": "recipes/p3-egg-spinach-pita/24672183e0830bce.webp",
+      "alt": "Spinach & egg breakfast pita",
+      "sha256": "24672183e0830bce03f799c694f888465e36cfb917d7d93956515339cccaa891",
+      "bytes": 72490,
+      "signature": "[\"p3-egg-spinach-pita\",\"Spinach & egg breakfast pita\",[[\"egg\",120,\"g\"],[\"spinach\",100,\"g\"],[\"wholemeal pita\",140,\"g\"],[\"olive oil\",8,\"ml\"],[\"pepper\",1,\"g\"]],[\"Wash baby spinach; weigh beaten eggs without shells and season with ground black pepper.\",\"Heat olive oil, wilt spinach then add egg. Stir until completely set.\",\"Warm and split wholemeal pita; fill with the spinach and egg mixture.\"]]"
+    },
+    "p3b-tahini-chickpea": {
+      "key": "recipes/p3b-tahini-chickpea/7cede577dd3b587e.webp",
+      "alt": "Chickpea tahini wholemeal salad",
+      "sha256": "7cede577dd3b587e09bb166372995b19cb576f0737ee96e1ae5b14b81f6e4909",
+      "bytes": 92110,
+      "signature": "[\"p3b-tahini-chickpea\",\"Chickpea tahini wholemeal salad\",[[\"canned chickpeas\",300,\"g\"],[\"wholemeal pita\",160,\"g\"],[\"tahini\",30,\"g\"],[\"cucumber\",200,\"g\"],[\"tomato\",200,\"g\"],[\"lemon\",60,\"g\"],[\"parsley\",20,\"g\"]],[\"Rinse and drain canned chickpeas; wash and dice cucumber and tomato.\",\"Whisk measured tahini with lemon flesh/juice and water until smooth.\",\"Toss chickpeas and vegetables with dressing and parsley. Serve with warm wholemeal pita.\"]]"
+    },
+    "p3-lebanese-chickpea-pita": {
+      "key": "recipes/p3-lebanese-chickpea-pita/ccb5ecfaa5d525f3.webp",
+      "alt": "Lebanese-inspired chickpea & yoghurt pita",
+      "sha256": "ccb5ecfaa5d525f383fc1a02f4469f17f2aef36ef471632f51bea081ffc0bfe0",
+      "bytes": 83244,
+      "signature": "[\"p3-lebanese-chickpea-pita\",\"Lebanese-inspired chickpea & yoghurt pita\",[[\"canned chickpeas\",300,\"g\"],[\"wholemeal pita\",160,\"g\"],[\"yogurt\",180,\"g\"],[\"cucumber\",180,\"g\"],[\"lemon\",60,\"g\"],[\"garlic\",8,\"g\"],[\"parsley\",20,\"g\"],[\"olive oil\",12,\"ml\"]],[\"Rinse and drain canned chickpeas. Heat with minced garlic in measured oil until hot.\",\"Dice washed cucumber, chop parsley and mix with plain yoghurt and lemon flesh/juice.\",\"Warm wholemeal pita pockets, fill with chickpeas and spoon over cucumber yoghurt.\"]]"
+    },
+    "us": {
+      "key": "recipes/us/1b4fb975b00965c9.webp",
+      "alt": "Grilled cheese sandwich",
+      "sha256": "1b4fb975b00965c915733dfe18158a63f69e14715f7ca095ba8c106c8b71ec36",
+      "bytes": 78808,
+      "signature": "[\"us\",\"Grilled cheese sandwich\",[[\"bread\",4,\"pcs\"],[\"cheese\",100,\"g\"]],[\"Place cheese between slices of bread.\",\"Toast in a skillet over moderate heat until both sides are golden and cheese has melted.\",\"Slice and serve immediately.\"]]"
+    },
+    "cn-pepper": {
+      "key": "recipes/cn-pepper/731af6f9ccbf5c5d.webp",
+      "alt": "青椒炒鸡蛋 · Pepper and egg",
+      "sha256": "731af6f9ccbf5c5df5aa8dceff07528aacdcaa0f6bfdcdae7b439323e12a042a",
+      "bytes": 73240,
+      "signature": "[\"cn-pepper\",\"青椒炒鸡蛋 · Pepper and egg\",[[\"bell pepper\",1,\"pcs\"],[\"egg\",3,\"pcs\"]],[\"Wash and slice pepper; whisk eggs.\",\"Cook eggs in a little oil until set, then transfer to a plate.\",\"Stir-fry pepper until tender-crisp, return eggs and heat through.\"]]"
+    },
+    "au-eggs": {
+      "key": "recipes/au-eggs/66543186c6d2dca0.webp",
+      "alt": "Avocado and egg toast",
+      "sha256": "66543186c6d2dca00fd9d090a92ee2c102eca2910976f124fe98564756f51b3f",
+      "bytes": 64486,
+      "signature": "[\"au-eggs\",\"Avocado and egg toast\",[[\"avocado\",1,\"pcs\"],[\"egg\",2,\"pcs\"],[\"bread\",4,\"pcs\"]],[\"Toast bread.\",\"Cook eggs until set and mash avocado.\",\"Spread avocado and top with eggs; serve immediately.\"]]"
+    },
+    "p3-apple-porridge": {
+      "key": "recipes/p3-apple-porridge/252bca27cdeaef92.webp",
+      "alt": "Apple & yoghurt porridge",
+      "sha256": "252bca27cdeaef92e4057d79aef16c21cc06e536c82464dd3011ba7b3e178e2f",
+      "bytes": 55130,
+      "signature": "[\"p3-apple-porridge\",\"Apple & yoghurt porridge\",[[\"oats\",100,\"g\"],[\"milk\",300,\"ml\"],[\"apple\",180,\"g\"],[\"yogurt\",100,\"g\"]],[\"Core and dice the unpeeled apple; measure rolled oats and regular cow milk.\",\"Simmer oats and milk gently 6–8 minutes, stirring and adding water if needed.\",\"Fold in apple for the last 2 minutes and divide between bowls. Top with plain natural yoghurt.\"]]"
+    },
+    "p3-australian-chicken-quinoa": {
+      "key": "recipes/p3-australian-chicken-quinoa/b456800033340394.webp",
+      "alt": "Chicken & quinoa lunch bowl",
+      "sha256": "b456800033340394909409ac6c9505f48a864322b81252f94e7cc53221e81497",
+      "bytes": 91774,
+      "signature": "[\"p3-australian-chicken-quinoa\",\"Chicken & quinoa lunch bowl\",[[\"chicken breast\",300,\"g\"],[\"quinoa\",140,\"g\"],[\"broccoli\",220,\"g\"],[\"carrot\",150,\"g\"],[\"olive oil\",15,\"ml\"],[\"lemon\",60,\"g\"],[\"pepper\",1,\"g\"]],[\"Rinse and cook dry quinoa. Peel and slice carrot and cut broccoli into florets.\",\"Steam vegetables until tender. Pan-cook skinless chicken breast in measured olive oil with pepper until internal temperature reaches 75°C.\",\"Slice chicken and assemble over quinoa and vegetables. Dress with lemon flesh/juice.\"]]"
+    },
+    "p3-greek-quinoa": {
+      "key": "recipes/p3-greek-quinoa/28a79f64f20a6e4f.webp",
+      "alt": "Greek-inspired chickpea quinoa salad",
+      "sha256": "28a79f64f20a6e4fe05bac1cf481f31b37e6ded48f09ba66294aa1ef241b1f0e",
+      "bytes": 83072,
+      "signature": "[\"p3-greek-quinoa\",\"Greek-inspired chickpea quinoa salad\",[[\"quinoa\",140,\"g\"],[\"canned chickpeas\",250,\"g\"],[\"tomato\",220,\"g\"],[\"cucumber\",200,\"g\"],[\"red onion\",40,\"g\"],[\"lemon\",60,\"g\"],[\"olive oil\",15,\"ml\"],[\"parsley\",20,\"g\"]],[\"Rinse and cook dry quinoa in water according to the packet; cool promptly.\",\"Rinse drained canned chickpeas and dice washed cucumber, tomato and red onion.\",\"Combine quinoa, vegetables and chickpeas with lemon flesh/juice, chopped parsley and olive oil; refrigerate if not serving immediately.\"]]"
+    },
+    "p3-kiwi-oat-bowl": {
+      "key": "recipes/p3-kiwi-oat-bowl/22e339ab3b74f9c0.webp",
+      "alt": "Kiwi and orange oat bowl",
+      "sha256": "22e339ab3b74f9c089c0be820f3a40626108ea1c35f12dc19a55ba900a0fa280",
+      "bytes": 66644,
+      "signature": "[\"p3-kiwi-oat-bowl\",\"Kiwi and orange oat bowl\",[[\"kiwifruit\",150,\"g\"],[\"orange\",180,\"g\"],[\"yogurt\",280,\"g\"],[\"oats\",100,\"g\"]],[\"Peel the kiwifruit and orange and weigh the edible flesh. Cut into bite-sized pieces.\",\"Stir rolled oats into natural plain yoghurt in two bowls.\",\"Top each bowl with the fruit. Chill briefly if a softer oat texture is preferred.\"]]"
+    },
+    "p3-italian-wholemeal": {
+      "key": "recipes/p3-italian-wholemeal/83cb5c3208086415.webp",
+      "alt": "Wholemeal tomato mushroom pasta",
+      "sha256": "83cb5c32080864159fbb1c85162c0a5fb2b62ab28206a2a556e0452322c22a14",
+      "bytes": 80340,
+      "signature": "[\"p3-italian-wholemeal\",\"Wholemeal tomato mushroom pasta\",[[\"wholemeal pasta\",180,\"g\"],[\"tomato\",350,\"g\"],[\"mushroom\",200,\"g\"],[\"garlic\",12,\"g\"],[\"olive oil\",15,\"ml\"],[\"cheddar\",40,\"g\"]],[\"Cook dry wholemeal pasta as directed. Slice mushrooms and dice tomato.\",\"Sauté garlic and mushrooms in olive oil, add tomatoes and simmer 10 minutes.\",\"Drain pasta, fold through the sauce and top with measured grated cheddar.\"]]"
+    },
+    "p3-indian-red-dal": {
+      "key": "recipes/p3-indian-red-dal/4a86662048f14d8b.webp",
+      "alt": "Red lentil and spinach dal",
+      "sha256": "4a86662048f14d8b0f14aa5ea564ee910d2a917b63f6af2566a4b8418725bce5",
+      "bytes": 80584,
+      "signature": "[\"p3-indian-red-dal\",\"Red lentil and spinach dal\",[[\"red lentils\",160,\"g\"],[\"spinach\",150,\"g\"],[\"tomato\",250,\"g\"],[\"onion\",120,\"g\"],[\"ginger\",10,\"g\"],[\"garlic\",10,\"g\"],[\"cooking oil\",12,\"ml\"],[\"rice\",120,\"g\"],[\"paprika\",3,\"g\"]],[\"Cook rice and rinse dry red lentils. Chop onions, tomatoes, ginger and garlic.\",\"Sauté onion, ginger and garlic in measured canola oil; stir in paprika, tomatoes and lentils. Add water and simmer 15–20 minutes until tender.\",\"Stir in spinach and heat until wilted and piping hot. Serve with rice.\"]]"
+    },
+    "p3b-egg-avocado-toast": {
+      "key": "recipes/p3b-egg-avocado-toast/d75696d825a9cd04.webp",
+      "alt": "Avocado spinach egg toast",
+      "sha256": "d75696d825a9cd048ccdef243723339c4731f5bbf1f9af12bedf2f7fb58f10b0",
+      "bytes": 77914,
+      "signature": "[\"p3b-egg-avocado-toast\",\"Avocado spinach egg toast\",[[\"wholemeal bread\",160,\"g\"],[\"avocado\",140,\"g\"],[\"egg\",120,\"g\"],[\"spinach\",100,\"g\"],[\"olive oil\",8,\"ml\"],[\"lemon\",40,\"g\"]],[\"Toast wholemeal bread. Weigh avocado flesh without skin and stone, mash with lemon flesh and juice.\",\"Wash baby spinach; scramble measured shell-free egg with spinach in olive oil until fully set.\",\"Spread avocado over toast and top with warm spinach egg.\"]]"
+    },
+    "p3b-banana-pancakes": {
+      "key": "recipes/p3b-banana-pancakes/9cf4b012e94d679a.webp",
+      "alt": "Banana oat pancakes",
+      "sha256": "9cf4b012e94d679a304e39b49de83fc3b84412bfd40a90c8b670c855e44c6ade",
+      "bytes": 73988,
+      "signature": "[\"p3b-banana-pancakes\",\"Banana oat pancakes\",[[\"banana\",200,\"g\"],[\"oats\",100,\"g\"],[\"egg\",120,\"g\"],[\"cooking oil\",8,\"ml\"],[\"yogurt\",100,\"g\"]],[\"Mash peeled banana, beat weighed shell-free eggs and mix with rolled oats. Rest for 5 minutes.\",\"Heat a nonstick pan with measured oil. Spoon small pancakes in batches, turning once the undersides set.\",\"Cook through until no raw batter remains. Serve with plain natural yoghurt.\"]]"
+    },
+    "p3b-mince-bolognese": {
+      "key": "recipes/p3b-mince-bolognese/705ee88b8bffee15.webp",
+      "alt": "Lean beef tomato wholemeal pasta",
+      "sha256": "705ee88b8bffee157bff73ce401541047290a8f66a20c9797014acdda27e9a70",
+      "bytes": 82168,
+      "signature": "[\"p3b-mince-bolognese\",\"Lean beef tomato wholemeal pasta\",[[\"lean beef mince\",260,\"g\"],[\"wholemeal pasta\",180,\"g\"],[\"canned tomatoes\",350,\"g\"],[\"carrot\",150,\"g\"],[\"onion\",120,\"g\"],[\"garlic\",10,\"g\"],[\"olive oil\",12,\"ml\"]],[\"Cook dry wholemeal pasta. Peel and grate carrot, chop onion and garlic.\",\"Sauté onions and garlic in measured olive oil, brown lean mince while breaking it apart until 75°C throughout.\",\"Add grated carrot and no-added-salt canned tomatoes with juice; simmer 15 minutes. Toss with drained pasta.\"]]"
+    },
+    "au": {
+      "key": "recipes/au/1bf82e80be2aaac1.webp",
+      "alt": "Roast vegetable toast",
+      "sha256": "1bf82e80be2aaac11770a4942e668233ec1a307a48b819d36591d8f0969faf5d",
+      "bytes": 84148,
+      "signature": "[\"au\",\"Roast vegetable toast\",[[\"bread\",4,\"pcs\"],[\"zucchini\",1,\"pcs\"],[\"tomato\",2,\"pcs\"]],[\"Wash and slice vegetables, toss with a little oil.\",\"Roast at 200°C until tender.\",\"Toast bread and top with the hot vegetables.\"]]"
+    },
+    "p3c-lemon-chicken-pita": {
+      "key": "recipes/p3c-lemon-chicken-pita/36f83b2d55a15168.webp",
+      "alt": "Lemon chicken yoghurt pita",
+      "sha256": "36f83b2d55a151686231c111d2da0616709dfc3eb519e6fcbb36836a497c7043",
+      "bytes": 87158,
+      "signature": "[\"p3c-lemon-chicken-pita\",\"Lemon chicken yoghurt pita\",[[\"chicken breast\",300,\"g\"],[\"wholemeal pita\",160,\"g\"],[\"cucumber\",180,\"g\"],[\"tomato\",180,\"g\"],[\"yogurt\",120,\"g\"],[\"lemon\",60,\"g\"],[\"olive oil\",10,\"ml\"]],[\"Wash cucumber and tomato, slice; mix plain natural yoghurt and half the lemon.\",\"Cut lean chicken breast into strips on a separate board, pan-cook with oil and remaining lemon until 75°C.\",\"Warm wholemeal pita, fill with chicken, sliced vegetables and yoghurt dressing.\"]]"
+    },
+    "p3-beef-mushroom-rice": {
+      "key": "recipes/p3-beef-mushroom-rice/1ec242eb737b734f.webp",
+      "alt": "Lean beef and mushroom rice",
+      "sha256": "1ec242eb737b734f279211cf896e770f8038a913b6f0ba0d1ac54380824bd569",
+      "bytes": 85100,
+      "signature": "[\"p3-beef-mushroom-rice\",\"Lean beef and mushroom rice\",[[\"lean beef mince\",260,\"g\"],[\"rice\",140,\"g\"],[\"mushroom\",200,\"g\"],[\"carrot\",150,\"g\"],[\"onion\",120,\"g\"],[\"cooking oil\",12,\"ml\"],[\"soy sauce\",15,\"ml\"]],[\"Cook rice. Peel and dice carrot; slice onion and mushrooms.\",\"Use measured canola oil to sauté onion and cook lean beef mince, breaking it apart until fully cooked (75°C throughout).\",\"Add mushrooms and carrot, cook until tender; add soy and water as needed. Serve over rice.\"]]"
+    },
+    "p3-pear-pita": {
+      "key": "recipes/p3-pear-pita/1b1b7fb015544448.webp",
+      "alt": "Pear & cottage cheese pita",
+      "sha256": "1b1b7fb01554444898fcade88ec3126efe18b3dcd3729b391b3cd3686e32d36b",
+      "bytes": 65286,
+      "signature": "[\"p3-pear-pita\",\"Pear & cottage cheese pita\",[[\"wholemeal pita\",140,\"g\"],[\"cottage cheese\",180,\"g\"],[\"pear\",200,\"g\"]],[\"Wash and core the pear, leaving the skin on; slice thinly.\",\"Warm the wholemeal pita just enough to soften, then cut pockets.\",\"Fill with cottage cheese and pear slices; serve straight away.\"]]"
+    },
+    "p3-pumpkin-oats": {
+      "key": "recipes/p3-pumpkin-oats/b4eb3ea5c567c40f.webp",
+      "alt": "Pumpkin savoury porridge",
+      "sha256": "b4eb3ea5c567c40fd65bf2e551e2ed8727ec50d5c3149196825d99d91b0f9b66",
+      "bytes": 73536,
+      "signature": "[\"p3-pumpkin-oats\",\"Pumpkin savoury porridge\",[[\"oats\",100,\"g\"],[\"pumpkin\",240,\"g\"],[\"egg\",120,\"g\"],[\"spring onion\",20,\"g\"],[\"soy sauce\",10,\"ml\"]],[\"Peel pumpkin and remove seeds; dice and simmer in water until soft.\",\"Add rolled oats and stir 6–8 minutes. Beat the measured shell-free eggs.\",\"Stir eggs into the simmering porridge until set. Finish with spring onion and measured soy sauce.\"]]"
+    },
+    "p3-tofu-breakfast": {
+      "key": "recipes/p3-tofu-breakfast/75564680b2091cc9.webp",
+      "alt": "Tomato tofu breakfast skillet",
+      "sha256": "75564680b2091cc99c70609ea1cb431677be76a28ba0722af3dbb23b6a0b7946",
+      "bytes": 88634,
+      "signature": "[\"p3-tofu-breakfast\",\"Tomato tofu breakfast skillet\",[[\"tofu\",250,\"g\"],[\"tomato\",250,\"g\"],[\"wholemeal pita\",140,\"g\"],[\"cooking oil\",10,\"ml\"],[\"spring onion\",20,\"g\"],[\"soy sauce\",10,\"ml\"]],[\"Drain firm tofu and crumble; wash and dice tomato.\",\"Heat measured canola oil and sauté tomato until juicy. Add tofu and cook thoroughly.\",\"Season with measured soy and sliced spring onion, serve with warmed wholemeal pita.\"]]"
+    },
+    "p3b-apple-walnut-toast": {
+      "key": "recipes/p3b-apple-walnut-toast/4424b9f3109b7e10.webp",
+      "alt": "Apple walnut and yoghurt toast",
+      "sha256": "4424b9f3109b7e1074af60a218840ca8509b642a28743f710a48d671b08a055b",
+      "bytes": 69164,
+      "signature": "[\"p3b-apple-walnut-toast\",\"Apple walnut and yoghurt toast\",[[\"wholemeal bread\",160,\"g\"],[\"apple\",200,\"g\"],[\"walnut\",30,\"g\"],[\"yogurt\",180,\"g\"]],[\"Lightly toast wholemeal bread. Core the apple, leave peel on and slice thinly.\",\"Chop unsalted raw walnuts. Spread plain yoghurt on toast.\",\"Top with apple and walnuts; serve promptly.\"]]"
+    },
+    "p3b-barley-pumpkin": {
+      "key": "recipes/p3b-barley-pumpkin/f390127394fc03d5.webp",
+      "alt": "Roast pumpkin barley and cottage bowl",
+      "sha256": "f390127394fc03d52d1b2e0feaf085d3a769ba776c22b33d01654a9b346875a2",
+      "bytes": 85524,
+      "signature": "[\"p3b-barley-pumpkin\",\"Roast pumpkin barley and cottage bowl\",[[\"barley\",150,\"g\"],[\"pumpkin\",360,\"g\"],[\"cottage cheese\",180,\"g\"],[\"spinach\",120,\"g\"],[\"olive oil\",15,\"ml\"],[\"pepper\",1,\"g\"]],[\"Rinse and cook dry pearl barley until tender, drain. Preheat oven to 200°C.\",\"Peel and deseed pumpkin, cube and toss with measured olive oil and pepper. Roast 25 minutes until tender.\",\"Fold washed spinach into hot barley until wilted; add pumpkin and cottage cheese to each bowl.\"]]"
+    },
+    "p3b-barramundi-couscous": {
+      "key": "recipes/p3b-barramundi-couscous/54090754a538ccd8.webp",
+      "alt": "Barramundi with lemon couscous",
+      "sha256": "54090754a538ccd8cea0e81314b528b4437ed5e3b2653a36f19199e576503016",
+      "bytes": 85012,
+      "signature": "[\"p3b-barramundi-couscous\",\"Barramundi with lemon couscous\",[[\"barramundi\",300,\"g\"],[\"couscous\",140,\"g\"],[\"green beans\",220,\"g\"],[\"lemon\",60,\"g\"],[\"olive oil\",15,\"ml\"],[\"parsley\",20,\"g\"],[\"pepper\",1,\"g\"]],[\"Prepare dry wheat couscous according to its packet. Wash and steam trimmed green beans.\",\"Check barramundi fillets for bones, brush with measured olive oil and pan-cook until the thickest part reaches 63°C.\",\"Serve fish with couscous and beans, lemon flesh/juice, parsley and pepper.\"]]"
+    },
+    "p3b-bean-breakfast-wrap": {
+      "key": "recipes/p3b-bean-breakfast-wrap/5a9e4d7e24ab0d36.webp",
+      "alt": "Kidney bean egg breakfast wrap",
+      "sha256": "5a9e4d7e24ab0d36acf8976288a41087094aecd48b4b735eecb5d4081f3ee316",
+      "bytes": 68552,
+      "signature": "[\"p3b-bean-breakfast-wrap\",\"Kidney bean egg breakfast wrap\",[[\"tortilla\",140,\"g\"],[\"canned kidney beans\",200,\"g\"],[\"egg\",120,\"g\"],[\"capsicum\",140,\"g\"],[\"cooking oil\",10,\"ml\"],[\"paprika\",3,\"g\"]],[\"Rinse and drain canned kidney beans. Dice red capsicum; beat weighed shell-free eggs.\",\"Sauté capsicum with paprika in measured oil. Add beans and heat through; cook eggs in the pan until set.\",\"Warm wheat tortillas and roll around the cooked bean and egg filling.\"]]"
+    },
+    "p3b-canned-tomato-egg": {
+      "key": "recipes/p3b-canned-tomato-egg/96ed4eee8dab2022.webp",
+      "alt": "Chickpea tomato eggs with toast",
+      "sha256": "96ed4eee8dab20222ceb68accc2b7acfbc744f5d19b1a173c79d7d297a1996e3",
+      "bytes": 87748,
+      "signature": "[\"p3b-canned-tomato-egg\",\"Chickpea tomato eggs with toast\",[[\"canned chickpeas\",220,\"g\"],[\"canned tomatoes\",320,\"g\"],[\"egg\",180,\"g\"],[\"onion\",100,\"g\"],[\"wholemeal bread\",120,\"g\"],[\"olive oil\",12,\"ml\"],[\"paprika\",4,\"g\"]],[\"Rinse and drain canned chickpeas; chop onion. Sauté onion and paprika in measured olive oil.\",\"Add no-added-salt canned tomatoes and chickpeas, simmer until thick and piping hot.\",\"Pour in measured shell-free beaten eggs, stir and cover until fully set. Serve with wholemeal toast.\"]]"
+    },
+    "p3b-coconut-rice-porridge": {
+      "key": "recipes/p3b-coconut-rice-porridge/dbdaada52d3e94fe.webp",
+      "alt": "Coconut brown rice breakfast porridge",
+      "sha256": "dbdaada52d3e94fe51017c79c776f2df55180c5d649531d92cca58d5afea77bd",
+      "bytes": 63166,
+      "signature": "[\"p3b-coconut-rice-porridge\",\"Coconut brown rice breakfast porridge\",[[\"brown rice\",100,\"g\"],[\"coconut milk\",150,\"g\"],[\"banana\",200,\"g\"],[\"almond\",20,\"g\"]],[\"Rinse dry brown rice, simmer in plenty of water until very tender.\",\"Stir in measured reduced-fat canned coconut milk and cook gently until creamy.\",\"Divide into bowls, add peeled sliced banana and chopped unsalted raw almonds.\"]]"
+    },
+    "p3b-french-mushroom-toast": {
+      "key": "recipes/p3b-french-mushroom-toast/98f9efeb05f6e424.webp",
+      "alt": "Mushroom cottage cheese toast",
+      "sha256": "98f9efeb05f6e424e79f71646fa9a0f1821ff2f20dce03751ab9f013585f6e4d",
+      "bytes": 85030,
+      "signature": "[\"p3b-french-mushroom-toast\",\"Mushroom cottage cheese toast\",[[\"wholemeal bread\",160,\"g\"],[\"mushroom\",220,\"g\"],[\"cottage cheese\",180,\"g\"],[\"olive oil\",10,\"ml\"],[\"parsley\",15,\"g\"],[\"pepper\",1,\"g\"]],[\"Toast wholemeal bread. Slice mushrooms and finely chop parsley.\",\"Sauté mushrooms in measured olive oil until tender and their water evaporates.\",\"Spread cottage cheese on toast; add hot mushrooms, parsley and pepper.\"]]"
+    },
+    "p3b-german-bircher": {
+      "key": "recipes/p3b-german-bircher/ba922ce74881fa90.webp",
+      "alt": "Apple almond Bircher-style oats",
+      "sha256": "ba922ce74881fa9047cd18683b5c5efdc263d464898ef2532da5bde7712cd5c8",
+      "bytes": 63884,
+      "signature": "[\"p3b-german-bircher\",\"Apple almond Bircher-style oats\",[[\"oats\",100,\"g\"],[\"apple\",200,\"g\"],[\"yogurt\",240,\"g\"],[\"low fat milk\",180,\"ml\"],[\"almond\",30,\"g\"]],[\"Core apple and grate unpeeled flesh. Stir oats, apple, natural yoghurt and reduced-fat milk together.\",\"Cover in two clean containers and refrigerate at or below 5°C overnight.\",\"Top with chopped unsalted almonds immediately before serving.\"]]"
+    },
+    "p3b-mackerel-potato": {
+      "key": "recipes/p3b-mackerel-potato/bc04f91e2b8236a4.webp",
+      "alt": "Mackerel and warm potato greens",
+      "sha256": "bc04f91e2b8236a4d6ba7651cfe0b2c9bd2e186dae05e2a952c3ddb7aeb76222",
+      "bytes": 75400,
+      "signature": "[\"p3b-mackerel-potato\",\"Mackerel and warm potato greens\",[[\"mackerel\",280,\"g\"],[\"potato\",320,\"g\"],[\"spinach\",180,\"g\"],[\"lemon\",60,\"g\"],[\"olive oil\",15,\"ml\"],[\"pepper\",1,\"g\"]],[\"Peel and boil potato cubes until tender. Wash spinach.\",\"Check raw mackerel fillets for bones; brush with measured olive oil and pan-cook to 63°C in the thickest part.\",\"Wilt spinach in the same pan once fish is cooked. Toss potatoes and greens with lemon and pepper; serve with fish.\"]]"
+    },
+    "ch-potato": {
+      "key": "recipes/ch-potato/78ac860b23ea149a.webp",
+      "alt": "酸辣土豆丝 · Hot & sour potato",
+      "sha256": "78ac860b23ea149af193e5402f68af414f427aeb8eda82b4039a162f00d7556a",
+      "bytes": 76818,
+      "signature": "[\"ch-potato\",\"酸辣土豆丝 · Hot & sour potato\",[[\"potato\",2,\"pcs\"],[\"garlic\",2,\"pcs\"]],[\"Peel and julienne potatoes; rinse off starch and drain.\",\"Stir fry garlic and potatoes in hot oil until cooked but crisp.\",\"Season with vinegar, salt and chilli to taste.\"]]"
+    },
+    "ch-steamed": {
+      "key": "recipes/ch-steamed/9a5f66f7a665a87a.webp",
+      "alt": "清蒸鱼 · Steamed fish",
+      "sha256": "9a5f66f7a665a87a9c229fe1a78beeef2d4b0dadaf23632fab2eb7b8de7c3280",
+      "bytes": 70072,
+      "signature": "[\"ch-steamed\",\"清蒸鱼 · Steamed fish\",[[\"fish\",300,\"g\"],[\"ginger\",15,\"g\"]],[\"Prepare cleaned fish and slice ginger.\",\"Steam over boiling water until cooked through.\",\"Serve with suitable soy sauce and hot oil if desired.\"]]"
+    },
+    "ch-stew": {
+      "key": "recipes/ch-stew/ed51e7afb17633e6.webp",
+      "alt": "鸡肉炖土豆 · Chicken & potato stew",
+      "sha256": "ed51e7afb17633e68f5e8b5cb0848b29f37c087707b7b3a9ae30ca233755fe63",
+      "bytes": 73638,
+      "signature": "[\"ch-stew\",\"鸡肉炖土豆 · Chicken & potato stew\",[[\"chicken\",300,\"g\"],[\"potato\",2,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Cut the chicken and potatoes; keep raw chicken separate from other food.\",\"Brown chicken, add onion and potatoes, then add water and simmer.\",\"Cook until chicken reaches a safe internal temperature of 74°C and potatoes are tender. Season to taste.\"]]"
+    },
+    "cn-cabbage": {
+      "key": "recipes/cn-cabbage/430605efa9746665.webp",
+      "alt": "醋溜白菜 · Vinegar cabbage",
+      "sha256": "430605efa9746665359212fd0e0c04f98e6b4bb23e88b6d9d20f557ace5d5046",
+      "bytes": 64418,
+      "signature": "[\"cn-cabbage\",\"醋溜白菜 · Vinegar cabbage\",[[\"cabbage\",300,\"g\"],[\"garlic\",2,\"pcs\"]],[\"Wash cabbage and separate stems from leaves.\",\"Stir-fry stems in a little oil, then add garlic and leaves.\",\"Season with vinegar and salt; cook until tender-crisp.\"]]"
+    },
+    "cn-mushroom": {
+      "key": "recipes/cn-mushroom/284a7b3a2bb1a2a9.webp",
+      "alt": "香菇青菜 · Mushroom greens",
+      "sha256": "284a7b3a2bb1a2a9fa3736cb0885288c0921685572e322d1291dfe2d4345d05a",
+      "bytes": 81596,
+      "signature": "[\"cn-mushroom\",\"香菇青菜 · Mushroom greens\",[[\"mushroom\",200,\"g\"],[\"bok choy\",300,\"g\"],[\"garlic\",2,\"pcs\"]],[\"Wash greens and slice mushrooms.\",\"Cook mushrooms and garlic in oil.\",\"Add greens and a splash of water; cook until tender.\"]]"
+    },
+    "cn-yu": {
+      "key": "recipes/cn-yu/6ca760526abbe663.webp",
+      "alt": "葱油拌面 · Scallion noodles",
+      "sha256": "6ca760526abbe6638ef521608719ef2966bfcd29272f616d057a378430d5d260",
+      "bytes": 80784,
+      "signature": "[\"cn-yu\",\"葱油拌面 · Scallion noodles\",[[\"noodles\",180,\"g\"],[\"scallion\",50,\"g\"]],[\"Cook noodles according to the package.\",\"Gently fry sliced scallions in oil until fragrant.\",\"Toss noodles with scallion oil and soy sauce to taste.\"]]"
+    },
+    "fr": {
+      "key": "recipes/fr/a2a80a1abc2b7930.webp",
+      "alt": "Ratatouille",
+      "sha256": "a2a80a1abc2b79306296eac7f1832195255ce67ae54d0da1b8ce907fcecdd633",
+      "bytes": 70504,
+      "signature": "[\"fr\",\"Ratatouille\",[[\"eggplant\",1,\"pcs\"],[\"zucchini\",1,\"pcs\"],[\"tomato\",3,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Chop all vegetables.\",\"Sauté onion, then eggplant and zucchini separately until softened.\",\"Combine with tomatoes, cover and simmer until tender.\"]]"
+    },
+    "gr": {
+      "key": "recipes/gr/1aeadb11d38ed333.webp",
+      "alt": "Greek-style chickpea salad",
+      "sha256": "1aeadb11d38ed3333d01eaed627d773d44486a677392085ef87cdd1908b8d26c",
+      "bytes": 62678,
+      "signature": "[\"gr\",\"Greek-style chickpea salad\",[[\"chickpeas\",250,\"g\"],[\"tomato\",2,\"pcs\"],[\"cucumber\",1,\"pcs\"]],[\"Drain and rinse cooked canned chickpeas.\",\"Wash and dice tomatoes and cucumber.\",\"Dress with olive oil and lemon if available; chill until serving.\"]]"
+    },
+    "in": {
+      "key": "recipes/in/4911cff6c3c41103.webp",
+      "alt": "Aloo gobi · Potato & cauliflower",
+      "sha256": "4911cff6c3c41103d43101ede62e704b2c060fefb2e2ab9344b398cc6efba438",
+      "bytes": 81728,
+      "signature": "[\"in\",\"Aloo gobi · Potato & cauliflower\",[[\"potato\",2,\"pcs\"],[\"cauliflower\",300,\"g\"],[\"onion\",1,\"pcs\"]],[\"Chop vegetables; sauté onion and spices such as cumin and turmeric.\",\"Add potatoes and cauliflower, cover with a splash of water.\",\"Cook until tender, stirring occasionally. Season to taste.\"]]"
+    },
+    "in-dal": {
+      "key": "recipes/in-dal/cc90fa471bce7ad4.webp",
+      "alt": "Simple masoor dal",
+      "sha256": "cc90fa471bce7ad4bab0e8cde5bed2c5d054b0ab0ea917c93a3c085aaf496cc2",
+      "bytes": 63842,
+      "signature": "[\"in-dal\",\"Simple masoor dal\",[[\"red lentils\",150,\"g\"],[\"tomato\",1,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Rinse lentils and simmer until soft.\",\"Cook chopped onion and tomato in a little oil with suitable spices.\",\"Combine and simmer until hot, adding water as needed.\"]]"
+    },
+    "jp-miso": {
+      "key": "recipes/jp-miso/8fa01a9ca65141ba.webp",
+      "alt": "Miso-inspired tofu soup",
+      "sha256": "8fa01a9ca65141ba27f5bee6f04c5e4c986daf0e6220e40a693dd70be2b31e74",
+      "bytes": 59858,
+      "signature": "[\"jp-miso\",\"Miso-inspired tofu soup\",[[\"tofu\",200,\"g\"],[\"seaweed\",5,\"g\"],[\"scallion\",20,\"g\"]],[\"Simmer water or suitable stock.\",\"Cut tofu and add seaweed; heat thoroughly.\",\"Dissolve miso to taste off the boil, if available, and garnish with scallion.\"]]"
+    },
+    "kr-potato": {
+      "key": "recipes/kr-potato/873daea1be5dc765.webp",
+      "alt": "Gamja-bokkeum · Stir-fried potato",
+      "sha256": "873daea1be5dc765220b32686078a70379bf59f4bce8ea686aa693168186c20f",
+      "bytes": 62438,
+      "signature": "[\"kr-potato\",\"Gamja-bokkeum · Stir-fried potato\",[[\"potato\",2,\"pcs\"],[\"carrot\",1,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Slice vegetables into thin strips.\",\"Stir-fry potatoes first, then carrots and onion.\",\"Season to taste and cook until potatoes are tender.\"]]"
+    },
+    "p3-brazil-rice-bean": {
+      "key": "recipes/p3-brazil-rice-bean/ce571fff6a559c86.webp",
+      "alt": "Brazilian-inspired chickpea rice and greens",
+      "sha256": "ce571fff6a559c86fd167009ba47097362302ab30a6baaebd283539f19f1c5d3",
+      "bytes": 74502,
+      "signature": "[\"p3-brazil-rice-bean\",\"Brazilian-inspired chickpea rice and greens\",[[\"rice\",140,\"g\"],[\"canned chickpeas\",300,\"g\"],[\"spinach\",200,\"g\"],[\"onion\",100,\"g\"],[\"garlic\",10,\"g\"],[\"cooking oil\",12,\"ml\"],[\"lemon\",50,\"g\"]],[\"Cook rice. Rinse and drain canned chickpeas, wash spinach and slice onion.\",\"Sauté onion and garlic in measured oil, add chickpeas and a little water until piping hot.\",\"Stir through spinach until wilted. Serve over rice with lemon flesh/juice.\"]]"
+    },
+    "p3-cantonese-salmon": {
+      "key": "recipes/p3-cantonese-salmon/218d1dbb096f5cab.webp",
+      "alt": "Cantonese-inspired ginger salmon",
+      "sha256": "218d1dbb096f5cabe54e1051c0a37ed2803e487b3d5f3f607ec4cd78380f5227",
+      "bytes": 76164,
+      "signature": "[\"p3-cantonese-salmon\",\"Cantonese-inspired ginger salmon\",[[\"salmon\",300,\"g\"],[\"rice\",140,\"g\"],[\"bok choy\",260,\"g\"],[\"ginger\",15,\"g\"],[\"spring onion\",25,\"g\"],[\"soy sauce\",12,\"ml\"],[\"olive oil\",8,\"ml\"]],[\"Cook rice. Use Atlantic salmon fillet with skin, check for bones and pat dry.\",\"Steam fish with sliced ginger until its thickest part reaches 63°C on a clean thermometer. Steam bok choy separately until tender.\",\"Top cooked fish with spring onion, measured soy and olive oil. Serve with rice and bok choy.\"]]"
+    },
+    "p3-filipino-chicken": {
+      "key": "recipes/p3-filipino-chicken/f7208d82dd818799.webp",
+      "alt": "Filipino-inspired soy ginger chicken",
+      "sha256": "f7208d82dd81879973becbff225cf1d0eb699226d30dfd4b876f2965ea18fdf8",
+      "bytes": 68906,
+      "signature": "[\"p3-filipino-chicken\",\"Filipino-inspired soy ginger chicken\",[[\"chicken breast\",300,\"g\"],[\"rice\",140,\"g\"],[\"cabbage\",220,\"g\"],[\"ginger\",15,\"g\"],[\"garlic\",10,\"g\"],[\"soy sauce\",15,\"ml\"],[\"cooking oil\",12,\"ml\"],[\"lemon\",50,\"g\"]],[\"Cook white rice. Dice skinless chicken breast and separately shred washed cabbage.\",\"Sauté ginger and garlic in measured canola oil, add chicken and soy; simmer with water until chicken reaches 75°C internally.\",\"Add cabbage and heat until tender. Finish with lemon flesh/juice and serve with rice.\"]]"
+    },
+    "p3-italian-tuna": {
+      "key": "recipes/p3-italian-tuna/a70ce10af638662f.webp",
+      "alt": "Tomato tuna pasta",
+      "sha256": "a70ce10af638662f7bd36261cc1f766e85d51293beb20e0bc0b6e7240a8b7baa",
+      "bytes": 80304,
+      "signature": "[\"p3-italian-tuna\",\"Tomato tuna pasta\",[[\"pasta\",180,\"g\"],[\"canned tuna\",180,\"g\"],[\"tomato\",300,\"g\"],[\"garlic\",10,\"g\"],[\"olive oil\",12,\"ml\"],[\"parsley\",20,\"g\"]],[\"Cook dry white wheat pasta. Drain canned tuna in brine, dice tomatoes and mince garlic.\",\"Heat olive oil and garlic, add tomatoes and simmer until soft. Fold in drained tuna and heat through.\",\"Drain pasta, mix with tomato sauce and chopped parsley, serve hot.\"]]"
+    },
+    "p3-korean-vegetable-rice": {
+      "key": "recipes/p3-korean-vegetable-rice/3c206f1984ac9445.webp",
+      "alt": "Korean-inspired mushroom rice bowl",
+      "sha256": "3c206f1984ac94455379736dcc538b9bad2fa71fead0125005d0f6e8700ac7fa",
+      "bytes": 79674,
+      "signature": "[\"p3-korean-vegetable-rice\",\"Korean-inspired mushroom rice bowl\",[[\"rice\",140,\"g\"],[\"mushroom\",180,\"g\"],[\"carrot\",160,\"g\"],[\"spinach\",120,\"g\"],[\"egg\",120,\"g\"],[\"cooking oil\",12,\"ml\"],[\"soy sauce\",15,\"ml\"],[\"garlic\",8,\"g\"]],[\"Cook rice. Slice cleaned mushrooms, carrot and spinach; weigh eggs without shells.\",\"Stir-fry each vegetable with parts of the measured oil; cook eggs until fully set.\",\"Arrange vegetables and eggs over rice and stir through finely minced garlic and measured soy sauce after briefly cooking the garlic.\"]]"
+    },
+    "p3-mexican-bean-pita": {
+      "key": "recipes/p3-mexican-bean-pita/e87c81037fa9efe3.webp",
+      "alt": "Mexican-inspired chickpea pepper pockets",
+      "sha256": "e87c81037fa9efe3c4a07cf77cb9e7104a7b83d00cfc07f8d317869e2c5a261c",
+      "bytes": 80776,
+      "signature": "[\"p3-mexican-bean-pita\",\"Mexican-inspired chickpea pepper pockets\",[[\"wholemeal pita\",160,\"g\"],[\"canned chickpeas\",300,\"g\"],[\"capsicum\",220,\"g\"],[\"onion\",100,\"g\"],[\"tomato\",180,\"g\"],[\"paprika\",4,\"g\"],[\"cooking oil\",12,\"ml\"],[\"yogurt\",80,\"g\"]],[\"Rinse and drain canned chickpeas. Dice red capsicum, onion and tomato.\",\"Sauté onion and capsicum in measured oil, stir in paprika, tomato and chickpeas until piping hot.\",\"Warm wholemeal pita, split pockets, fill with the chickpea mixture and top with natural yoghurt.\"]]"
+    },
+    "p3-moroccan-pumpkin": {
+      "key": "recipes/p3-moroccan-pumpkin/3d371ee50dd00237.webp",
+      "alt": "Moroccan-inspired pumpkin chickpea stew",
+      "sha256": "3d371ee50dd0023759443bba24ea462fe9851a4d4574481107199e436d6d4a0e",
+      "bytes": 78686,
+      "signature": "[\"p3-moroccan-pumpkin\",\"Moroccan-inspired pumpkin chickpea stew\",[[\"pumpkin\",400,\"g\"],[\"canned chickpeas\",300,\"g\"],[\"tomato\",250,\"g\"],[\"onion\",100,\"g\"],[\"paprika\",4,\"g\"],[\"olive oil\",12,\"ml\"],[\"wholemeal pita\",140,\"g\"]],[\"Peel and deseed pumpkin, dice with tomatoes and onion. Drain canned chickpeas.\",\"Sauté onion and paprika in measured oil, add pumpkin, tomatoes and some water. Simmer until pumpkin softens.\",\"Stir through chickpeas and simmer until hot. Serve with warmed wholemeal pita.\"]]"
+    },
+    "p3-shandong-cabbage": {
+      "key": "recipes/p3-shandong-cabbage/b49913b1438e033e.webp",
+      "alt": "Shandong-inspired cabbage & egg rice",
+      "sha256": "b49913b1438e033e8f2b1b5c6467d15a50d0fefe60a40377d6cdcc1636dd30f8",
+      "bytes": 73202,
+      "signature": "[\"p3-shandong-cabbage\",\"Shandong-inspired cabbage & egg rice\",[[\"cabbage\",300,\"g\"],[\"egg\",180,\"g\"],[\"rice\",140,\"g\"],[\"garlic\",10,\"g\"],[\"cooking oil\",12,\"ml\"],[\"soy sauce\",15,\"ml\"]],[\"Cook rice. Remove outer cabbage leaves, wash and slice white cabbage; weigh eggs without shells.\",\"Cook beaten eggs in half the canola oil until set, transfer to a plate.\",\"Sauté garlic and cabbage in remaining oil, return eggs, add measured soy and heat thoroughly. Serve with rice.\"]]"
+    },
+    "p3-thai-lime-chicken": {
+      "key": "recipes/p3-thai-lime-chicken/04db278388fde882.webp",
+      "alt": "Thai-inspired lemon chicken rice",
+      "sha256": "04db278388fde882bffb26f30df9447098f717882e7d37d8449e4c6d4b1916ab",
+      "bytes": 77836,
+      "signature": "[\"p3-thai-lime-chicken\",\"Thai-inspired lemon chicken rice\",[[\"chicken breast\",300,\"g\"],[\"rice\",140,\"g\"],[\"cucumber\",200,\"g\"],[\"carrot\",100,\"g\"],[\"lemon\",70,\"g\"],[\"garlic\",10,\"g\"],[\"cooking oil\",12,\"ml\"],[\"soy sauce\",12,\"ml\"]],[\"Cook rice. Dice skinless chicken breast; wash and slice cucumber and peeled carrot.\",\"Stir-fry chicken and garlic in measured canola oil until chicken reaches 75°C internally.\",\"Toss with measured soy and peeled lemon flesh/juice. Serve with rice and fresh vegetables.\"]]"
+    },
+    "p3-tofu-eggplant": {
+      "key": "recipes/p3-tofu-eggplant/5e92a7de1ddadc97.webp",
+      "alt": "Sichuan-inspired tofu and eggplant",
+      "sha256": "5e92a7de1ddadc9792b94ea5f6a4d8b3e86d50e0ebfe8a1e17232c1197f2f864",
+      "bytes": 88840,
+      "signature": "[\"p3-tofu-eggplant\",\"Sichuan-inspired tofu and eggplant\",[[\"tofu\",300,\"g\"],[\"eggplant\",280,\"g\"],[\"rice\",140,\"g\"],[\"garlic\",10,\"g\"],[\"ginger\",10,\"g\"],[\"cooking oil\",15,\"ml\"],[\"soy sauce\",15,\"ml\"]],[\"Cook dry white rice. Pat drained firm tofu dry and cut cubes; slice eggplant into thick batons.\",\"Pan-fry tofu in part of the measured oil until golden, remove. Cook eggplant with remaining oil and a splash of water until tender.\",\"Add garlic, ginger, soy and tofu; simmer until hot throughout. Serve over rice.\"]]"
+    },
+    "p3-vietnamese-tofu-salad": {
+      "key": "recipes/p3-vietnamese-tofu-salad/53917c8fdb80d8a0.webp",
+      "alt": "Vietnamese-inspired tofu and fresh vegetables",
+      "sha256": "53917c8fdb80d8a0bc3b567fdd302c6506a9260fa52e9cb10089a81143bc1b9f",
+      "bytes": 95796,
+      "signature": "[\"p3-vietnamese-tofu-salad\",\"Vietnamese-inspired tofu and fresh vegetables\",[[\"tofu\",300,\"g\"],[\"wholemeal pita\",140,\"g\"],[\"carrot\",160,\"g\"],[\"cucumber\",200,\"g\"],[\"lettuce\",100,\"g\"],[\"lemon\",60,\"g\"],[\"soy sauce\",12,\"ml\"],[\"cooking oil\",10,\"ml\"]],[\"Wash cos lettuce and cucumber, peel carrot; slice or shred vegetables.\",\"Drain firm tofu, slice and pan-fry in measured oil until hot.\",\"Mix lemon flesh and juice with soy as dressing, toss vegetables and tofu, serve with warmed wholemeal pita.\"]]"
+    },
+    "sg": {
+      "key": "recipes/sg/5352603aef4fc0cf.webp",
+      "alt": "Singapore-style vegetable bee hoon",
+      "sha256": "5352603aef4fc0cfd552739984b7762ea5a9ad4cb0633ba68805295af3fbf12d",
+      "bytes": 76798,
+      "signature": "[\"sg\",\"Singapore-style vegetable bee hoon\",[[\"rice vermicelli\",150,\"g\"],[\"cabbage\",150,\"g\"],[\"carrot\",1,\"pcs\"],[\"egg\",2,\"pcs\"]],[\"Soften vermicelli according to its package.\",\"Cook eggs until set, then stir-fry cabbage and carrot.\",\"Add drained noodles and toss until hot; season to taste.\"]]"
+    },
+    "br": {
+      "key": "recipes/br/8832eba3a8082048.webp",
+      "alt": "Arroz com feijão · Rice & beans",
+      "sha256": "8832eba3a8082048c03f69f12a2cd6847ec51a47c0251aff3add4f20b53e90f3",
+      "bytes": 64224,
+      "signature": "[\"br\",\"Arroz com feijão · Rice & beans\",[[\"rice\",150,\"g\"],[\"beans\",200,\"g\"],[\"onion\",1,\"pcs\"]],[\"Cook rice. If using dried beans, fully cook according to package instructions first.\",\"Sauté onion and add cooked beans; simmer with water and seasoning.\",\"Serve hot beans over rice.\"]]"
+    },
+    "cn-congee": {
+      "key": "recipes/cn-congee/7b61c3d77b774a01.webp",
+      "alt": "小米粥 · Millet porridge",
+      "sha256": "7b61c3d77b774a015ca6c1bf349070f72ed433e3322de635f0fb4fdb39a7c17f",
+      "bytes": 60628,
+      "signature": "[\"cn-congee\",\"小米粥 · Millet porridge\",[[\"millet\",100,\"g\"],[\"pumpkin\",150,\"g\"]],[\"Rinse millet and cut peeled pumpkin into small cubes.\",\"Simmer millet in water until soft and thick.\",\"Add pumpkin and continue until tender.\"]]"
+    },
+    "de": {
+      "key": "recipes/de/ad7461f8cac22587.webp",
+      "alt": "Kartoffelpuffer · Potato pancakes",
+      "sha256": "ad7461f8cac2258762a9ba14c715e3875a5f621ee525ec49019fe77da98e27ac",
+      "bytes": 87600,
+      "signature": "[\"de\",\"Kartoffelpuffer · Potato pancakes\",[[\"potato\",3,\"pcs\"],[\"egg\",1,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Grate potatoes and onion; squeeze out moisture.\",\"Mix with egg and a little flour if needed.\",\"Fry thin pancakes until golden and cooked through.\"]]"
+    },
+    "de-soup": {
+      "key": "recipes/de-soup/2f8becbfab7125d9.webp",
+      "alt": "Kartoffelsuppe-inspired potato soup",
+      "sha256": "2f8becbfab7125d9f8baa9ca2d9a9f6c98b895b05bcbedbee09e202b7248e471",
+      "bytes": 47260,
+      "signature": "[\"de-soup\",\"Kartoffelsuppe-inspired potato soup\",[[\"potato\",3,\"pcs\"],[\"carrot\",1,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Wash and dice vegetables.\",\"Soften onion in oil, then add potatoes, carrot and stock or water.\",\"Simmer until tender; blend part of the soup if desired and season to taste.\"]]"
+    },
+    "ea": {
+      "key": "recipes/ea/752f91b6ab63707f.webp",
+      "alt": "Sukuma wiki-inspired greens",
+      "sha256": "752f91b6ab63707fd1e4e9b3aea5932a872e624ea17180380795336d46cee8df",
+      "bytes": 91000,
+      "signature": "[\"ea\",\"Sukuma wiki-inspired greens\",[[\"kale\",300,\"g\"],[\"onion\",1,\"pcs\"],[\"tomato\",2,\"pcs\"]],[\"Wash and slice greens.\",\"Sauté onion and chopped tomatoes.\",\"Add greens and cook until tender; serve with your preferred starch.\"]]"
+    },
+    "eg": {
+      "key": "recipes/eg/41d4a8a020a5cf30.webp",
+      "alt": "Shakshuka-inspired eggs",
+      "sha256": "41d4a8a020a5cf3018e3572d416d1aaed5322943c307de1d32f15465461efa4c",
+      "bytes": 80564,
+      "signature": "[\"eg\",\"Shakshuka-inspired eggs\",[[\"tomato\",3,\"pcs\"],[\"egg\",3,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Sauté onion with suitable spices.\",\"Add tomatoes and simmer until thick.\",\"Make wells and cook eggs covered until set.\"]]"
+    },
+    "es": {
+      "key": "recipes/es/b2353365f1ec93d3.webp",
+      "alt": "Tortilla española-inspired omelette",
+      "sha256": "b2353365f1ec93d391b51957b82687c3cabaea0023bfeffb513330c77a32d19f",
+      "bytes": 84206,
+      "signature": "[\"es\",\"Tortilla española-inspired omelette\",[[\"potato\",3,\"pcs\"],[\"egg\",4,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Slice potatoes and onion and cook gently in oil until tender.\",\"Whisk eggs and fold in drained vegetables.\",\"Cook in a skillet until set throughout; turn carefully or finish under a grill.\"]]"
+    },
+    "et": {
+      "key": "recipes/et/e7c4ed4b03e05e95.webp",
+      "alt": "Ethiopian-inspired lentil stew",
+      "sha256": "e7c4ed4b03e05e957e009b73626f31b26370b7b32c24657ddfdbf0a1fe5f53e1",
+      "bytes": 79066,
+      "signature": "[\"et\",\"Ethiopian-inspired lentil stew\",[[\"red lentils\",150,\"g\"],[\"onion\",1,\"pcs\"],[\"tomato\",2,\"pcs\"]],[\"Rinse lentils.\",\"Soften chopped onion and tomato with suitable spices.\",\"Add lentils and water, simmer until fully tender and hot.\"]]"
+    },
+    "fruit": {
+      "key": "recipes/fruit/fa496d2e2d9b29bb.webp",
+      "alt": "Fresh fruit salad",
+      "sha256": "fa496d2e2d9b29bbedc81f687ed8f95d8834fa2e57bc2b9600049a9a52d85c27",
+      "bytes": 60690,
+      "signature": "[\"fruit\",\"Fresh fruit salad\",[[\"apple\",1,\"pcs\"],[\"banana\",1,\"pcs\"],[\"orange\",1,\"pcs\"]],[\"Wash apples and oranges before cutting.\",\"Peel banana and orange; chop fruit into bite-size pieces.\",\"Toss together and serve promptly, or chill covered.\"]]"
+    },
+    "global-omelet": {
+      "key": "recipes/global-omelet/e6b4673dee9a77e4.webp",
+      "alt": "Simple veggie omelette",
+      "sha256": "e6b4673dee9a77e463236e22027e432663ee01b33a357150a48d9b9ab5c32630",
+      "bytes": 64094,
+      "signature": "[\"global-omelet\",\"Simple veggie omelette\",[[\"egg\",3,\"pcs\"],[\"onion\",1,\"pcs\"],[\"mushroom\",100,\"g\"]],[\"Chop vegetables and beat eggs.\",\"Sauté vegetables until tender.\",\"Pour in eggs and cook until fully set.\"]]"
+    },
+    "id": {
+      "key": "recipes/id/c2984ecc9c2f244d.webp",
+      "alt": "Indonesian-inspired nasi goreng",
+      "sha256": "c2984ecc9c2f244d19ee9e761aaa378a38b8b759e0badb264f272f473a09d866",
+      "bytes": 81502,
+      "signature": "[\"id\",\"Indonesian-inspired nasi goreng\",[[\"rice\",300,\"g\"],[\"egg\",2,\"pcs\"],[\"carrot\",1,\"pcs\"],[\"garlic\",2,\"pcs\"]],[\"Use safely chilled cooked rice and chop garlic and carrot.\",\"Stir-fry carrot and garlic, then cook eggs until set.\",\"Add rice and fry until piping hot; season with suitable sweet soy sauce.\"]]"
+    },
+    "it-pizza": {
+      "key": "recipes/it-pizza/08c8d71f3f37c2df.webp",
+      "alt": "Quick vegetable flatbread pizza",
+      "sha256": "08c8d71f3f37c2df1d5f448e145e72ce564997ceb245818c99580ad9bb4afe42",
+      "bytes": 76458,
+      "signature": "[\"it-pizza\",\"Quick vegetable flatbread pizza\",[[\"flatbread\",2,\"pcs\"],[\"tomato\",2,\"pcs\"],[\"cheese\",100,\"g\"],[\"bell pepper\",1,\"pcs\"]],[\"Preheat oven to 200°C.\",\"Top flatbread with chopped tomato, sliced pepper and cheese.\",\"Bake until the topping is hot and the cheese melts.\"]]"
+    },
+    "jm-cabbage": {
+      "key": "recipes/jm-cabbage/605c199fa821a737.webp",
+      "alt": "Jamaican-inspired steamed cabbage",
+      "sha256": "605c199fa821a73720880330725920e34cbab73cca7fb91fb347a4eca56e94e3",
+      "bytes": 68190,
+      "signature": "[\"jm-cabbage\",\"Jamaican-inspired steamed cabbage\",[[\"cabbage\",300,\"g\"],[\"carrot\",1,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Wash and finely slice the vegetables.\",\"Soften onion in oil, add cabbage and carrot with a splash of water.\",\"Cover and cook until tender-crisp; season with thyme if available.\"]]"
+    },
+    "jp-rice": {
+      "key": "recipes/jp-rice/10d2113205343b0f.webp",
+      "alt": "おにぎり · Rice balls",
+      "sha256": "10d2113205343b0fe6aaca757b2d72365ca2fe376d35c60306b264b31fa07ef2",
+      "bytes": 58772,
+      "signature": "[\"jp-rice\",\"おにぎり · Rice balls\",[[\"rice\",300,\"g\"],[\"seaweed\",2,\"pcs\"]],[\"Cook rice according to the package instructions.\",\"Shape warm rice with clean damp hands or food-safe wrap.\",\"Wrap with seaweed, serve promptly or chill safely.\"]]"
+    },
+    "jp-tofu": {
+      "key": "recipes/jp-tofu/c63bf6c077439b87.webp",
+      "alt": "Yaki tofu · Pan-fried tofu",
+      "sha256": "c63bf6c077439b87c901037caffa2b6d1f2647f5486c7f3aa3ad341bf9ea987c",
+      "bytes": 86560,
+      "signature": "[\"jp-tofu\",\"Yaki tofu · Pan-fried tofu\",[[\"tofu\",300,\"g\"],[\"scallion\",30,\"g\"]],[\"Drain firm tofu, pat dry and cut into slices.\",\"Pan-fry with a little oil until golden and hot throughout.\",\"Top with sliced scallion and suitable soy sauce; serve hot.\"]]"
+    },
+    "lb": {
+      "key": "recipes/lb/c870827a52790901.webp",
+      "alt": "Lemon chickpea and parsley bowl",
+      "sha256": "c870827a52790901ad746944e24044996fa9b89d518c88d10bcd81f92c537b98",
+      "bytes": 84910,
+      "signature": "[\"lb\",\"Lemon chickpea and parsley bowl\",[[\"chickpeas\",250,\"g\"],[\"parsley\",30,\"g\"],[\"cucumber\",1,\"pcs\"],[\"lemon\",1,\"pcs\"]],[\"Rinse cooked chickpeas and wash herbs and cucumber.\",\"Chop parsley and cucumber.\",\"Dress with lemon and olive oil, then serve.\"]]"
+    },
+    "me": {
+      "key": "recipes/me/c7682110bb97c96e.webp",
+      "alt": "Mujaddara · Lentil rice",
+      "sha256": "c7682110bb97c96e3bb1d7d1519f7466a3202ca22cc3d9e3adfdc995cd658e4f",
+      "bytes": 89266,
+      "signature": "[\"me\",\"Mujaddara · Lentil rice\",[[\"lentils\",150,\"g\"],[\"rice\",150,\"g\"],[\"onion\",2,\"pcs\"]],[\"Rinse lentils and rice.\",\"Simmer lentils until almost tender, add rice and water as needed.\",\"Slowly brown onions and fold through the cooked lentil rice.\"]]"
+    },
+    "mor": {
+      "key": "recipes/mor/a80ea4d3f56dac5a.webp",
+      "alt": "Moroccan-style chickpea stew",
+      "sha256": "a80ea4d3f56dac5a6ca5353a50ead807f106ea94993bd3e513deee36c589d4b7",
+      "bytes": 74456,
+      "signature": "[\"mor\",\"Moroccan-style chickpea stew\",[[\"chickpeas\",250,\"g\"],[\"tomato\",3,\"pcs\"],[\"carrot\",1,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Soften chopped onion and carrots in oil.\",\"Add tomatoes, cooked chickpeas, water and spices to taste.\",\"Simmer until the vegetables are tender and the stew is piping hot.\"]]"
+    },
+    "ng-beans": {
+      "key": "recipes/ng-beans/b32bc6489966bc58.webp",
+      "alt": "Nigerian-inspired tomato bean stew",
+      "sha256": "b32bc6489966bc581143c863f8a437ac9827d91be7962a2ca10f06a8c6571c97",
+      "bytes": 75226,
+      "signature": "[\"ng-beans\",\"Nigerian-inspired tomato bean stew\",[[\"beans\",250,\"g\"],[\"tomato\",2,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Drain fully cooked beans. Chop tomatoes and onion.\",\"Soften onion in a little oil and simmer with tomatoes.\",\"Add cooked beans and water as needed; heat thoroughly and season to taste.\"]]"
+    },
+    "pe": {
+      "key": "recipes/pe/7a7737533590538f.webp",
+      "alt": "Peruvian-inspired potato and corn bowl",
+      "sha256": "7a7737533590538f2d3725bb72c49b65b1f0d797e42ca94e5d02f1027deec3b4",
+      "bytes": 58968,
+      "signature": "[\"pe\",\"Peruvian-inspired potato and corn bowl\",[[\"potato\",3,\"pcs\"],[\"corn\",150,\"g\"],[\"lemon\",1,\"pcs\"]],[\"Boil potatoes until tender and cook corn.\",\"Cut potatoes into bite-sized pieces.\",\"Toss warm with corn, lemon and suitable seasoning.\"]]"
+    },
+    "ph-ginisang": {
+      "key": "recipes/ph-ginisang/d33cc030735cd120.webp",
+      "alt": "Ginisang pechay · Sautéed bok choy",
+      "sha256": "d33cc030735cd120611b0c8ca2fbc88956c6ca532fd46e11849a5ec0f88c0b10",
+      "bytes": 77292,
+      "signature": "[\"ph-ginisang\",\"Ginisang pechay · Sautéed bok choy\",[[\"bok choy\",300,\"g\"],[\"garlic\",2,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Wash bok choy and separate stems and leaves.\",\"Sauté sliced onion and garlic in a little oil, then cook stems.\",\"Add leaves and a splash of water; cook until tender and season to taste.\"]]"
+    },
+    "pt": {
+      "key": "recipes/pt/d50400c7b5255488.webp",
+      "alt": "Portuguese-inspired chickpea salad",
+      "sha256": "d50400c7b5255488475380fa0d184bc307e204e3159f1c0c328df18621506fdd",
+      "bytes": 70182,
+      "signature": "[\"pt\",\"Portuguese-inspired chickpea salad\",[[\"chickpeas\",250,\"g\"],[\"tomato\",2,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Drain and rinse canned cooked chickpeas.\",\"Chop washed tomatoes and onion.\",\"Toss with olive oil and vinegar to taste; serve chilled.\"]]"
+    },
+    "tr": {
+      "key": "recipes/tr/d294ace28628b46c.webp",
+      "alt": "Mercimek-inspired lentil soup",
+      "sha256": "d294ace28628b46c01076645fa42c6c0d03c86a7153647336cad44818c93402a",
+      "bytes": 51746,
+      "signature": "[\"tr\",\"Mercimek-inspired lentil soup\",[[\"lentils\",150,\"g\"],[\"carrot\",1,\"pcs\"],[\"onion\",1,\"pcs\"]],[\"Rinse lentils and chop vegetables.\",\"Soften onion in oil; add carrot, lentils and water.\",\"Simmer until lentils are fully tender; blend if desired and serve hot.\"]]"
+    },
+    "vn": {
+      "key": "recipes/vn/5ece10297479c89b.webp",
+      "alt": "Gỏi cuốn · Fresh summer rolls",
+      "sha256": "5ece10297479c89beeed43205e6db1d6e1c325f23130a9138c2664b00e94299c",
+      "bytes": 62632,
+      "signature": "[\"vn\",\"Gỏi cuốn · Fresh summer rolls\",[[\"rice paper\",8,\"pcs\"],[\"carrot\",1,\"pcs\"],[\"cucumber\",1,\"pcs\"],[\"tofu\",150,\"g\"]],[\"Cook tofu and slice vegetables.\",\"Soften rice paper individually in water.\",\"Fill and roll; serve with a suitable dipping sauce.\"]]"
+    },
+    "p3b-millet-milk": {
+      "key": "recipes/p3b-millet-milk/f869782cb1235993.webp",
+      "alt": "Millet pear breakfast porridge",
+      "sha256": "f869782cb12359934f7f74fd2e2ddeee622369ba85a5211453d696a26f0a83c3",
+      "bytes": 65130,
+      "signature": "[\"p3b-millet-milk\",\"Millet pear breakfast porridge\",[[\"millet\",100,\"g\"],[\"low fat milk\",350,\"ml\"],[\"pear\",220,\"g\"],[\"almond\",25,\"g\"]],[\"Rinse dry millet, simmer in water until tender (about 20 minutes).\",\"Core and dice pear, add with reduced-fat milk and simmer gently until creamy.\",\"Chop unsalted raw almonds and sprinkle over the divided bowls.\"]]"
+    },
+    "p3b-pumpkin-millet": {
+      "key": "recipes/p3b-pumpkin-millet/acd3de122338e8d1.webp",
+      "alt": "Pumpkin millet breakfast congee",
+      "sha256": "acd3de122338e8d14f2a46f8c4e055b565c732027c2e80f1713d52313ac32a54",
+      "bytes": 66852,
+      "signature": "[\"p3b-pumpkin-millet\",\"Pumpkin millet breakfast congee\",[[\"millet\",100,\"g\"],[\"pumpkin\",300,\"g\"],[\"low fat milk\",250,\"ml\"],[\"walnut\",25,\"g\"]],[\"Rinse millet. Peel and deseed pumpkin, dice into small cubes.\",\"Simmer millet and pumpkin in water until both are tender. Stir in reduced-fat milk and heat gently.\",\"Serve warm with chopped unsalted walnuts.\"]]"
+    },
+    "p3b-salmon-morning": {
+      "key": "recipes/p3b-salmon-morning/a3407901c7a6ad76.webp",
+      "alt": "Japanese-inspired salmon morning rice",
+      "sha256": "a3407901c7a6ad76fd82884a81428524ac8d19d905e35c2335c9955fd7d29c49",
+      "bytes": 91042,
+      "signature": "[\"p3b-salmon-morning\",\"Japanese-inspired salmon morning rice\",[[\"salmon\",180,\"g\"],[\"rice\",120,\"g\"],[\"spinach\",140,\"g\"],[\"soy sauce\",10,\"ml\"],[\"spring onion\",20,\"g\"]],[\"Cook dry rice. Check Atlantic salmon for bones and steam until 63°C in its thickest part.\",\"Wash baby spinach, blanch briefly, drain and slice spring onion.\",\"Serve hot salmon and spinach over rice with measured soy and spring onion.\"]]"
+    },
+    "p3b-tahini-toast": {
+      "key": "recipes/p3b-tahini-toast/ad409dd5d4f0e80a.webp",
+      "alt": "Banana tahini toast with milk",
+      "sha256": "ad409dd5d4f0e80ad28a120ae350c6ba0f9c6112edaeb0b5aba5de16f4b99283",
+      "bytes": 66148,
+      "signature": "[\"p3b-tahini-toast\",\"Banana tahini toast with milk\",[[\"wholemeal bread\",160,\"g\"],[\"banana\",200,\"g\"],[\"tahini\",35,\"g\"],[\"low fat milk\",300,\"ml\"]],[\"Toast wholemeal bread. Peel and slice banana, weigh the edible flesh.\",\"Spread measured sesame tahini and top with banana.\",\"Serve with reduced-fat cow milk.\"]]"
+    },
+    "p3b-tomato-toast": {
+      "key": "recipes/p3b-tomato-toast/60e0a3a9df4a5e93.webp",
+      "alt": "Spanish-inspired tomato and cottage toast",
+      "sha256": "60e0a3a9df4a5e9390c435bfc9467bcc83b71c0b8c338f188373d42f4381c847",
+      "bytes": 73730,
+      "signature": "[\"p3b-tomato-toast\",\"Spanish-inspired tomato and cottage toast\",[[\"wholemeal bread\",160,\"g\"],[\"tomato\",240,\"g\"],[\"cottage cheese\",160,\"g\"],[\"olive oil\",8,\"ml\"],[\"garlic\",5,\"g\"]],[\"Toast wholemeal bread. Wash tomatoes and grate the flesh and skin into a bowl.\",\"Rub toast lightly with measured garlic and drizzle with olive oil.\",\"Spoon tomato over toast, add cottage cheese and serve.\"]]"
+    },
+    "p3c-baked-millet-apple": {
+      "key": "recipes/p3c-baked-millet-apple/f13ff9fab9352926.webp",
+      "alt": "Baked apple millet breakfast",
+      "sha256": "f13ff9fab93529266d5c02d09d7adccf1c7df1c2d227318965406015f5f01257",
+      "bytes": 77058,
+      "signature": "[\"p3c-baked-millet-apple\",\"Baked apple millet breakfast\",[[\"millet\",120,\"g\"],[\"apple\",250,\"g\"],[\"low fat milk\",250,\"ml\"],[\"egg\",100,\"g\"],[\"walnut\",25,\"g\"]],[\"Rinse millet and simmer in water until tender. Core apple and dice.\",\"Combine cooked millet, milk, whisked shelled eggs and apple in a small baking dish.\",\"Bake at 180°C until centre is fully set and reaches 71°C; scatter chopped raw unsalted walnuts.\"]]"
+    },
+    "p3c-banana-milk-millet": {
+      "key": "recipes/p3c-banana-milk-millet/8f19de6b5e766bed.webp",
+      "alt": "Banana almond millet breakfast",
+      "sha256": "8f19de6b5e766bedb58808181bd28f64d2b618eb253231d862a4611c2646ecfa",
+      "bytes": 65838,
+      "signature": "[\"p3c-banana-milk-millet\",\"Banana almond millet breakfast\",[[\"millet\",100,\"g\"],[\"banana\",180,\"g\"],[\"milk\",300,\"ml\"],[\"almond\",35,\"g\"]],[\"Rinse millet and simmer in water until beginning to soften, stirring.\",\"Add regular milk and simmer gently until the millet is tender.\",\"Divide into bowls, finish with weighed peeled banana slices and chopped unsalted almonds.\"]]"
+    },
+    "p3c-egg-cabbage-wrap": {
+      "key": "recipes/p3c-egg-cabbage-wrap/5275933074d181be.webp",
+      "alt": "Cabbage egg breakfast wrap",
+      "sha256": "5275933074d181beadb6b6d78ba9c1e9cf73ba71d52f668c43320fb8e87bf72c",
+      "bytes": 68848,
+      "signature": "[\"p3c-egg-cabbage-wrap\",\"Cabbage egg breakfast wrap\",[[\"tortilla\",160,\"g\"],[\"egg\",200,\"g\"],[\"cabbage\",160,\"g\"],[\"carrot\",80,\"g\"],[\"cooking oil\",8,\"ml\"]],[\"Shred cabbage and peeled carrot; whisk weighed shelled eggs.\",\"Stir-fry vegetables in measured oil, then add eggs and scramble until fully set at 71°C.\",\"Warm wheat tortillas, divide the mixture between them and fold.\"]]"
+    },
+    "p3c-egg-rice-casserole": {
+      "key": "recipes/p3c-egg-rice-casserole/312b2f29135ae35b.webp",
+      "alt": "Tomato egg brown rice bake",
+      "sha256": "312b2f29135ae35b300bcce77a80afc507ebd0441257e8a09e52c14bae788774",
+      "bytes": 88070,
+      "signature": "[\"p3c-egg-rice-casserole\",\"Tomato egg brown rice bake\",[[\"brown rice\",160,\"g\"],[\"egg\",200,\"g\"],[\"canned tomatoes\",250,\"g\"],[\"spinach\",180,\"g\"],[\"cheddar\",50,\"g\"],[\"olive oil\",8,\"ml\"]],[\"Cook dry brown rice. Wash spinach and wilt in measured oil.\",\"Combine rice, spinach, canned tomatoes and whisked weighed shelled eggs in baking dish.\",\"Scatter cheddar, bake 180°C until egg mixture fully sets and centre reaches 71°C.\"]]"
+    },
+    "p3c-lemon-barramundi-rice": {
+      "key": "recipes/p3c-lemon-barramundi-rice/5096063cecbaf880.webp",
+      "alt": "Lemon barramundi and pea rice",
+      "sha256": "5096063cecbaf8808f6cb637206ccd7a3727e76f59de2ce6972155b543bc4f4c",
+      "bytes": 83846,
+      "signature": "[\"p3c-lemon-barramundi-rice\",\"Lemon barramundi and pea rice\",[[\"barramundi\",300,\"g\"],[\"rice\",150,\"g\"],[\"frozen peas\",160,\"g\"],[\"lemon\",70,\"g\"],[\"olive oil\",12,\"ml\"],[\"parsley\",15,\"g\"]],[\"Cook dry rice; boil frozen peas, drain and weigh.\",\"Pan-cook weighed barramundi fillet in measured oil until thickest part reaches 63°C.\",\"Fold peas and parsley into hot rice; add lemon flesh or juice and fish.\"]]"
+    },
+    "p3c-pear-almond-yogurt": {
+      "key": "recipes/p3c-pear-almond-yogurt/de02948a53f2128a.webp",
+      "alt": "Pear almond yoghurt crunch",
+      "sha256": "de02948a53f2128a719eae8c63983f78af560b1ef024d5a3d95e5d15a6dbb9ed",
+      "bytes": 77488,
+      "signature": "[\"p3c-pear-almond-yogurt\",\"Pear almond yoghurt crunch\",[[\"pear\",240,\"g\"],[\"almond\",40,\"g\"],[\"yogurt\",300,\"g\"],[\"oats\",70,\"g\"]],[\"Core pear and cut thin wedges.\",\"Toast rolled oats and chopped almonds in a dry frying pan briefly, stirring continuously; cool.\",\"Divide plain natural yoghurt into bowls, add pear and cooled toasted mixture.\"]]"
+    },
+    "p3c-salmon-potato-fishcake": {
+      "key": "recipes/p3c-salmon-potato-fishcake/eaf8a28782e09fe6.webp",
+      "alt": "Salmon potato fish cakes",
+      "sha256": "eaf8a28782e09fe683d88b0cb0164b621107c0d8be4d833028f701e0b3f3e748",
+      "bytes": 90934,
+      "signature": "[\"p3c-salmon-potato-fishcake\",\"Salmon potato fish cakes\",[[\"salmon\",260,\"g\"],[\"potato\",300,\"g\"],[\"egg\",100,\"g\"],[\"oats\",60,\"g\"],[\"olive oil\",12,\"ml\"],[\"lemon\",60,\"g\"]],[\"Peel and boil potato, mash. Bake salmon at 190°C until 63°C, flake and check bones.\",\"Mix potato, flaked salmon, weighed shelled egg and oats; shape into small cakes.\",\"Pan-cook cakes in measured oil until golden on both sides and egg mixture reaches 71°C; serve with lemon.\"]]"
+    },
+    "p3c-savory-pumpkin-toast": {
+      "key": "recipes/p3c-savory-pumpkin-toast/44b9226fc5bb774f.webp",
+      "alt": "Roast pumpkin cottage toast",
+      "sha256": "44b9226fc5bb774f4c164cda44b296fb3205dd3dcd995ee54468570229f8d2ac",
+      "bytes": 83322,
+      "signature": "[\"p3c-savory-pumpkin-toast\",\"Roast pumpkin cottage toast\",[[\"pumpkin\",280,\"g\"],[\"wholemeal bread\",160,\"g\"],[\"cottage cheese\",180,\"g\"],[\"olive oil\",8,\"ml\"],[\"pepper\",1,\"g\"]],[\"Peel and cube pumpkin. Coat with measured olive oil and pepper.\",\"Roast at 200°C until tender, turning once. Toast sliced wholemeal bread.\",\"Mash pumpkin lightly onto toast and top with cottage cheese; serve immediately.\"]]"
+    },
+    "p3c-spinach-potato-frittata": {
+      "key": "recipes/p3c-spinach-potato-frittata/85d5e80ffec05f0a.webp",
+      "alt": "Spinach potato breakfast frittata",
+      "sha256": "85d5e80ffec05f0aa9a4a421a1ce9bc1f4f474352e97de309693caacd4922b0d",
+      "bytes": 81836,
+      "signature": "[\"p3c-spinach-potato-frittata\",\"Spinach potato breakfast frittata\",[[\"potato\",250,\"g\"],[\"egg\",220,\"g\"],[\"spinach\",100,\"g\"],[\"cheddar\",40,\"g\"],[\"olive oil\",8,\"ml\"]],[\"Dice peeled potato; boil until tender and drain. Wash spinach and whisk weighed shelled eggs.\",\"Wilt spinach in an oven-safe pan with oil; add potato and eggs, scatter grated cheddar.\",\"Bake at 180°C until set all the way through (at least 71°C at centre); slice into two wedges.\"]]"
+    },
+    "p3c-tuna-corn-fritters": {
+      "key": "recipes/p3c-tuna-corn-fritters/e5ca949ca81a15dd.webp",
+      "alt": "Tuna corn potato cakes",
+      "sha256": "e5ca949ca81a15ddb906ae996e89db5f360dc20f6b02559345c66a1e8dbcdf16",
+      "bytes": 84060,
+      "signature": "[\"p3c-tuna-corn-fritters\",\"Tuna corn potato cakes\",[[\"potato\",350,\"g\"],[\"canned tuna\",200,\"g\"],[\"canned corn\",120,\"g\"],[\"egg\",100,\"g\"],[\"spring onion\",20,\"g\"],[\"cooking oil\",15,\"ml\"]],[\"Peel and boil potatoes; mash and cool slightly. Drain canned tuna and corn.\",\"Mix mash, tuna, corn, spring onion and weighed shelled egg. Shape into eight small cakes.\",\"Fry in measured oil on both sides until golden and centre is fully cooked to 71°C.\"]]"
+    },
+    "banana": {
+      "key": "recipes/banana/63323f4e74c5e16e.webp",
+      "alt": "Banana oat pancakes",
+      "sha256": "63323f4e74c5e16e53cc308230d096d89aac706b20c0f81c566dccd29d1a7444",
+      "bytes": 89516,
+      "signature": "[\"banana\",\"Banana oat pancakes\",[[\"banana\",1,\"pcs\"],[\"egg\",2,\"pcs\"],[\"oats\",60,\"g\"]],[\"Mash banana and whisk with eggs and oats.\",\"Spoon small rounds into a lightly oiled skillet.\",\"Cook both sides until set throughout and serve.\"]]"
+    },
+    "p3-dongbei-potato": {
+      "key": "recipes/p3-dongbei-potato/9eeceb226ae74642.webp",
+      "alt": "Dongbei-style chicken potato stew",
+      "sha256": "9eeceb226ae74642739367ea8d3b276e3d97046dd8b8e5de24a7098e7fcc9183",
+      "bytes": 75296,
+      "signature": "[\"p3-dongbei-potato\",\"Dongbei-style chicken potato stew\",[[\"chicken breast\",300,\"g\"],[\"potato\",350,\"g\"],[\"carrot\",150,\"g\"],[\"onion\",100,\"g\"],[\"ginger\",10,\"g\"],[\"cooking oil\",12,\"ml\"],[\"soy sauce\",15,\"ml\"]],[\"Peel potatoes and carrots, cut into chunks. Dice skinless chicken breast and onion separately.\",\"Heat oil, sauté onion and ginger, then brown chicken. Add potatoes, carrots, soy and water to just cover.\",\"Simmer covered until vegetables are tender and chicken reaches 75°C internally; uncover briefly if sauce needs reduction.\"]]"
+    },
+    "p3-french-lentil": {
+      "key": "recipes/p3-french-lentil/dc53298c979684e2.webp",
+      "alt": "French-inspired lentil vegetable soup",
+      "sha256": "dc53298c979684e2575558c01a7d44430f71fa9977c3e948eb9ea9dd15c0848b",
+      "bytes": 69752,
+      "signature": "[\"p3-french-lentil\",\"French-inspired lentil vegetable soup\",[[\"red lentils\",160,\"g\"],[\"carrot\",180,\"g\"],[\"potato\",200,\"g\"],[\"onion\",100,\"g\"],[\"tomato\",200,\"g\"],[\"olive oil\",12,\"ml\"],[\"pepper\",1,\"g\"]],[\"Rinse dry red lentils. Peel carrot and potato, dice them with onion and tomato.\",\"Sauté onion in olive oil, then add vegetables, lentils and enough water to cover generously.\",\"Simmer until lentils and vegetables are tender; season with measured pepper and divide into two bowls.\"]]"
+    },
+    "p3-indian-chickpea": {
+      "key": "recipes/p3-indian-chickpea/d869608ed0a5b5f1.webp",
+      "alt": "Indian-inspired chickpea potato curry",
+      "sha256": "d869608ed0a5b5f12155b5fbb6981d4320cf76f11de13e4160b379697640507b",
+      "bytes": 92220,
+      "signature": "[\"p3-indian-chickpea\",\"Indian-inspired chickpea potato curry\",[[\"canned chickpeas\",300,\"g\"],[\"potato\",300,\"g\"],[\"tomato\",250,\"g\"],[\"onion\",120,\"g\"],[\"ginger\",12,\"g\"],[\"garlic\",10,\"g\"],[\"cooking oil\",12,\"ml\"],[\"paprika\",4,\"g\"],[\"wholemeal pita\",140,\"g\"]],[\"Rinse and drain canned chickpeas. Peel and dice potatoes; chop tomato and onion.\",\"Sauté onion, garlic, ginger and measured paprika in oil, add tomato, potatoes and water. Simmer until potatoes are tender.\",\"Add drained chickpeas and heat thoroughly. Serve with warmed wholemeal pita.\"]]"
+    },
+    "p3-japanese-tofu-bowl": {
+      "key": "recipes/p3-japanese-tofu-bowl/2cef564c03b2619a.webp",
+      "alt": "Japanese-style tofu vegetable bowl",
+      "sha256": "2cef564c03b2619aa02395a6bb7fdb5b8ac041133b6ac92b4dfa1b2a63221072",
+      "bytes": 83794,
+      "signature": "[\"p3-japanese-tofu-bowl\",\"Japanese-style tofu vegetable bowl\",[[\"tofu\",300,\"g\"],[\"rice\",140,\"g\"],[\"carrot\",180,\"g\"],[\"mushroom\",160,\"g\"],[\"spring onion\",20,\"g\"],[\"soy sauce\",15,\"ml\"],[\"cooking oil\",10,\"ml\"]],[\"Cook dry white rice. Drain firm tofu, peel and julienne carrot; slice mushrooms.\",\"Pan-fry tofu with half the measured oil, remove. Sauté carrots and mushrooms in remaining oil until tender.\",\"Return tofu, add soy and a little water, simmer until hot. Finish with spring onion and divide over rice.\"]]"
+    },
+    "p3-middleeast-lentil-rice": {
+      "key": "recipes/p3-middleeast-lentil-rice/ecff532f3fede09d.webp",
+      "alt": "Middle Eastern-inspired red lentil pilaf",
+      "sha256": "ecff532f3fede09d9f261d1d90ce77b9cfddf51eccfbfc85554fa2b08b6c5dfb",
+      "bytes": 79362,
+      "signature": "[\"p3-middleeast-lentil-rice\",\"Middle Eastern-inspired red lentil pilaf\",[[\"rice\",140,\"g\"],[\"red lentils\",100,\"g\"],[\"onion\",180,\"g\"],[\"carrot\",150,\"g\"],[\"olive oil\",15,\"ml\"],[\"yogurt\",100,\"g\"],[\"lemon\",50,\"g\"]],[\"Rinse dry rice and red lentils separately. Slice onion and grate peeled carrot.\",\"Brown onion in measured olive oil. Add carrot, rice, lentils and sufficient water; cover and simmer until both grains and lentils are tender.\",\"Fluff the pilaf. Serve with lemon flesh/juice and plain yoghurt on the side.\"]]"
+    },
+    "p3-peruvian-quinoa": {
+      "key": "recipes/p3-peruvian-quinoa/a82e18bc4146c641.webp",
+      "alt": "Peruvian-inspired quinoa corn bowl",
+      "sha256": "a82e18bc4146c64119e72c4a1ff4dc91a768995729bae826b509e7f01417b3c1",
+      "bytes": 81838,
+      "signature": "[\"p3-peruvian-quinoa\",\"Peruvian-inspired quinoa corn bowl\",[[\"quinoa\",140,\"g\"],[\"canned corn\",160,\"g\"],[\"canned chickpeas\",200,\"g\"],[\"tomato\",180,\"g\"],[\"avocado\",140,\"g\"],[\"lemon\",60,\"g\"],[\"olive oil\",10,\"ml\"]],[\"Rinse and cook quinoa. Drain canned corn and canned chickpeas.\",\"Dice washed tomato and weigh avocado flesh after discarding skin and stone.\",\"Toss warm quinoa and legumes with vegetables, lemon flesh/juice and measured olive oil.\"]]"
+    },
+    "p3-portuguese-tuna-potato": {
+      "key": "recipes/p3-portuguese-tuna-potato/972f44d7572bf072.webp",
+      "alt": "Portuguese-inspired tuna potato salad",
+      "sha256": "972f44d7572bf07296842befa781d7030079ac04095668a0f7437423261540b0",
+      "bytes": 85964,
+      "signature": "[\"p3-portuguese-tuna-potato\",\"Portuguese-inspired tuna potato salad\",[[\"canned tuna\",180,\"g\"],[\"potato\",350,\"g\"],[\"green beans\",180,\"g\"],[\"red onion\",50,\"g\"],[\"lemon\",60,\"g\"],[\"olive oil\",15,\"ml\"],[\"parsley\",20,\"g\"]],[\"Peel and cube potato; wash and trim green beans. Boil potatoes and steam beans until tender.\",\"Drain canned tuna in brine and slice red onion. Allow vegetables to cool briefly.\",\"Combine all ingredients with parsley, lemon flesh/juice and olive oil. Serve promptly or refrigerate.\"]]"
+    },
+    "p3-spanish-potato-egg": {
+      "key": "recipes/p3-spanish-potato-egg/052f7cf814a7d0cb.webp",
+      "alt": "Spanish-style potato and capsicum eggs",
+      "sha256": "052f7cf814a7d0cb976c65c445e80a722167bafd948496e31b4ed32558883ee8",
+      "bytes": 91908,
+      "signature": "[\"p3-spanish-potato-egg\",\"Spanish-style potato and capsicum eggs\",[[\"potato\",320,\"g\"],[\"capsicum\",160,\"g\"],[\"egg\",180,\"g\"],[\"onion\",100,\"g\"],[\"olive oil\",15,\"ml\"],[\"wholemeal pita\",100,\"g\"]],[\"Peel and thinly slice potato; slice red capsicum and onion. Beat shell-free measured eggs.\",\"Cook potato, capsicum and onion gently in olive oil with a splash of water until tender.\",\"Pour in eggs and cover over low heat until set throughout. Divide and serve with wholemeal pita.\"]]"
+    },
+    "p3-turkish-tofu-bowl": {
+      "key": "recipes/p3-turkish-tofu-bowl/1bc2b6c9f814bc3c.webp",
+      "alt": "Mediterranean-style tofu and roast vegetables",
+      "sha256": "1bc2b6c9f814bc3cb4e860f9d7192cbe2790edd1e2f1ce3dc1990a316c6949ea",
+      "bytes": 88074,
+      "signature": "[\"p3-turkish-tofu-bowl\",\"Mediterranean-style tofu and roast vegetables\",[[\"tofu\",300,\"g\"],[\"eggplant\",220,\"g\"],[\"zucchini\",200,\"g\"],[\"capsicum\",160,\"g\"],[\"wholemeal pita\",140,\"g\"],[\"olive oil\",15,\"ml\"],[\"lemon\",60,\"g\"],[\"paprika\",3,\"g\"]],[\"Preheat oven to 200°C. Drain firm tofu; slice eggplant, zucchini and red capsicum.\",\"Toss vegetables and tofu with measured olive oil and paprika, roast on a tray 25–30 minutes until tender and hot.\",\"Serve in bowls with lemon and warmed wholemeal pita.\"]]"
+    },
+    "p3b-barley-lentil": {
+      "key": "recipes/p3b-barley-lentil/796e06b1e5ac93c7.webp",
+      "alt": "Barley lentil vegetable soup",
+      "sha256": "796e06b1e5ac93c70b3573c67c997814da2080d80eb329f51096109611c080e1",
+      "bytes": 68582,
+      "signature": "[\"p3b-barley-lentil\",\"Barley lentil vegetable soup\",[[\"barley\",100,\"g\"],[\"red lentils\",100,\"g\"],[\"carrot\",180,\"g\"],[\"onion\",120,\"g\"],[\"mushroom\",160,\"g\"],[\"olive oil\",12,\"ml\"],[\"pepper\",1,\"g\"]],[\"Rinse dry pearl barley and red lentils. Peel carrot and slice onion and mushrooms.\",\"Sauté onion and mushrooms in measured olive oil, add carrot and pearl barley with plenty of water.\",\"After 20 minutes add lentils and simmer until both grains and lentils are fully tender. Add pepper and serve.\"]]"
+    },
+    "p3b-coconut-prawn": {
+      "key": "recipes/p3b-coconut-prawn/2e61b133602dacf4.webp",
+      "alt": "Thai-inspired coconut prawn stew",
+      "sha256": "2e61b133602dacf417df4693a94bc22651782d5aff001234cafb951403ce40f7",
+      "bytes": 73892,
+      "signature": "[\"p3b-coconut-prawn\",\"Thai-inspired coconut prawn stew\",[[\"prawn\",280,\"g\"],[\"rice\",140,\"g\"],[\"coconut milk\",180,\"g\"],[\"capsicum\",200,\"g\"],[\"green beans\",160,\"g\"],[\"ginger\",14,\"g\"],[\"garlic\",10,\"g\"],[\"soy sauce\",10,\"ml\"]],[\"Cook rice. Peel raw prawns and weigh edible tails. Wash and trim red capsicum and green beans, slice.\",\"Simmer reduced-fat canned coconut milk with ginger, garlic, vegetables and a little water until vegetables soften.\",\"Add prawns and soy, simmer until prawns are thoroughly cooked (check 63°C in the thickest piece with a clean thermometer). Serve over rice.\"]]"
+    },
+    "p3b-corn-egg-soup": {
+      "key": "recipes/p3b-corn-egg-soup/08336dc47ba41260.webp",
+      "alt": "Cantonese-style corn egg soup with rice",
+      "sha256": "08336dc47ba41260ac06354b15ae38c2dfb205a91012097461690be416d71af5",
+      "bytes": 70954,
+      "signature": "[\"p3b-corn-egg-soup\",\"Cantonese-style corn egg soup with rice\",[[\"canned corn\",240,\"g\"],[\"egg\",180,\"g\"],[\"brown rice\",140,\"g\"],[\"spring onion\",25,\"g\"],[\"ginger\",10,\"g\"],[\"soy sauce\",10,\"ml\"]],[\"Cook brown rice. Drain canned corn kernels and finely slice ginger.\",\"Bring corn and ginger to a simmer in water for 5 minutes. Beat measured shell-free eggs.\",\"Stream egg into the boiling soup while stirring gently until it is fully cooked. Add soy and spring onion; serve with rice.\"]]"
+    },
+    "p3b-couscous-chickpea": {
+      "key": "recipes/p3b-couscous-chickpea/404769b2babee2bb.webp",
+      "alt": "North African-inspired couscous vegetables",
+      "sha256": "404769b2babee2bb84128920331220a59964a0623c959646be93d9403e312d12",
+      "bytes": 86566,
+      "signature": "[\"p3b-couscous-chickpea\",\"North African-inspired couscous vegetables\",[[\"couscous\",150,\"g\"],[\"canned chickpeas\",250,\"g\"],[\"carrot\",180,\"g\"],[\"zucchini\",200,\"g\"],[\"canned tomatoes\",200,\"g\"],[\"olive oil\",12,\"ml\"],[\"paprika\",4,\"g\"]],[\"Prepare couscous as directed. Peel carrot, slice zucchini; rinse and drain canned chickpeas.\",\"Sauté vegetables with paprika in measured olive oil, add no-added-salt canned tomatoes and simmer until tender.\",\"Add chickpeas and heat through. Spoon vegetable stew over fluffy couscous.\"]]"
+    },
+    "p3b-dongbei-pork-cabbage": {
+      "key": "recipes/p3b-dongbei-pork-cabbage/e6fcd37325fef33d.webp",
+      "alt": "Dongbei-style cabbage pork stew",
+      "sha256": "e6fcd37325fef33dfea95a69a3f985ca918795fe680253bc8262ce13fafa163d",
+      "bytes": 75480,
+      "signature": "[\"p3b-dongbei-pork-cabbage\",\"Dongbei-style cabbage pork stew\",[[\"lean pork fillet\",280,\"g\"],[\"cabbage\",320,\"g\"],[\"potato\",280,\"g\"],[\"onion\",100,\"g\"],[\"ginger\",12,\"g\"],[\"soy sauce\",15,\"ml\"],[\"cooking oil\",12,\"ml\"]],[\"Trim lean pork fillet and cube. Peel potatoes, shred white cabbage and chop onion separately.\",\"Heat measured oil, sauté onion and ginger, brown pork pieces. Add potatoes, cabbage, soy and water.\",\"Simmer covered until potatoes are tender and all pork pieces reach 75°C; divide into bowls.\"]]"
+    },
+    "p3b-french-couscous": {
+      "key": "recipes/p3b-french-couscous/3e1e1a9a0ed48ca3.webp",
+      "alt": "Couscous with roast zucchini and tuna",
+      "sha256": "3e1e1a9a0ed48ca3a64b585855a9192b48a24264598eb729d108ed2b1c69021e",
+      "bytes": 90458,
+      "signature": "[\"p3b-french-couscous\",\"Couscous with roast zucchini and tuna\",[[\"couscous\",140,\"g\"],[\"zucchini\",280,\"g\"],[\"canned tuna\",180,\"g\"],[\"tomato\",200,\"g\"],[\"olive oil\",14,\"ml\"],[\"lemon\",60,\"g\"],[\"parsley\",20,\"g\"]],[\"Preheat oven to 200°C; slice zucchini and tomatoes and toss in measured olive oil. Roast until tender (about 20 minutes).\",\"Prepare dry couscous according to packet; drain canned tuna in brine.\",\"Toss couscous with roast vegetables, tuna, lemon flesh/juice and parsley; serve promptly.\"]]"
+    },
+    "p3b-kidney-curry": {
+      "key": "recipes/p3b-kidney-curry/554a93523ddcb5d8.webp",
+      "alt": "Indian-inspired kidney bean brown rice",
+      "sha256": "554a93523ddcb5d86a72cdc10afa21ab57905792efef6ecae34a4c19cb3ce6ba",
+      "bytes": 85040,
+      "signature": "[\"p3b-kidney-curry\",\"Indian-inspired kidney bean brown rice\",[[\"canned kidney beans\",300,\"g\"],[\"brown rice\",150,\"g\"],[\"canned tomatoes\",300,\"g\"],[\"onion\",120,\"g\"],[\"ginger\",12,\"g\"],[\"garlic\",10,\"g\"],[\"cooking oil\",12,\"ml\"],[\"paprika\",4,\"g\"]],[\"Cook dry brown rice. Rinse and drain canned kidney beans; chop onion, ginger and garlic.\",\"Sauté aromatics and paprika in measured oil. Add no-added-salt canned tomatoes including juice, simmer 10 minutes.\",\"Add drained beans and water as needed, heat thoroughly. Spoon over brown rice.\"]]"
+    },
+    "p3b-korean-pork": {
+      "key": "recipes/p3b-korean-pork/8ff895e5cb0f0823.webp",
+      "alt": "Korean-inspired pork & brown rice bowl",
+      "sha256": "8ff895e5cb0f0823bd0a404e373a821822105e5956aba7a49747b262eb4636c7",
+      "bytes": 74932,
+      "signature": "[\"p3b-korean-pork\",\"Korean-inspired pork & brown rice bowl\",[[\"lean pork fillet\",280,\"g\"],[\"brown rice\",150,\"g\"],[\"cabbage\",220,\"g\"],[\"carrot\",140,\"g\"],[\"garlic\",10,\"g\"],[\"soy sauce\",15,\"ml\"],[\"cooking oil\",12,\"ml\"]],[\"Cook dry brown rice. Trim lean pork fillet and slice thinly; separately slice cabbage and peeled carrot.\",\"Stir-fry pork and garlic in measured oil until cooked thoroughly to 75°C.\",\"Add cabbage, carrot and soy, cook until tender and hot. Serve over brown rice.\"]]"
+    },
+    "p3b-mexican-bean-quinoa": {
+      "key": "recipes/p3b-mexican-bean-quinoa/de8f25a90e6a8da1.webp",
+      "alt": "Kidney bean quinoa pepper bowl",
+      "sha256": "de8f25a90e6a8da102f9bad536fa11696958ab74598dcd5dbf1822986bfbf8d8",
+      "bytes": 83730,
+      "signature": "[\"p3b-mexican-bean-quinoa\",\"Kidney bean quinoa pepper bowl\",[[\"quinoa\",140,\"g\"],[\"canned kidney beans\",260,\"g\"],[\"capsicum\",220,\"g\"],[\"canned corn\",140,\"g\"],[\"avocado\",140,\"g\"],[\"lemon\",60,\"g\"],[\"cooking oil\",10,\"ml\"],[\"paprika\",3,\"g\"]],[\"Rinse and cook quinoa. Drain canned kidney beans and canned corn; slice red capsicum.\",\"Sauté capsicum and paprika in measured oil, add beans and corn and heat through.\",\"Divide over quinoa, add weighed avocado flesh and lemon flesh/juice.\"]]"
+    },
+    "p3b-pork-mushroom-rice": {
+      "key": "recipes/p3b-pork-mushroom-rice/131459b935359800.webp",
+      "alt": "Ginger pork and mushroom brown rice",
+      "sha256": "131459b9353598004f88d9fb7bf2c5780ac66229ba96285de873a834478a567a",
+      "bytes": 86510,
+      "signature": "[\"p3b-pork-mushroom-rice\",\"Ginger pork and mushroom brown rice\",[[\"lean pork fillet\",280,\"g\"],[\"mushroom\",220,\"g\"],[\"brown rice\",150,\"g\"],[\"carrot\",120,\"g\"],[\"ginger\",15,\"g\"],[\"soy sauce\",15,\"ml\"],[\"cooking oil\",12,\"ml\"]],[\"Cook brown rice. Trim pork loin fillet and slice; separately slice mushrooms and peeled carrot.\",\"Heat measured oil and ginger, stir-fry pork until its centre reaches 75°C.\",\"Add mushrooms, carrot and soy, stir until vegetables tender and hot. Serve with brown rice.\"]]"
+    },
+    "p3b-prawn-brown-noodleless": {
+      "key": "recipes/p3b-prawn-brown-noodleless/55f311df242e7377.webp",
+      "alt": "Garlic prawn brown rice with greens",
+      "sha256": "55f311df242e73776451bb65fb8bbb237479961889d9a75ea7a13602a68e62fe",
+      "bytes": 86746,
+      "signature": "[\"p3b-prawn-brown-noodleless\",\"Garlic prawn brown rice with greens\",[[\"prawn\",280,\"g\"],[\"brown rice\",150,\"g\"],[\"broccoli\",230,\"g\"],[\"garlic\",14,\"g\"],[\"cooking oil\",12,\"ml\"],[\"soy sauce\",12,\"ml\"]],[\"Cook brown rice. Peel raw prawns and weigh tail flesh separately from washed broccoli florets.\",\"Heat measured oil, sauté garlic and broccoli, then add prawns and splash of water.\",\"Cook until prawns reach 63°C in the thickest piece with a clean thermometer and broccoli is tender. Toss with soy and serve over rice.\"]]"
+    },
+    "p3b-prawn-pepper": {
+      "key": "recipes/p3b-prawn-pepper/b375ff382c611105.webp",
+      "alt": "Sichuan-inspired prawns & capsicum",
+      "sha256": "b375ff382c6111056b7c389412e1566cf9fa0f92b24494f9e2b2c06870f2618f",
+      "bytes": 83740,
+      "signature": "[\"p3b-prawn-pepper\",\"Sichuan-inspired prawns & capsicum\",[[\"prawn\",280,\"g\"],[\"capsicum\",230,\"g\"],[\"onion\",120,\"g\"],[\"rice\",140,\"g\"],[\"garlic\",12,\"g\"],[\"ginger\",12,\"g\"],[\"cooking oil\",12,\"ml\"],[\"soy sauce\",15,\"ml\"]],[\"Cook dry rice. Peel raw prawns and weigh tail flesh; wash and cut capsicum and onion.\",\"Sauté ginger and garlic in measured oil, add onion and capsicum, then prawns.\",\"Stir-fry until prawns are thoroughly cooked (check 63°C in the thickest piece with a clean thermometer); add soy sauce and serve over hot rice.\"]]"
+    },
+    "p3b-soba-prawn": {
+      "key": "recipes/p3b-soba-prawn/14d2da6f94c072a7.webp",
+      "alt": "Soba noodles with ginger prawns",
+      "sha256": "14d2da6f94c072a73bd9c609f782e54cd38aaba8f3231485d49e7f6d39310dae",
+      "bytes": 85444,
+      "signature": "[\"p3b-soba-prawn\",\"Soba noodles with ginger prawns\",[[\"soba noodles\",180,\"g\"],[\"prawn\",260,\"g\"],[\"bok choy\",250,\"g\"],[\"ginger\",15,\"g\"],[\"soy sauce\",15,\"ml\"],[\"cooking oil\",12,\"ml\"],[\"spring onion\",20,\"g\"]],[\"Cook dry soba according to packet; drain. Peel raw prawns and weigh edible tail flesh, discard shells. Wash bok choy.\",\"Heat canola oil and ginger; fry prawns until thoroughly cooked (check 63°C in the thickest piece with a clean thermometer). Add bok choy until tender.\",\"Toss noodles with cooked prawns and vegetables, soy and spring onion; serve hot.\"]]"
+    },
+    "p3b-soba-tofu": {
+      "key": "recipes/p3b-soba-tofu/ce977424a46619be.webp",
+      "alt": "Chilled soba with tofu and cucumber",
+      "sha256": "ce977424a46619befc0a173632fb0b4832757ecf30e76d00d8677c05179456a7",
+      "bytes": 88084,
+      "signature": "[\"p3b-soba-tofu\",\"Chilled soba with tofu and cucumber\",[[\"soba noodles\",180,\"g\"],[\"tofu\",260,\"g\"],[\"cucumber\",200,\"g\"],[\"carrot\",150,\"g\"],[\"soy sauce\",15,\"ml\"],[\"lemon\",60,\"g\"],[\"tahini\",25,\"g\"]],[\"Cook soba and rinse under cool water; drain well. Measure drained firm tofu and heat through, then cool promptly.\",\"Wash cucumber and peel carrot; cut into thin strips. Mix measured tahini, soy and lemon flesh/juice.\",\"Toss noodles, tofu and vegetables with dressing; serve promptly or keep chilled.\"]]"
+    },
+    "p3c-baked-quinoa-peppers": {
+      "key": "recipes/p3c-baked-quinoa-peppers/ac09d265c98d426a.webp",
+      "alt": "Quinoa stuffed capsicum",
+      "sha256": "ac09d265c98d426a334b47c2fe4e747714cc68f7ab99e644761ab4a50335b01c",
+      "bytes": 84930,
+      "signature": "[\"p3c-baked-quinoa-peppers\",\"Quinoa stuffed capsicum\",[[\"capsicum\",400,\"g\"],[\"quinoa\",120,\"g\"],[\"canned chickpeas\",200,\"g\"],[\"canned tomatoes\",200,\"g\"],[\"cheddar\",50,\"g\"],[\"olive oil\",10,\"ml\"]],[\"Cook rinsed quinoa. Halve red capsicum and remove seeds; rinse and drain chickpeas.\",\"Combine quinoa, chickpeas, canned tomatoes and oil; spoon into capsicum halves.\",\"Scatter cheddar and bake at 190°C for about 25 minutes until capsicum tender and filling hot.\"]]"
+    },
+    "p3c-broccoli-potato-soup": {
+      "key": "recipes/p3c-broccoli-potato-soup/19e4b4f4f7fdd743.webp",
+      "alt": "Broccoli potato milk soup",
+      "sha256": "19e4b4f4f7fdd743eb1539bd9b4b43e3742d6079bd5e9de35d8716b8ad2319a7",
+      "bytes": 56046,
+      "signature": "[\"p3c-broccoli-potato-soup\",\"Broccoli potato milk soup\",[[\"broccoli\",340,\"g\"],[\"potato\",260,\"g\"],[\"onion\",100,\"g\"],[\"low fat milk\",300,\"ml\"],[\"olive oil\",10,\"ml\"],[\"pepper\",1,\"g\"]],[\"Peel potatoes and dice; wash broccoli and cut florets, peel onion.\",\"Sauté onion in oil, add potato and water; simmer until nearly tender, add broccoli.\",\"Blend carefully with low-fat milk, reheat gently until piping hot and season with pepper.\"]]"
+    },
+    "p3c-chicken-barley-soup": {
+      "key": "recipes/p3c-chicken-barley-soup/84b979bc440df1e5.webp",
+      "alt": "Chicken vegetable barley soup",
+      "sha256": "84b979bc440df1e5f9121aacedc108712f8293dd97e6bfa1318150611c7ec25c",
+      "bytes": 80014,
+      "signature": "[\"p3c-chicken-barley-soup\",\"Chicken vegetable barley soup\",[[\"chicken breast\",280,\"g\"],[\"barley\",130,\"g\"],[\"carrot\",180,\"g\"],[\"onion\",100,\"g\"],[\"spinach\",120,\"g\"],[\"olive oil\",8,\"ml\"]],[\"Rinse pearl barley, peel and dice carrot and onion, wash spinach. On separate board cube chicken.\",\"Sauté onion and carrot in oil; add barley and plenty of water, simmer until nearly tender.\",\"Add chicken and simmer until pieces reach 75°C and barley tender; add spinach and serve hot.\"]]"
+    },
+    "p3c-chicken-coconut-millet": {
+      "key": "recipes/p3c-chicken-coconut-millet/859863048a916cce.webp",
+      "alt": "Chicken coconut millet stew",
+      "sha256": "859863048a916cce4b0d318266d0fbd9cb538df642c7d2d470c2eacdcd44089a",
+      "bytes": 76580,
+      "signature": "[\"p3c-chicken-coconut-millet\",\"Chicken coconut millet stew\",[[\"chicken breast\",300,\"g\"],[\"millet\",150,\"g\"],[\"coconut milk\",180,\"g\"],[\"cauliflower\",260,\"g\"],[\"ginger\",15,\"g\"],[\"cooking oil\",8,\"ml\"]],[\"Rinse and cook millet. Wash and chop cauliflower; cube lean chicken on a separate board.\",\"Sauté ginger and chicken in measured oil; add cauliflower, reduced-fat canned coconut milk and water.\",\"Simmer until chicken reaches 75°C and vegetables tender; serve with millet.\"]]"
+    },
+    "p3c-cucumber-tomato-bread-salad": {
+      "key": "recipes/p3c-cucumber-tomato-bread-salad/12bbb4ff974b9db0.webp",
+      "alt": "Tomato cucumber toasted bread salad",
+      "sha256": "12bbb4ff974b9db07a37a44eb3f1ad1f9be78d08b51d6567dc3ad3857d3be878",
+      "bytes": 95664,
+      "signature": "[\"p3c-cucumber-tomato-bread-salad\",\"Tomato cucumber toasted bread salad\",[[\"wholemeal bread\",160,\"g\"],[\"tomato\",300,\"g\"],[\"cucumber\",230,\"g\"],[\"red onion\",80,\"g\"],[\"olive oil\",18,\"ml\"],[\"lemon\",60,\"g\"],[\"parsley\",20,\"g\"]],[\"Wash tomatoes, cucumber and parsley; dice vegetables and slice red onion finely.\",\"Cube wholemeal bread and toast in a dry pan until crisp.\",\"Toss vegetables with olive oil, lemon and herbs; fold toasted bread in just before serving.\"]]"
+    },
+    "p3c-eggplant-lentil-bake": {
+      "key": "recipes/p3c-eggplant-lentil-bake/7c3526bbdc8af0ab.webp",
+      "alt": "Eggplant lentil tomato bake",
+      "sha256": "7c3526bbdc8af0abecdbfd0eb7e56e740cdbbbbdde71fa146b7e96d30402ea17",
+      "bytes": 85516,
+      "signature": "[\"p3c-eggplant-lentil-bake\",\"Eggplant lentil tomato bake\",[[\"eggplant\",350,\"g\"],[\"red lentils\",140,\"g\"],[\"canned tomatoes\",300,\"g\"],[\"onion\",100,\"g\"],[\"cheddar\",50,\"g\"],[\"olive oil\",15,\"ml\"]],[\"Rinse dry red lentils, simmer with canned tomato, diced onion and water until tender.\",\"Slice unpeeled eggplant, brush with measured oil and roast at 200°C until softened.\",\"Layer eggplant and lentils in dish, top with cheddar, bake until bubbling and hot.\"]]"
+    },
+    "p3c-ginger-salmon-barley": {
+      "key": "recipes/p3c-ginger-salmon-barley/a258a35ecf44f3d4.webp",
+      "alt": "Ginger salmon and barley salad",
+      "sha256": "a258a35ecf44f3d45d0167de30801dd4e5ebe9f17fbd8e1c87cb1e4cc1de7abf",
+      "bytes": 82914,
+      "signature": "[\"p3c-ginger-salmon-barley\",\"Ginger salmon and barley salad\",[[\"salmon\",300,\"g\"],[\"barley\",140,\"g\"],[\"cucumber\",200,\"g\"],[\"ginger\",12,\"g\"],[\"soy sauce\",12,\"ml\"],[\"lemon\",60,\"g\"]],[\"Cook rinsed pearl barley until tender. Wash and dice cucumber.\",\"Brush salmon with ginger and half the soy, bake at 190°C until thickest part reaches 63°C.\",\"Mix warm barley, cucumber, lemon and remaining soy; top with hot cooked salmon.\"]]"
+    },
+    "p3c-lentil-cottage-pockets": {
+      "key": "recipes/p3c-lentil-cottage-pockets/5fe554c65985d683.webp",
+      "alt": "Red lentil cottage cheese pockets",
+      "sha256": "5fe554c65985d68379c965762e1ff1923ca9980962917888db1e6cd86e9cafea",
+      "bytes": 90442,
+      "signature": "[\"p3c-lentil-cottage-pockets\",\"Red lentil cottage cheese pockets\",[[\"red lentils\",140,\"g\"],[\"wholemeal pita\",160,\"g\"],[\"cottage cheese\",140,\"g\"],[\"carrot\",150,\"g\"],[\"onion\",90,\"g\"],[\"olive oil\",10,\"ml\"]],[\"Rinse dry red lentils and simmer until tender, drain any excess water. Peel and grate carrot; dice onion.\",\"Sauté onion and carrot in measured oil, fold into lentils and heat through.\",\"Warm wholemeal pita, fill with lentil mixture and cottage cheese; serve.\"]]"
+    },
+    "p3c-mackerel-tomato-tray": {
+      "key": "recipes/p3c-mackerel-tomato-tray/be12cc7aabdfb2b0.webp",
+      "alt": "Mackerel tomato potato tray bake",
+      "sha256": "be12cc7aabdfb2b093ffe4d3d4ca965724260cc003ab1a11ddafb9489e04a96a",
+      "bytes": 91896,
+      "signature": "[\"p3c-mackerel-tomato-tray\",\"Mackerel tomato potato tray bake\",[[\"mackerel\",300,\"g\"],[\"potato\",300,\"g\"],[\"tomato\",200,\"g\"],[\"red onion\",100,\"g\"],[\"olive oil\",12,\"ml\"],[\"lemon\",60,\"g\"]],[\"Peel and thinly slice potato, slice red onion and tomato; toss potato and onion with oil.\",\"Roast at 200°C for 20 minutes. Add tomato, skin-on or skinless edible mackerel fillet and lemon.\",\"Continue cooking until vegetables tender and fish reaches 63°C in thickest part; serve hot.\"]]"
+    },
+    "p3c-mexican-mince-wrap": {
+      "key": "recipes/p3c-mexican-mince-wrap/1337e8cb8e5d79f5.webp",
+      "alt": "Beef kidney bean tacos",
+      "sha256": "1337e8cb8e5d79f57f6646822f3c1b8daccd1d5e13b2b8d8d2d932b9c6ad2247",
+      "bytes": 88900,
+      "signature": "[\"p3c-mexican-mince-wrap\",\"Beef kidney bean tacos\",[[\"lean beef mince\",250,\"g\"],[\"canned kidney beans\",200,\"g\"],[\"tortilla\",160,\"g\"],[\"lettuce\",120,\"g\"],[\"tomato\",180,\"g\"],[\"paprika\",3,\"g\"],[\"cooking oil\",10,\"ml\"]],[\"Wash lettuce and tomato; drain canned kidney beans.\",\"Cook lean mince with paprika in measured oil, break apart and cook to 75°C; add beans and heat through.\",\"Warm wheat tortillas, fill with lettuce, tomato and beef-bean mixture.\"]]"
+    },
+    "p3c-mushroom-barley-risotto": {
+      "key": "recipes/p3c-mushroom-barley-risotto/3facbaf90507f2ba.webp",
+      "alt": "Mushroom barley risotto",
+      "sha256": "3facbaf90507f2ba3bdbc38ee0ce1077ea4da9d49b0e0986122ff4961662b19f",
+      "bytes": 84534,
+      "signature": "[\"p3c-mushroom-barley-risotto\",\"Mushroom barley risotto\",[[\"barley\",160,\"g\"],[\"mushroom\",280,\"g\"],[\"onion\",100,\"g\"],[\"olive oil\",12,\"ml\"],[\"cheddar\",40,\"g\"],[\"parsley\",15,\"g\"]],[\"Rinse pearl barley, slice mushrooms and onion.\",\"Sauté onion and mushrooms in oil; add barley and enough hot water, simmer and stir regularly.\",\"Continue until barley tender, adding water if needed. Fold in cheddar and parsley.\"]]"
+    },
+    "p3c-pork-apple-pansauce": {
+      "key": "recipes/p3c-pork-apple-pansauce/4896bf54fc4226ed.webp",
+      "alt": "Pork fillet with apple and cabbage",
+      "sha256": "4896bf54fc4226ed3dfcb8fb872c66e15bdf9ea8fe16312e9cadf2ed489c208c",
+      "bytes": 79374,
+      "signature": "[\"p3c-pork-apple-pansauce\",\"Pork fillet with apple and cabbage\",[[\"lean pork fillet\",300,\"g\"],[\"apple\",220,\"g\"],[\"cabbage\",300,\"g\"],[\"potato\",300,\"g\"],[\"olive oil\",12,\"ml\"]],[\"Trim pork fillet; slice separately from cored apple and cabbage. Boil peeled potato pieces.\",\"Sauté cabbage and apple in a little measured oil until tender; transfer to plate.\",\"Pan-cook pork in remaining oil to 75°C at centre; serve with apple-cabbage mixture and potato.\"]]"
+    },
+    "p3c-potato-chickpea-patties": {
+      "key": "recipes/p3c-potato-chickpea-patties/a824b85ee9c507ae.webp",
+      "alt": "Chickpea sweet potato patties",
+      "sha256": "a824b85ee9c507ae817d75d50627dcd9a9c2e92c313cb7158e161da38aaf8859",
+      "bytes": 81942,
+      "signature": "[\"p3c-potato-chickpea-patties\",\"Chickpea sweet potato patties\",[[\"sweet potato\",320,\"g\"],[\"canned chickpeas\",240,\"g\"],[\"oats\",70,\"g\"],[\"egg\",100,\"g\"],[\"olive oil\",12,\"ml\"]],[\"Peel sweet potato and steam until tender. Drain chickpeas and mash together.\",\"Mix with rolled oats and weighed shelled egg; shape into eight thin patties.\",\"Brush with oil and bake at 200°C, turning once, until centre reaches 71°C.\"]]"
+    },
+    "p3c-pumpkin-coconut-soup": {
+      "key": "recipes/p3c-pumpkin-coconut-soup/e01221b30fada78a.webp",
+      "alt": "Coconut pumpkin red lentil soup",
+      "sha256": "e01221b30fada78aefe81a4518b18f233e5b3164231c7b3bbacbc4dcfd67eb45",
+      "bytes": 62630,
+      "signature": "[\"p3c-pumpkin-coconut-soup\",\"Coconut pumpkin red lentil soup\",[[\"pumpkin\",400,\"g\"],[\"red lentils\",130,\"g\"],[\"coconut milk\",150,\"g\"],[\"ginger\",15,\"g\"],[\"onion\",100,\"g\"],[\"cooking oil\",8,\"ml\"]],[\"Peel pumpkin and onion, cut into pieces. Rinse dry red lentils.\",\"Sauté onion and ginger in oil, add pumpkin, lentils and water to cover; simmer until soft.\",\"Blend partially; add reduced-fat canned coconut milk, simmer and serve hot.\"]]"
+    },
+    "p3c-rice-noodleless-lettuce": {
+      "key": "recipes/p3c-rice-noodleless-lettuce/0afb7fbc5e018327.webp",
+      "alt": "Ginger beef lettuce cups with rice",
+      "sha256": "0afb7fbc5e018327e53335aa9d1f4ae3cec558a5e018db8a9d68905d0a7ffb71",
+      "bytes": 90794,
+      "signature": "[\"p3c-rice-noodleless-lettuce\",\"Ginger beef lettuce cups with rice\",[[\"lean beef mince\",280,\"g\"],[\"lettuce\",200,\"g\"],[\"carrot\",120,\"g\"],[\"rice\",130,\"g\"],[\"ginger\",14,\"g\"],[\"soy sauce\",15,\"ml\"],[\"cooking oil\",10,\"ml\"]],[\"Cook rice. Separate lettuce leaves and wash thoroughly; peel and dice carrot.\",\"Stir-fry ginger and lean beef mince in oil; break up and cook to 75°C, add carrot and soy.\",\"Spoon rice and hot beef filling into lettuce leaves and serve.\"]]"
+    },
+    "p3c-roast-carrot-tahini": {
+      "key": "recipes/p3c-roast-carrot-tahini/301e42ce2c0779cd.webp",
+      "alt": "Roasted carrot chickpea tahini bowl",
+      "sha256": "301e42ce2c0779cd451766a45fad031f41cc9f548c68ee5ec44abd4056f21ca5",
+      "bytes": 85746,
+      "signature": "[\"p3c-roast-carrot-tahini\",\"Roasted carrot chickpea tahini bowl\",[[\"carrot\",300,\"g\"],[\"canned chickpeas\",280,\"g\"],[\"quinoa\",130,\"g\"],[\"tahini\",35,\"g\"],[\"lemon\",60,\"g\"],[\"olive oil\",12,\"ml\"]],[\"Cook rinsed quinoa. Peel carrot and cut sticks; drain chickpeas.\",\"Coat carrots in measured oil and roast at 200°C until tender; warm chickpeas.\",\"Whisk tahini, lemon and water. Divide quinoa, carrots and chickpeas; drizzle dressing.\"]]"
+    },
+    "p3c-tofu-peanut-satay": {
+      "key": "recipes/p3c-tofu-peanut-satay/8822a7022eb131e8.webp",
+      "alt": "Peanut tofu and rice satay bowl",
+      "sha256": "8822a7022eb131e836d49715e01d464e1f7cafce9302faa471df127acec4a542",
+      "bytes": 81932,
+      "signature": "[\"p3c-tofu-peanut-satay\",\"Peanut tofu and rice satay bowl\",[[\"tofu\",300,\"g\"],[\"rice\",150,\"g\"],[\"peanut butter\",35,\"g\"],[\"soy sauce\",12,\"ml\"],[\"lemon\",60,\"g\"],[\"green beans\",180,\"g\"],[\"cooking oil\",10,\"ml\"]],[\"Cook dry rice. Drain firm tofu and cube; trim and wash green beans.\",\"Pan-cook tofu in measured oil with beans until hot and tender.\",\"Whisk unsalted unsweetened peanut butter, soy, lemon and warm water; stir into tofu, heat and serve over rice.\"]]"
+    },
+    "p3c-tofu-tomato-noodles": {
+      "key": "recipes/p3c-tofu-tomato-noodles/bfc168de6d9835be.webp",
+      "alt": "Tomato tofu soba broth",
+      "sha256": "bfc168de6d9835be57e8a16691d5e01ffbe66353cd8d3951393b90764d0c2824",
+      "bytes": 74788,
+      "signature": "[\"p3c-tofu-tomato-noodles\",\"Tomato tofu soba broth\",[[\"soba noodles\",160,\"g\"],[\"tofu\",280,\"g\"],[\"tomato\",350,\"g\"],[\"spinach\",120,\"g\"],[\"ginger\",12,\"g\"],[\"soy sauce\",12,\"ml\"],[\"cooking oil\",8,\"ml\"]],[\"Cook dry soba separately according to packet; drain. Wash tomato and spinach, cube firm tofu.\",\"Sauté ginger and diced tomato in oil until juicy; add water and simmer.\",\"Add tofu and spinach until hot and tender, finish with soy and pour over noodles.\"]]"
+    }
+  }
+}

@@ -20,7 +20,8 @@ try{for(const [width,height] of [[390,844],[768,1024],[1440,900]]){
   assert(await dialog.isVisible(),'search Enter must not silently submit a purchase');
   assert.equal(await ingredient.inputValue(),'apple');
   const mushroom=catalogue.getByRole('button',{name:/^shiitake mushroom(?: |$)/});
-  await mushroom.waitFor();assert.equal(await mushroom.locator('img').count(),0,'unreviewed artwork must remain a text-only result');
+  await mushroom.waitFor();// This harness blocks external networking, so absent or unavailable remote art must degrade to a usable text result.
+  await mushroom.locator('img').waitFor({state:'detached',timeout:10000});
   await mushroom.click();assert.equal(await ingredient.inputValue(),'shiitake mushroom');
   await dialog.getByRole('button',{name:/^Save to (fridge|freezer|pantry)$/i}).click();await dialog.waitFor({state:'hidden'});
   const list=p.getByRole('button',{name:'List view',exact:true});if(await list.isVisible())await list.click();

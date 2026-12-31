@@ -5,7 +5,7 @@ import {auCatalogue,catalogueEntry,catalogueCanonical,searchCatalogue,catalogueG
 import {ingredientIllustration} from '../src/visualAssets.ts';
 import {foodProductKey,initial,stock,type Batch} from '../src/model.ts';
 import {catalogueArtResponse} from '../worker/index.ts';
-import {approvedCatalogueAsset} from '../src/catalogueArt.ts';
+import {approvedCatalogueAsset,hostedCatalogueUrl,reviewedCatalogueArt} from '../src/catalogueArt.ts';
 test('AU catalogue has distinct generic foods and comprehensive produce categories',()=>{
  assert.equal(auCatalogue.length,401);assert.equal(new Set(auCatalogue.map(x=>x.name)).size,401);assert.equal(catalogueGroups.length,19);
  for(const name of ['swede','silverbeet','wombok','choy sum','nashi pear','beetroot','fennel','portobello mushroom','thai basil','rockmelon','passionfruit','frozen pizza','tangyuan','canned tuna','biscuit','cheddar','chicken wings','frozen meat pie','frozen chicken schnitzel','frozen battered fish','frozen shortcrust pastry','frozen naan','frozen potato wedges','soy milk','oat milk','almond milk','rice milk'])assert(catalogueEntry(name),name);
@@ -41,7 +41,7 @@ test('exact spelling equivalents work without replacing branded or different phy
  assert.equal(stock([{...base,name:'藕'}],{name:'lotus root',qty:1,unit:'pcs'}),1);
  assert.equal(stock([{...base,name:'dried shiitake mushroom'}],{name:'shiitake mushroom',qty:1,unit:'pcs'}),0);
  assert.notEqual(foodProductKey({...base,name:'藕'}),foodProductKey({...base,name:'lotus root'}));
- assert.equal(initial().batches.length,0);assert(ingredientIllustration('apple'));assert.equal(ingredientIllustration('shiitake mushroom'),undefined);
+ assert.equal(initial().batches.length,0);assert(ingredientIllustration('apple'));assert.deepEqual(ingredientIllustration('shiitake mushroom'),approvedCatalogueAsset('shiitake mushroom'));
 });
 test('artwork plan is exact, missing artwork cannot invoke an unapproved object store key',async()=>{
  const manifest=JSON.parse(readFileSync('docs/au-catalogue-artwork.json','utf8'));
@@ -50,7 +50,15 @@ test('artwork plan is exact, missing artwork cannot invoke an unapproved object 
  assert.equal(manifest.entries.filter((x:{status:string})=>x.status==='existing-reviewed').length,32);
  const pending=manifest.entries.filter((x:{status:string})=>x.status==='pending-generation-and-hosting');
  assert.equal(new Set(pending.map((x:{objectKeyPrefix:string})=>x.objectKeyPrefix)).size,369);
- for(const n of ['shiitake mushroom','lotus root','garlic chives','frozen mango','dumpling wrappers']){assert.equal(approvedCatalogueAsset(n),undefined);assert.equal(ingredientIllustration(n),undefined);}
+ const count=Object.keys(reviewedCatalogueArt).length;
+ assert(count===0||count===369,'registry is empty until all files have been independently verified');
+ for(const item of pending){
+  const art=approvedCatalogueAsset(item.name);
+  if(!count){assert.equal(art,undefined);assert.equal(ingredientIllustration(item.name),undefined);}
+  else{assert(art,item.name);assert.deepEqual(ingredientIllustration(item.name),art,item.name);assert(hostedCatalogueUrl(art.path));}
+ }
+ assert.equal(hostedCatalogueUrl('/catalogue-art/au/nonexistent/0000000000000000.webp'),undefined);
+ assert.equal(hostedCatalogueUrl('https://malicious.invalid/image.webp'),undefined);
  let reads=0;const bucket={get:async()=>{reads++;return null}};
  const r=await catalogueArtResponse(new Request('https://example.invalid/catalogue-art/au/shiitake-mushroom/0000000000000000.webp'),{BUCKET:bucket});assert.equal(r.status,404);assert.equal(reads,0);
  assert.equal((await catalogueArtResponse(new Request('https://example.invalid/catalogue-art/au/shiitake-mushroom/0000000000000000.webp',{method:'PUT'}),{BUCKET:bucket})).status,405);

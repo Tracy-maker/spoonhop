@@ -1,5 +1,28 @@
 const BUILD='__SPOONHOP_BUILD_ID__';
 const CACHE='spoonhop-shell-'+BUILD;
+const REMOTE=/*__SPOONHOP_CATALOGUE_ART__*/null;
+const ART_CACHE='spoonhop-catalogue-art-'+BUILD;
+let artWrites=Promise.resolve();
+const remoteKey=u=>REMOTE?.origin===u.origin&&!u.search&&!u.hash&&Object.hasOwn(REMOTE.keys,u.pathname.slice(1))?u.pathname.slice(1):null;
+async function remoteArtwork(request,key){
+ const cache=await caches.open(ART_CACHE).catch(()=>null),cached=await cache?.match(request).catch(()=>undefined);
+ if(cached)return cached;
+ const asset=REMOTE.keys[key];
+ const r=await fetch(request.url,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+ if(!r.ok||r.redirected||r.type==='opaque'||r.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='image/webp')return Response.error();
+ const reader=r.body?.getReader();if(!reader)return Response.error();
+ const data=new Uint8Array(asset.bytes);let offset=0;
+ for(;;){const {done,value}=await reader.read();if(done)break;if(offset+value.byteLength>data.byteLength){await reader.cancel();return Response.error()}data.set(value,offset);offset+=value.byteLength;}
+ if(offset!==asset.bytes)return Response.error();
+ const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(hash!==asset.sha256)return Response.error();
+ const verified=new Response(data,{headers:{'Content-Type':'image/webp','Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'}});
+ if(cache){
+  artWrites=artWrites.catch(()=>{}).then(async()=>{await cache.put(request,verified.clone());const items=await cache.keys();if(items.length>96)await Promise.all(items.slice(0,items.length-96).map(k=>cache.delete(k)))});
+  await artWrites.catch(()=>{});
+ }
+ return verified;
+}
 const currentMatch=async request=>{try{return await (await caches.open(CACHE)).match(request)}catch{return undefined}};
 const shell=['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest','/art/scenes/food-passport-cover.webp','/art/scenes/freezer-door.webp','/art/scenes/freezer-interior.webp','/art/scenes/fridge-door.webp','/art/scenes/fridge-interior.webp','/art/scenes/kitchen-counter.webp','/art/scenes/pantry-cabinet.webp','/art/scenes/pantry-door.webp'];
 const assetPath=p=>p.startsWith('/assets/')||p.startsWith('/art/')||p.startsWith('/catalogue-art/')||p.startsWith('/vision/')||p.startsWith('/ocr/')||['/spoon.svg','/spoon-192.png','/spoon-512.png','/manifest.webmanifest','/photo-credits.html'].includes(p);
@@ -13,12 +36,15 @@ async function installShell(){
  const c=await caches.open(CACHE);await c.addAll([...shell,...assets].map(p=>new Request(p.startsWith('/art/')?p+'?v='+BUILD:p,{cache:'reload'})));await c.put('/',r);await self.skipWaiting()
 }
 self.addEventListener('install',e=>e.waitUntil(installShell()));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(xs=>Promise.all(xs.filter(x=>x.startsWith('spoonhop-shell-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(xs=>Promise.all(xs.filter(x=>(x.startsWith('spoonhop-shell-')&&x!==CACHE)||(x.startsWith('spoonhop-catalogue-art-')&&x!==ART_CACHE)).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);
- if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
+ if(e.request.method!=='GET')return;
+ const key=e.request.destination==='image'&&remoteKey(u);
+ if(key){e.respondWith(remoteArtwork(e.request,key).catch(()=>Response.error()));return;}
+ if(u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
  // Only verified app HTML and static assets. Never cache authentication pages,
- // private API responses, cross-origin requests, or arbitrary same-origin data.
+ // private API responses, unapproved cross-origin requests, or arbitrary same-origin data.
  if(e.request.mode==='navigate'&&u.pathname==='/'){
   e.respondWith(fetch(e.request,{cache:'no-store'}).then(async r=>{if(r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html')){const html=await r.clone().text(),assets=appAssets(html);if(assets.length>=2){const cache=await caches.open(CACHE);try{await cache.addAll(assets);await cache.put('/',r.clone())}catch{}}}return r}).catch(async()=>await currentMatch('/')||Response.error()));return;
  }
