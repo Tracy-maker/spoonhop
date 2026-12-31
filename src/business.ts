@@ -16,10 +16,13 @@ export function planAllocation(meals:Meal[],recipes:Recipe[],batches:Batch[],tod
  // Use the same constrained reservation as cooking. All exact products
  // are reserved before generic needs, including a later exact plan; dates
  // still govern eligibility and same-specificity chronological allocation.
+ const active=meals.filter(m=>!m.completedAt&&m.date>=today);
+ if(!active.length)return allocateInventory(batches,[],today,'plan');
  const demand:(Need&{date:string})[]=[];
+ const byId=new Map<string,Recipe>();for(const r of recipes)if(!byId.has(r.id))byId.set(r.id,r);
  const slots={Breakfast:0,Lunch:1,Dinner:2};
- for(const m of [...meals].filter(m=>!m.completedAt&&m.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||slots[a.slot]-slots[b.slot])){
-  const r=recipes.find(r=>r.id===m.recipeId);if(r)demand.push(...sum(scaled(r,m.servings)).map(n=>({...n,date:m.date})));
+ for(const m of active.sort((a,b)=>a.date.localeCompare(b.date)||slots[a.slot]-slots[b.slot])){
+  const r=byId.get(m.recipeId);if(r)demand.push(...sum(scaled(r,m.servings)).map(n=>({...n,date:m.date})));
  }
  return allocateInventory(batches,demand,today,'plan');
 }
@@ -161,16 +164,35 @@ export function finishMeal(s:State,recipe:Recipe,used:Need[],leftovers:number,co
  if(leftovers)batches.push({id:uid(),name:recipe.name,qty:leftovers,unit:'portion',storage:'Fridge',date:'',label:'Unknown',paid:null,original:null,currency:s.settings.currency,store:'',purchaseDate:localDate(),preparedDate:localDate()});
  return reconcileShopping({...s,batches,logs:[...s.logs,log],meals:s.meals.map(m=>m.id===mealId?{...m,completedAt:localDate(),cookId}:m)},recipes);
 }
+/** One indexed resolver for a decision session. Quantity does not affect
+ * which historic observation is comparable; exact identity, dimension,
+ * market, recorded date and the manual/recipe context do. */
+export function createShoppingPurchaseEvidence(s:State,today=localDate()){
+ const generic=new Map<string,Log>(),manual=new Map<string,Log>(),exact=new Map<string,Log>();
+ if(countryCode(s.settings.country)===marketCountryCode&&s.settings.currency===marketCurrency){
+  const rows=[...s.logs].reverse().filter(l=>l.type==='Purchase'&&l.currency===marketCurrency&&l.amount!==null&&Number.isFinite(l.amount)&&l.amount>=0&&l.date&&validCalendarDate(l.date)&&l.date<=today&&l.items?.length===1&&Number.isFinite(l.items[0].qty)&&l.items[0].qty>0)
+   .sort((a,b)=>Number(b.food?.country===marketCountryCode)-Number(a.food?.country===marketCountryCode)||b.date.localeCompare(a.date));
+  for(const l of rows){
+   const entry=l.items![0];
+   if(!l.food?.country||l.food.country===marketCountryCode){
+    const id=group({...entry,productKey:undefined});
+    if(!manual.has(id))manual.set(id,l);
+    if(!['Heat and eat','Semi-prepared'].includes(l.food?.processing||'')&&!generic.has(id))generic.set(id,l);
+   }
+   if(l.food?.country===marketCountryCode){
+    const id=group({...entry,productKey:foodProductKey({name:l.name,food:l.food})});
+    if(!exact.has(id))exact.set(id,l);
+   }
+  }
+ }
+ return (item:Shop)=>{
+  const resolved=resolveProductNeed(item,s.batches);if(!resolved)return null;
+  const id=group(resolved);
+  return (item.productKey?exact:item.source==='manual'?manual:generic).get(id)||null;
+ };
+}
 export function shoppingPurchaseEvidence(s:State,item:Shop,today=localDate()){
- const resolved=resolveProductNeed(item,s.batches);if(!resolved||countryCode(s.settings.country)!==marketCountryCode||s.settings.currency!==marketCurrency)return null;
- const candidates=[...s.logs].reverse().filter(l=>l.type==='Purchase'&&l.currency===marketCurrency&&l.amount!==null&&Number.isFinite(l.amount)&&l.amount>=0&&l.date&&validCalendarDate(l.date)&&l.date<=today&&l.items?.length===1&&Number.isFinite(l.items[0].qty)&&l.items[0].qty>0&&
-  (item.productKey?
-   l.food?.country===marketCountryCode&&group({...l.items[0],productKey:l.food?foodProductKey({name:l.name,food:l.food}):l.items[0].productKey})===group(resolved):
-   key(l.items[0].name)===key(item.name)&&compatible(l.items[0].unit,item.unit)&&(!l.food?.country||l.food.country===marketCountryCode)&&(item.source==='manual'||!['Heat and eat','Semi-prepared'].includes(l.food?.processing||''))));
- // Keep old AUD receipts without country available as clearly labelled
- // personal history, but prefer known Australian observations to that weaker evidence.
- const last=candidates.sort((a,b)=>Number(b.food?.country===marketCountryCode)-Number(a.food?.country===marketCountryCode)||b.date.localeCompare(a.date))[0];
- return last&&last.amount!==null&&last.items?.[0]?last:null;
+ return createShoppingPurchaseEvidence(s,today)(item);
 }
 export function estimateShoppingItem(s:State,item:Shop){
  const last=shoppingPurchaseEvidence(s,item);if(!last||last.amount===null||!last.items?.[0])return null;

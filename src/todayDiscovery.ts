@@ -1,7 +1,7 @@
 import {allocateInventory,combinedNeeds,scaled,type Recipe,type State} from './model.ts';
 import {planAllocation} from './business.ts';
 import {avoidedNames,recipeEligible,knownRecipeMinutes} from './recommendationPolicy.ts';
-import {estimatePlannedPurchase,calendarWeek} from './weeklyFinance.ts';
+import {createPurchaseEstimator,calendarWeek} from './weeklyFinance.ts';
 import {usableRecipes,mealSlots} from './weeklyPlanner.ts';
 import {nutritionEstimate} from './nutrition.ts';
 import {reviewedDefinition} from './reviewedRecipes.ts';
@@ -18,7 +18,7 @@ export function discoveryRecipes(s:State,recipes:Recipe[],today:string,theme:Mea
  const avoid=avoidedNames(s.settings.allergens),noAllergens={...s,settings:{...s.settings,allergens:''}};
  const slotIds=mealSlots.map(slot=>new Set(usableRecipes(noAllergens,recipes,{date:today,servings:s.settings.household,goal:'balanced',budget:null},slot).map(r=>r.id)));
  const eligible=new Set(slotIds.flatMap(ids=>[...ids]));
- const remaining=planAllocation(s.meals,recipes,s.batches,today).batches;
+ const remaining=planAllocation(s.meals,recipes,s.batches,today).batches,estimate=createPurchaseEstimator(s,today);
  const pref=s.settings.cuisine==='Custom cuisine'?s.settings.customCuisine:s.settings.cuisine;
  const hasPreference=!!pref&&pref!=='Any cuisine'&&pref!=='My preferences';
  const sorted=recipes.filter(r=>eligible.has(r.id)&&recipeEligible(r,avoid)&&(!group||matchesCuisine(r,'group:'+group))).filter(r=>{
@@ -28,7 +28,7 @@ export function discoveryRecipes(s:State,recipes:Recipe[],today:string,theme:Mea
    return true;
  }).map(r=>{
    const needs=combinedNeeds(scaled(r,s.settings.household)),alloc=allocateInventory(remaining,needs,today,'plan');
-   const lines=alloc.missing.map(n=>estimatePlannedPurchase(s,n,today));
+   const lines=alloc.missing.map(estimate);
    const allPricesKnown=lines.every(l=>l.amount!==null),known=lines.reduce((a,l)=>a+(l.amount??0),0),groups=nutritionEstimate(r)?.groups.length??0;
    const fit=needs.length-alloc.missing.length,prepared=knownRecipeMinutes(r)??Infinity;
    return {recipe:r,fit,known,allPricesKnown,missing:alloc.missing.length,groups,prepared,preferred:hasPreference&&matchesCuisine(r,pref),reviewed:!!reviewedDefinition(r)};
