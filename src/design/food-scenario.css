@@ -46,3 +46,17 @@
  .food-scenario-workspace .scenario-result{width:min(100%,1000px);justify-self:center}
  .food-scenario-workspace .scenario-return{justify-self:center}
 }
+/* The same local Plan tabs in the basket workspace replace nested shopping
+   segments in that view; ordinary shopping list navigation is unchanged. */
+.unified-shopping-page[data-basket-workspace=true]>.plan-workspace-tabs{min-width:0;width:100%;margin-bottom:4px;grid-column:1/-1;grid-row:2}
+.unified-shopping-page .plan-workspace-tabs button{color:var(--cocoa);min-height:44px}
+.unified-shopping-page .plan-workspace-tabs button[aria-pressed=true]{color:var(--tomato)}
+.meal-week-cta .meal-review-link{display:inline-flex;align-items:center;gap:5px;text-align:left;min-height:44px}
+@media(max-width:360px){.plan-workspace-tabs button{font-size:13px;overflow-wrap:anywhere}}
+@media(min-width:1024px){
+ /* Direct basket analysis is the main working area, not a narrow task list
+    with a competing sticky duplicate summary. Regular shopping stays split. */
+ .living-app .unified-shopping-page[data-basket-workspace=true]{grid-template-columns:minmax(0,1fr)}
+ .living-app .unified-shopping-page[data-basket-workspace=true]>.shopping-desktop-rows{grid-column:1/-1;grid-row:3;width:min(100%,1120px);justify-self:center}
+ .living-app .unified-shopping-page[data-basket-workspace=true]>.shopping-desktop-summary{grid-column:1/-1;grid-row:auto;position:static;width:min(100%,1120px);justify-self:center}
+}

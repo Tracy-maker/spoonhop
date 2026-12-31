@@ -92,3 +92,11 @@ completed/past meals, other intent, actual stock/ledger and manual shopping.
 No comparable savings across different coverage or unknown grocery prices.
 Plan has internal My Week / Explore Alternatives / Smart Basket workspaces,
 not new global navigation. Independent owner-only review before release.
+
+## Household Food Optimisation — Phase 5
+Follow [integrated experience](docs/decision-engine-phase5.md). Plan's three
+internal workspaces share navigation and selected dates; Today and help
+link directly to these existing tools. No new global navigation, solver,
+database, paid provider or hidden stock/payment mutation. Keep public
+verified-account opt-in and CAS boundaries separate from private D1;
+synthetic browser and emulator evidence are not physical-device sync.
