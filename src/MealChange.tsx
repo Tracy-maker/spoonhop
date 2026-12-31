@@ -6,6 +6,8 @@ import {needDisplayName} from './food-names.ts';
 import {FoodIllustration} from './FoodIllustration.tsx';
 import {recipeDishIllustration} from './visualAssets.ts';
 import {Check} from 'lucide-react';
+import {calendarWeek,householdDate,weeklyBudgetSnapshot} from './weeklyFinance.ts';
+import {missingForWeek} from './weeklyPlanner.ts';
 import './design/plan-unified.css';
 
 const planLabels:Record<string,string>={
@@ -59,6 +61,17 @@ export default function MealChange({s,meal,recipes,onConfirm,suggestedRecipeId}:
  const picks=useMemo(()=>alternatives(s,meal,recipes,mode),[s,meal,recipes,mode]);
  const result=useMemo(()=>{try{return {next:changeMeal(s,meal.id,draft,recipes),error:''}}catch(e){return {next:null,error:(e as Error).message}}},[s,meal.id,draft,recipes]);
  const delta=result.next?demandDelta(s,result.next,recipes):[];
+ const copy=(en:string,cn:string)=>zh?cn:en;
+ const comparisons=useMemo(()=>{
+  if(!result.next)return [];
+  const today=householdDate(s.settings).date, dates=[...new Set([calendarWeek(meal.date).start,calendarWeek(draft.date).start])];
+  return dates.map(date=>{
+   const week=calendarWeek(date),limit=s.settings.weeklyGroceryBudget?.amount??null;
+   const snapshot=(state:State)=>weeklyBudgetSnapshot(state,date,missingForWeek(state,state.meals,recipes,week.start,week.end,today),limit,today);
+   return {week,before:snapshot(s),after:snapshot(result.next!)};
+  });
+ },[s,result.next,meal.date,draft.date,recipes]);
+ const previousRecipe=recipes.find(r=>r.id===meal.recipeId),nextRecipe=recipes.find(r=>r.id===draft.recipeId);
  const swap=s.meals.find(m=>m.id!==meal.id&&m.date===draft.date&&m.slot===draft.slot);
  const changed=draft.date!==meal.date||draft.slot!==meal.slot||draft.recipeId!==meal.recipeId||draft.servings!==meal.servings;
  return <div className="form plan-adjustment">
@@ -74,6 +87,16 @@ export default function MealChange({s,meal,recipes,onConfirm,suggestedRecipeId}:
  <div className="two"><label className="field">{t('Move to date')}<input type="date" min={localDate()} value={draft.date} onChange={e=>setDraft(d=>({...d,date:e.target.value}))}/></label><label className="field">{t('Meal slot')}<select value={draft.slot} onChange={e=>setDraft(d=>({...d,slot:e.target.value as Meal['slot']}))}>{['Breakfast','Lunch','Dinner'].map(x=><option key={x} value={x}>{t(x)}</option>)}</select></label></div>
  <label className="field">{t('Servings')}<input type="number" min="1" max="20" value={draft.servings} onChange={e=>setDraft(d=>({...d,servings:Number(e.target.value)}))}/></label>
  {swap&&<p className="note">{t(swap.completedAt?'The destination meal is already cooked. Choose another slot.':'This slot is occupied. The two meals will swap dates and slots.')}</p>}
+ {result.next&&changed&&<section className="editorial-meal-comparison" aria-label={copy('Before and after meal change','餐食调整前后对比')}>
+  <h3>{copy('Before & after','调整前后')}</h3>
+  <div className="editorial-meal-diff"><div><small>{copy('Original meal','原餐食')}</small><strong>{previousRecipe?recipeName(s.settings.language,previousRecipe):meal.recipeId}</strong><span>{meal.date} · {t(meal.slot)} · {meal.servings} {t('servings')}</span></div><div><small>{copy('Proposed meal','建议餐食')}</small><strong>{nextRecipe?recipeName(s.settings.language,nextRecipe):draft.recipeId}</strong><span>{draft.date} · {t(draft.slot)} · {draft.servings} {t('servings')}</span></div></div>
+  {comparisons.map(({week,before,after})=><div className="editorial-budget-diff" key={week.start}>
+   <h4>{copy('Weekly grocery outlook','每周采购预估')} · {week.start} – {week.end}</h4>
+   <div className="editorial-diff-grid"><span/><b>{copy('Before','调整前')}</b><b>{copy('After','调整后')}</b><span>{copy('Purchases already paid','实际已支付')}</span><strong>{money(before.actual,'AUD')}</strong><strong>{money(after.actual,'AUD')}</strong><span>{copy('Extra groceries (known)','补购费用（已知）')}</span><strong>{money(before.knownPlanned,'AUD')}</strong><strong>{money(after.knownPlanned,'AUD')}</strong><span>{copy('Unknown price lines','未知价格项')}</span><strong>{before.unknownPlanned}</strong><strong>{after.unknownPlanned}</strong><span>{copy('Projected known total','预计已知总额')}</span><strong>{money(before.knownTotal,'AUD')}</strong><strong>{money(after.knownTotal,'AUD')}</strong></div>
+   {(!before.complete||!after.complete)&&<p>{copy('Prices are incomplete. These known subtotals do not establish savings.','部分价格未知，已知小计不能作为节省金额。')}</p>}
+  </div>)}
+  <p>{copy('Only confirmed menu and shopping needs will change; actual purchases and food stock stay unchanged.','仅确认后的餐单和采购需求会改变，实际采购及库存不变。')}</p>
+ </section>}
  <div className="box plan-purchase-delta"><h3>{t('Purchase needs after change')}</h3>{delta.length?delta.map(n=><div className="line" key={needIdentity(n)}><span>{needDisplayName(s.settings.language,n)}{n.productKey&&<small>{productDetail(s,n,t)}</small>}</span><b>{n.change>0?'+':''}{n.change} {n.unit}</b></div>):<small>{t('No change to total planned purchase needs.')}</small>}<small>{t('Manual shopping entries remain intact. Quantities account for other planned meals.')}</small></div>
  {result.error&&<p role="alert" className="note red">{t(result.error)}</p>}<button type="button" className="primary" disabled={!result.next||!changed} onClick={()=>result.next&&onConfirm(result.next)}>{t('Confirm meal change')}</button></div>
 }

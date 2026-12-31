@@ -100,3 +100,10 @@ link directly to these existing tools. No new global navigation, solver,
 database, paid provider or hidden stock/payment mutation. Keep public
 verified-account opt-in and CAS boundaries separate from private D1;
 synthetic browser and emulator evidence are not physical-device sync.
+
+## Editorial Living Kitchen review gate
+Follow [design review](docs/editorial-design-review.md). This is a distinct
+Today and Plan-only phase; no Main merge/deployment without owner design
+confirmation. Existing Fridge, Cook, Kitchen page components and actual
+business/account/safety data flows are protected. Review-only sample is
+explicit, memory-only and disabled in normal and public builds.
