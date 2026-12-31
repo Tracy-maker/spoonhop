@@ -8,12 +8,12 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';fs.mkdirSync(out,{
  for(const width of [320,360,390,430,768,1440]){
   await p.setViewportSize({width,height:844});
   for(const name of ['Today','Fridge','Cook','Plan','Kitchen']){
-   await p.getByRole('button',{name,exact:true}).click();await p.getByRole('button',{name,exact:true}).getAttribute('aria-current');await p.waitForFunction(n=>document.querySelector('.workspace-navigation button.active')?.textContent?.trim()===n,name);await p.waitForTimeout(60);
+   await p.getByRole('button',{name,exact:true}).click();await p.getByRole('button',{name,exact:true}).getAttribute('aria-current');await p.waitForFunction(n=>document.querySelector('.workspace-navigation button.active[aria-current=page]')?.getAttribute('aria-label')===n,name);await p.waitForTimeout(60);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+name+' overflow');
    assert.equal(await p.locator('.workspace-navigation button').count(),5);
    const computed=await p.evaluate(()=>({bg:getComputedStyle(document.querySelector('.redesign-app')).backgroundColor,heading:getComputedStyle(document.querySelector('h1')).fontFamily,active:getComputedStyle(document.querySelector('.workspace-navigation button.active')).color}));
    // Editorial review direction explicitly replaced the previous v13 palette and desktop rail.
-   assert.equal(computed.bg,'rgb(249, 245, 236)');assert.equal(computed.active,'rgb(163, 67, 48)');if(width>=1024)assert(await p.locator('.editorial-top-nav').isVisible());assert(!/Fraunces|Nunito/.test(computed.heading));
+   assert.equal(computed.bg,'rgb(249, 245, 236)');assert.equal(computed.active,'rgb(159, 67, 46)');if(width>=1024)assert(await p.locator('.editorial-top-nav').isVisible());assert(!/Fraunces|Nunito/.test(computed.heading));
    if(width===390)await p.screenshot({path:out+'/brand-v13-'+name.toLowerCase()+'.png'});
   }
  }

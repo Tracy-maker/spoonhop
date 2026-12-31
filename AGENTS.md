@@ -107,3 +107,12 @@ five-surface design gate. Owner approved Today/Plan on 1 Jan 2027 and authorized
 Fridge/Cook/Kitchen extension; formal release still requires separate owner
 confirmation. Approved layouts and all business/account/safety flows are protected. Review-only sample is
 explicit, memory-only and disabled in normal and public builds.
+
+## Independent brand and motion review (1 Jan 2027)
+Preserve all existing functions, data and engines. Editorial Living Kitchen is
+independent of WanderWhiz in composition, navigation, footer, task sheets and
+interaction language. Use original kitchen marks, reviewed food art, warm
+magazine spreads, accessible finite optional motion and reduced-motion fallback.
+The latest owner instruction supersedes prior V17 release approval; only the
+independent design branch and owner review may be updated until explicit new
+release approval.

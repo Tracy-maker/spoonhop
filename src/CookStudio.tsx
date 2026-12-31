@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Camera,ChevronLeft,ChevronRight,Clock,Heart,Play,Refrigerator,Search,Snowflake,Package,BookOpenCheck,Upload} from 'lucide-react';
+import {openDishWithMotion} from './KitchenMotion.ts';
 import {FoodIllustration} from './FoodIllustration.tsx';
 import {batchDisplayName} from './food-names.ts';
 import {confirmedPrep} from './food.ts';
@@ -52,14 +53,14 @@ export function CookStudioCard({r,s,servings,lead=false,desktop=false,onOpen,onS
  const cost=estimatedCost(s.batches,scaled(r,servings)),totals=Object.entries(cost.totals),zh=chinese(s.settings.language);
  const recordedCost=cost.unknown?(totals.length?(zh?'已知成本不完整':'Recorded cost incomplete'):(zh?'成本未知':'Cost unknown')):totals.length?(zh?'记录成本估算 ':'Recorded estimate ')+totals.map(([c,v])=>money(v,c)).join(' · '):(zh?'成本未知':'Cost unknown');
  const favorite=<button className="studio-favorite" aria-label={t('Favorite')+' '+title} aria-pressed={fav} onClick={onFavorite}><Heart size={19} fill={fav?'currentColor':'none'}/></button>;
- if(desktop&&lead)return <article className={'studio-feature recipe-card studio-lead studio-desktop-recipe'+(!asset?' studio-text-only':'')} data-match={m.missing.length?'missing':'ready'}>
+ if(desktop&&lead)return <article className={'studio-feature recipe-card studio-lead studio-desktop-recipe'+(!asset?' studio-text-only':'')} data-dish-card={r.id} data-match={m.missing.length?'missing':'ready'}>
    {asset&&<FoodIllustration asset={asset} decorative className="studio-dish-art"/>}
    <div className="studio-feature-copy"><em className="studio-kicker">{t(m.missing.length?'Taste the world':'Cook what I have')}</em><h2>{title}</h2><p className="editorial-recipe-summary">{mealOverview(r,s.settings.language)}</p><div className="studio-metadata">{r.time>0&&<span><Clock size={18}/>{r.time} {t('min')}</span>}<span>{status}{urgent}</span><span className="editorial-recipe-cost">{recordedCost}</span></div>
-    <div className="studio-desktop-hero-actions"><button className="primary studio-start" onClick={onOpen} aria-label={t('View recipe')}><BookOpenCheck size={19}/>{t('View meal')}</button>{favorite}</div>
+    <div className="studio-desktop-hero-actions"><button className="primary studio-start" onClick={()=>openDishWithMotion(r.id,onOpen)} aria-label={t('View recipe')}><BookOpenCheck size={19}/>{t('View meal')}</button>{favorite}</div>
    </div>
   </article>;
- return lead?<article className={'studio-feature recipe-card studio-lead'+(!asset?' studio-text-only':'')} data-match={m.missing.length?'missing':'ready'}>
-   <button className="recipe-open studio-feature-open" aria-label={t('View recipe')} onClick={onOpen}>
+ return lead?<article className={'studio-feature recipe-card studio-lead'+(!asset?' studio-text-only':'')} data-dish-card={r.id} data-match={m.missing.length?'missing':'ready'}>
+   <button className="recipe-open studio-feature-open" aria-label={t('View recipe')} onClick={()=>openDishWithMotion(r.id,onOpen)}>
     {asset&&<FoodIllustration asset={asset} decorative className="studio-dish-art"/>}
     <div className="studio-feature-copy">
       <em className="studio-kicker">{t(m.missing.length?'Taste the world':'Cook what I have')}</em>
@@ -67,9 +68,9 @@ export function CookStudioCard({r,s,servings,lead=false,desktop=false,onOpen,onS
       <p className="editorial-recipe-summary">{mealOverview(r,s.settings.language)}</p><div className="studio-metadata">{r.time>0&&<span><Clock size={18}/>{r.time} {t('min')}</span>}<span>{status}{urgent}</span><span className="editorial-recipe-cost">{recordedCost}</span></div>
     </div>
    </button>
-   <div className="studio-feature-actions"><button className="primary lead-cook-action studio-start" onClick={onOpen}><BookOpenCheck size={19}/>{t('View meal')}</button>{favorite}</div>
- </article>:<article className={'recipe-card studio-recipe-row'+(!asset?' studio-text-only':'')} data-match={m.missing.length?'missing':'ready'}>
-   <button className="recipe-open studio-row-open" aria-label={t('View recipe')} onClick={onOpen}>
+   <div className="studio-feature-actions"><button className="primary lead-cook-action studio-start" onClick={()=>openDishWithMotion(r.id,onOpen)}><BookOpenCheck size={19}/>{t('View meal')}</button>{favorite}</div>
+ </article>:<article className={'recipe-card studio-recipe-row'+(!asset?' studio-text-only':'')} data-dish-card={r.id} data-match={m.missing.length?'missing':'ready'}>
+   <button className="recipe-open studio-row-open" aria-label={t('View recipe')} onClick={()=>openDishWithMotion(r.id,onOpen)}>
     {asset&&<FoodIllustration asset={asset} decorative className="studio-row-art"/>}
     <div className="studio-row-copy">
       <h3>{title}</h3>

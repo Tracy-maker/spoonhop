@@ -89,3 +89,36 @@ review checks actual mutations, no unintended accounting changes, responsive
 layout and direct Help. The old exact palette assertion is updated for the
 approved porcelain and terracotta; no business assertions are removed.
 All five surfaces await a separate owner review before formal release.
+
+## V18 — original household editorial identity and motion gate
+The owner supplied the actual 26.867-second Haven reference video (682×512,
+30fps), reviewed as nine timed frames: large photographic typography, handwritten
+notes and line art, alternating warm paper and terracotta story spreads,
+horizontal food rhythm, natural footer. SpoonHop interprets these compositional
+ideas with its own brand, existing exact semi-realistic illustrated art and
+original vector spoon/sprig/kitchen chapter marks. No reference artwork or video
+ships with the product.
+
+The desktop masthead is the household edition with a centred publisher mark,
+five chapter index and real utilities. The handheld dock uses original kitchen
+line drawings. A linen colophon arranges the existing real information links
+in a two-by-two reading index rather than a full-width corporate footer. Plan
+uses three household chapters, a weekly table, the real shopping ledger, and a
+life-change question alongside the actual existing scenario inputs. The basket
+reads as a grocery ledger rather than three travel-comparison cards. Task
+sheets share notebook headings; region and meal preferences have visible
+semantic groups; account sign-in, purchase, food/recipe, budget, Help and sync
+retain real functions and protections.
+
+Motion is an enhancement only: one-time intersection reveals (content starts
+visible), short masking and drawn paths, tiny desktop-supported view-timeline
+ornament offset, selection/zone and real confirmation feedback, and native
+shared dish illustration View Transition where supported (ordinary immediate
+open otherwise). Reduced motion disables animations and skips JS transitions;
+no video player, infinite decorative loop, new library, external motion source,
+or forced scrolling. Existing explicit result-focused scrolling remains.
+
+All business logic, source artwork registries, storage, prices, nutrition,
+account/sync, private/public data separation and deployment rules remain intact.
+The actual V18 demo sample is separately isolated and private. Formal release
+requires a new owner decision.

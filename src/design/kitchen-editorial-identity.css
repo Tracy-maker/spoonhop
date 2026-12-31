@@ -1,0 +1,170 @@
+/* SPOONHOP / The Household Edition. Original kitchen-notebook identity.
+ * Not a shared travel theme. Rules apply to the existing real application. */
+.kitchen-workspace[data-editorial=true]{--notebook-ink:#33251d;--notebook-rule:#b8a68d;--notebook-rust:#9f432e;--notebook-terracotta:#a34330;--notebook-sheet:#fffaf0;--notebook-linen:#f0e5cf}
+.kitchen-workspace[data-editorial=true] .workspace-header.editorial-masthead{background:var(--editorial-porcelain);border-bottom:1px solid var(--notebook-rule)}
+.chapter-number,.masthead-tagline{display:none}
+@media(min-width:1024px){
+ .kitchen-workspace[data-editorial=true] .workspace-header.editorial-masthead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:'edition brand utilities' 'index index index';padding:9px var(--editorial-gutter) 0;gap:5px 18px;align-items:center;position:relative;min-height:0}
+ .masthead-edition{grid-area:edition;display:flex;gap:10px;align-items:center;color:var(--notebook-rust);font:italic 18px/1.1 var(--editorial-serif)}
+ .masthead-edition small{display:block;margin-top:5px;font:650 9px/1.4 var(--font-ui);letter-spacing:.14em;color:var(--editorial-muted)}
+ .kitchen-workspace[data-editorial=true] .editorial-masthead .workspace-mobile-brand{grid-area:brand;display:grid;justify-items:center;gap:3px}
+ .kitchen-workspace[data-editorial=true] .editorial-masthead .workspace-wordmark{font:700 clamp(36px,3.5vw,52px)/1 var(--editorial-serif);letter-spacing:-.075em}
+ .masthead-tagline{display:block;text-align:center;font:11px/1.2 var(--font-ui);color:var(--editorial-muted)}
+ .kitchen-workspace[data-editorial=true] .editorial-masthead .workspace-utils{grid-area:utilities;justify-self:end;align-self:center}
+ .kitchen-workspace[data-editorial=true] .editorial-top-nav{grid-area:index;border-top:1px solid var(--editorial-line);width:100%;display:block}
+ .kitchen-workspace[data-editorial=true] .editorial-top-nav .workspace-navigation{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;max-width:1140px;margin-inline:auto}
+ .kitchen-workspace[data-editorial=true] .editorial-top-nav button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:45px;border-bottom:0;border-right:1px solid var(--editorial-line);padding:7px 10px;font:400 17px/1.1 var(--editorial-serif);position:relative}
+ .kitchen-workspace[data-editorial=true] .editorial-top-nav button:last-child{border-right:0}
+ .kitchen-workspace[data-editorial=true] .editorial-top-nav button svg{display:block;width:20px;height:20px;color:var(--editorial-muted)}
+ .kitchen-workspace[data-editorial=true] .editorial-top-nav button .chapter-number{display:block;position:absolute;right:10px;top:8px;font:10px/1 var(--font-ui);color:var(--editorial-muted)}
+ .kitchen-workspace[data-editorial=true] .editorial-top-nav button.active{background:var(--notebook-linen);color:var(--notebook-rust);box-shadow:inset 0 -3px var(--notebook-rust)}
+ .kitchen-workspace[data-editorial=true] .editorial-top-nav button.active svg{color:var(--notebook-rust)}
+}
+@media(min-width:1024px) and (max-width:1150px){.masthead-edition{font-size:15px}.masthead-edition small{font-size:8px}.kitchen-workspace[data-editorial=true] .editorial-top-nav button .chapter-number{right:5px}}
+@media(max-width:1023px){
+ .kitchen-workspace[data-editorial=true] .workspace-bottom .workspace-navigation{border-top:1px solid var(--notebook-rule);border-radius:0;padding:0;gap:0}
+ .kitchen-workspace[data-editorial=true] .workspace-bottom .workspace-navigation button{background:transparent;border-radius:0;position:relative;font:650 11px/1.2 var(--font-ui);gap:2px}
+ .kitchen-workspace[data-editorial=true] .workspace-bottom .workspace-navigation button.active{background:var(--notebook-linen);color:var(--notebook-rust);box-shadow:inset 0 2px var(--notebook-rust)}
+}
+/* The café video uses type as the image composition. Our own large original
+   food lettering and existing exact dish illustrations create that rhythm. */
+.kitchen-workspace[data-editorial=true] .meal-home-intro{position:relative;isolation:isolate;overflow:hidden}
+.kitchen-workspace[data-editorial=true] .meal-home-intro .editorial-accent{font-style:italic;letter-spacing:-.045em}
+.kitchen-workspace[data-editorial=true] .editorial-issue-ornament{position:absolute;right:13%;top:0;width:145px;height:103px;pointer-events:none;z-index:-1;color:#b9a586;opacity:.68}
+.kitchen-workspace[data-editorial=true] .editorial-menu-spread .editorial-week{position:relative;isolation:isolate;overflow:hidden}
+.editorial-week .kitchen-ornament{position:absolute;width:180px;right:-16px;bottom:-9px;color:#f8dec5;opacity:.65;z-index:-1;pointer-events:none}
+.kitchen-workspace[data-editorial=true] .editorial-menu-spread .editorial-week{background:var(--notebook-terracotta);color:#fffaf0;border:0;padding:clamp(18px,3vw,34px)}
+.kitchen-workspace[data-editorial=true] .editorial-week :is(h2,p,span,.meal-eyebrow,.meal-week-count){color:#fffaf0}
+.kitchen-workspace[data-editorial=true] .editorial-week .meal-week-action{background:#fffaf0;color:var(--notebook-rust);border:1px solid #fffaf0}
+.kitchen-workspace[data-editorial=true] .editorial-week .meal-review-link{color:#fffaf0}
+@media(max-width:767px){.kitchen-workspace[data-editorial=true] .editorial-issue-ornament{width:100px;right:2%;top:0}.editorial-week .kitchen-ornament{width:120px}.kitchen-workspace[data-editorial=true] .editorial-menu-spread .editorial-week{padding:16px}}
+/* Local planning chapters: not a menu of identical software buttons. */
+.kitchen-workspace[data-editorial=true] .plan-workspace-tabs{border-top:1px solid var(--notebook-rule);border-bottom:1px solid var(--notebook-rule);gap:0;padding:0}
+.kitchen-workspace[data-editorial=true] .plan-workspace-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;border-right:1px solid var(--editorial-line);min-height:54px;padding:7px;line-height:1.15;border-bottom:0;font:500 17px/1.15 var(--editorial-serif)}
+.kitchen-workspace[data-editorial=true] .plan-workspace-tabs button:last-child{border-right:0}
+.kitchen-workspace[data-editorial=true] .plan-workspace-tabs button small{display:block;font:11px/1.25 var(--font-ui);margin-top:3px;color:var(--editorial-muted)}
+.kitchen-workspace[data-editorial=true] .plan-workspace-tabs button[aria-pressed=true]{box-shadow:inset 0 -3px var(--notebook-rust);background:var(--notebook-linen);color:var(--notebook-rust)}
+@media(max-width:600px){.kitchen-workspace[data-editorial=true] .plan-workspace-tabs button{font:600 12px/1.15 var(--font-ui);display:grid;justify-items:center;text-align:center;gap:4px;padding:5px 2px;min-height:62px}.kitchen-workspace[data-editorial=true] .plan-workspace-tabs button small{display:none}.kitchen-workspace[data-editorial=true] .plan-workspace-tabs button svg{width:20px;height:20px}}
+/* Life changes: one illustrated editorial question beside the actual controls. */
+.kitchen-workspace[data-editorial=true] .scenario-intro{position:relative;display:grid;align-content:start;gap:8px}
+.kitchen-workspace[data-editorial=true] .scenario-intro .kitchen-ornament{width:155px;color:var(--notebook-rust)}
+.kitchen-workspace[data-editorial=true] .food-scenario-workspace .scenario-input{border:0;border-left:2px solid var(--notebook-rule);background:var(--notebook-sheet);border-radius:0;padding:clamp(14px,2vw,24px);max-width:none;width:100%}
+.kitchen-workspace[data-editorial=true] .scenario-input>label:first-child{font:400 25px/1.15 var(--editorial-serif)}
+.kitchen-workspace[data-editorial=true] .scenario-input>label:first-child select{font:600 15px/1.3 var(--font-ui)}
+.kitchen-workspace[data-editorial=true] .scenario-input .scenario-context{padding:12px 0;border-top:1px dashed var(--notebook-rule)}
+.kitchen-workspace[data-editorial=true] .scenario-input .primary{width:100%;justify-self:stretch;min-width:0}
+.kitchen-workspace[data-editorial=true] .food-scenario-workspace .scenario-result{width:100%;max-width:none;border:0;background:transparent;padding:0;gap:15px}
+.kitchen-workspace[data-editorial=true] .scenario-comparison{background:var(--notebook-sheet);border-top:2px solid var(--notebook-rust);padding:8px 16px}
+.kitchen-workspace[data-editorial=true] .scenario-summary{background:var(--notebook-linen);border:0;border-left:3px solid var(--notebook-rust);border-radius:0;padding:14px 18px}
+@media(min-width:900px){.kitchen-workspace[data-editorial=true] .food-scenario-workspace:has(.scenario-input){display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:25px 48px;max-width:1170px}.kitchen-workspace[data-editorial=true] .food-scenario-workspace:has(.scenario-input) .scenario-intro{width:100%;justify-self:stretch;grid-column:1}.kitchen-workspace[data-editorial=true] .food-scenario-workspace:has(.scenario-input) .scenario-intro h2{font-size:46px}.kitchen-workspace[data-editorial=true] .food-scenario-workspace .scenario-input{grid-column:2;justify-self:stretch}.kitchen-workspace[data-editorial=true] .food-scenario-workspace:has(.scenario-input) .scenario-return{grid-column:1/-1;justify-self:start}}
+/* Market list and basket are a household shopping ledger: ruled paper, not
+   trip comparison cards. Keep actual quantities / sources / unknowns. */
+.kitchen-workspace[data-editorial=true] .shopping-page-title{border-bottom:1px solid var(--notebook-rule);background:transparent}
+.kitchen-workspace[data-editorial=true] .shopping-page-title h1{font:400 clamp(32px,4vw,56px)/1.1 var(--editorial-serif);letter-spacing:-.045em}
+.kitchen-workspace[data-editorial=true] .shopping-group h2{font:400 26px/1.1 var(--editorial-serif);border-bottom:1px solid var(--notebook-rule);padding-bottom:8px}
+.kitchen-workspace[data-editorial=true] .shopping-task{border-bottom:1px dashed var(--editorial-line);border-radius:0;background:transparent}
+.kitchen-workspace[data-editorial=true] .smart-basket-panel{border:0;border-top:2px solid var(--notebook-rust);border-radius:0;background:transparent}
+.kitchen-workspace[data-editorial=true] .smart-basket-heading h3{font:400 34px/1.15 var(--editorial-serif);letter-spacing:-.04em}
+.kitchen-workspace[data-editorial=true] .basket-content{background:transparent;border:0;padding:12px 0}
+.kitchen-workspace[data-editorial=true] .basket-original{border:0;border-bottom:1px solid var(--notebook-rule);background:var(--notebook-linen);border-radius:0;padding:12px}
+.kitchen-workspace[data-editorial=true] .basket-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--notebook-rule);border-bottom:1px solid var(--notebook-rule)}
+.kitchen-workspace[data-editorial=true] .basket-choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;text-align:left;gap:4px 14px;padding:14px 10px;border:0;border-bottom:1px dashed var(--notebook-rule);border-radius:0;background:transparent}
+.kitchen-workspace[data-editorial=true] .basket-choice strong{font:400 24px/1.1 var(--editorial-serif);grid-column:1;grid-row:1}
+.kitchen-workspace[data-editorial=true] .basket-choice b{grid-column:2;grid-row:1;font:400 22px/1.1 var(--editorial-serif);text-align:right}
+.kitchen-workspace[data-editorial=true] .basket-choice small:nth-of-type(2n){text-align:right}
+.kitchen-workspace[data-editorial=true] .basket-choice[aria-pressed=true]{background:var(--notebook-linen);box-shadow:inset 3px 0 var(--notebook-rust)}
+.kitchen-workspace[data-editorial=true] .basket-selected{border:0;border-top:1px solid var(--notebook-rule);border-radius:0;background:transparent;padding:16px 0}
+.kitchen-workspace[data-editorial=true] .basket-line{border-bottom:1px dashed var(--editorial-line);border-radius:0}
+@media(min-width:900px){.kitchen-workspace[data-editorial=true] .smart-basket-panel:has(.basket-selected) .basket-content{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px 24px}.kitchen-workspace[data-editorial=true] .basket-content:has(.basket-selected)>*{grid-column:1/-1}.kitchen-workspace[data-editorial=true] .basket-content:has(.basket-selected)>.basket-choices{grid-column:1;align-self:start}.kitchen-workspace[data-editorial=true] .basket-content:has(.basket-selected)>.basket-selected{grid-column:2;grid-row:auto;align-self:start}}
+/* Task sheets: recipe clipping, market receipt, personal notebook pages. */
+.kitchen-workspace[data-editorial=true] dialog.dialog{background:var(--notebook-sheet);border:1px solid var(--notebook-rule);border-radius:3px;box-shadow:0 18px 80px #30271f33;color:var(--notebook-ink)}
+.kitchen-workspace[data-editorial=true] dialog.dialog .dialoghead{border-bottom:1px solid var(--notebook-rule);background:var(--notebook-sheet);gap:10px;align-items:start;padding-block:12px}
+.notebook-sheet-heading{flex:1;min-width:0}
+.notebook-sheet-kicker{display:flex;align-items:center;gap:7px;color:var(--notebook-rust);font:650 10px/1.3 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.kitchen-workspace[data-editorial=true] dialog.dialog .dialoghead h2{font:400 clamp(27px,3.3vw,44px)/1.02 var(--editorial-serif);letter-spacing:-.045em;margin:0;overflow-wrap:anywhere}
+.kitchen-workspace[data-editorial=true] dialog.dialog .dialoghead .iconbtn{border:1px solid var(--notebook-rule);border-radius:0;background:transparent;min-width:44px;min-height:44px}
+.kitchen-workspace[data-editorial=true] dialog.dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:2px;border:1px solid var(--notebook-rule);background:#fffdf6;color:var(--notebook-ink)}
+.kitchen-workspace[data-editorial=true] dialog.dialog :is(.box,.calm-disclosure){border:0;border-top:1px solid var(--editorial-line);border-radius:0;background:transparent}
+.kitchen-workspace[data-editorial=true] dialog.dialog :is(.primary,.secondary){border-radius:2px}
+.kitchen-workspace[data-editorial=true] dialog.dialog .primary{background:var(--notebook-terracotta);color:#fffaf0}
+.kitchen-workspace[data-editorial=true] dialog.dialog .secondary{background:transparent;border-color:var(--notebook-rule);color:var(--notebook-ink)}
+.kitchen-workspace[data-editorial=true] dialog.dialog .danger{color:#9b2921;border-color:#9b2921}
+.kitchen-workspace[data-editorial=true] dialog.dialog .note{border:0;border-left:3px solid var(--editorial-honey);background:var(--notebook-linen);border-radius:0}
+.kitchen-workspace[data-editorial=true] dialog.dialog .note.red{border-left-color:#9b2921;color:#7f2920;background:#f8e3d9}
+.kitchen-workspace[data-editorial=true] dialog.recipe-sheet .detailhero{border:0;border-bottom:1px dashed var(--notebook-rule);background:transparent;border-radius:0}
+.kitchen-workspace[data-editorial=true] dialog.recipe-sheet .detailhero img{border-radius:0}
+.kitchen-workspace[data-editorial=true] dialog.kitchen-account-sheet .public-account{max-width:490px;width:100%;margin-inline:auto;padding-block:12px}
+.kitchen-workspace[data-editorial=true] .public-account h3{font:400 30px/1.1 var(--editorial-serif);color:var(--notebook-rust)}
+.kitchen-workspace[data-editorial=true] dialog.kitchen-settings-sheet .field{border-bottom:1px dashed var(--editorial-line);padding-block:7px}
+.kitchen-workspace[data-editorial=true] .product-information-content .information-index details{border:0;border-top:1px solid var(--notebook-rule);border-radius:0;background:transparent}
+.kitchen-workspace[data-editorial=true] .product-information-content .information-index details summary{font:400 23px/1.2 var(--editorial-serif);color:var(--notebook-ink)}
+.kitchen-workspace[data-editorial=true] .product-information-content .guide-step{background:var(--notebook-linen);color:var(--notebook-rust);border-radius:0;font:400 20px/1.2 var(--editorial-serif)}
+.kitchen-workspace[data-editorial=true] .empty{border:0;border-top:1px dashed var(--notebook-rule);background:transparent;border-radius:0;font:400 17px/1.45 var(--editorial-serif)}
+@media(max-width:767px){.kitchen-workspace[data-editorial=true] dialog.dialog{border-radius:12px 12px 0 0}.kitchen-workspace[data-editorial=true] dialog.dialog .dialoghead{padding-block:8px}.kitchen-workspace[data-editorial=true] dialog.dialog .dialoghead h2{font-size:28px}.notebook-sheet-kicker{font-size:9px;margin-bottom:3px}}
+/* An editorial endnote instead of the four-column travel-style global footer. */
+@media(min-width:1024px){
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer{background:var(--notebook-linen);color:var(--notebook-ink);border-top:4px solid var(--notebook-rust);padding:34px var(--editorial-gutter) 20px;display:grid;grid-template-columns:minmax(270px,.8fr) minmax(0,1.7fr);gap:24px 55px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-brand-row{display:grid;align-content:start;max-width:none;width:100%;border:0;padding:0;gap:20px;margin:0}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-brand-row .meal-eyebrow{color:var(--notebook-rust)}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-wordmark{color:var(--notebook-ink);font-size:56px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-wordmark:after{background:var(--notebook-rust)}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-positioning{font:400 21px/1.2 var(--editorial-serif);color:var(--notebook-ink)}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-brand-row p:last-child{color:var(--notebook-rust);font:italic 25px/1.15 var(--editorial-serif);margin-top:12px}
+ .kitchen-workspace[data-editorial=true] .editorial-footer-location{justify-items:start;text-align:left;gap:10px}
+ .editorial-footer-location .kitchen-ornament{width:172px;color:var(--notebook-rust)}
+ .kitchen-workspace[data-editorial=true] .editorial-footer-location>span{color:var(--editorial-muted)}
+ .kitchen-workspace[data-editorial=true] .editorial-footer-location>button{border:0;border-bottom:1px solid var(--notebook-rust);color:var(--notebook-rust);padding:6px 0}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-information-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 30px;padding:0;width:100%;max-width:none;margin:0}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-information-grid section{display:grid;grid-template-columns:28px minmax(0,1fr);align-content:start;column-gap:8px;border-top:1px solid var(--notebook-rule);padding-top:9px}
+ .footer-chapter{grid-column:1;grid-row:1;color:var(--notebook-rust);font:italic 22px/1 var(--editorial-serif)}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-information-grid h3{grid-column:2;color:var(--notebook-ink);font:400 24px/1.12 var(--editorial-serif);text-transform:none;letter-spacing:-.02em;margin:0 0 5px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-information-grid button{grid-column:2;color:var(--notebook-ink);min-height:31px;font-size:13px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-bottom{grid-column:1/-1;border-color:var(--notebook-rule);width:100%;max-width:none;margin:0}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-bottom button,.kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-bottom>span{color:var(--notebook-ink);font-size:12px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer :is(.footer-information-grid button,.footer-bottom button):hover{color:var(--notebook-rust);text-decoration:underline}
+}
+/* Motion: one-time reveals and true local feedback, never autoplay loops. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes notebook-reveal{from{opacity:.85;transform:translateY(8px)}to{opacity:1;transform:none}}
+ @keyframes notebook-mask{from{clip-path:inset(0 8% 0 0 round 0)}to{clip-path:inset(0 0 0 0 round 0)}}
+ @keyframes notebook-ink{from{stroke-dasharray:220;stroke-dashoffset:220}to{stroke-dasharray:220;stroke-dashoffset:0}}
+ @keyframes notebook-turn{from{opacity:.85;transform:translateX(5px)}to{opacity:1;transform:none}}
+ @keyframes notebook-confirm{from{transform:translateY(5px);opacity:.82}to{transform:none;opacity:1}}
+ .kitchen-revealed{animation:notebook-reveal 360ms cubic-bezier(.18,.8,.22,1) both}
+ .kitchen-revealed :is(.studio-dish-art,.meal-theme-recipe:first-child img,.today-meal-slot:first-child img){animation:notebook-mask 480ms cubic-bezier(.18,.8,.22,1) both}
+ .kitchen-revealed .kitchen-ornament path,.kitchen-workspace .meal-home-intro .kitchen-ornament path{animation:notebook-ink 680ms ease-out both}
+ .kitchen-workspace[data-editorial=true] .meal-home-intro h1 .editorial-accent{animation:notebook-reveal 420ms ease-out both}
+ .kitchen-workspace[data-editorial=true] .fridge-unified[data-storage=fridge] .living-storage-space{animation:notebook-turn 240ms ease-out both}
+ .kitchen-workspace[data-editorial=true] .fridge-unified[data-storage=freezer] .living-storage-space{animation:notebook-reveal 240ms ease-out both}
+ .kitchen-workspace[data-editorial=true] .fridge-unified[data-storage=pantry] .living-storage-space{animation:notebook-confirm 240ms ease-out both}
+ .kitchen-workspace[data-editorial=true] :is(.toast,.scenario-confirmation,.basket-message,.editorial-meal-comparison,.scenario-result,.basket-selected){animation:notebook-confirm 220ms ease-out both}
+ .kitchen-workspace[data-editorial=true] button{transition:background-color 130ms ease,color 130ms ease,box-shadow 130ms ease}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}
+ ::view-transition-group(kitchen-dish){animation-duration:260ms;animation-timing-function:cubic-bezier(.18,.8,.22,1)}
+ @supports(animation-timeline:view()){ @media(min-width:1200px){@keyframes kitchen-parallax{from{translate:0 -4px}to{translate:0 4px}}.kitchen-workspace[data-editorial=true] .editorial-issue-ornament{animation:kitchen-parallax linear both;animation-timeline:view();animation-range:entry 0% exit 100%}}}
+}
+@media(prefers-reduced-motion:reduce){.kitchen-revealed,.kitchen-revealed *, .kitchen-workspace[data-editorial=true] .kitchen-ornament *{animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root),::view-transition-group(kitchen-dish){animation:none!important}}
+
+.kitchen-workspace[data-editorial=true] .editorial-settings-form fieldset{margin:0;padding:10px 0 14px;min-width:0;border:0;border-bottom:1px solid var(--notebook-rule);display:grid;gap:8px}
+.kitchen-workspace[data-editorial=true] .editorial-settings-form legend{display:flex;align-items:center;gap:9px;color:var(--notebook-rust);font:400 23px/1.1 var(--editorial-serif);padding:3px 0}
+.kitchen-workspace[data-editorial=true] .account-notebook-mark{display:grid;place-items:center;width:50px;height:50px;margin:0 auto;border:1px solid var(--notebook-rule);border-radius:50%;color:var(--notebook-rust)}
+.kitchen-workspace[data-editorial=true] .public-account h3{text-align:center}.kitchen-workspace[data-editorial=true] .public-account form>label{display:grid;text-align:left;gap:5px}.kitchen-workspace[data-editorial=true] .public-account form>button.textbtn{text-align:center;justify-content:center}
+@media(min-width:768px){.kitchen-workspace[data-editorial=true] .editorial-settings-form fieldset{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}.kitchen-workspace[data-editorial=true] .editorial-settings-form fieldset>p,.kitchen-workspace[data-editorial=true] .editorial-settings-form fieldset>.settings-market,.kitchen-workspace[data-editorial=true] .editorial-settings-form fieldset>.inline-suggestion{grid-column:1/-1}}
+
+.kitchen-workspace[data-editorial=true] dialog.story-sheet{background:var(--notebook-sheet);border:1px solid var(--notebook-rule);border-radius:3px;color:var(--notebook-ink)}
+.kitchen-workspace[data-editorial=true] .story-sheet-head{background:var(--notebook-sheet);border-bottom:1px solid var(--notebook-rule);align-items:start}
+.kitchen-workspace[data-editorial=true] .story-sheet-head h2{font:400 clamp(27px,3.3vw,44px)/1.02 var(--editorial-serif);letter-spacing:-.045em;margin:0}
+.kitchen-workspace[data-editorial=true] .story-sheet-head .iconbtn{border:1px solid var(--notebook-rule);border-radius:0;background:transparent;min-width:44px;min-height:44px}
+.kitchen-workspace[data-editorial=true] .story-sheet .story-subheading{font:400 26px/1.15 var(--editorial-serif);margin-block:12px}
+@media(max-width:767px){.kitchen-workspace[data-editorial=true] dialog.story-sheet{border-radius:12px 12px 0 0}}
+/* Compact food-detail drawer has its own real food name beside art. Never
+   duplicate the visual heading or allow the close control to cover it. */
+.kitchen-workspace[data-editorial=true] dialog.quick-batch-sheet .dialoghead{position:absolute;inset:8px 9px auto auto;background:transparent;border:0;padding:0;min-height:0;z-index:2}
+.kitchen-workspace[data-editorial=true] dialog.quick-batch-sheet .notebook-sheet-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kitchen-workspace[data-editorial=true] dialog.quick-batch-sheet .dialoghead h2{position:static;width:auto;height:auto;clip-path:none}
+.kitchen-workspace[data-editorial=true] dialog.grocery-sheet .modegrid button{border-radius:2px;background:transparent;border-color:var(--editorial-line)}
+.kitchen-workspace[data-editorial=true] dialog.grocery-sheet .modegrid button.active{background:var(--notebook-linen);color:var(--notebook-rust);border-color:var(--notebook-rust);box-shadow:inset 0 -2px var(--notebook-rust)}
+.kitchen-workspace[data-editorial=true] dialog.grocery-sheet .grocery-storage-chips button{border-radius:2px}
+.kitchen-workspace[data-editorial=true] dialog.grocery-sheet .modegrid button.selected{background:var(--notebook-linen);color:var(--notebook-rust);border-color:var(--notebook-rust);box-shadow:inset 0 -2px var(--notebook-rust)}
+.kitchen-workspace[data-editorial=true] .toast{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){@keyframes notebook-toast{from{translate:0 5px;opacity:.82}to{translate:0 0;opacity:1}}.kitchen-workspace[data-editorial=true] .toast{animation:notebook-toast 220ms ease-out both}}
