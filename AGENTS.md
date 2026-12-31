@@ -52,3 +52,14 @@ Owner explicitly approved completing My Fridge Setup before one joint release. A
 
 ## 30 December 2026 — SpoonHop 2.0 staged product upgrade (latest)
 Follow [SpoonHop 2.0 product and acceptance plan](docs/spoonhop-2.0-product-plan.md) as the new staged product/business direction. Australia-only, AUD and English/Simplified Chinese. Reuse actual shared allocation, purchase, finance and sync mechanisms; no paid services. Work from a separate development branch and isolated owner-only acceptance preview, preserve Main, public Pages and existing private kitchen. Report actual phase evidence and limitations, and wait for owner approval before merge/release.
+
+## 31 December 2026 — Household Food Optimisation (Phase 1)
+Follow [decision-engine-phase1](docs/decision-engine-phase1.md). Start from the
+latest stable Main and keep one isolated development branch/PR and an
+owner-only review. Use the current domain allocation, compatible price
+evidence, reviewed nutrition and recipe constraints as a shared deterministic
+decision context, not a second database or AI service. Complete and report
+Phase 1 before Adaptive Meal Intelligence, Smart Basket, Scenario Lab or
+other later-phase UI and sync work. Do not claim unverified savings, food
+safety, global optimization, physical-device or real cross-device results.
+No Main/public deployment without explicit approval of the integrated stage.
