@@ -8,11 +8,11 @@ import {usableRecipes} from './decisionEngine.ts';
 import {householdDate} from './weeklyFinance.ts';
 import './design/adaptive-plan.css';
 
-export default function AdaptivePlanPanel({state,recipes,date,onApply,onUndo}:{state:State;recipes:Recipe[];date:string;onApply:(next:State)=>void;onUndo:()=>void}){
+export default function AdaptivePlanPanel({state,recipes,date,onApply,onUndo,initiallyOpen=false}:{state:State;recipes:Recipe[];date:string;onApply:(next:State)=>void;onUndo:()=>void;initiallyOpen?:boolean}){
  const zh=chinese(state.settings.language),t=(en:string,cn:string)=>zh?cn:en,txt=(en:string)=>tr(state.settings.language,en);
  const today=householdDate(state.settings).date;
  const signals=useMemo(()=>adaptiveSignals(state,recipes,date,today),[state.batches,state.logs,state.meals,state.settings,state.customRecipes,recipes,date,today]);
- const [open,setOpen]=useState(false),[draft,setDraft]=useState<AdaptiveDraft|null>(null),[err,setErr]=useState(''),[applied,setApplied]=useState<State|null>(null);
+ const [open,setOpen]=useState(initiallyOpen),[draft,setDraft]=useState<AdaptiveDraft|null>(null),[err,setErr]=useState(''),[applied,setApplied]=useState<State|null>(null);
  const heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{if(draft){heading.current?.focus({preventScroll:true});heading.current?.scrollIntoView({block:'start',behavior:'instant'});}},[!!draft]);
  const [expanded,setExpanded]=useState(false);

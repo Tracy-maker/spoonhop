@@ -8,6 +8,8 @@ import {needDisplayName} from './food-names.ts';
 import './design/plan-unified.css';
 import {useWorkspaceLayout} from './DeviceCapture.tsx';
 import {calendarWeek,civilAdd,householdDate} from './weeklyFinance.ts';
+import {PlanWorkspaceTabs,type PlanWorkspace} from './PlanWorkspaceTabs.tsx';
+import {FoodScenarioPanel} from './FoodScenarioPanel.tsx';
 import AdaptivePlanPanel from './AdaptivePlanPanel.tsx';
 import {WeeklyPlannerPanel} from './WeeklyPlannerPanel.tsx';
 
@@ -16,6 +18,9 @@ type Props={
  recipes:Recipe[];
  selectedDate:string;
  initialWeeklyOpen?:boolean;
+ initialAdaptiveOpen?:boolean;
+ workspace:Exclude<PlanWorkspace,'basket'>;
+ onWorkspace:(workspace:PlanWorkspace)=>void;
  onDate:(date:string)=>void;
  onOpen:(recipe:Recipe,meal:Meal)=>void;
  onChange:(meal:Meal)=>void;
@@ -23,6 +28,7 @@ type Props={
  onMove:(meal:Meal,date:string,slot:Meal["slot"])=>void;
  onChoose:(slot:Meal['slot'])=>void;
  onShopping:()=>void;
+ onScenarioApply:(next:State)=>void;
  onWeeklyApply:(next:State)=>void;
  onAdaptiveApply:(next:State)=>void;
  onUndo:()=>void;
@@ -31,7 +37,8 @@ type Props={
 };
 const mealSlots=['Breakfast','Lunch','Dinner'] as const;
 
-export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=false,onDate,onOpen,onChange,onRemove,onMove,onChoose,onShopping,onWeeklyApply,onAdaptiveApply,onUndo,onLock,onDisposition}:Props){
+export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=false,initialAdaptiveOpen=false,workspace,onWorkspace,onDate,onOpen,onChange,onRemove,onMove,onChoose,onShopping,onScenarioApply,onWeeklyApply,onAdaptiveApply,onUndo,onLock,onDisposition}:Props){
+ const scenarioOpen=workspace==='alternatives';
  const [dragging,setDragging]=useState<string|null>(null);
  const language=state.settings.language,wide=useWorkspaceLayout(),[dayDetails,setDayDetails]=useState(false),[weeklyOpen,setWeeklyOpen]=useState(initialWeeklyOpen);
  const t=(key:string)=>tr(language,key);
@@ -51,7 +58,7 @@ export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=f
  },[selectedDate]);
  const count=state.shopping.filter(item=>!item.bought).length;
  const countLabel=chinese(language)?`${count} 项待采购`:`${count} ${count===1?'item':'items'} to buy`;
- return <article className={"plan-page"+(wide?" studio-plan-page":"")} aria-labelledby="plan-title" data-weekly-open={weeklyOpen}>
+ return <article className={"plan-page"+(wide?" studio-plan-page":"")} aria-labelledby="plan-title" data-weekly-open={weeklyOpen} data-scenario-open={scenarioOpen}>
   <header className="plan-week-head">
     <h1 id="plan-title">{t(week.start===calendarWeek(today).start?'This week':'My weekly menu')}</h1>
     <div className="plan-week-range">
@@ -59,13 +66,15 @@ export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=f
       <span>{dateText(week.days[0],{day:'numeric',month:'short'})} – {dateText(week.days[6],{day:'numeric',month:'short'})}</span>
       <button type="button" aria-label={t('Next week')} onClick={()=>onDate(civilAdd(selectedDate,7))}><ChevronRight size={19} strokeWidth={1.8}/></button>
     </div>
+    <PlanWorkspaceTabs language={language} view={workspace} onSelect={view=>{if(view!==workspace){setWeeklyOpen(false);onWorkspace(view)}}}/>
   </header>
+  {scenarioOpen?<FoodScenarioPanel key={'scenario-'+week.start} state={state} recipes={recipes} date={selectedDate} onApply={onScenarioApply} onUndo={onUndo} onWeek={()=>onWorkspace('week')}/>:<>
   <section className="plan-shopping-link" aria-label={t('Shopping list')}>
     <span><ShoppingBasket size={23} strokeWidth={1.7}/><strong>{countLabel}</strong></span>
     <button type="button" onClick={onShopping} aria-label={t('Shopping list')}>{t('Shopping list')}<ChevronRight size={16} strokeWidth={1.8}/></button>
   </section>
   <WeeklyPlannerPanel key={"weekly-"+week.start} initiallyOpen={initialWeeklyOpen} s={state} recipes={recipes} selected={selectedDate} onApply={onWeeklyApply} onOpenChange={setWeeklyOpen}/>
-  {!weeklyOpen&&<AdaptivePlanPanel key={"adaptive-"+week.start} state={state} recipes={recipes} date={selectedDate} onApply={onAdaptiveApply} onUndo={onUndo}/>}
+  {!weeklyOpen&&<AdaptivePlanPanel key={"adaptive-"+week.start} state={state} recipes={recipes} date={selectedDate} initiallyOpen={initialAdaptiveOpen} onApply={onAdaptiveApply} onUndo={onUndo}/>}
   <div className="plan-date-strip" ref={dateRange} aria-label={chinese(language)?'本周日期':'Week dates'}>
     {week.days.map(d=>{
       const planned=state.meals.some(m=>m.date===d),current=d===selectedDate;
@@ -126,5 +135,6 @@ export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=f
     <summary>{t('Jump to date')}</summary>
     <label className="field">{t('Meal date')}<input type="date" value={selectedDate} onChange={e=>{if(e.target.value)onDate(e.target.value)}}/></label>
   </details>
+ </>}
  </article>;
 }

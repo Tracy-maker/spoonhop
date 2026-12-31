@@ -81,3 +81,22 @@ explicit opt-in; never treat them as actual spending or live retailer data.
 Distinguish unknown prices and complete comparable forecasts. Preserve real
 stock, logs, locks, meals and manual shopping; apply only a reviewed current
 menu and guard undo. Independent PR/review only; no release without approval.
+
+## Household Food Optimisation — Phase 4
+Follow [Food Scenario Lab](docs/decision-engine-phase4.md). Six household
+scenarios share the existing bounded decision context, reservation ledger,
+finance and eligibility; independent current-state preview, explicit apply
+and exact-state undo only. Household portion changes are not a global profile
+edit. Weekly budget is changed only with explicit save option. Protect locks,
+completed/past meals, other intent, actual stock/ledger and manual shopping.
+No comparable savings across different coverage or unknown grocery prices.
+Plan has internal My Week / Explore Alternatives / Smart Basket workspaces,
+not new global navigation. Independent owner-only review before release.
+
+## Household Food Optimisation — Phase 5
+Follow [integrated experience](docs/decision-engine-phase5.md). Plan's three
+internal workspaces share navigation and selected dates; Today and help
+link directly to these existing tools. No new global navigation, solver,
+database, paid provider or hidden stock/payment mutation. Keep public
+verified-account opt-in and CAS boundaries separate from private D1;
+synthetic browser and emulator evidence are not physical-device sync.

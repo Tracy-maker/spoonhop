@@ -1,0 +1,62 @@
+.living-app .plan-week-head:has(.plan-workspace-tabs){flex-wrap:wrap}
+.plan-workspace-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-basis:100%;gap:4px;border-bottom:1px solid #e1d1c1;padding-bottom:3px}
+.plan-workspace-tabs button{background:none;border:0;border-radius:0;min-height:44px;font-weight:700;padding:8px 4px;line-height:1.15;cursor:pointer}
+.plan-workspace-tabs button[aria-pressed=true]{color:#a52a24;border-bottom:2px solid #a52a24}
+.kitchen-workspace .workspace-main .plan-page[data-scenario-open=true]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:none;align-items:start}
+.kitchen-workspace .workspace-main .plan-page[data-scenario-open=true]>*{grid-area:auto}
+.food-scenario-workspace{width:100%;max-width:1120px;min-width:0;margin:0 auto;display:grid;gap:16px}
+.scenario-intro{display:grid;gap:6px}
+.scenario-intro h2,.scenario-intro p,.scenario-result h2,.scenario-result h3,.scenario-result p,.scenario-input p{margin:0}
+.scenario-intro h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+.scenario-intro p,.scenario-input p,.scenario-context{line-height:1.45;color:#715f52}
+.scenario-input,.scenario-result{border:1px solid #e1d1c1;border-radius:14px;display:grid;gap:12px;padding:16px;background:var(--milk,#fffcf7);min-width:0}
+.scenario-input label{display:grid;gap:6px;font-weight:600}
+.scenario-input label input,.scenario-input label select{width:100%;min-width:0;max-width:100%}
+.scenario-input .checklabel{display:flex;gap:8px;align-items:center;justify-content:flex-start;font-weight:400}.scenario-input .checklabel input{width:auto}
+.scenario-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.scenario-input .primary,.scenario-actions .primary{color:#fff;background:var(--tomato,#a52a24)}
+.scenario-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.scenario-result-head h2{scroll-margin-top:84px}
+.scenario-comparison{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));gap:0 8px;align-items:stretch}
+.scenario-comparison>*{padding:8px 0;border-bottom:1px solid #e1d1c1;align-content:center;overflow-wrap:anywhere;font-size:.92rem}.scenario-comparison b,.scenario-comparison strong{text-align:end}
+.scenario-change{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid #e1d1c1}
+.scenario-change>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.scenario-change small,.scenario-detail small{display:block;color:#715f52;font-size:.86rem}.scenario-change .textbtn{justify-self:start}
+.scenario-detail,.scenario-confirmation{display:flex;gap:10px;justify-content:space-between;align-items:center;min-width:0;overflow-wrap:anywhere;padding:7px 0}
+.scenario-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.scenario-actions button,.scenario-input button{min-height:44px}
+.scenario-return{justify-self:start}
+@media(max-width:600px){.scenario-input,.scenario-result{padding:12px}.scenario-fields{grid-template-columns:1fr}.scenario-actions .primary{flex-basis:100%}.scenario-comparison{gap:0 6px}.scenario-comparison>*{font-size:.85rem}}
+@media(min-width:1024px){.scenario-input{max-width:680px}.scenario-input .primary{justify-self:start;min-width:220px}.scenario-result{max-width:1000px}}
+
+.scenario-summary{display:grid;gap:4px;padding:9px 11px;background:#f7ece1;border-radius:9px}.scenario-summary small{color:#715f52;font-size:.86rem}.scenario-result-head h2{flex:1;min-width:0;font-size:clamp(1.1rem,3vw,1.65rem)}
+/* The named desktop planner grid has an explicit header area. Reset that
+   placement when Scenario Lab replaces the planner, otherwise auto-placement
+   can create an implicit narrow column beside the full-width header. */
+.kitchen-workspace .workspace-main .plan-page[data-scenario-open=true]>.plan-week-head,
+.kitchen-workspace .workspace-main .plan-page[data-scenario-open=true]>.food-scenario-workspace{
+ grid-area:auto;grid-column:1/-1;min-width:0;
+}
+.living-app .plan-page .food-scenario-workspace .primary{
+ color:var(--milk,#fff);background:var(--tomato,#a52a24);
+}
+@media(min-width:1024px){
+ .food-scenario-workspace .scenario-input{width:min(100%,680px);justify-self:center}
+ .food-scenario-workspace:has(.scenario-input) .scenario-intro{width:min(100%,680px);justify-self:center}
+ .food-scenario-workspace .scenario-result{width:min(100%,1000px);justify-self:center}
+ .food-scenario-workspace .scenario-return{justify-self:center}
+}
+/* The same local Plan tabs in the basket workspace replace nested shopping
+   segments in that view; ordinary shopping list navigation is unchanged. */
+.unified-shopping-page[data-basket-workspace=true]>.plan-workspace-tabs{min-width:0;width:100%;margin-bottom:4px;grid-column:1/-1;grid-row:2}
+.unified-shopping-page .plan-workspace-tabs button{color:var(--cocoa);min-height:44px}
+.unified-shopping-page .plan-workspace-tabs button[aria-pressed=true]{color:var(--tomato)}
+.meal-week-cta .meal-review-link{display:inline-flex;align-items:center;gap:5px;text-align:left;min-height:44px}
+@media(max-width:360px){.plan-workspace-tabs button{font-size:13px;overflow-wrap:anywhere}}
+@media(min-width:1024px){
+ /* Direct basket analysis is the main working area, not a narrow task list
+    with a competing sticky duplicate summary. Regular shopping stays split. */
+ .living-app .unified-shopping-page[data-basket-workspace=true]{grid-template-columns:minmax(0,1fr)}
+ .living-app .unified-shopping-page[data-basket-workspace=true]>.shopping-desktop-rows{grid-column:1/-1;grid-row:3;width:min(100%,1120px);justify-self:center}
+ .living-app .unified-shopping-page[data-basket-workspace=true]>.shopping-desktop-summary{grid-column:1/-1;grid-row:auto;position:static;width:min(100%,1120px);justify-self:center}
+}
