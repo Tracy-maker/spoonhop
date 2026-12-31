@@ -7,12 +7,12 @@ import {calendarWeek,householdDate} from './weeklyFinance.ts';
 import {createSmartBasketsAsync,applySmartBasket,isBasketCurrent,type SmartBasketDraft,type BasketMode} from './smartBasket.ts';
 import './design/smart-basket.css';
 
-export function SmartBasketPanel({state,recipes,date,onApply,onUndo,onPlan}:{state:State;recipes:Recipe[];date:string;onApply:(next:State)=>void;onUndo:()=>void;onPlan:()=>void}){
+export function SmartBasketPanel({state,recipes,date,onApply,onUndo,onPlan,initiallyOpen=false}:{state:State;recipes:Recipe[];date:string;onApply:(next:State)=>void;onUndo:()=>void;onPlan:()=>void;initiallyOpen?:boolean}){
  const zh=chinese(state.settings.language),t=(en:string,cn:string)=>zh?cn:en,txt=(en:string)=>tr(state.settings.language,en);
  const today=householdDate(state.settings).date,week=calendarWeek(date);
  const hasPlan=state.meals.some(m=>m.date>=today&&m.date>=week.start&&m.date<=week.end&&!m.completedAt&&!m.intent);
  const [showAll,setShowAll]=useState(false);
- const [open,setOpen]=useState(false),[busy,setBusy]=useState(false),[specials,setSpecials]=useState(false),[draft,setDraft]=useState<SmartBasketDraft|null>(null),[choice,setChoice]=useState<BasketMode>('balanced'),[error,setError]=useState(''),[applied,setApplied]=useState<State|null>(null);
+ const [open,setOpen]=useState(initiallyOpen),[busy,setBusy]=useState(false),[specials,setSpecials]=useState(false),[draft,setDraft]=useState<SmartBasketDraft|null>(null),[choice,setChoice]=useState<BasketMode>('balanced'),[error,setError]=useState(''),[applied,setApplied]=useState<State|null>(null);
  const token=useRef(0),heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>()=>{token.current++},[]);
  useEffect(()=>{if(draft){heading.current?.focus({preventScroll:true});heading.current?.scrollIntoView({block:'start',behavior:'instant'})}},[!!draft]);
