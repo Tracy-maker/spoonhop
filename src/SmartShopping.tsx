@@ -13,9 +13,9 @@ const units:Unit[]=['pcs','pack','g','kg','ml','L','portion'];
 type NoteDraft={name:string;store:string;observedOn:string;expiresOn:string;amount:string;quantity:string;unit:Unit;source:string;notes:string;region:string;confirmedPack:boolean};
 const initialDraft=(today:string):NoteDraft=>({name:'',store:'',observedOn:today,expiresOn:'',amount:'',quantity:'',unit:'pcs',source:'',notes:'',region:'',confirmedPack:false});
 const draftOf=(note:ShoppingOffer):NoteDraft=>({name:note.name,store:note.store,observedOn:note.observedOn,expiresOn:note.expiresOn||'',amount:note.amount===undefined?'':String(note.amount),quantity:note.quantity===undefined?'':String(note.quantity),unit:note.unit||'pcs',source:note.source||'',notes:note.notes||'',region:note.region||'',confirmedPack:!!note.confirmedPack});
-type Props={state:State;recipes:Recipe[];selectedDate:string;onBasketApply:(next:State)=>void;onUndo:()=>void;onPlan:()=>void;onPrices:()=>void;onOfferSave:(note:ShoppingOffer,expected:OfferExpectation)=>boolean;onOfferRemove:(note:ShoppingOffer)=>boolean};
+type Props={state:State;recipes:Recipe[];selectedDate:string;startBasketOpen?:boolean;onBasketApply:(next:State)=>void;onUndo:()=>void;onPlan:()=>void;onPrices:()=>void;onOfferSave:(note:ShoppingOffer,expected:OfferExpectation)=>boolean;onOfferRemove:(note:ShoppingOffer)=>boolean};
 
-export function SmartShopping({state,recipes,selectedDate,onBasketApply,onUndo,onPlan,onPrices,onOfferSave,onOfferRemove}:Props){
+export function SmartShopping({state,recipes,selectedDate,startBasketOpen,onBasketApply,onUndo,onPlan,onPrices,onOfferSave,onOfferRemove}:Props){
  const zh=chinese(state.settings.language),t=(en:string,cn:string)=>zh?cn:tr(state.settings.language,en);
  const today=householdDate(state.settings).date,week=calendarWeek(today);
  const hasWeekPlan=state.meals.some(m=>m.date>=week.start&&m.date<=week.end&&!m.intent);
@@ -44,7 +44,7 @@ export function SmartShopping({state,recipes,selectedDate,onBasketApply,onUndo,o
    {forecast.limit!==null&&<div className="smart-shopping-budget"><span>{t('Known spend + known menu estimate','已知消费 + 已知餐单预计')}</span><b>{money(forecast.knownTotal,'AUD')} / {money(forecast.limit,'AUD')}</b>{!forecast.complete&&<small>{t('Partial total · some prices are unknown','部分合计 · 存在未知价格')}</small>}</div>}
    <small>{t('Uses your confirmed purchase history and current meal plan; extra manual items are excluded from this weekly forecast. No live shelf prices.','根据已确认采购记录及本周餐单估算；本周预测不包含额外手动添加的商品，并非实时货架价格。')}</small>
   </section>
-  <SmartBasketPanel state={state} recipes={recipes} date={selectedDate} onApply={onBasketApply} onUndo={onUndo} onPlan={onPlan}/>
+  <SmartBasketPanel state={state} recipes={recipes} date={selectedDate} initiallyOpen={startBasketOpen} onApply={onBasketApply} onUndo={onUndo} onPlan={onPlan}/>
   <button type="button" className="secondary smart-shopping-history" onClick={onPrices}><BookOpen size={18} aria-hidden="true"/>{t('Compare recorded prices','比较历史实付价格')}</button>
   <section className="smart-shopping-sources" aria-labelledby={storesId}>
    <h3 id={storesId}>{t('Official supermarket catalogues','超市官方优惠目录')}</h3>
