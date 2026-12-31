@@ -1,4 +1,4 @@
-const {isApprovedGalleryRequest}=require('./approved-gallery.cjs');
+const {isApprovedGalleryRequest,isApprovedGalleryUrl}=require('./approved-gallery.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const root='http://127.0.0.1:4184',out=process.env.SPOON_PHASE3_SCREENS||'test-reports/screens/phase3';fs.mkdirSync(out,{recursive:true});
 (async()=>{const browser=await chromium.launch({args:['--no-sandbox'],...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{})});
@@ -16,11 +16,11 @@ const root='http://127.0.0.1:4184',out=process.env.SPOON_PHASE3_SCREENS||'test-r
   const nav=name=>page.locator('.workspace-navigation').getByRole('button',{name,exact:true}).click();
   await page.goto(root);await page.locator('.today-stage').waitFor();await nav('Cook');
   const find=page.getByRole('textbox',{name:'Find a recipe or ingredient'});if(!await find.isVisible())await page.getByRole('button',{name:'Find a recipe or ingredient',exact:true}).click();await find.fill('Roasted carrot chickpea tahini bowl');
-  const newCard=page.locator('.recipe-card').filter({hasText:'Roasted carrot chickpea tahini bowl'});await newCard.first().waitFor();assert.equal(await newCard.locator('img').count(),0);
+  const newCard=page.locator('.recipe-card').filter({hasText:'Roasted carrot chickpea tahini bowl'});await newCard.first().waitFor();assert((await newCard.locator('img').evaluateAll(ims=>ims.map(im=>im.getAttribute('src')))).every(isApprovedGalleryUrl),'only exact reviewed gallery art is allowed');
   await newCard.getByRole('button',{name:'View recipe'}).click();const reviewed=page.locator('dialog[open]');await reviewed.getByText('Nutrition estimate & ingredient notes',{exact:true}).click();await reviewed.getByText('2601 kJ',{exact:true}).waitFor();assert(await reviewed.getByText('21.9 g',{exact:true}).isVisible());assert(await reviewed.getByText(/Ingredient signals:.*sesame/).isVisible());
   await reviewed.getByText('See exact reference food forms & IDs',{exact:true}).click();await reviewed.getByText(/F009076/).waitFor();await reviewed.getByText(/F009076/).scrollIntoViewIfNeeded();await reviewed.screenshot({path:`${out}/${width}-tahini-reference.png`});await page.keyboard.press('Escape');await reviewed.waitFor({state:'hidden'});
   await find.fill('Apple & yoghurt porridge');
-  const card=page.locator('.recipe-card').filter({hasText:'Apple & yoghurt porridge'});await card.first().waitFor();assert.equal(await card.locator('img').count(),0);
+  const card=page.locator('.recipe-card').filter({hasText:'Apple & yoghurt porridge'});await card.first().waitFor();assert((await card.locator('img').evaluateAll(ims=>ims.map(im=>im.getAttribute('src')))).every(isApprovedGalleryUrl),'only exact reviewed gallery art is allowed');
   await card.getByRole('button',{name:'View recipe'}).click();const modal=page.locator('dialog[open]');await modal.getByText('Nutrition estimate & ingredient notes',{exact:true}).click();await modal.getByText('1570 kJ',{exact:true}).waitFor();
   assert(await modal.getByText('13.9 g',{exact:true}).isVisible());await modal.getByText('1570 kJ',{exact:true}).scrollIntoViewIfNeeded();await modal.screenshot({path:`${out}/${width}-nutrition-values.png`});await modal.getByLabel('Servings',{exact:true}).fill('4');assert(await modal.getByText('1570 kJ',{exact:true}).isVisible());
   await modal.getByText('See exact reference food forms & IDs',{exact:true}).click();await modal.getByText(/F006143/).waitFor();assert(await modal.getByText(/Food Standards Australia New Zealand/).isVisible());await modal.getByText('Cooking method',{exact:true}).click();assert(await modal.getByText(/Core and dice the unpeeled apple/).isVisible());
