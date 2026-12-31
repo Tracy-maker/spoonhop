@@ -91,3 +91,15 @@
 .settings-information .settings-guide-entry{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--cocoa);padding:8px 0;font-weight:650}.settings-guide-entry svg:last-child{margin-left:auto}.kitchen-guide ol{padding-left:1.4rem;margin:.4rem 0 .8rem}.kitchen-guide li{margin:.35rem 0;line-height:1.45}
 
 .product-information-content .info-action{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;text-decoration:none;min-height:44px}
+/* Editorial kitchen reference, not an additional navigation surface. */
+.decision-guide-links{display:grid;gap:8px;margin:10px 0 18px}
+.decision-guide-links button{display:flex;align-items:center;justify-content:space-between;min-height:44px;text-align:left;margin:0}
+.decision-guide-steps{padding-left:1.35rem;line-height:1.55}.decision-guide-steps li{margin:.5rem 0}
+@media(min-width:1024px){
+ .living-app .product-footer{background:linear-gradient(115deg,#f7eee2,#eee0d1);border-top:2px solid #d8bea6}
+ .footer-wordmark{color:var(--cocoa);position:relative;display:inline-block;padding-bottom:5px}
+ .footer-wordmark::after{content:'';position:absolute;left:3px;bottom:1px;width:38%;height:3px;border-radius:0 0 85% 50%;background:var(--tomato)}
+ .footer-positioning{display:block;color:var(--cocoa);font-size:13px;font-weight:600;margin-top:3px}
+ .footer-information-grid h3{color:var(--tomato);letter-spacing:.025em}
+ .footer-information-grid button:focus-visible,.footer-bottom button:focus-visible{outline:2px solid var(--porcelain);outline-offset:3px}
+}

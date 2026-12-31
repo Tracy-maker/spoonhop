@@ -36,15 +36,17 @@ export function SmartShopping({state,recipes,selectedDate,startBasketOpen,onBask
   if(onOfferSave(note,expected))cancel();
  };
  const directory=(entries:readonly {name:string;url:string;en:string;zh:string}[])=><ul className="shopping-source-list">{entries.map(row=><li key={row.name}><a href={row.url} target="_blank" rel="noopener noreferrer"><span><strong>{row.name}</strong><small>{t(row.en,row.zh)}</small></span><ArrowUpRight aria-hidden="true" size={17}/><span className="shopping-sr-only">{t('(opens in a new tab)','（在新标签页打开）')}</span></a></li>)}</ul>;
+ const basket=<SmartBasketPanel key={selectedDate} state={state} recipes={recipes} date={selectedDate} initiallyOpen={startBasketOpen} onApply={onBasketApply} onUndo={onUndo} onPlan={onPlan}/>;
  return <section className="smart-shopping" aria-labelledby={headingId}>
   <header className="smart-shopping-head"><div><p className="smart-shopping-kicker">{t('Australian household','澳洲家庭')}</p><h2 id={headingId}>{t('Shop with a plan','按餐单聪明购物')}</h2><p>{t('Make the week’s menu work with your budget.','让每周餐单符合家庭预算。')}</p></div><CalendarDays aria-hidden="true" size={27}/></header>
+  {startBasketOpen&&basket}
   <section className="smart-shopping-forecast" aria-label={t('This week’s menu estimate','本周餐单预计采购')}>
    <div><span>{t('This week’s menu estimate','本周餐单预计采购')}</span><strong data-testid="smart-week-estimate">{!hasWeekPlan?t('No meals planned this week','本周尚未安排餐食'):forecast.lines.length===0?t('No missing menu ingredients','餐单无需补充食材'):forecast.lines.length===forecast.unknownPlanned?t('Price unknown','价格未知'):money(forecast.knownPlanned,'AUD')}</strong><small>{week.start} – {week.end}</small></div>
    {forecast.unknownPlanned>0&&<p className="smart-shopping-unknown">{forecast.unknownPlanned} {t('ingredient(s) with unknown prices · estimate incomplete','项食材价格未知 · 预计金额不完整')}</p>}
    {forecast.limit!==null&&<div className="smart-shopping-budget"><span>{t('Known spend + known menu estimate','已知消费 + 已知餐单预计')}</span><b>{money(forecast.knownTotal,'AUD')} / {money(forecast.limit,'AUD')}</b>{!forecast.complete&&<small>{t('Partial total · some prices are unknown','部分合计 · 存在未知价格')}</small>}</div>}
    <small>{t('Uses your confirmed purchase history and current meal plan; extra manual items are excluded from this weekly forecast. No live shelf prices.','根据已确认采购记录及本周餐单估算；本周预测不包含额外手动添加的商品，并非实时货架价格。')}</small>
   </section>
-  <SmartBasketPanel state={state} recipes={recipes} date={selectedDate} initiallyOpen={startBasketOpen} onApply={onBasketApply} onUndo={onUndo} onPlan={onPlan}/>
+  {!startBasketOpen&&basket}
   <button type="button" className="secondary smart-shopping-history" onClick={onPrices}><BookOpen size={18} aria-hidden="true"/>{t('Compare recorded prices','比较历史实付价格')}</button>
   <section className="smart-shopping-sources" aria-labelledby={storesId}>
    <h3 id={storesId}>{t('Official supermarket catalogues','超市官方优惠目录')}</h3>

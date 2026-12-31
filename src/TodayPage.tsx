@@ -1,4 +1,5 @@
 import {regionLabel} from './locale.ts';
+import {adaptiveSignals} from './adaptivePlan.ts';
 import {householdDate,weeklyBudgetSnapshot} from './weeklyFinance.ts';
 import {useEffect,useMemo,useState,type ReactNode} from 'react';
 import {Refrigerator,CookingPot,ChevronRight,MapPin,ChevronDown,CircleUserRound,ScanLine,ShoppingBasket,Plus,Archive,CalendarDays,Wallet,Utensils,Leaf,Clock,Globe2} from 'lucide-react';
@@ -13,7 +14,7 @@ import './design/today.css';
 import './design/meal-home.css';
 import {useHandheldCapture} from './DeviceCapture.tsx';
 
-type Props={state:State;recipes:Recipe[];ready:boolean;attention:Batch[];outstanding:number;onFridge:()=>void;onPantry:()=>void;onCook:()=>void;onRecipe:(r:Recipe)=>void;onCreateWeek:(date:string)=>void;onCuisine:(group:string)=>void;onBudget:()=>void;onScan:()=>void;onShopping:()=>void;onAdd:()=>void;onViewFridge:()=>void;onDemo:()=>void;dayPlan:ReactNode;children:ReactNode};
+type Props={state:State;recipes:Recipe[];ready:boolean;attention:Batch[];outstanding:number;onFridge:()=>void;onPantry:()=>void;onCook:()=>void;onRecipe:(r:Recipe)=>void;onCreateWeek:(date:string)=>void;onReviewWeek:(date:string)=>void;onCuisine:(group:string)=>void;onBudget:()=>void;onScan:()=>void;onShopping:()=>void;onAdd:()=>void;onViewFridge:()=>void;onDemo:()=>void;dayPlan:ReactNode;children:ReactNode};
 export function TodayHeader({state,onSettings}:{state:State;onSettings:()=>void}){
  const t=(x:string)=>tr(state.settings.language,x);
  return <header className="today-header"><div className="today-wordmark" aria-label="SpoonHop">SpoonHop<svg viewBox="0 0 51 9" aria-hidden="true"><path d="M2 3 Q12 8 24 5 L49 1 Q48 4 44 4 L24 8 Q11 10 2 5Z" fill="currentColor"/></svg></div><button className="today-region" onClick={onSettings} aria-label={[regionLabel(state.settings),state.settings.currency].filter(Boolean).join(' · ')}><MapPin size={17}/><span>{regionLabel(state.settings)}</span><ChevronDown size={15}/></button><button className="today-profile" onClick={onSettings} aria-label={t('Settings')}><CircleUserRound size={27} strokeWidth={1.6}/></button></header>
@@ -34,9 +35,10 @@ export function TodayPage(p:Props){
  const groups=useMemo(()=>cookbookGroups(p.recipes).filter(([g])=>g!=='Any cuisine'),[p.recipes]);
  const cuisineOfWeek=useMemo(()=>weeklyCuisine(p.recipes,today),[p.recipes,today]);
  const mealsOfWeek=state.meals.filter(m=>m.date>=budget.week.start&&m.date<=budget.week.end&&m.recipeId&&!m.intent).length;
+ const reviewSignal=useMemo(()=>p.ready&&mealsOfWeek?adaptiveSignals(state,p.recipes,today,today):null,[state.batches,state.meals,state.logs,state.settings,state.customRecipes,p.recipes,today,p.ready,mealsOfWeek]);
  const scene=sceneIllustration('kitchen-counter');
  const themeInfo=themeDetail[theme];
- const weekly=<section className="meal-week-cta" aria-labelledby="today-create-week"><div className="meal-week-cta-copy"><p className="meal-eyebrow">{copy('Plan ahead','提前安排')}</p><h2 id="today-create-week">{copy('Create My Weekly Menu','创建一周餐单')}</h2><p>{copy('Make a draft from your preferences, household size, budget and ingredients. Confirm before saving.','按喜好、家庭人数、预算和食材生成草稿，确认后才保存。')}</p></div><button className="meal-week-action" onClick={()=>p.onCreateWeek(today)}><CalendarDays size={19}/>{copy('Create My Weekly Menu','创建一周餐单')}<ChevronRight size={18}/></button>{mealsOfWeek>0&&<span className="meal-week-count">{copy(mealsOfWeek+' meals already planned',mealsOfWeek+' 餐已安排')}</span>}</section>;
+ const weekly=<section className="meal-week-cta" aria-labelledby="today-create-week"><div className="meal-week-cta-copy"><p className="meal-eyebrow">{copy('Plan ahead','提前安排')}</p><h2 id="today-create-week">{copy('Create My Weekly Menu','创建一周餐单')}</h2><p>{copy('Make a draft from your preferences, household size, budget and ingredients. Confirm before saving.','按喜好、家庭人数、预算和食材生成草稿，确认后才保存。')}</p></div><button className="meal-week-action" onClick={()=>p.onCreateWeek(today)}><CalendarDays size={19}/>{copy('Create My Weekly Menu','创建一周餐单')}<ChevronRight size={18}/></button>{mealsOfWeek>0&&<span className="meal-week-count">{copy(mealsOfWeek+' meals already planned',mealsOfWeek+' 餐已安排')}</span>}{reviewSignal&&reviewSignal.editable>0&&reviewSignal.why.length>0&&<button type="button" className="textbtn meal-review-link" onClick={()=>p.onReviewWeek(today)}>{copy('Review this week’s meals','核对本周餐食')}<ChevronRight size={15}/></button>}</section>;
  const explore=<section className="meal-discovery" aria-labelledby="today-discovery-title">
   <header className="meal-section-heading"><div><p className="meal-eyebrow">{copy('Find your next favourite','寻找下一道喜欢的菜')}</p><h2 id="today-discovery-title">{copy('What sounds good?','今天想吃什么？')}</h2></div><button className="textbtn" onClick={p.onCook}>{copy('All recipes','所有菜谱')}<ChevronRight size={16}/></button></header>
   <div className="meal-theme-tabs" aria-label={copy('Menu themes','餐单主题')}>{themes.map(k=>{const item=themeDetail[k],Icon=item.Icon;return <button type="button" key={k} aria-pressed={theme===k} onClick={()=>{setTheme(k);setGroup('')}}><Icon size={18} aria-hidden="true"/><span>{copy(item.en,item.cn)}</span></button>})}</div>

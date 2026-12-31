@@ -1,4 +1,6 @@
-# Independent Australian grocery illustration assets
+# Independent Australian grocery illustration assets (historical staging guide)
+
+**Current state:** the reviewed assets are hosted on the approved independent Firebase Hosting Spark gallery. See [the hosted-gallery release evidence](hosted-gallery-release.md) for the active origin and full 401/150 mappings. The staging checklist below describes how activation was verified, not outstanding uploads.
 
 The 32 bundled ingredient illustrations remain unchanged. The 369 new reviewed WebP cutouts are staged outside Git and outside user storage. The production registry is deliberately empty until an independent, account-confirmed no-charge static host is available. No R2 allocation, Worker code, D1/database binding, Firebase Storage bucket, or runtime image-generation API is needed. Firebase Hosting Spark uses a hard no-cost limit; exceeding limits pauses deployment/serving rather than enabling charges. Verify the exact project is Spark before using it (do not enable Blaze).
 

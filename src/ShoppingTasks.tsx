@@ -8,19 +8,21 @@ import {needDisplayName} from './food-names.ts';
 import {estimateShoppingItem} from './business.ts';
 import {estimatePlannedPurchase} from './weeklyFinance.ts';
 import {money,type Shop,type State,type Unit,type Need,type Recipe,type ShoppingOffer} from './model.ts';
+import {PlanWorkspaceTabs,type PlanWorkspace} from './PlanWorkspaceTabs.tsx';
 import {SmartShopping} from './SmartShopping.tsx';
 import type {OfferExpectation} from './shoppingOffers.ts';
 import './design/shopscan-unified.css';
 import {useWorkspaceLayout,useHandheldCapture} from './DeviceCapture.tsx';
 
 const units:Unit[]=['pcs','g','kg','ml','L','portion','pack'];
-type Props={state:State;recipes:Recipe[];selectedDate:string;startBasketOpen?:boolean;onBasketApply:(next:State)=>void;onUndo:()=>void;onOfferSave:(note:ShoppingOffer,expected:OfferExpectation)=>boolean;onOfferRemove:(note:ShoppingOffer)=>boolean;onBack:()=>void;onAdd:(n:Need)=>void;onQuantity:(s:Shop,qty:number)=>boolean;onPurchase:(s:Shop)=>void;onToggle:(s:Shop,bought:boolean)=>void;onRemove:(s:Shop)=>void;onScan:()=>void;onPrices:()=>void;onBuild:()=>void};
+type Props={state:State;recipes:Recipe[];selectedDate:string;startBasketOpen?:boolean;onPlanWorkspace:(view:PlanWorkspace)=>void;onBasketApply:(next:State)=>void;onUndo:()=>void;onOfferSave:(note:ShoppingOffer,expected:OfferExpectation)=>boolean;onOfferRemove:(note:ShoppingOffer)=>boolean;onBack:()=>void;onAdd:(n:Need)=>void;onQuantity:(s:Shop,qty:number)=>boolean;onPurchase:(s:Shop)=>void;onToggle:(s:Shop,bought:boolean)=>void;onRemove:(s:Shop)=>void;onScan:()=>void;onPrices:()=>void;onBuild:()=>void};
 
-export function ShoppingTasks({state,recipes,selectedDate,startBasketOpen,onBasketApply,onUndo,onOfferSave,onOfferRemove,onBack,onAdd,onQuantity,onPurchase,onToggle,onRemove,onScan,onPrices,onBuild}:Props){
+export function ShoppingTasks({state,recipes,selectedDate,startBasketOpen,onPlanWorkspace,onBasketApply,onUndo,onOfferSave,onOfferRemove,onBack,onAdd,onQuantity,onPurchase,onToggle,onRemove,onScan,onPrices,onBuild}:Props){
  const t=(x:string)=>tr(state.settings.language,x),wide=useWorkspaceLayout(),capture=useHandheldCapture();
  const [adding,setAdding]=useState(false),[editingQty,setEditingQty]=useState<{id:string;qty:string}|null>(null);
  const [searching,setSearching]=useState(false),[query,setQuery]=useState('');
  const [kind,setKind]=useState<'pending'|'bought'|'smart'>(startBasketOpen?'smart':'pending'),[name,setName]=useState(''),[qty,setQty]=useState(1),[unit,setUnit]=useState<Unit>('pcs');
+ const basketWorkspace=!!startBasketOpen&&kind==='smart';
  const pending=state.shopping.filter(i=>!i.bought),bought=state.shopping.filter(i=>i.bought),totals=new Map<string,number>();
  let unknown=0;
  const estimate=(item:Shop)=>{const observed=estimateShoppingItem(state,item);if(!observed)return null;const projected=item.source==='plan'?estimatePlannedPurchase(state,item):undefined;return {...observed,amount:projected?.amount??observed.amount,buyQty:projected?.buyQty??item.qty,basis:projected?.basis||'recorded rate'};};
@@ -51,10 +53,10 @@ export function ShoppingTasks({state,recipes,selectedDate,startBasketOpen,onBask
    {i.source!=='plan'&&<button className="iconbtn shopping-remove" aria-label={(chinese(state.settings.language)?'删除':'Delete')+' '+name} onClick={()=>onRemove(i)}><X size={17}/></button>}
   </article>
  };
- return <section className="living-shopping-page unified-shopping-page" id="shopping-list" aria-label={t('Shopping list')}>
-  <header className="shopping-page-title"><button className="iconbtn" onClick={onBack} aria-label={t('Close shopping list')} title={t('Close shopping list')}><ChevronLeft size={24}/></button><h1>{t('Shopping list')}</h1><button className="iconbtn" onClick={()=>{setSearching(x=>!x);setQuery('')}} disabled={kind==='smart'} aria-expanded={kind!=='smart'&&searching} aria-label={t('Search ingredients')}><Search size={23}/></button></header>
+ return <section className="living-shopping-page unified-shopping-page" data-basket-workspace={basketWorkspace} id="shopping-list" aria-label={t('Shopping list')}>
+  <header className="shopping-page-title"><button className="iconbtn" onClick={onBack} aria-label={t('Close shopping list')} title={t('Close shopping list')}><ChevronLeft size={24}/></button><h1>{basketWorkspace?(chinese(state.settings.language)?'智能采购':'Smart Basket'):t('Shopping list')}</h1>{basketWorkspace?<button className="iconbtn" type="button" onClick={()=>{setKind('pending');setSearching(false);setQuery('')}} aria-label={t('Open shopping list')} title={t('Open shopping list')}><ShoppingCart size={23}/></button>:<button className="iconbtn" onClick={()=>{setSearching(x=>!x);setQuery('')}} disabled={kind==='smart'} aria-expanded={kind!=='smart'&&searching} aria-label={t('Search ingredients')}><Search size={23}/></button>}</header>
   {kind!=='smart'&&searching&&<div className="shopping-search"><Search size={18}/><input autoFocus aria-label={t('Search ingredients')} placeholder={t('Search ingredients')} value={query} onChange={e=>setQuery(e.target.value)}/></div>}
-  <div className="shopping-segments smart-shopping-segments"><button aria-pressed={kind==='pending'} onClick={()=>setKind('pending')}>{t('To buy')} · {pending.length}</button><button aria-pressed={kind==='bought'} onClick={()=>setKind('bought')}>{t('Bought')}{bought.length>0?' · '+bought.length:''}</button><button aria-pressed={kind==='smart'} onClick={()=>{setKind('smart');setSearching(false);setQuery('')}}>{chinese(state.settings.language)?'智能采购':t('Smart shopping')}</button></div>
+  {basketWorkspace?<PlanWorkspaceTabs language={state.settings.language} view="basket" onSelect={onPlanWorkspace}/>:<div className="shopping-segments smart-shopping-segments"><button aria-pressed={kind==='pending'} onClick={()=>setKind('pending')}>{t('To buy')} · {pending.length}</button><button aria-pressed={kind==='bought'} onClick={()=>setKind('bought')}>{t('Bought')}{bought.length>0?' · '+bought.length:''}</button><button aria-pressed={kind==='smart'} onClick={()=>{setKind('smart');setSearching(false);setQuery('')}}>{chinese(state.settings.language)?'智能采购':t('Smart shopping')}</button></div>}
   <div className="shopping-desktop-rows">{kind==='smart'?<SmartShopping state={state} recipes={recipes} selectedDate={selectedDate} startBasketOpen={startBasketOpen} onBasketApply={onBasketApply} onUndo={onUndo} onPlan={onBack} onPrices={onPrices} onOfferSave={onOfferSave} onOfferRemove={onOfferRemove}/>:<>{kind==='pending'&&rows.some(x=>x.source==='plan')&&<section className="shopping-group"><h2>{t('For your meal plan')}</h2>{rows.filter(x=>x.source==='plan').map(render)}</section>}
   {rows.some(x=>x.source!=='plan')&&<section className="shopping-group"><h2>{t(kind==='pending'?'Other groceries':'Bought manually')}</h2>{rows.filter(x=>x.source!=='plan').map(render)}</section>}
   {!rows.length&&<div className="empty">{allRows.length&&query.trim()?(chinese(state.settings.language)?'暂无匹配食材。':'No matching ingredients.'):t(kind==='pending'?'No outstanding shopping tasks.':'No completed manual shopping tasks yet.')}</div>}
