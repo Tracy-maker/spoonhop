@@ -17,7 +17,7 @@ export type Meal={id:string;date:string;slot:'Breakfast'|'Lunch'|'Dinner';recipe
 export type Shop={id:string;name:string;qty:number;unit:Unit;bought:boolean;source?:'manual'|'plan';purchasedQty?:number;productKey?:string};
 // Personal observations are not Purchase logs or pricing evidence. The
 // optional field keeps existing v1 kitchens readable without a migration.
-export type ShoppingOffer={id:string;name:string;store:string;observedOn:string;expiresOn?:string;currency:'AUD';amount?:number;quantity?:number;unit?:Unit;source?:string;notes?:string};
+export type ShoppingOffer={id:string;name:string;store:string;observedOn:string;expiresOn?:string;currency:'AUD';amount?:number;quantity?:number;unit?:Unit;source?:string;notes?:string;region?:string;confirmedPack?:true};
 export const maxShoppingOffers=100;
 
 export const australianStates=['NSW','VIC','QLD','WA','SA','TAS','NT','ACT'] as const;
@@ -157,9 +157,10 @@ function foodValid(f:unknown):boolean{
 }
 const distinct=(v:unknown[])=>new Set(v.map(x=>(x as {id:string}).id)).size===v.length;
 export function validShoppingOffer(v:unknown):v is ShoppingOffer{
- if(!obj(v)||!only(v,'id name store observedOn expiresOn currency amount quantity unit source notes')||!id(v.id)||!text(v.name,160)||!v.name.trim()||!text(v.store,120)||!v.store.trim()||v.currency!=='AUD'||!validCalendarDate(v.observedOn)||!v.observedOn)return false;
+ if(!obj(v)||!only(v,'id name store observedOn expiresOn currency amount quantity unit source notes region confirmedPack')||!id(v.id)||!text(v.name,160)||!v.name.trim()||!text(v.store,120)||!v.store.trim()||v.currency!=='AUD'||!validCalendarDate(v.observedOn)||!v.observedOn)return false;
  if(v.expiresOn!==undefined&&(!validCalendarDate(v.expiresOn)||!v.expiresOn||v.expiresOn<v.observedOn))return false;
- if(v.source!==undefined&&!text(v.source,250)||v.notes!==undefined&&!text(v.notes,500))return false;
+ if(v.source!==undefined&&!text(v.source,250)||v.notes!==undefined&&!text(v.notes,500)||v.region!==undefined&&(!text(v.region,120)||!v.region.trim())||v.confirmedPack!==undefined&&v.confirmedPack!==true)return false;
+ if(v.confirmedPack===true&&(!v.expiresOn||!v.region||!v.source||!v.source.trim()||v.amount===undefined||v.quantity===undefined||v.unit===undefined))return false;
  // An observed amount must name its quantity and unit. No price = unknown;
  // do not fabricate a unit price from incomplete note evidence.
  const noPrice=v.amount===undefined&&v.quantity===undefined&&v.unit===undefined;

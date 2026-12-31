@@ -17,7 +17,7 @@ test('AU Monday calendar, Perth delay and Melbourne DST civil dates',()=>{
 });
 test('weekly basket pays whole confirmed pack while stock use is not new cash spend',()=>{
  const s=purchaseGroceries(start(),[{...egg,id:'pack',name:'flour',qty:500,unit:'g',paid:4,food:{category:'Pantry',tags:[],processing:'Shelf-stable',country:'AU',package:{kind:'bag',count:1,perPack:500,unit:'g'}}}],[]);
- const need={name:'flour',qty:300,unit:'g'} as const;assert.deepEqual(estimatePlannedPurchase(s,need,today),{need,buyQty:500,amount:4,basis:'whole pack',store:'Coles',date:today});
+ const need={name:'flour',qty:300,unit:'g'} as const;assert.deepEqual(estimatePlannedPurchase(s,need,today),{need,buyQty:500,amount:4,basis:'whole pack',packageQty:500,sourceType:'historical',region:'Australia',store:'Coles',date:today});
  const budget=weeklyBudgetSnapshot(s,today,[need,{name:'unknown food',qty:1,unit:'pcs'}],100,today);assert.equal(budget.actual,4);assert.equal(budget.knownPlanned,4);assert.equal(budget.projectedRemainingKnown,92);assert.equal(budget.unknownPlanned,1);assert.equal(budget.complete,false);assert.equal(s.settings.groceryBudget?.amount,500);
 });
 test('one inventory reservation ledger prevents six eggs from being consumed three times; apply preserves actual stock and manual shopping',()=>{

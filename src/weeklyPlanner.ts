@@ -33,7 +33,7 @@ export function createWeekDraft(s:State,recipes:Recipe[],prefs:WeekPreferences,t
   const forceKey=cellKey({date,slot}),forced=prefs.forcedRecipes&&Object.hasOwn(prefs.forcedRecipes,forceKey)?prefs.forcedRecipes[forceKey]:undefined;
   const eligible=(engine.eligible.get(slot)||[]).filter(r=>forced?r.id===forced:prefs.allowRepeats||!used.has(r.id));
   const admitted=engine.admit(working,eligible);
-  const candidates=admitted?engine.rank(working,current,eligible,r=>({id:old?.id||`draft-${date}-${slot}`,date,slot,recipeId:r.id,servings:prefs.servings}),used):[];
+  const candidates=admitted?engine.rank(working,current,eligible,r=>({id:old?.id||`draft-${date}-${slot}`,date,slot,recipeId:r.id,servings:prefs.retainMealServings&&old?old.servings:prefs.servings}),used):[];
   const choice=engine.choose(candidates,!!forced);
   if(!choice){
    if(old){working.push(old);used.add(old.recipeId);current=engine.evaluate(working);}

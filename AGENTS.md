@@ -72,3 +72,12 @@ filling unplanned cells. Preserve locks, completed meals, dining-out/skipped
 intent, real stock, spending and manual shopping. Never apply a stale comparison;
 undo only the exact still-current action. Keep Phase 2 in a separate review PR
 and owner-only preview; wait for explicit release approval before Main or Pages.
+
+## Household Food Optimisation — Phase 3
+Follow [Smart Basket](docs/decision-engine-phase3.md). Compare three genuine
+shared-engine objectives with identical planned dates and portions. Optional
+confirmed local pack observations require provenance, region, expiry and
+explicit opt-in; never treat them as actual spending or live retailer data.
+Distinguish unknown prices and complete comparable forecasts. Preserve real
+stock, logs, locks, meals and manual shopping; apply only a reviewed current
+menu and guard undo. Independent PR/review only; no release without approval.
