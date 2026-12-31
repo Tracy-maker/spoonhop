@@ -3,4 +3,4 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(self), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: base-uri 'self'; object-src 'none'; connect-src 'self' blob:; worker-src 'self' blob:
+  Content-Security-Policy: base-uri 'self'; object-src 'none'

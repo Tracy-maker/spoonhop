@@ -11,6 +11,6 @@ test('permanent design governance: exact approved palette, canonical styles, no 
  assert.doesNotMatch(sources,/@fontsource\/|import ['"]\.\/(?:style|redesign|mobile-first|household|companion|cook-session|cooking-experience|fridge-redesign|immersive-scene)\.css/);
  assert.ok(!readdirSync('src').some(n=>n.endsWith('.css')));
  const manifest=JSON.parse(readFileSync('public/manifest.webmanifest','utf8'));assert.equal(manifest.theme_color,'#FFFDF9');assert.equal(manifest.background_color,'#FFFDF9');
- const mark=readFileSync('public/spoon.svg','utf8');for(const color of ['#F4C86A','#B8332D','#FFFDF9'])assert.ok(mark.includes(color));
+ const mark=readFileSync('public/spoon.svg','utf8');for(const color of ['#963c37','#fff8ec','#d8a391'])assert.ok(mark.includes(color));assert.ok(!mark.toLowerCase().includes('#f4c86a'));
  assert.ok(readFileSync('AGENTS.md','utf8').includes('docs/ui-ux-design-system.md'));
 });

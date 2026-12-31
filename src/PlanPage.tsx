@@ -14,6 +14,7 @@ type Props={
  state:State;
  recipes:Recipe[];
  selectedDate:string;
+ initialWeeklyOpen?:boolean;
  onDate:(date:string)=>void;
  onOpen:(recipe:Recipe,meal:Meal)=>void;
  onChange:(meal:Meal)=>void;
@@ -27,9 +28,9 @@ type Props={
 };
 const mealSlots=['Breakfast','Lunch','Dinner'] as const;
 
-export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onChange,onRemove,onMove,onChoose,onShopping,onWeeklyApply,onLock,onDisposition}:Props){
+export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=false,onDate,onOpen,onChange,onRemove,onMove,onChoose,onShopping,onWeeklyApply,onLock,onDisposition}:Props){
  const [dragging,setDragging]=useState<string|null>(null);
- const language=state.settings.language,wide=useWorkspaceLayout(),[dayDetails,setDayDetails]=useState(false),[weeklyOpen,setWeeklyOpen]=useState(false);
+ const language=state.settings.language,wide=useWorkspaceLayout(),[dayDetails,setDayDetails]=useState(false),[weeklyOpen,setWeeklyOpen]=useState(initialWeeklyOpen);
  const t=(key:string)=>tr(language,key);
  const locale=appLocale(language);
  const dateText=(date:string,options:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(locale,options);
@@ -60,7 +61,7 @@ export default function PlanPage({state,recipes,selectedDate,onDate,onOpen,onCha
     <span><ShoppingBasket size={23} strokeWidth={1.7}/><strong>{countLabel}</strong></span>
     <button type="button" onClick={onShopping} aria-label={t('Shopping list')}>{t('Shopping list')}<ChevronRight size={16} strokeWidth={1.8}/></button>
   </section>
-  <WeeklyPlannerPanel key={week.start} s={state} recipes={recipes} selected={selectedDate} onApply={onWeeklyApply} onOpenChange={setWeeklyOpen}/>
+  <WeeklyPlannerPanel key={week.start} initiallyOpen={initialWeeklyOpen} s={state} recipes={recipes} selected={selectedDate} onApply={onWeeklyApply} onOpenChange={setWeeklyOpen}/>
   <div className="plan-date-strip" ref={dateRange} aria-label={chinese(language)?'本周日期':'Week dates'}>
     {week.days.map(d=>{
       const planned=state.meals.some(m=>m.date===d),current=d===selectedDate;

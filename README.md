@@ -1,5 +1,54 @@
-# SpoonHop — The Living Kitchen, Australia 🇦🇺
+# SpoonHop
 
-Official public showcase of SpoonHop from approved region/language source dd674df5a09f9781f49ac15536592297d0345864 (Main release 3b52d160335e226b940476e48b7f4b164b5243fd). Australia/AUD remain fixed, local area is optional, and additional Traditional Chinese, Japanese, Korean and Vietnamese interface languages have 151 common UI phrases each with English fallback. Today shows the three daily meal slots first with explicit, inventory-aware unconfirmed suggestions; weekly planner, kitchen journal and help are reorganized for each screen size. Weekly menu proposals, locked meals and skip/eat-out choices, stock reservations, and optional weekly AUD grocery budget are available without changing actual stock or purchase history until actual use is confirmed. Unknown prices remain explicitly incomplete. Phone and iPad retain camera/receipt tools; desktop uses manual/batch entry, typed barcodes, uploaded receipt images and pasted receipt text, plus actual daily meals. All devices share the domain rules, AUD new purchases, 401 generic grocery entries and 150 recipes. 100 measured recipes include AFCD estimates with source forms and explicit ingredient signals; original 50 recipes preserve unknown nutrition. No clinical or allergy-safety guarantee.
+The Living Kitchen. A mobile-first progressive web application for Australian households: groceries, expiry tracking, international recipes, cooking, meal plans, purchase prices and reducing food waste. Use a phone or iPad in the kitchen and a computer for planning and management.
 
-This static GitHub Pages distribution keeps its existing isolated browser database and cache namespace. There is no private account, cloud sync, Worker, R2 or live provider lookup. The private kitchen remains separate. Existing browser records and original historical currencies are preserved. Only reviewed existing art is shipped; missing catalogue art uses the text-only fallback. Cloud artwork storage remains pending verified free hosting; no billing service is enabled. The full source branch runs account/security/Worker tests; public tests separately verify local functionality, static transport denial, and PWA/asset behavior.
+## Run locally
+Node 22+. Run `npm ci`, `npm test`, `npm run build`. For development, run `npm run dev`. Build automatically prepares OCR files from pinned npm dependencies. No paid API key or account required.
+
+## Current market: Australia
+SpoonHop is focused on Australian kitchens (AUD for new purchases; historical currencies remain unchanged). The generic Australian grocery catalogue is independent of retailer SKU/price feeds: [scope and artwork status](docs/australia-catalogue.md). Phone-first, tablet and desktop remain supported; English and Simplified Chinese remain selectable.
+
+## Current prototype
+- Five main views: Today, Fridge, Cook, Plan, Kitchen.
+- Account-isolated cloud-first D1 when enabled; legacy device storage is retained only for guest fallback and explicit migration. Import/export and PWA app shell.
+- Manual grocery entry, barcode decoding, Open Food Facts product query, receipt OCR (English, Simplified Chinese, Japanese, German), editable extracted lines and per-batch data.
+- Australian AUD purchase preferences (original historical purchase currency retained), recipe matching with near-expiry priority, manually defined cuisines, saved recipes, serving scaling, cooking timer, ingredient deduction, meal planning, shopping list, local purchase ledger.
+- Recipe catalog is a small editorial starter set, not global completeness. No AI-generated recipe or live price guarantee. Dish photos can suggest a limited set of visible foods or locally read magazine titles; user confirmation is required.
+- Cloud sync uses owner-account D1 records with explicit activation and atomic revision checks. Open Prices queries published observations on demand; coverage is limited. The optional local COCO-SSD model identifies a small set of visible foods without uploading photos. No paid AI or retailer credentials.
+
+## Security and privacy
+No analytics or third-party trackers. Food photos and OCR images processed in the browser. The optional barcode lookup sends only a barcode to Open Food Facts; no secret is embedded. User records are stored locally by origin, not treated as cross-account storage. Export/import is explicit; backup is personal data. No secrets, receipts, real private data or generated dependencies in Git. ASVS coverage and real-device sync are not verified. Use-by expired ingredients excluded; confirm actual label and storage, and check allergens yourself.
+
+## Sources and licences
+Open Food Facts: https://world.openfoodfacts.org (ODbL data; attribution and compatible reuse required). Product availability varies. Tesseract.js and language data provide local OCR; dependencies retain their respective licenses. Typography uses the device system sans-serif stack, with native CJK fallback. Recipes are original concise starter instructions. All example prices are sample data only.
+
+## Deployment
+Cloudflare Worker + static assets deployment with D1. The private preview uses the platform-authenticated user ID, not a user-provided ID. The D1 schema is in drizzle/0000_kitchen.sql. Browser test fixtures use local SQLite and simulated identity, not production rules. No paid plan or card.
+
+## Visual assets
+Hero: Declan Sun, [A colorful bowl of rice with cashews and vegetables](https://unsplash.com/photos/a-colorful-bowl-of-rice-with-cashews-and-vegetables-BH-r_C3pOJE), Unsplash License. Local optimized images. Dish photos are serving suggestions, not verified exact results. Full sources, authors, modifications and licenses: [photo credits](public/photo-credits.html). Remaining dish illustrations are original, generated by scripts/draw-food.py. Line icons: Lucide (ISC).
+
+## On-device recognition
+TensorFlow.js COCO-SSD lite MobileNet v2: [upstream Apache-2.0 project](https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd). Immutable model files are downloaded at build time from the official tfjs-models public model storage and SHA-256 checked in scripts/prepare-vision.mjs. The browser retrieves them from the app only when requested. Detection is limited to supported fruits/vegetables and a few common dishes; quantities are suggestions. No image uploads.
+
+## Product maturity iteration
+
+See [functional stabilisation and acceptance](docs/product-maturity-acceptance.md) for the business rules, architecture, free-resource limits, verification evidence and remaining gaps. The private preview continues to use the existing Cloudflare-hosted Site and D1 database.
+
+The main browser acceptance harness runs against a **disposable local SQLite database with synthetic users** and the same built Worker, not a production account. Install Chromium for the test runner only. Then run:
+
+```sh
+npm ci
+npm test
+npm run build
+node scripts/build-worker.mjs
+npx playwright install chromium
+npm run test:browser
+```
+
+The receipt tests use synthetic paper fixtures and device-local OCR. They do not validate a physical camera, every real grocery receipt format, or actual cross-device cloud writes. A real device acceptance is required before public launch.
+
+## Mobile/offline release policy (Australia)
+See [project engineering rules](AGENTS.md) and [household data/price architecture](docs/household-food-architecture.md). The former mainland China/global release objective has been withdrawn by the owner. Optional trusted-device offline copies are passphrase-encrypted and account/revision-bound; the cloud remains primary. No passwords or private kitchen API responses in static caches. Public release still requires product, security, device and data regression acceptance.
+
+**Design source of truth:** [UI/UX Design System](docs/ui-ux-design-system.md). Historical design proposals are superseded for visual implementation.

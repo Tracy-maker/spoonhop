@@ -1,6 +1,5 @@
 // Local reviewed UI copy. User records, provider values, recipe IDs and prices are not translated.
 export const additionalLabels:Record<string,string>={
- "Online product lookup is disabled on this public site. Enter the product manually; the barcode will be remembered.":"公开站点不提供在线商品查询。请手动录入商品，条码会保留。",
  'Australia':'澳大利亚','State or territory (optional)':'州或领地（选填）','City or suburb (optional)':'城市或区（选填）','Not selected':'未选择','New purchases use AUD in Australia. Past records keep their original currencies. No street address is needed.':'澳大利亚新采购使用澳元，历史记录保留原始币种。无需提供详细住址。','Additional languages translate common screens. Some text and recipe instructions are shown in English.':'新增语言涵盖常用界面。部分文字和菜谱步骤仍使用英语。','New South Wales':'新南威尔士州','Victoria':'维多利亚州','Queensland':'昆士兰州','Western Australia':'西澳大利亚州','South Australia':'南澳大利亚州','Tasmania':'塔斯马尼亚州','Northern Territory':'北领地','Australian Capital Territory':'澳大利亚首都领地',
 
  'Japanese & Korean':'日本与韩国菜','Southeast Asian':'东南亚菜','Western':'西式料理','Middle Eastern & African':'中东与非洲菜','Latin American & Caribbean':'拉美与加勒比菜','Everyday & other':'日常及其他','Individual cuisines':'细分菜系',

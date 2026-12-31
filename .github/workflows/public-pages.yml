@@ -15,11 +15,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: 22
+          node-version: '24.24.0'
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run build
+        env:
+          VITE_PUBLIC_SYNC_BACKEND: firestore
+          VITE_PUBLIC_FIREBASE_PROJECT_ID: spoonhop-australia
+          VITE_PUBLIC_FIREBASE_API_KEY: AIzaSyAyIQ5WLi2is9Ig7apKUdacvBnYsEqj2Bo
+          VITE_PUBLIC_FIREBASE_APP_ID: '1:1004284295495:web:d6fd62cbde6b0e16c0b462' 
       - run: npx playwright install --with-deps chromium
       - run: node scripts/public-pages-smoke.mjs
       - uses: actions/upload-pages-artifact@v3
@@ -35,6 +40,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy isolated static demo
+      - name: Deploy public SpoonHop
         id: deployment
         uses: actions/deploy-pages@v4

@@ -27,8 +27,8 @@ test('strict writes preserve known v1 fields and reject unknown nested fields wh
  for(const date of ['2024-02-29','2026-12-26',''])assert(validCalendarDate(date));
  assert(validState({...s,batches:[{...b,purchaseDate:'2026-02-31'}]}));assert(!validWritableState({...s,batches:[{...b,purchaseDate:'2026-02-31'}]}));
 });
-test('public demo has no cloud transport and refuses all account scopes',async()=>{
- const old=globalThis.fetch;let calls=0;try{globalThis.fetch=async()=>{calls++;throw Error('network prohibited')};await assert.rejects(readCloud(),/public demo/);await assert.rejects(writeCloud(initial(),0),/public demo/);await assert.rejects(writeCloud(initial(),0,'1'.repeat(64)),/public demo/);assert.equal(calls,0)}finally{globalThis.fetch=old}
+test('public build without verified opt-in has no private cloud transport or unbound writes',async()=>{
+ const previous=globalThis.fetch;let calls=0;try{globalThis.fetch=async()=>{calls++;throw Error('network prohibited')};for(const operation of [()=>readCloud(),()=>writeCloud(initial(),0),()=>writeCloud(initial(),0,'1'.repeat(64))])await assert.rejects(operation(),(e:unknown)=>e instanceof SyncError&&e.status===404);assert.equal(calls,0)}finally{globalThis.fetch=previous}
 });
 
 test('user-entered store and category keys do not modify inherited object properties',()=>{

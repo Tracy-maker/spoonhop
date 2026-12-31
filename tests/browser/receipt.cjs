@@ -1,7 +1,8 @@
+const {isApprovedGalleryRequest}=require('./approved-gallery.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');const assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{}),args:['--no-sandbox']});
 try{const p=await browser.newPage({viewport:{width:390,height:844},timezoneId:'Australia/Melbourne',locale:'en-AU'});
- const external=[];await p.route('**/*',r=>{if(new URL(r.request().url()).origin!=='http://127.0.0.1:4184'){external.push(r.request().url());return r.abort()}return r.continue()});
+ const external=[];await p.route('**/*',r=>{if(isApprovedGalleryRequest(r.request()))return r.abort();if(new URL(r.request().url()).origin!=='http://127.0.0.1:4184'){external.push(r.request().url());return r.abort()}return r.continue()});
  await p.goto('http://127.0.0.1:4184');
  const fixture=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=1000;c.height=650;const x=c.getContext('2d');x.fillStyle='white';x.fillRect(0,0,c.width,c.height);x.fillStyle='black';x.font='42px monospace';['TEST GROCERY','TOMATOES 3.00','0.600 kg @ $5.00/kg','ONIONS 2.40','2 x $1.20','TOTAL 5.40'].forEach((l,i)=>x.fillText(l,40,65+i*90));return c.toDataURL('image/png').split(',')[1]});
  await p.locator('.workspace-navigation').getByRole('button',{name:'Fridge',exact:true}).click();await p.getByRole('button',{name:'Add groceries',exact:true}).first().click();await p.getByRole('button',{name:'Receipt',exact:true}).click();

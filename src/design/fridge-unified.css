@@ -255,3 +255,13 @@
 .living-app .fridge-unified .storage-space-guide{padding:8px 10px;border-top:1px solid var(--fridge-rule);margin-top:6px;font-size:12px;color:var(--muted);line-height:1.4}
 .living-app .fridge-unified .storage-space-guide>div{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--cocoa)}
 .living-app .fridge-unified .storage-space-guide small{display:block;font-size:11px}
+
+/* A registered remote image may be unavailable on today's connection. */
+.living-app .fridge-unified .fridge-ingredient-art:empty,
+.living-app .fridge-detail-unified .fridge-details-artframe:empty,
+.living-app .fridge-unified .fridge-selection-photo:not(:has(img,svg)),
+.living-app .fridge-unified .fridge-dock-art:not(:has(img,svg)){display:none}
+.living-app .fridge-unified .living-shelf-item:has(.fridge-ingredient-art:empty){align-items:center}
+.living-app .fridge-unified .living-shelf-item:has(.fridge-ingredient-art:empty) .living-stock-label{padding:8px 9px;border-radius:9px;background:var(--milk)}
+.living-app .fridge-unified .studio-directory-row:has(.fridge-ingredient-art:empty){grid-template-columns:minmax(0,1fr) 12px}
+.living-app .fridge-unified .fridge-mobile-dock:has(.fridge-dock-art:not(:has(img,svg))){grid-template-columns:1fr}
