@@ -1,3 +1,4 @@
+const {isApprovedGalleryRequest}=require('./approved-gallery.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -7,7 +8,7 @@ const local='http://127.0.0.1:4184';
  const browser=await chromium.launch({...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{}),args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:390,height:844},timezoneId:'Australia/Melbourne',locale:'en-AU',reducedMotion:'reduce'});
  const p=await context.newPage();
- const external=[];await p.route('**/*',r=>{if(new URL(r.request().url()).origin!==local){external.push(new URL(r.request().url()).origin);return r.abort()}return r.continue()});
+ const external=[];await p.route('**/*',r=>{if(isApprovedGalleryRequest(r.request()))return r.abort();if(new URL(r.request().url()).origin!==local){external.push(new URL(r.request().url()).origin);return r.abort()}return r.continue()});
  await p.goto(local);
  await p.getByRole('button',{name:'Try sample kitchen'}).click();
  assert.equal(await p.locator('.today-food-check').count(),0,'food management must no longer dominate Today');const foodAlert=p.locator('.meal-check-nudge');if(await foodAlert.count())await foodAlert.click();else await p.locator('.today-stage .today-fridge').click();if(await p.getByRole('button',{name:'Interactive view',exact:true}).isVisible())await p.getByRole('button',{name:'Interactive view',exact:true}).click();

@@ -1,3 +1,4 @@
+const {isApprovedGalleryRequest}=require('./approved-gallery.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const root='http://127.0.0.1:4184',out=process.env.SPOON_PHASE3_SCREENS||'test-reports/screens/phase3';fs.mkdirSync(out,{recursive:true});
 (async()=>{const browser=await chromium.launch({args:['--no-sandbox'],...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{})});
@@ -9,7 +10,7 @@ const root='http://127.0.0.1:4184',out=process.env.SPOON_PHASE3_SCREENS||'test-r
   const logs=batches.map(b=>({id:b.id,date:today,type:'Purchase',name:b.name,amount:b.paid,currency:'AUD',items:[{name:b.name,qty:b.qty,unit:b.unit}]}));
   const state={version:1,batches,logs,meals:[],shopping:[],favorites:[],customRecipes:[],demo:false,settings:{country:'Australia',city:'Melbourne',currency:'AUD',language:'English',household:2,cuisine:'Any cuisine',customCuisine:'',allergens:''}};
   const before=await(await ctx.request.get(root+'/api/kitchen')).json();assert.equal((await ctx.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:before.scope,expectedRevision:before.revision,state}})).status(),200);
-  const page=await ctx.newPage(),errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',r=>{if(new URL(r.request().url()).origin!==root){external.push(r.request().url());return r.abort()}return r.continue()});
+  const page=await ctx.newPage(),errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',r=>{if(isApprovedGalleryRequest(r.request()))return r.abort();if(new URL(r.request().url()).origin!==root){external.push(r.request().url());return r.abort()}return r.continue()});
   const read=async()=> (await(await ctx.request.get(root+'/api/kitchen')).json()).state;
   const poll=async(fn)=>{for(let i=0;i<60;i++){const s=await read();if(fn(s))return s;await page.waitForTimeout(100)}throw Error('Kitchen changes did not sync')};
   const nav=name=>page.locator('.workspace-navigation').getByRole('button',{name,exact:true}).click();

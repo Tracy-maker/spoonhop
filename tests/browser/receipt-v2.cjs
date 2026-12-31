@@ -1,3 +1,4 @@
+const {isApprovedGalleryRequest}=require('./approved-gallery.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const root='http://127.0.0.1:4184';
@@ -10,7 +11,7 @@ try{for(const [width,height,id,touch] of [[390,844,'phasemobile',true],[768,1024
  const state={version:1,batches:[],logs:[],meals:[],shopping:[],favorites:[],customRecipes:[],demo:false,settings:{country:'Australia',city:'Melbourne',currency:'AUD',language:'English',household:2,cuisine:'Any cuisine',customCuisine:'',allergens:'',groceryBudget:{currency:'AUD',amount:100}}};
  assert.equal((await ctx.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:old.scope,expectedRevision:old.revision,state}})).status(),200);
  const p=await ctx.newPage(),modal=p.locator('dialog[open]');const external=[],errors=[];
- p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>{if(new URL(r.request().url()).origin!==root){external.push(r.request().url());return r.abort()}return r.continue()});
+ p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>{if(isApprovedGalleryRequest(r.request()))return r.abort();if(new URL(r.request().url()).origin!==root){external.push(r.request().url());return r.abort()}return r.continue()});
  const tab=n=>p.locator('.workspace-navigation').getByRole('button',{name:n,exact:true}).click();
  async function open(){await p.getByRole('button',{name:'Add groceries',exact:true}).first().click();await modal.getByRole('button',{name:touch?'Receipt':'Upload receipt',exact:true}).click();}
  const raw='COLES 0283\nDATE 30/12/2026 15:14\nReceipt No: TEST001\nTOMATOES 3.00\n600 g @ $5.00/kg\nTOILET PAPER 4.00\nMULTIBUY -1.00\nGST 0.36\nTOTAL 6.00';

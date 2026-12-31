@@ -1,3 +1,4 @@
+const {isApprovedGalleryRequest}=require('./approved-gallery.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict');
 const root='http://127.0.0.1:4184';
 (async()=>{const browser=await chromium.launch({...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{}),args:['--no-sandbox']});try{
@@ -11,7 +12,7 @@ const root='http://127.0.0.1:4184';
  assert.equal((await ctx.request.put(root+'/api/kitchen',{headers:{origin:root},data:{expectedScope:old.scope,expectedRevision:old.revision,state:seed}})).status(),200);
  const getState=async()=> (await(await ctx.request.get(root+'/api/kitchen')).json()).state;
  const p=await ctx.newPage();
- await p.route('**/*',r=>new URL(r.request().url()).origin===root?r.continue():(external++,r.abort()));
+ await p.route('**/*',r=>isApprovedGalleryRequest(r.request())?r.abort():new URL(r.request().url()).origin===root?r.continue():(external++,r.abort()));
  await p.goto(root);
  const m=p.locator('dialog[open]'),tab=name=>p.locator('.workspace-navigation').getByRole('button',{name,exact:true}).click();
  await tab('Kitchen');await p.getByRole('button',{name:'Price history',exact:true}).click();

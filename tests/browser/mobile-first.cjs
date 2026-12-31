@@ -1,3 +1,4 @@
+const {isApprovedGalleryRequest}=require('./approved-gallery.cjs');
 const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const local='http://127.0.0.1:4184',out='./test-reports/screens';
@@ -11,7 +12,7 @@ const label=engine===webkit?'webkit':'chromium';
   const ctx=await browser.newContext({...device,viewport:{width:390,height:844},deviceScaleFactor:1,serviceWorkers:'block',timezoneId:'Australia/Melbourne',locale:'en-AU',reducedMotion:'reduce'});
   const p=await ctx.newPage(),unauthorized=[],fixtureLookups=[];
   if(engine===webkit)await p.addInitScript(()=>{const original=window.fetch.bind(window);window.__fixtureLookups=0;window.fetch=(input,init)=>{const url=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,location.href);if(url.origin===location.origin)return original(input,init);if(url.href.startsWith('https://world.openfoodfacts.org/api/v2/product/4006381333931.json')){window.__fixtureLookups++;return Promise.resolve(new Response(JSON.stringify({status:1,product:{product_name:'Test oats',quantity:'500 g'}}),{status:200,headers:{'content-type':'application/json'}}))}return Promise.reject(new Error('External calls blocked in test'));}});
-  await p.route('**/*',async r=>{const url=r.request().url();if(url.startsWith(local)||url.startsWith('blob:'))return r.continue();
+  await p.route('**/*',async r=>{if(isApprovedGalleryRequest(r.request()))return r.abort();const url=r.request().url();if(url.startsWith(local)||url.startsWith('blob:'))return r.continue();
    if(url.startsWith('https://world.openfoodfacts.org/api/v2/product/4006381333931.json')){fixtureLookups.push(url);return r.fulfill({json:{status:1,product:{product_name:'Test oats',quantity:'500 g'}},headers:{'access-control-allow-origin':'*'}})}
    unauthorized.push(url);return r.abort()
   });
