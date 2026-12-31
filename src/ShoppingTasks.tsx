@@ -7,18 +7,20 @@ import {IngredientIllustration} from './FoodIllustration.tsx';
 import {needDisplayName} from './food-names.ts';
 import {estimateShoppingItem} from './business.ts';
 import {estimatePlannedPurchase} from './weeklyFinance.ts';
-import {money,type Shop,type State,type Unit,type Need} from './model.ts';
+import {money,type Shop,type State,type Unit,type Need,type Recipe,type ShoppingOffer} from './model.ts';
+import {SmartShopping} from './SmartShopping.tsx';
+import type {OfferExpectation} from './shoppingOffers.ts';
 import './design/shopscan-unified.css';
 import {useWorkspaceLayout,useHandheldCapture} from './DeviceCapture.tsx';
 
 const units:Unit[]=['pcs','g','kg','ml','L','portion','pack'];
-type Props={state:State;onBack:()=>void;onAdd:(n:Need)=>void;onQuantity:(s:Shop,qty:number)=>boolean;onPurchase:(s:Shop)=>void;onToggle:(s:Shop,bought:boolean)=>void;onRemove:(s:Shop)=>void;onScan:()=>void;onPrices:()=>void;onBuild:()=>void};
+type Props={state:State;recipes:Recipe[];onOfferSave:(note:ShoppingOffer,expected:OfferExpectation)=>boolean;onOfferRemove:(note:ShoppingOffer)=>boolean;onBack:()=>void;onAdd:(n:Need)=>void;onQuantity:(s:Shop,qty:number)=>boolean;onPurchase:(s:Shop)=>void;onToggle:(s:Shop,bought:boolean)=>void;onRemove:(s:Shop)=>void;onScan:()=>void;onPrices:()=>void;onBuild:()=>void};
 
-export function ShoppingTasks({state,onBack,onAdd,onQuantity,onPurchase,onToggle,onRemove,onScan,onPrices,onBuild}:Props){
+export function ShoppingTasks({state,recipes,onOfferSave,onOfferRemove,onBack,onAdd,onQuantity,onPurchase,onToggle,onRemove,onScan,onPrices,onBuild}:Props){
  const t=(x:string)=>tr(state.settings.language,x),wide=useWorkspaceLayout(),capture=useHandheldCapture();
  const [adding,setAdding]=useState(false),[editingQty,setEditingQty]=useState<{id:string;qty:string}|null>(null);
  const [searching,setSearching]=useState(false),[query,setQuery]=useState('');
- const [kind,setKind]=useState<'pending'|'bought'>('pending'),[name,setName]=useState(''),[qty,setQty]=useState(1),[unit,setUnit]=useState<Unit>('pcs');
+ const [kind,setKind]=useState<'pending'|'bought'|'smart'>('pending'),[name,setName]=useState(''),[qty,setQty]=useState(1),[unit,setUnit]=useState<Unit>('pcs');
  const pending=state.shopping.filter(i=>!i.bought),bought=state.shopping.filter(i=>i.bought),totals=new Map<string,number>();
  let unknown=0;
  const estimate=(item:Shop)=>{const observed=estimateShoppingItem(state,item);if(!observed)return null;const projected=item.source==='plan'?estimatePlannedPurchase(state,item):undefined;return {...observed,amount:projected?.amount??observed.amount,buyQty:projected?.buyQty??item.qty,basis:projected?.basis||'recorded rate'};};
@@ -50,13 +52,13 @@ export function ShoppingTasks({state,onBack,onAdd,onQuantity,onPurchase,onToggle
   </article>
  };
  return <section className="living-shopping-page unified-shopping-page" id="shopping-list" aria-label={t('Shopping list')}>
-  <header className="shopping-page-title"><button className="iconbtn" onClick={onBack} aria-label={t('Close shopping list')} title={t('Close shopping list')}><ChevronLeft size={24}/></button><h1>{t('Shopping list')}</h1><button className="iconbtn" onClick={()=>{setSearching(x=>!x);setQuery('')}} aria-expanded={searching} aria-label={t('Search ingredients')}><Search size={23}/></button></header>
-  {searching&&<div className="shopping-search"><Search size={18}/><input autoFocus aria-label={t('Search ingredients')} placeholder={t('Search ingredients')} value={query} onChange={e=>setQuery(e.target.value)}/></div>}
-  <div className="shopping-segments"><button aria-pressed={kind==='pending'} onClick={()=>setKind('pending')}>{t('To buy')} · {pending.length}</button><button aria-pressed={kind==='bought'} onClick={()=>setKind('bought')}>{t('Bought')}{bought.length>0?' · '+bought.length:''}</button></div>
-  <div className="shopping-desktop-rows">{kind==='pending'&&rows.some(x=>x.source==='plan')&&<section className="shopping-group"><h2>{t('For your meal plan')}</h2>{rows.filter(x=>x.source==='plan').map(render)}</section>}
+  <header className="shopping-page-title"><button className="iconbtn" onClick={onBack} aria-label={t('Close shopping list')} title={t('Close shopping list')}><ChevronLeft size={24}/></button><h1>{t('Shopping list')}</h1><button className="iconbtn" onClick={()=>{setSearching(x=>!x);setQuery('')}} disabled={kind==='smart'} aria-expanded={kind!=='smart'&&searching} aria-label={t('Search ingredients')}><Search size={23}/></button></header>
+  {kind!=='smart'&&searching&&<div className="shopping-search"><Search size={18}/><input autoFocus aria-label={t('Search ingredients')} placeholder={t('Search ingredients')} value={query} onChange={e=>setQuery(e.target.value)}/></div>}
+  <div className="shopping-segments smart-shopping-segments"><button aria-pressed={kind==='pending'} onClick={()=>setKind('pending')}>{t('To buy')} · {pending.length}</button><button aria-pressed={kind==='bought'} onClick={()=>setKind('bought')}>{t('Bought')}{bought.length>0?' · '+bought.length:''}</button><button aria-pressed={kind==='smart'} onClick={()=>{setKind('smart');setSearching(false);setQuery('')}}>{chinese(state.settings.language)?'智能采购':t('Smart shopping')}</button></div>
+  <div className="shopping-desktop-rows">{kind==='smart'?<SmartShopping state={state} recipes={recipes} onPrices={onPrices} onOfferSave={onOfferSave} onOfferRemove={onOfferRemove}/>:<>{kind==='pending'&&rows.some(x=>x.source==='plan')&&<section className="shopping-group"><h2>{t('For your meal plan')}</h2>{rows.filter(x=>x.source==='plan').map(render)}</section>}
   {rows.some(x=>x.source!=='plan')&&<section className="shopping-group"><h2>{t(kind==='pending'?'Other groceries':'Bought manually')}</h2>{rows.filter(x=>x.source!=='plan').map(render)}</section>}
   {!rows.length&&<div className="empty">{allRows.length&&query.trim()?(chinese(state.settings.language)?'暂无匹配食材。':'No matching ingredients.'):t(kind==='pending'?'No outstanding shopping tasks.':'No completed manual shopping tasks yet.')}</div>}
-  {kind==='bought'&&<p className="muted">{t('Complete purchase history is kept in My kitchen. Plan needs disappear when fulfilled.')}</p>}
+  {kind==='bought'&&<p className="muted">{t('Complete purchase history is kept in My kitchen. Plan needs disappear when fulfilled.')}</p>}</>}
   </div><aside className="shopping-desktop-summary">{kind==='pending'&&<>
    <div className="living-shopping-summary"><ShoppingCart size={27} strokeWidth={1.6}/><div className="shopping-summary-copy"><div><h3>{t('Known estimated subtotal')}</h3>{[...totals].map(([c,v])=><strong key={c}>{money(v,c)}</strong>)}{!totals.size&&<strong>{pending.length?t('Price unknown'):t('No items to buy')}</strong>}</div>{unknown>0&&<small>{unknown} {t('item(s) with unknown price')}</small>}</div></div>
    <button className="primary living-receipt-cta" onClick={onScan}>{capture?<ScanLine size={23} strokeWidth={1.8}/>:<Upload size={23} strokeWidth={1.8}/>} {t(capture?'Scan receipt':'Upload receipt')}</button>
@@ -71,5 +73,6 @@ export function ShoppingTasks({state,onBack,onAdd,onQuantity,onPurchase,onToggle
    </details>
   </>}
   {kind==='bought'&&<button className="textbtn" onClick={onPrices}>{t('Compare recorded prices')}</button>}
+  {kind==='smart'&&<section className="smart-shopping-outstanding"><div className="living-shopping-summary"><ShoppingCart size={27} strokeWidth={1.6} aria-hidden="true"/><div className="shopping-summary-copy"><h3>{chinese(state.settings.language)?'所有待采购商品':t('All outstanding groceries')}</h3><strong>{pending.length} {chinese(state.settings.language)?'项':t('items')}</strong><small>{totals.size?[...totals].map(([c,v])=>money(v,c)).join(' · '):pending.length?t('Price unknown'):t('No items to buy')}</small>{unknown>0&&<small>{unknown} {t('item(s) with unknown price')}</small>}</div></div><p>{chinese(state.settings.language)?'仅按历史实付价格估算。包括本周以外及手动添加的项目。':'Estimate from recorded purchase prices only. Includes manually added or future items.'}</p><button type="button" className="primary" onClick={()=>setKind('pending')}>{chinese(state.settings.language)?'返回购物清单':'Back to shopping list'}</button></section>}
  </aside></section>;
 }

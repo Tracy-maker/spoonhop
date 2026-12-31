@@ -40,12 +40,19 @@
 }
 @media(min-width:1024px){
  .living-app .shell{min-height:calc(100vh - 200px)}
- .living-app .product-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;max-width:none;margin:0;padding:5px clamp(16px,2.1vw,34px);border-top:1px solid var(--wide-line);color:var(--muted);background:transparent}
- .footer-signature{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.product-footer strong{font:700 19px Georgia,serif;color:var(--wide-ink)}
- .product-footer small{font-size:12px}
- .product-footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}
- .product-footer-links button{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:4px 0;font-size:13px;min-height:44px;color:var(--wide-ink)}
- .product-footer-links button:hover{text-decoration:underline;color:var(--tomato)}
+ .living-app .product-footer{display:block;width:100%;max-width:none;margin:0;padding:clamp(24px,3vw,44px) var(--wide-pad) 20px;border-top:1px solid var(--wide-line);color:var(--wide-ink);background:#f5e9db}
+ .footer-brand-row,.footer-information-grid,.footer-bottom{max-width:var(--wide-limit);margin-inline:auto}
+ .footer-brand-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--wide-line)}
+ .footer-wordmark{font:700 28px Georgia,serif;color:var(--wide-ink);letter-spacing:-.035em}
+ .footer-brand-row p{font-size:14px;margin:5px 0 0;color:var(--muted)}
+ .footer-brand-row>span{font-size:13px;color:var(--muted);text-align:right}
+ .footer-information-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,4vw,64px);padding:24px 0}
+ .footer-information-grid section{min-width:0}
+ .footer-information-grid h3{margin:0 0 10px;font:650 15px system-ui,sans-serif;color:var(--wide-ink)}
+ .footer-information-grid button,.footer-bottom button{display:block;text-align:left;background:none;border:0;color:var(--wide-ink);font:400 14px/1.4 system-ui,sans-serif;min-height:34px;padding:5px 0;overflow-wrap:anywhere}
+ .footer-information-grid button:hover,.footer-bottom button:hover{color:var(--tomato);text-decoration:underline}
+ .footer-bottom{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;border-top:1px solid var(--wide-line);padding-top:10px}
+ .footer-bottom>span{font-size:13px;color:var(--muted);margin-right:auto}
  /* Today combines the immersive scene and useful task rail. Maintain precise
     scene hot-spot geometry rather than stretching the portrait illustration. */
  /* Fridge keeps actual scene and full selected-batch actions side by side. */
@@ -82,3 +89,5 @@
 .capture-pair:has(> :only-child){grid-template-columns:1fr}
 
 .settings-information .settings-guide-entry{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--cocoa);padding:8px 0;font-weight:650}.settings-guide-entry svg:last-child{margin-left:auto}.kitchen-guide ol{padding-left:1.4rem;margin:.4rem 0 .8rem}.kitchen-guide li{margin:.35rem 0;line-height:1.45}
+
+.product-information-content .info-action{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;text-decoration:none;min-height:44px}

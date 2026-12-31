@@ -1,0 +1,8 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "kitchens", "fieldPath": "state", "indexes": [] },
+    { "collectionGroup": "kitchens", "fieldPath": "updatedAt", "indexes": [] },
+    { "collectionGroup": "kitchens", "fieldPath": "revision", "indexes": [] }
+  ]
+}

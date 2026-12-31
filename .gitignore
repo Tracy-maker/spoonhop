@@ -9,3 +9,6 @@ public/ocr/
 public/vision/
 
 test-reports/
+
+# Explicit isolated public-account acceptance artifact (never deploy)
+dist-public-account-fixture/

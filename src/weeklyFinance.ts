@@ -3,10 +3,10 @@ import {shoppingPurchaseEvidence} from './business.ts';
 import {finance} from './finance.ts';
 const cents=(n:number)=>Math.round(n*100)/100;
 const zones:Record<string,string>={melbourne:'Australia/Melbourne',sydney:'Australia/Sydney',canberra:'Australia/Sydney',hobart:'Australia/Hobart',brisbane:'Australia/Brisbane',adelaide:'Australia/Adelaide',perth:'Australia/Perth',darwin:'Australia/Darwin','broken hill':'Australia/Broken_Hill','lord howe island':'Australia/Lord_Howe','lord howe':'Australia/Lord_Howe',eucla:'Australia/Eucla'};
-const reliableStateZones={VIC:'Australia/Melbourne',QLD:'Australia/Brisbane',SA:'Australia/Adelaide',TAS:'Australia/Hobart',NT:'Australia/Darwin',ACT:'Australia/Sydney'} as const;
+const ordinaryStateZones={WA:'Australia/Perth',NSW:'Australia/Sydney',VIC:'Australia/Melbourne',QLD:'Australia/Brisbane',SA:'Australia/Adelaide',TAS:'Australia/Hobart',NT:'Australia/Darwin',ACT:'Australia/Sydney'} as const;
 /** Device timezone may differ from the Australian household timezone. */
 export function householdDate(settings:Pick<Settings,'city'|'stateOrTerritory'>,now=new Date()){
- const city=settings.city.trim().split(',')[0].toLowerCase();const state=settings.stateOrTerritory;const stateZone=state&&Object.hasOwn(reliableStateZones,state)?reliableStateZones[state as keyof typeof reliableStateZones]:undefined;const timeZone=Object.hasOwn(zones,city)?zones[city]:stateZone||'Australia/Melbourne';
+ const city=settings.city.trim().split(',')[0].toLowerCase();const state=settings.stateOrTerritory;const stateZone=state&&Object.hasOwn(ordinaryStateZones,state)?ordinaryStateZones[state as keyof typeof ordinaryStateZones]:undefined;const timeZone=Object.hasOwn(zones,city)?zones[city]:stateZone||'Australia/Melbourne';
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
  return {date:`${parts.year}-${parts.month}-${parts.day}`,timeZone};
 }

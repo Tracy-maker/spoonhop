@@ -1,0 +1,1149 @@
+{
+  "base": "3b52d160335e226b940476e48b7f4b164b5243fd",
+  "total": 150,
+  "existingBundled": 8,
+  "pendingAtBaseline": 142,
+  "rows": [
+    {
+      "id": "ch-egg",
+      "name": "番茄炒蛋 · Tomato & egg",
+      "recipeDigest": "2141479ab95c8ef12f2a5bd56ca655730b7f9b97afa1ed261c73e50051209a27",
+      "priority": 0,
+      "baseStatus": "existing-reviewed",
+      "existingAsset": "/art/dishes/ch-egg.webp"
+    },
+    {
+      "id": "cn-tofu",
+      "name": "家常豆腐 · Homestyle tofu",
+      "recipeDigest": "cf330da1b5bd9741522a79ffaf6c97746e1cbea0904949c4b4eeef9b923fa218",
+      "priority": 0,
+      "baseStatus": "existing-reviewed",
+      "existingAsset": "/art/dishes/cn-tofu.webp"
+    },
+    {
+      "id": "global",
+      "name": "Easy vegetable stir-fry",
+      "recipeDigest": "b4845e0287e6f39ef5f2a0845bc8014c811bee6dcff758d5839bc504d9de9ea7",
+      "priority": 0,
+      "baseStatus": "existing-reviewed",
+      "existingAsset": "/art/dishes/global.webp"
+    },
+    {
+      "id": "it",
+      "name": "Pasta al pomodoro",
+      "recipeDigest": "3fe9d7324d92229429f6b54cba3f6b09ae2639f5be8a65fcc231c3e77ef30ff6",
+      "priority": 0,
+      "baseStatus": "existing-reviewed",
+      "existingAsset": "/art/dishes/it.webp"
+    },
+    {
+      "id": "jp",
+      "name": "親子丼 · Oyakodon",
+      "recipeDigest": "d3b5a4406ec1b1143498fdd220a151c23eb0f0a63194cb2e7b00539c3892a3e4",
+      "priority": 0,
+      "baseStatus": "existing-reviewed",
+      "existingAsset": "/art/dishes/jp.webp"
+    },
+    {
+      "id": "kr",
+      "name": "비빔밥 · Vegetable bibimbap",
+      "recipeDigest": "1c0d2a0926ecf9d26089f73220b699972cdd5394be471907c250bac353b9ad04",
+      "priority": 0,
+      "baseStatus": "existing-reviewed",
+      "existingAsset": "/art/dishes/kr.webp"
+    },
+    {
+      "id": "mx",
+      "name": "Bean & pepper tacos",
+      "recipeDigest": "946e78c6a33435d21f1855d2c1d9c72679e8144ab57151f57b495aeb1109b4ac",
+      "priority": 0,
+      "baseStatus": "existing-reviewed",
+      "existingAsset": "/art/dishes/mx.webp"
+    },
+    {
+      "id": "th",
+      "name": "ข้าวผัด · Thai fried rice",
+      "recipeDigest": "c44bd90d28bb425f82250d8708bbbf41793427c63a3cf1e212bdcff441255ed2",
+      "priority": 0,
+      "baseStatus": "existing-reviewed",
+      "existingAsset": "/art/dishes/th.webp"
+    },
+    {
+      "id": "p3-peanut-apple-toast",
+      "name": "Apple peanut wholemeal pockets",
+      "recipeDigest": "0b3210f008a41ff697338bcc41c66c3ec9453f6556c3b1bf45d7b1f6674130e5",
+      "priority": 1,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3-peanut-apple-toast/93bcd08c3336f4b3.webp",
+        "sha256": "93bcd08c3336f4b3c3e563c2a6a794c274ac53483ed9085bae78b7dcb648255e",
+        "bytes": 67406
+      }
+    },
+    {
+      "id": "p3-mushroom-egg",
+      "name": "Mushroom and cheddar egg skillet",
+      "recipeDigest": "00afb26a5841f2c3521d9dc8fb3c58b938aaac7988827ea50280fb5d80e57cf2",
+      "priority": 1,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3-mushroom-egg/96f5380bbecf3e8e.webp",
+        "sha256": "96f5380bbecf3e8e64a39947e9d7cddb71d5b0a660fc60c485838b0d3f4ccd06",
+        "bytes": 96126
+      }
+    },
+    {
+      "id": "p3c-pea-tuna-pasta",
+      "name": "Tuna pea pasta with yoghurt",
+      "recipeDigest": "ddcf88ec291504fff2b1307e13ee81f5c82f97052f563fb395a5d48da69bbf8c",
+      "priority": 1,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3c-pea-tuna-pasta/6234019b92a01e07.webp",
+        "sha256": "6234019b92a01e07842cc70eecfcfad48277a157a68f3bea7e62e9a9d7b7cd1d",
+        "bytes": 75780
+      }
+    },
+    {
+      "id": "p3-berry-yogurt",
+      "name": "Berry & oat breakfast bowl",
+      "recipeDigest": "7942b1f4e8f8d7c51117e54be574626cf50c93029552e7a80309e76e814720f3",
+      "priority": 1,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3-berry-yogurt/8145d8c532aa4128.webp",
+        "sha256": "8145d8c532aa4128bd05ea174a0a7ec1f641de8e50902534f57485425ffef063",
+        "bytes": 64588
+      }
+    },
+    {
+      "id": "p3-chicken-bokchoy",
+      "name": "Ginger chicken & bok choy rice",
+      "recipeDigest": "802c5ef04c08a0c55ae9d5123735200e3093b3fcc8694247973b81e1fca7619d",
+      "priority": 1,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3-chicken-bokchoy/6853f5abd05847b4.webp",
+        "sha256": "6853f5abd05847b4e0cf45bf527cbefb48a1f23def78c46fdf855294a537094b",
+        "bytes": 83516
+      }
+    },
+    {
+      "id": "p3-australian-salmon-tray",
+      "name": "Salmon & sweet potato tray bake",
+      "recipeDigest": "aabbf8b860cd055fda2aa451b027894ed95b77b19a5c4930eb4a3dd0e308b14c",
+      "priority": 1,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3-australian-salmon-tray/8e75474a7e10054b.webp",
+        "sha256": "8e75474a7e10054b7427d4661be07a687dd847a6c1f351550dbc388dbe1a7fd3",
+        "bytes": 88080
+      }
+    },
+    {
+      "id": "p3-apple-porridge",
+      "name": "Apple & yoghurt porridge",
+      "recipeDigest": "17a6cc8ba4bb24ecd9023ee000d6bd7341689ac2bb77c2701aaf1bb43e991d0d",
+      "priority": 1,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-egg-spinach-pita",
+      "name": "Spinach & egg breakfast pita",
+      "recipeDigest": "66a209704a60fb00abdc6ff199b57faf6e271cefc8d5d69a5ceb6f4637f8bbb2",
+      "priority": 1,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3-egg-spinach-pita/24672183e0830bce.webp",
+        "sha256": "24672183e0830bce03f799c694f888465e36cfb917d7d93956515339cccaa891",
+        "bytes": 72490
+      }
+    },
+    {
+      "id": "p3-kiwi-oat-bowl",
+      "name": "Kiwi and orange oat bowl",
+      "recipeDigest": "d5c4e3bf5504c4e84c3833922e2b0ba92e2f6912c25ce3797fc72eaa2143af8d",
+      "priority": 1,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-egg-avocado-toast",
+      "name": "Avocado spinach egg toast",
+      "recipeDigest": "46245096923005d302557b4d8006385597be1373b8be50f6172671d83a39d0a7",
+      "priority": 1,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-greek-quinoa",
+      "name": "Greek-inspired chickpea quinoa salad",
+      "recipeDigest": "42d9a551a555038a0dc0fa7b7420f58aaeacf6c2f0ded87d31ec6c4887cc90fb",
+      "priority": 1,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-australian-chicken-quinoa",
+      "name": "Chicken & quinoa lunch bowl",
+      "recipeDigest": "0ed6d069a1ba29337b37f1334b0445f51b5bfdc0c72eb5915ee3668f06b4f28f",
+      "priority": 1,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-italian-wholemeal",
+      "name": "Wholemeal tomato mushroom pasta",
+      "recipeDigest": "81d802d68f0fd12839ae725f527efc4d395906928655857fe1291b4033bac860",
+      "priority": 1,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-indian-red-dal",
+      "name": "Red lentil and spinach dal",
+      "recipeDigest": "7f0ffd7abbae2d5e93f3ec06c1439e2673f7bd9b00ec4359b280dc5f19c6fb6b",
+      "priority": 1,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-mince-bolognese",
+      "name": "Lean beef tomato wholemeal pasta",
+      "recipeDigest": "410ce4aaeb68894fe31bbcb78c81d4e6e951fcbe0b93961db965e7b0926fda92",
+      "priority": 1,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-lemon-chicken-pita",
+      "name": "Lemon chicken yoghurt pita",
+      "recipeDigest": "f7fe63480a626e02bd629063f53a61da70b794933bf1c6ecdaeb7dcb04fe8b96",
+      "priority": 1,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "au",
+      "name": "Roast vegetable toast",
+      "recipeDigest": "3351dd2b48078ec94c540c80202bfb2c1c898539e920d1c5022f86f3c9eb09e1",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "au-eggs",
+      "name": "Avocado and egg toast",
+      "recipeDigest": "04057b7e3916d41a1050e16f8b3923380cea3153971936aadd088b6f315c81e0",
+      "priority": 2,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/au-eggs/66543186c6d2dca0.webp",
+        "sha256": "66543186c6d2dca00fd9d090a92ee2c102eca2910976f124fe98564756f51b3f",
+        "bytes": 64486
+      }
+    },
+    {
+      "id": "p3-banana-oats",
+      "name": "Banana peanut overnight oats",
+      "recipeDigest": "89f2dccaa4f944da91a5ad2fb71332b3da6513d506d8e285aea6ccdf067df7df",
+      "priority": 2,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3-banana-oats/82532b92a6a0d29f.webp",
+        "sha256": "82532b92a6a0d29fbcceae556fc08247a6ae29d641c59bb2e810dc6fa1c3a181",
+        "bytes": 58854
+      }
+    },
+    {
+      "id": "p3-beef-mushroom-rice",
+      "name": "Lean beef and mushroom rice",
+      "recipeDigest": "07bd7506cb73f7ac08f60933d3832a6ebcca877be92bfedd98d645dd4dba54f3",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-pear-pita",
+      "name": "Pear & cottage cheese pita",
+      "recipeDigest": "3099bec209fca64b02a2feca928940c44b0fed7bb4d61792dac48327e0082968",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-pumpkin-oats",
+      "name": "Pumpkin savoury porridge",
+      "recipeDigest": "d6d0408c134a650f722f7c9dde571052491af312337ec80829965f630c45cb20",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-tofu-breakfast",
+      "name": "Tomato tofu breakfast skillet",
+      "recipeDigest": "7321aaff3dd8a3467aa8329b298d1cd1658a728a6f4c091c6b02d768d1d43a1d",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-apple-walnut-toast",
+      "name": "Apple walnut and yoghurt toast",
+      "recipeDigest": "b8040608dd1d4badafdf45bf31215e0967e0da5e667ff3a108cb9c9e86a67c8c",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-banana-pancakes",
+      "name": "Banana oat pancakes",
+      "recipeDigest": "63644397c268fadb2a0f5d8f223bccf3b846a85232f3ad41062401d56f8b955f",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-barley-pumpkin",
+      "name": "Roast pumpkin barley and cottage bowl",
+      "recipeDigest": "6ec2b9222b1747a132eff60797d7df0c5619dfb70f083bff207e5d63532d90ee",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-barramundi-couscous",
+      "name": "Barramundi with lemon couscous",
+      "recipeDigest": "eee6384ea877ff1c15e309dfbacba75b5dede63856836e9b538bfe9ff9a64833",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-bean-breakfast-wrap",
+      "name": "Kidney bean egg breakfast wrap",
+      "recipeDigest": "5555db87d83088419873e2fffa10b23da57e0e742707d30d6a215bc213520272",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-canned-tomato-egg",
+      "name": "Chickpea tomato eggs with toast",
+      "recipeDigest": "999cf744ba0a5ba14ffd8e35f4d80663b2711b2cf1d24430f2afcfa4f559b81d",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-coconut-rice-porridge",
+      "name": "Coconut brown rice breakfast porridge",
+      "recipeDigest": "9403ce31fb1dd731ce0472fbab8f9585631a66475b4af7fad272f690e2962af9",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-french-mushroom-toast",
+      "name": "Mushroom cottage cheese toast",
+      "recipeDigest": "ea32fe497116d1238e38e96a41d3ebcac505ca5036fe54464914a41e1fed9c0f",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-german-bircher",
+      "name": "Apple almond Bircher-style oats",
+      "recipeDigest": "4f782513b67fa833ace56866b4d299743d874f52e8194b6922db99dc24dd481b",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-mackerel-potato",
+      "name": "Mackerel and warm potato greens",
+      "recipeDigest": "444205551c5429e182dd660eebb1002d06b700a509b91a68de18f0f5d5d4d421",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-millet-milk",
+      "name": "Millet pear breakfast porridge",
+      "recipeDigest": "e52e318fb248686b9472481f147644c30b6b1463677a86573a40c5f038a17e1a",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-pumpkin-millet",
+      "name": "Pumpkin millet breakfast congee",
+      "recipeDigest": "4bee60bf0414bf52f7e64f490d025a1736533e762b9fa751e5476aa1b5604e5c",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-salmon-morning",
+      "name": "Japanese-inspired salmon morning rice",
+      "recipeDigest": "d05e475f50fa2188dcbd7d496170d7fe89b99a8fa5a0eeb97b4d2b77109c85cd",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-tahini-toast",
+      "name": "Banana tahini toast with milk",
+      "recipeDigest": "0cdc58a88d13946f4aeb6d55c82c08f8bfe1f220b1154451e978b6bb0f541536",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-tomato-toast",
+      "name": "Spanish-inspired tomato and cottage toast",
+      "recipeDigest": "40382f50ac4c0022b88ba468d9888f8bfa923b6e3c814b1817890b2c5ddff00e",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-baked-millet-apple",
+      "name": "Baked apple millet breakfast",
+      "recipeDigest": "b89b3cb0d15026a9fd706fd5e2c87da9932b325bbf72b47b028a58f5f95396f9",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-banana-milk-millet",
+      "name": "Banana almond millet breakfast",
+      "recipeDigest": "32ebcff67d41dfe7177dd20e0a04d38c35bcc740bd6ce21c2506a72df5ff6d0b",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-egg-cabbage-wrap",
+      "name": "Cabbage egg breakfast wrap",
+      "recipeDigest": "7378122abc3fb867d544860e3c927daf6aac9c556f5af507b6871656ac819fba",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-egg-rice-casserole",
+      "name": "Tomato egg brown rice bake",
+      "recipeDigest": "99de8a63e4c631edefc00c17f8cb30ab32d47939fbb0b281a49cc52bd711e10a",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-lemon-barramundi-rice",
+      "name": "Lemon barramundi and pea rice",
+      "recipeDigest": "79d4f07ed2f3ef1bc6f0ca95e373b480f0f43b88b46dfc4ad3144773cdbc4ee1",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-pear-almond-yogurt",
+      "name": "Pear almond yoghurt crunch",
+      "recipeDigest": "ed7ac844d49f933672cddd9c9bcde0e74a66ea5da6c4f11eb2be3d29f2e5951c",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-salmon-potato-fishcake",
+      "name": "Salmon potato fish cakes",
+      "recipeDigest": "e945ef5c15e86d66a7ce9fd0c3f44facddb7105fc2bb5f8f73724603eb5d21b7",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-savory-pumpkin-toast",
+      "name": "Roast pumpkin cottage toast",
+      "recipeDigest": "08f02e98a3b2b4ca61baefdfed2d65d814729ce36c60ec04aca0019d7c6a3ac5",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-spinach-potato-frittata",
+      "name": "Spinach potato breakfast frittata",
+      "recipeDigest": "9cfbfa11692a23def7a9cb3c15e1f307889cc32371e55a5bfad97220a9c75644",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-tuna-corn-fritters",
+      "name": "Tuna corn potato cakes",
+      "recipeDigest": "bad7bb3e330e2ad748a07b7abe27d6f83a2d5a30b1c974ea8467bb035e421152",
+      "priority": 2,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "banana",
+      "name": "Banana oat pancakes",
+      "recipeDigest": "fcc66826b0f618e994223189c8b03fd9acde00a8f3eaddcfd7a79f623f995150",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "br",
+      "name": "Arroz com feijão · Rice & beans",
+      "recipeDigest": "83e38850d85b78ef4ef73bc3eaeb772470b08da2be1aa47aed038185a20fb8cd",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "ch-potato",
+      "name": "酸辣土豆丝 · Hot & sour potato",
+      "recipeDigest": "6931c07909e278af8bcdb5276d8c770303ee4c7ef1afc869323e1b6c227aad26",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "ch-steamed",
+      "name": "清蒸鱼 · Steamed fish",
+      "recipeDigest": "88c611cb8cc07adebd5dfad0dea082ff37c84d56e77f9af1900d1e80482f3be3",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "ch-stew",
+      "name": "鸡肉炖土豆 · Chicken & potato stew",
+      "recipeDigest": "ee30c0a2f78c260eb17eccec103fd8cc093f1ed9859fc2ab0b31121d160f1934",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "cn-cabbage",
+      "name": "醋溜白菜 · Vinegar cabbage",
+      "recipeDigest": "6877443f9325aa6d159bf534134fb81c854f917091f231a354cefff63fde999e",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "cn-congee",
+      "name": "小米粥 · Millet porridge",
+      "recipeDigest": "846f734c30e46da003690c0c3d048509d98254d9848d920601a29b2a203bc59d",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "cn-mushroom",
+      "name": "香菇青菜 · Mushroom greens",
+      "recipeDigest": "c7bcd21f26e65db6e8a57aadc665ac1d6125627a857d96d5671e863034a09a8e",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "cn-pepper",
+      "name": "青椒炒鸡蛋 · Pepper and egg",
+      "recipeDigest": "668e0afe667f250c0f976694acf446c70aa7781ccc4dac8e56eb82c17c34148d",
+      "priority": 3,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/cn-pepper/731af6f9ccbf5c5d.webp",
+        "sha256": "731af6f9ccbf5c5df5aa8dceff07528aacdcaa0f6bfdcdae7b439323e12a042a",
+        "bytes": 73240
+      }
+    },
+    {
+      "id": "cn-yu",
+      "name": "葱油拌面 · Scallion noodles",
+      "recipeDigest": "3837f5a4b3655a17d00147fb9d994cd99afd92920ea06b0a46ec9ccc4499463f",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "de",
+      "name": "Kartoffelpuffer · Potato pancakes",
+      "recipeDigest": "a7f5731dca513450c2e6ebcceb363f78f45f4626c40c55f74596b561ca5bd4ea",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "de-soup",
+      "name": "Kartoffelsuppe-inspired potato soup",
+      "recipeDigest": "e289b5223f701ca1a67054cb31e037451b9d3ca1ea67ee86c5f00f808ee3f85d",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "ea",
+      "name": "Sukuma wiki-inspired greens",
+      "recipeDigest": "83454e188cda8c804a54f5df45b00aa103c55b7e512c2d57862fc7acebb7cd9c",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "eg",
+      "name": "Shakshuka-inspired eggs",
+      "recipeDigest": "ecee2a0567c9ed27952badb78636fc7d63d1870390baedaffb0fb1eef8512691",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "es",
+      "name": "Tortilla española-inspired omelette",
+      "recipeDigest": "7dd42d544a5362e28ed96f7d3fa21661050df8bdaf55706ee794cd67aa7abed8",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "et",
+      "name": "Ethiopian-inspired lentil stew",
+      "recipeDigest": "52fd6e2d30a25819b4be3d4968aaeeec0672ac76660e0a50de3a522d2c132398",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "fr",
+      "name": "Ratatouille",
+      "recipeDigest": "0c2e889382732d2c394fe4d15537178bd8cae347925176e4a73a74963981464b",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "fruit",
+      "name": "Fresh fruit salad",
+      "recipeDigest": "eef61b147bce43862e41c2fa8fa4dd9241ecaac9cfbed1d12db9ac7a56995dcc",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "global-omelet",
+      "name": "Simple veggie omelette",
+      "recipeDigest": "3c21cb6c66cd9234d7f279a41a91b1d139c996f0e4664a6abfb41db729ee141f",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "gr",
+      "name": "Greek-style chickpea salad",
+      "recipeDigest": "5785291d73deb76d8ab4d8a8c3343b0af87dcda96b68e620b524117f2b08f9a5",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "id",
+      "name": "Indonesian-inspired nasi goreng",
+      "recipeDigest": "35f0e4b83dd8ec2a809f6c665cef8d29d25620cc70798c78afc9f0222ebf31a3",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "in",
+      "name": "Aloo gobi · Potato & cauliflower",
+      "recipeDigest": "ecd2e688db17c5bb3c8636ce4affd5f30736f979b4b7122f2e4630ae9e44781f",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "in-dal",
+      "name": "Simple masoor dal",
+      "recipeDigest": "9302a1074046852fd7675c9396d6c2a60093037a15d36a9611474063e6c6de4f",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "it-pizza",
+      "name": "Quick vegetable flatbread pizza",
+      "recipeDigest": "2793df9016c887d2aec3f8e5b4735ec9700f983a6dae1c48d4147e5e6bb77f54",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "jm-cabbage",
+      "name": "Jamaican-inspired steamed cabbage",
+      "recipeDigest": "9d2a63385cd3b1f2121ac61d0c870d1ae71d8eaf844beb7d70e00a7c53dcb78f",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "jp-miso",
+      "name": "Miso-inspired tofu soup",
+      "recipeDigest": "c0b7c183649cf3cdec95fbf49eb2855c7efd82588ecaebd9937134f4544baf51",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "jp-rice",
+      "name": "おにぎり · Rice balls",
+      "recipeDigest": "f60849458865558cc92ffc193a01f81572317236f3ccb4ce004e9926db774250",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "jp-tofu",
+      "name": "Yaki tofu · Pan-fried tofu",
+      "recipeDigest": "9f3306ac5c7d053c783849e7200c552871b836c495f089b55c08555d3e5d11a1",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "kr-potato",
+      "name": "Gamja-bokkeum · Stir-fried potato",
+      "recipeDigest": "8c5b290faa0d666e40748b848c920cd55cd238d94818808632302514e67346b8",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "lb",
+      "name": "Lemon chickpea and parsley bowl",
+      "recipeDigest": "58191165ec5ceda0b25a4e3816c6dddcea5f65629430122ad85b195ebbf842ae",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "me",
+      "name": "Mujaddara · Lentil rice",
+      "recipeDigest": "75b00d5cca0d21592e6522a988fec87d2560e2e07f3f032d25844a2c8170c860",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "mor",
+      "name": "Moroccan-style chickpea stew",
+      "recipeDigest": "cf784fcb39f2a5c994b0a4a972e6b1dac2e3a1cb17ebc29144b93fbb728db480",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "ng-beans",
+      "name": "Nigerian-inspired tomato bean stew",
+      "recipeDigest": "95fa23b9119593c6b4757e4dda4ae3bf8e2d8f85d8853ffa6bd54755e3d6b99f",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-brazil-rice-bean",
+      "name": "Brazilian-inspired chickpea rice and greens",
+      "recipeDigest": "c53e92f9ed9f42a0387743420905a01877f0fcea894c475687c21ba4f8e6bed5",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-cantonese-salmon",
+      "name": "Cantonese-inspired ginger salmon",
+      "recipeDigest": "d5b545367e4420462f55b4252dc969de0153ebed4985d963afa063f6b53c5627",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-dongbei-potato",
+      "name": "Dongbei-style chicken potato stew",
+      "recipeDigest": "d98814fc72c5afd631e0e757b8821628b529f4c59e20e043e4fd17888c4d4343",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-filipino-chicken",
+      "name": "Filipino-inspired soy ginger chicken",
+      "recipeDigest": "0e814de0cbce3d495265f5fda8b0107063b27478cd97fd9bf8aa2f74ea8ac150",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-french-lentil",
+      "name": "French-inspired lentil vegetable soup",
+      "recipeDigest": "7e3934e34bdb7e54e33c640b777626e0a7b50b48f00c45e44525d4f64c8c1cf9",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-indian-chickpea",
+      "name": "Indian-inspired chickpea potato curry",
+      "recipeDigest": "bf667894190feec5e8aeaf7da98414050b4a1004934a0eb572e3b6cdfd2cb867",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-italian-tuna",
+      "name": "Tomato tuna pasta",
+      "recipeDigest": "e216645e4a9c503908e1d06e83e336c3fca583b6cdf6de97ef8c1096721e624c",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-japanese-tofu-bowl",
+      "name": "Japanese-style tofu vegetable bowl",
+      "recipeDigest": "108deb79a26c734db7b3e9033dbc06f319809c25475e873fa82d6ae53214c885",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-korean-vegetable-rice",
+      "name": "Korean-inspired mushroom rice bowl",
+      "recipeDigest": "5dfe2cd9c84d3170b5eac40bc0fbce5d8a2ee23847782d3d338a5513acf93316",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-lebanese-chickpea-pita",
+      "name": "Lebanese-inspired chickpea & yoghurt pita",
+      "recipeDigest": "50381607fba278442c79c014b865029fb3aab9621af208f58e1c112a9f9ea56b",
+      "priority": 3,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3-lebanese-chickpea-pita/ccb5ecfaa5d525f3.webp",
+        "sha256": "ccb5ecfaa5d525f383fc1a02f4469f17f2aef36ef471632f51bea081ffc0bfe0",
+        "bytes": 83244
+      }
+    },
+    {
+      "id": "p3-mexican-bean-pita",
+      "name": "Mexican-inspired chickpea pepper pockets",
+      "recipeDigest": "db74c11b01e331a0319e61963f968da00e4d77ac9ea87ed3ac262dabebe154b3",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-middleeast-lentil-rice",
+      "name": "Middle Eastern-inspired red lentil pilaf",
+      "recipeDigest": "8ce3cbbd9f840a24071ca8a2f5510b254a4b4d194d33c1b1d8b48a7e156a7b12",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-moroccan-pumpkin",
+      "name": "Moroccan-inspired pumpkin chickpea stew",
+      "recipeDigest": "2600c78b5d6207b2c91cf665663326e6f406d3ad6c8495b4c4eefa8645377b98",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-peruvian-quinoa",
+      "name": "Peruvian-inspired quinoa corn bowl",
+      "recipeDigest": "51253d8710091a636f8c4a80e2b9ade896f1f400fd8c0141862aef4b53e1eddf",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-portuguese-tuna-potato",
+      "name": "Portuguese-inspired tuna potato salad",
+      "recipeDigest": "b54202b8ec05c295bc40fe2a530c6fb81bc85e846d150ae0c5597a43d1a833aa",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-shandong-cabbage",
+      "name": "Shandong-inspired cabbage & egg rice",
+      "recipeDigest": "eaa2624c6e45622a96b69fd9d98a5d907f42428635806b910cace4fdcf65073d",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-spanish-potato-egg",
+      "name": "Spanish-style potato and capsicum eggs",
+      "recipeDigest": "52ffd98b00306e37adefd4eeade547e927bf9dbba9f833e30296ccaa8f443316",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-thai-lime-chicken",
+      "name": "Thai-inspired lemon chicken rice",
+      "recipeDigest": "60cdea3bf442f808e94c950f7afd74f2d9265b9d7ae9cf830731f86569a742f6",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-tofu-eggplant",
+      "name": "Sichuan-inspired tofu and eggplant",
+      "recipeDigest": "a72fe8887eec4432da2690b0a1c8939b22c7b7ea83d0981964cbd951e3c8f3b7",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-turkish-tofu-bowl",
+      "name": "Mediterranean-style tofu and roast vegetables",
+      "recipeDigest": "f84d846c09b58162ae9d09a4a1380943b7ff6e716c9260caed3844fe7be18af7",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3-vietnamese-tofu-salad",
+      "name": "Vietnamese-inspired tofu and fresh vegetables",
+      "recipeDigest": "78e781308e508ef97fc56674c9e61b71fbea4a2629d6e063096a2da4f27b6755",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-barley-lentil",
+      "name": "Barley lentil vegetable soup",
+      "recipeDigest": "aec9846292c0ed2d8f2528d6517394596b7c511d1afa639691d4ba004839b37d",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-coconut-prawn",
+      "name": "Thai-inspired coconut prawn stew",
+      "recipeDigest": "96b682cc5290370cbb39182e21d13a5ba5e5b122b049a9711717f6de69bdeb3a",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-corn-egg-soup",
+      "name": "Cantonese-style corn egg soup with rice",
+      "recipeDigest": "4669ce7f67237e1073d7f70b2cb76d913447d01a4e4bf4bd50b2959a5f2fda21",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-couscous-chickpea",
+      "name": "North African-inspired couscous vegetables",
+      "recipeDigest": "64e58bf3f30868618a83e05be66d17207bd88261ba25e6ac401cc7c766949065",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-dongbei-pork-cabbage",
+      "name": "Dongbei-style cabbage pork stew",
+      "recipeDigest": "5600b1d62c65dcc3b3ec51a2bf83d2586b1e0741db60e41121fca1fd2c51c38d",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-french-couscous",
+      "name": "Couscous with roast zucchini and tuna",
+      "recipeDigest": "de8ba60459eed9ec7ba57e6a1d3c2775ce707c32589cab2381478c7b81de0125",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-kidney-curry",
+      "name": "Indian-inspired kidney bean brown rice",
+      "recipeDigest": "2ccd98bd18363dac692eb65a62d0286bb6944682f5ef5fe7bea67f3cbdb28989",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-korean-pork",
+      "name": "Korean-inspired pork & brown rice bowl",
+      "recipeDigest": "507cce51f99cb2f8c2ccf18bdba21e92ca545009705d4f3bcd1ec62db1093636",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-mexican-bean-quinoa",
+      "name": "Kidney bean quinoa pepper bowl",
+      "recipeDigest": "ae0b5e6892b63023029367abe8bae45dec7eaa2d895bc7a632629ddf5588948a",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-pork-mushroom-rice",
+      "name": "Ginger pork and mushroom brown rice",
+      "recipeDigest": "8c649835a97320e66f1f40227a44b560149f21ac3caf95da87248de51a06b6e1",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-prawn-brown-noodleless",
+      "name": "Garlic prawn brown rice with greens",
+      "recipeDigest": "6f7b976636d73b3e26a8d4a66e407505697fe58d8d055501df7cfcfd4805509d",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-prawn-pepper",
+      "name": "Sichuan-inspired prawns & capsicum",
+      "recipeDigest": "ab9dbfe997e1ca24f5ba5d27cc42bb2fe6b3b03532f50d257325a8d208332f4a",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-soba-prawn",
+      "name": "Soba noodles with ginger prawns",
+      "recipeDigest": "adaa58b75c22e60393d0175713e0572b313be22a35492e8b9c87aeb0dc8a4491",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-soba-tofu",
+      "name": "Chilled soba with tofu and cucumber",
+      "recipeDigest": "98c0e3291ba4c4c8187f9527040ee49be5728eec686483fbb5211b168f261e2a",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3b-tahini-chickpea",
+      "name": "Chickpea tahini wholemeal salad",
+      "recipeDigest": "accaa64becc52e17af025d73a11ee4b6e373086bab3664a56ad5fb99984727b7",
+      "priority": 3,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/p3b-tahini-chickpea/7cede577dd3b587e.webp",
+        "sha256": "7cede577dd3b587e09bb166372995b19cb576f0737ee96e1ae5b14b81f6e4909",
+        "bytes": 92110
+      }
+    },
+    {
+      "id": "p3c-baked-quinoa-peppers",
+      "name": "Quinoa stuffed capsicum",
+      "recipeDigest": "c984a9a4055e8e8d1f4be2678fded64dff4f842c68e214356da69fd4fbff5285",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-broccoli-potato-soup",
+      "name": "Broccoli potato milk soup",
+      "recipeDigest": "7bc1b2dadeb77c4346e57d281add45d53a32b937dc65fc6de035bfa13f1f32d8",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-chicken-barley-soup",
+      "name": "Chicken vegetable barley soup",
+      "recipeDigest": "c70c6792a2049ab13378ceddfb0f07929b23af7c341c32b04d7c03f9030d839d",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-chicken-coconut-millet",
+      "name": "Chicken coconut millet stew",
+      "recipeDigest": "ada5aa67c6f2d90a2db2accaf2df22b8c69b928adc8b035a981eea4c1b44bef6",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-cucumber-tomato-bread-salad",
+      "name": "Tomato cucumber toasted bread salad",
+      "recipeDigest": "0b1319feb023e5a9996723873bc36ebbadfb70dba0f1939999d5c61be636698b",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-eggplant-lentil-bake",
+      "name": "Eggplant lentil tomato bake",
+      "recipeDigest": "7cb1bbc2e6b6adbb61307c979d40d88d9f4d25e4575426b2d711473f113cecbd",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-ginger-salmon-barley",
+      "name": "Ginger salmon and barley salad",
+      "recipeDigest": "1d67fbf3ec9dbbf54ad621830f9c4b9517b03b15ce585165f2c47e83d837a1f7",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-lentil-cottage-pockets",
+      "name": "Red lentil cottage cheese pockets",
+      "recipeDigest": "13da8f51d8cd6bdb169910225bff5bbfa57985c6e5e685d3076b21f0d017a1fb",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-mackerel-tomato-tray",
+      "name": "Mackerel tomato potato tray bake",
+      "recipeDigest": "07a8c49e4550b0704df1c87b0e8b8becf099ddbd8389c31ba60764f204de8e91",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-mexican-mince-wrap",
+      "name": "Beef kidney bean tacos",
+      "recipeDigest": "57400d34fb830faf88270550c8ae8806bce215d94fbcab87ff05b9afe1854505",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-mushroom-barley-risotto",
+      "name": "Mushroom barley risotto",
+      "recipeDigest": "f5c829cff676df74b5c7639fe1998314159c9886ddf46c09cb53f54fdf6a4da6",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-pork-apple-pansauce",
+      "name": "Pork fillet with apple and cabbage",
+      "recipeDigest": "ce554e7ceec71d1f7da5e685f8f189193b7fca9820fe5b65a52ed12bd80a33f5",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-potato-chickpea-patties",
+      "name": "Chickpea sweet potato patties",
+      "recipeDigest": "e2c381da7bbc19360e11b9b28815c33fcd23069d8bee417401020852eb6bcb9f",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-pumpkin-coconut-soup",
+      "name": "Coconut pumpkin red lentil soup",
+      "recipeDigest": "0d97ba6193dbe92186f1ecd48a4a09b422a3178a8aaa8d407484bcd9c8016df1",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-rice-noodleless-lettuce",
+      "name": "Ginger beef lettuce cups with rice",
+      "recipeDigest": "9b91aa6ba28f234aafa26ce267f673ccdc74283c6f7fb2998af7ddc6f8d821bf",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-roast-carrot-tahini",
+      "name": "Roasted carrot chickpea tahini bowl",
+      "recipeDigest": "d46874dd9ebb5b4702de3053dc4a96cee86cb3acaaddf3bce4271dc6d12c170f",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-tofu-peanut-satay",
+      "name": "Peanut tofu and rice satay bowl",
+      "recipeDigest": "92d7cc4ec621b0c62ac97b98727bf6ab505b15d52f3c49d532907ffe0c98839c",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "p3c-tofu-tomato-noodles",
+      "name": "Tomato tofu soba broth",
+      "recipeDigest": "a078bbde547e1df339d55d8096144389ada44eb3186e50e05aa9c79704f5f936",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "pe",
+      "name": "Peruvian-inspired potato and corn bowl",
+      "recipeDigest": "43c7aed2f789564a7aa1aa3c18d9af8db82b3d9d6ac58015fe1e3d5062b9153f",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "ph-ginisang",
+      "name": "Ginisang pechay · Sautéed bok choy",
+      "recipeDigest": "083cff72655fe042990ccca9af29cdea4c81831e8e3e863ca6d727489b534d3a",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "pt",
+      "name": "Portuguese-inspired chickpea salad",
+      "recipeDigest": "128f732e2fcef33ff27dbb1701327fc56502e16ee23979115505bfe06562d182",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "sg",
+      "name": "Singapore-style vegetable bee hoon",
+      "recipeDigest": "d3db853fc014ef6c782e6d3a2d234cd3e41c53d7dcff61a6552f60e36b508eef",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "tr",
+      "name": "Mercimek-inspired lentil soup",
+      "recipeDigest": "7758a22c0b01183fe30fc896e4abc174942ad4668e70625e8258c2f06e88e228",
+      "priority": 3,
+      "baseStatus": "pending"
+    },
+    {
+      "id": "us",
+      "name": "Grilled cheese sandwich",
+      "recipeDigest": "8d1e379065b82ebab6fedf6f0bd761fa735440a861a435be355a619554b808da",
+      "priority": 3,
+      "baseStatus": "pending",
+      "localReview": {
+        "status": "reviewed-local-pending-hosting",
+        "key": "recipes/us/1b4fb975b00965c9.webp",
+        "sha256": "1b4fb975b00965c915733dfe18158a63f69e14715f7ca095ba8c106c8b71ec36",
+        "bytes": 78808
+      }
+    },
+    {
+      "id": "vn",
+      "name": "Gỏi cuốn · Fresh summer rolls",
+      "recipeDigest": "3ccb922b25a766592990ea8ebf5ed1e9239c48ce5cd241a3a63b5afd2b852d53",
+      "priority": 3,
+      "baseStatus": "pending"
+    }
+  ],
+  "localReviewedNew": 13,
+  "locallyReviewedTotal": 21,
+  "pendingUpload": 13,
+  "remainingToGenerate": 129,
+  "verifiedHostedNew": 0
+}

@@ -1,0 +1,9 @@
+# Smart Shopping
+
+This is a subordinate Shopping List workspace, not a new primary navigation item.
+
+- Weekly forecast reuses the household calendar, current confirmed meal plan, missing-ingredient allocation and recorded-price estimate. Unknown prices remain unknown; the separate outstanding basket includes manual and later-date items.
+- The comparison action reopens the existing purchase price history. Personal offer notes are observations, not actual purchases, and never update the budget, stock, purchase ledger, shopping quantities or estimated price sources.
+- Optional notes have an observed date, an optional expiry, source and plain text. Price requires AUD total, quantity and unit together. Maximum 100 notes; stale edits/deletes are rejected. Existing backups lacking `offers` remain valid. The field uses the existing state persistence contract; no separate datastore or paid service. A cloud backend must support the revised validator before saving the new field.
+- Official local catalogues link to [Woolworths](https://www.woolworths.com.au/), [Coles](https://www.coles.com.au/catalogues), [ALDI](https://catalogues.aldi.com.au/) and [IGA](https://www.iga.com.au/catalogue/), verified public first-party search listings on 31 December 2026. Optional third-party links [Shopfully](https://www.shopfully.com.au/), [Szumark](https://szumark.com.au/) and [Save On Groceries](https://www.saveongroceries.com.au/) are independently operated; Save On Groceries reports registration is required for its comparison features. No integrations, scraping, live price assertions or shared account/location data.
+- English and simplified Chinese text; other supported language choices use the established fallback. Actual production cloud deployment and physical-device tests remain distinct from local checks.
