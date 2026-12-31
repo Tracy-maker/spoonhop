@@ -63,3 +63,12 @@ Phase 1 before Adaptive Meal Intelligence, Smart Basket, Scenario Lab or
 other later-phase UI and sync work. Do not claim unverified savings, food
 safety, global optimization, physical-device or real cross-device results.
 No Main/public deployment without explicit approval of the integrated stage.
+
+## Household Food Optimisation — Phase 2
+Follow [Adaptive Meal Intelligence](docs/decision-engine-phase2.md). The
+released Phase 1 decision engine remains the only planning foundation. Review
+current state before changing unlocked existing meals; explicitly opt in before
+filling unplanned cells. Preserve locks, completed meals, dining-out/skipped
+intent, real stock, spending and manual shopping. Never apply a stale comparison;
+undo only the exact still-current action. Keep Phase 2 in a separate review PR
+and owner-only preview; wait for explicit release approval before Main or Pages.
