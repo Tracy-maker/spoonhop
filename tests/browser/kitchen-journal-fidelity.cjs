@@ -3,10 +3,17 @@ const root=process.env.SPOON_QA_ROOT||'http://127.0.0.1:4184';
 const out=process.env.SPOON_KITCHEN_SCREEN_DIR||'test-reports/screens/kitchen-review';fs.mkdirSync(out,{recursive:true});
 const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-strip-types','tests/fixtures/reference-kitchen.mts'],{encoding:'utf8',env:{...process.env,TZ:'Australia/Melbourne'}}));
 (async()=>{const browser=await chromium.launch({...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{}),args:['--no-sandbox']});try{
- for(const mode of ['filled','empty','long','zh']){
+ for(const mode of ['filled','empty','long','zh','prior-month']){
  const c=await browser.newContext({viewport:{width:390,height:844},timezoneId:'Australia/Melbourne',locale:mode==='zh'?'zh-CN':'en-AU',reducedMotion:'reduce',serviceWorkers:'allow'});
  await c.addCookies([{name:'qa-user',value:'journal'+mode,domain:'127.0.0.1',path:'/'}]);
  const seed=fixture();seed.favorites=['cn-tofu'];
+ // This test checks the current calendar month's overview/report parity.
+ // The shared fixture's purchases are three days old and can be in the
+ // previous month. Keep this fixture deterministic at every month boundary.
+ const today=seed.meals[0].date,previous=new Date(today.slice(0,7)+'-01T12:00:00Z');previous.setUTCDate(previous.getUTCDate()-1);
+ const purchaseDate=mode==='prior-month'?previous.toISOString().slice(0,10):today;
+ seed.logs=seed.logs.map(l=>l.type==='Purchase'?{...l,date:purchaseDate}:l);
+ seed.batches=seed.batches.map(b=>({...b,purchaseDate}));
  if(mode==='empty'){seed.batches=[];seed.logs=[];seed.meals=[];seed.shopping=[];seed.favorites=[];seed.customRecipes=[];seed.products=[];}
  if(mode==='long'){const date=seed.logs.filter(l=>l.type==='Cook').at(-1).date;
  seed.logs.push({id:'journal-unknown',date,type:'Cook',name:'A very long family dish name without a matched recipe or approved illustration',currency:'AUD',amount:null,costUnknown:true});
@@ -39,7 +46,18 @@ const fixture=()=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
  await story.getByRole('button',{name:/Cook again:/}).first().click();await p.locator('dialog[open]').waitFor();await p.locator('dialog[open]').getByRole('button',{name:'Close',exact:true}).click();}
  await p.getByRole('button',{name:mode==='zh'?'消费与预算':'Spending & budget',exact:true}).click();const report=p.locator('dialog[open] .kitchen-report');assert(await report.isVisible());
  if(mode==='long'){const body=await report.innerText();assert(body.includes('AUD')&&body.includes('JPY'));assert.match(body,/purchase prices unknown/);}
- if(mode==='empty')assert.match(await report.innerText(),/No purchases recorded/);
+ if(mode==='empty'||mode==='prior-month'){
+  assert.equal(visibleMonthSpend,'No purchases recorded');
+  const recorded=report.locator('.journal-recorded-history .journal-report-row').first();
+  assert.equal(await recorded.locator('.bigamount').count(),0);
+  assert.match(await recorded.innerText(),/^Grocery spending\s+No purchases recorded\./);
+  if(mode==='prior-month'){
+   await report.getByLabel('Spending period').selectOption('All');
+   assert((await recorded.locator('.bigamount').allInnerTexts()).join(' · ').includes('AUD'));
+   await report.getByLabel('Spending period').selectOption('Month');
+   assert.match(await recorded.innerText(),/No purchases recorded/);
+  }
+ }
  else if(mode!=='zh')assert.equal((await report.locator('.journal-recorded-history .journal-report-row').first().locator('.bigamount').allInnerTexts()).join(' · '),visibleMonthSpend);
  if(mode==='long'){await report.getByText('Monthly grocery budget',{exact:true}).click();const input=report.getByLabel('Budget (JPY)',{exact:true});assert.equal(await input.inputValue(),'1000');await input.fill('');assert(await report.getByRole('button',{name:'Save budget'}).isDisabled());await input.fill('1200');const pending=p.waitForResponse(r=>r.url().endsWith('/api/kitchen')&&r.request().method()==='PUT'&&r.ok());await report.getByRole('button',{name:'Save budget'}).click();await pending;const updated=await(await c.request.get(root+'/api/kitchen')).json();assert.deepEqual(updated.state.settings.groceryBudget,{currency:'JPY',amount:1200});}
  if(mode==='zh')assert.match(await report.innerText(),/统计周期/);
