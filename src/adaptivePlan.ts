@@ -7,7 +7,7 @@ const cellKey=(m:Pick<Meal,'date'|'slot'>)=>m.date+'|'+m.slot;
 const snapshot=(s:State,recipes:Recipe[],today:string)=>JSON.stringify([today,s,recipes]);
 const sameMeal=(a:Meal|undefined,b:Meal|undefined)=>a?.recipeId===b?.recipeId&&a?.servings===b?.servings&&a?.intent===b?.intent;
 export type AdaptiveReason='stock'|'budget'|'household'|'preference'|'schedule'|'general';
-export type AdaptivePrefs=Pick<WeekPreferences,'goal'|'maxMinutes'|'avoid'|'cuisines'|'allowRepeats'|'preserveCells'|'forcedRecipes'>&{fillOpen?:boolean};
+export type AdaptivePrefs=Pick<WeekPreferences,'goal'|'maxMinutes'|'avoid'|'cuisines'|'allowRepeats'|'preserveCells'|'forcedRecipes'|'retainMealServings'|'useSpecials'|'basketPolicy'>&{fillOpen?:boolean};
 export function adaptivePreferences(s:State,date:string,opts:AdaptivePrefs):WeekPreferences{
  const {fillOpen,...choices}=opts,existing=new Set(s.meals.map(cellKey));
  const blanks=fillOpen?[]:calendarWeek(date).days.flatMap(day=>mealSlots.map(slot=>cellKey({date:day,slot}))).filter(k=>!existing.has(k));
