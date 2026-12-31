@@ -122,3 +122,31 @@ All business logic, source artwork registries, storage, prices, nutrition,
 account/sync, private/public data separation and deployment rules remain intact.
 The actual V18 demo sample is separately isolated and private. Formal release
 requires a new owner decision.
+
+## V19 — spatial household edition (new owner review, not formal release)
+The owner withdrew V18 release approval and rejected the projected-bowl concept.
+The room itself is the central visual and spatial interaction: an original
+native WebGL kitchen cross-section with procedural rounded geometry, shelves,
+wooden counter, cabinets, table, an open cookbook, window and pendant lights.
+The view can orbit by horizontal dragging or switch to table/fridge/pantry.
+Door geometry hinges and opens only on the corresponding view; the selected
+storage preview uses existing exact approved artwork for recorded positive-stock
+batches, with a bounded preview and recorded counts. The direct workspace
+button goes to the existing real storage view. Table goes to the real menu;
+existing meal illustrations are upright and never warped into a second bowl.
+The room writes no inventory, menu, prices, data or account state. There is no
+new engine, external 3D/model asset, fee, persistent render loop or API. Camera
+animation renders only until settled, then stops; reduced motion snaps to the
+selected view. Unsupported WebGL or lost context uses the existing kitchen
+illustration and ordinary accessible controls. This is procedural geometry,
+not photorealistic models of individual foods; food artwork remains 2D.
+
+The print-inspired Today edition uses oversized masked typography and a rust
+weekly chapter. Fridge storage zones have distinct paper/millwork spreads;
+Cook leads with actual recipes and original dish art; Plan uses a weekly
+notebook with existing calendar, scenarios and basket; Kitchen keeps real
+spending, diary and food insights in a journal; the closing footer retains
+all genuine links. All prior business/account/safety and artwork references
+are preserved. Visual review is based on actual browser screenshots and
+recordings from synthetic households, not hardware or user data. User visual
+approval remains required before any Main/Pages publication.

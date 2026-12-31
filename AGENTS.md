@@ -116,3 +116,10 @@ magazine spreads, accessible finite optional motion and reduced-motion fallback.
 The latest owner instruction supersedes prior V17 release approval; only the
 independent design branch and owner review may be updated until explicit new
 release approval.
+
+## V19 spatial design review gate
+The owner withdrew V18 approval. The procedural WebGL room is presentation and
+navigation only; existing stock/meal/finance engines and user confirmations
+remain unchanged. Never warp a complete dish into a second bowl. No new paid
+service, asset library, persistence, public deployment, or Main publication until
+separate owner approval of the new actual review.

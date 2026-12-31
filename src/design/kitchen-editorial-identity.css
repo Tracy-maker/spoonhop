@@ -128,7 +128,7 @@
  @keyframes notebook-reveal{from{opacity:.85;transform:translateY(8px)}to{opacity:1;transform:none}}
  @keyframes notebook-mask{from{clip-path:inset(0 8% 0 0 round 0)}to{clip-path:inset(0 0 0 0 round 0)}}
  @keyframes notebook-ink{from{stroke-dasharray:220;stroke-dashoffset:220}to{stroke-dasharray:220;stroke-dashoffset:0}}
- @keyframes notebook-turn{from{opacity:.85;transform:translateX(5px)}to{opacity:1;transform:none}}
+ @keyframes notebook-turn{from{opacity:.85;transform:scale(.99)}to{opacity:1;transform:none}}
  @keyframes notebook-confirm{from{transform:translateY(5px);opacity:.82}to{transform:none;opacity:1}}
  .kitchen-revealed{animation:notebook-reveal 360ms cubic-bezier(.18,.8,.22,1) both}
  .kitchen-revealed :is(.studio-dish-art,.meal-theme-recipe:first-child img,.today-meal-slot:first-child img){animation:notebook-mask 480ms cubic-bezier(.18,.8,.22,1) both}
