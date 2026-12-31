@@ -300,11 +300,11 @@
  .kitchen-workspace[data-editorial=true] .editorial-plan .plan-week-range span{font-size:12px}
  .kitchen-workspace[data-editorial=true] .editorial-plan .plan-workspace-tabs{grid-column:1/-1}
  .kitchen-workspace[data-editorial=true] .editorial-plan .plan-shopping-link{padding:0;min-height:44px}
- .kitchen-workspace[data-editorial=true] .editorial-plan .weekly-create-panel{padding:5px 0 10px}
- .kitchen-workspace[data-editorial=true] .editorial-plan .weekly-create-summary{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+ .kitchen-workspace[data-editorial=true] .editorial-plan .weekly-create-panel{padding:3px 0 7px}
+ .kitchen-workspace[data-editorial=true] .editorial-plan .weekly-create-summary{display:flex;gap:3px 6px;align-items:baseline;flex-wrap:wrap}
  .kitchen-workspace[data-editorial=true] .editorial-plan .weekly-create-summary strong{font-size:20px}
- .kitchen-workspace[data-editorial=true] .editorial-plan .weekly-create-summary p{font-size:11px}
- .kitchen-workspace[data-editorial=true] .editorial-plan .weekly-create-bar[data-open=false]{gap:7px}
+ .kitchen-workspace[data-editorial=true] .editorial-plan .weekly-create-summary p{font-size:11px;line-height:1.2;margin:0}
+ .kitchen-workspace[data-editorial=true] .editorial-plan .weekly-create-bar[data-open=false]{gap:5px}
  .kitchen-workspace[data-editorial=true] .editorial-plan-calendar{gap:7px}
  .kitchen-workspace[data-editorial=true] .editorial-calendar-heading h2{font-size:24px}
  .kitchen-workspace[data-editorial=true] .editorial-plan .plan-day-heading{margin:0}
