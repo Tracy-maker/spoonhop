@@ -12,7 +12,8 @@ const root='http://127.0.0.1:4184',out='test-reports/screens';fs.mkdirSync(out,{
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+name+' overflow');
    assert.equal(await p.locator('.workspace-navigation button').count(),5);
    const computed=await p.evaluate(()=>({bg:getComputedStyle(document.querySelector('.redesign-app')).backgroundColor,heading:getComputedStyle(document.querySelector('h1')).fontFamily,active:getComputedStyle(document.querySelector('.workspace-navigation button.active')).color}));
-   assert.equal(computed.bg,'rgb(250, 246, 238)');assert.equal(computed.active,width>=1024?'rgb(255, 255, 255)':'rgb(168, 47, 41)');assert(!/Fraunces|Nunito/.test(computed.heading));
+   // Editorial review direction explicitly replaced the previous v13 palette and desktop rail.
+   assert.equal(computed.bg,'rgb(249, 245, 236)');assert.equal(computed.active,'rgb(163, 67, 48)');if(width>=1024)assert(await p.locator('.editorial-top-nav').isVisible());assert(!/Fraunces|Nunito/.test(computed.heading));
    if(width===390)await p.screenshot({path:out+'/brand-v13-'+name.toLowerCase()+'.png'});
   }
  }

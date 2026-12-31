@@ -48,8 +48,8 @@ const additional:ArticleTopic[]=['sources','permissions','offline','regions','cr
 export function ProductFooter({language,onOpen}:{language:string;onOpen:(t:InfoTopic)=>void}){
  const wide=useWorkspaceLayout(1024),handheld=useHandheldCapture(),zh=chinese(language);
  if(!wide||handheld)return null;
- return <footer className="product-footer" aria-label={zh?'产品信息':'Product information'}>
-  <div className="footer-brand-row"><div><strong className="footer-wordmark">SpoonHop</strong><small className="footer-positioning">{zh?'智能饮食规划与家庭食品优化':'Intelligent meal planning & household food optimisation'}</small><p>{zh?'好好吃饭，合理消费，减少浪费。':'Eat well. Spend wisely. Waste less.'}</p></div><span>{zh?'为澳洲家庭而设计':'Designed for Australian households'} · AUD</span></div>
+ return <footer className="product-footer editorial-product-footer" aria-label={zh?'产品信息':'Product information'}>
+  <div className="footer-brand-row"><div><p className="meal-eyebrow">{zh?'生活厨房':'THE LIVING KITCHEN'}</p><strong className="footer-wordmark">SpoonHop</strong><small className="footer-positioning">{zh?'智能饮食规划与家庭食品优化':'Intelligent meal planning & household food optimisation'}</small><p>{zh?'好好吃饭，合理消费，减少浪费。':'Eat well. Spend wisely. Waste less.'}</p></div><div className="editorial-footer-location"><span>{zh?'为澳洲家庭而设计':'Designed for Australian households'} · AUD</span><button type="button" onClick={()=>onOpen('index')}>{zh?'厨房手册与产品信息':'Kitchen guide & product information'}<ChevronRight size={16}/></button></div></div>
   <nav className="footer-information-grid" aria-label={zh?'产品及帮助链接':'Product and support links'}>{groups.map(([en,cn,ids])=><section key={en}><h3>{zh?cn:en}</h3>{ids.map(id=><button type="button" key={id} onClick={()=>onOpen(id)}>{infoTitle(id,language)}</button>)}</section>)}</nav>
   <div className="footer-bottom"><span>© {new Date().getFullYear()} SpoonHop</span><button type="button" onClick={()=>onOpen('about')}>{infoTitle('about',language)}</button><button type="button" onClick={()=>onOpen('regions')}>{infoTitle('regions',language)}</button><button type="button" onClick={()=>onOpen('index')}>{zh?'所有产品信息':'All product information'}</button></div>
  </footer>;

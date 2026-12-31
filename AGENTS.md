@@ -103,7 +103,7 @@ synthetic browser and emulator evidence are not physical-device sync.
 
 ## Editorial Living Kitchen review gate
 Follow [design review](docs/editorial-design-review.md). This is a distinct
-Today and Plan-only phase; no Main merge/deployment without owner design
-confirmation. Existing Fridge, Cook, Kitchen page components and actual
-business/account/safety data flows are protected. Review-only sample is
+five-surface design gate. Owner approved Today/Plan on 1 Jan 2027 and authorized
+Fridge/Cook/Kitchen extension; formal release still requires separate owner
+confirmation. Approved layouts and all business/account/safety flows are protected. Review-only sample is
 explicit, memory-only and disabled in normal and public builds.

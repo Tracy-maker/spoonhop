@@ -1,4 +1,4 @@
-# Editorial Living Kitchen — design gate (Today + Plan only)
+# Editorial Living Kitchen — design gate (five surfaces)
 
 **Base:** Main 405ab8e2231a0f7c8453cb5aa2f9815882bdf6da. Independent review,
 not a release. The Haven video could not be directly inspected; the owner
@@ -46,9 +46,7 @@ Replacement dialog uses real old/new recipe, date, slot and servings and
 shared missing-for-week/weekly budget results before/after. Cross-week moves
 show both week forecasts. Actual purchased stock/expense history and manual
 shopping entries stay unchanged; unknown costs remain unknown, not savings.
-No automatic writes. We did not redesign Fridge, Cook or Kitchen components.
-Shared nav/editorial styles are deliberately limited to Today and Plan
-(including Plan shopping workspace) until the owner confirms the direction.
+No automatic writes. The owner approved this Today and Plan direction on 1 Jan 2027; the next review extends the same design language to the other three surfaces without replacing approved Today/Plan layouts.
 
 ## Disposable interactive review
 A **review build only**, with VITE_EDITORIAL_REVIEW=1 and no public Firebase
@@ -74,3 +72,20 @@ test-only network fixture, not altered/generated art; fallback verified
 when gallery is blocked. No claim about physical device internet or account
 sync. Physical iPhone/iPad and hosted account email/cross-device confirmation
 remain outstanding. Formal CI is not a substitute for owner visual approval.
+
+## V17 — full Living Kitchen review
+Fridge retains actual per-zone stock and shelves, category and search, alternate
+list, direct quantity/opening/storage/date actions, shared batch data, phone
+scan and desktop upload/manual entry. Cook leads with an actual dish, retains
+filtering, favorites and ingredient/cost details, and adds directly to Plan.
+The Kitchen journal leads with known AUD spend, incomplete price disclosure,
+actual completed meals and waste, diary, passport and account/sync access.
+The desktop footer groups existing genuine product/help/trust/nutrition content;
+mobile keeps Help in settings and the fixed functional dock.
+The disposable fixture now has 21 batches across the three distinct zones,
+21 planned meals, 3 recorded completed dishes and one waste record; no real
+account data. All five surfaces keep the same navigation. Four-width browser
+review checks actual mutations, no unintended accounting changes, responsive
+layout and direct Help. The old exact palette assertion is updated for the
+approved porcelain and terracotta; no business assertions are removed.
+All five surfaces await a separate owner review before formal release.

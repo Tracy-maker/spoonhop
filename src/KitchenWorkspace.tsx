@@ -10,7 +10,8 @@ export type KitchenTab=typeof navigation[number][0];
 type Props={state:State;tab:KitchenTab;onTab:(tab:KitchenTab)=>void;onSettings:()=>void;onBackup:()=>void;onShopping:()=>void;syncStatus:string;children:ReactNode;build:string;surface:string;surfaceLabel?:string};
 export function KitchenWorkspace({state,tab,onTab,onSettings,onBackup,onShopping,syncStatus,children,build,surface,surfaceLabel}:Props){
  const desktop=useWorkspaceLayout();
- const editorial=tab==='Today'||tab==='Plan';
+ // Design direction approved: all five primary destinations now share it.
+ const editorial=true;
  const t=(label:string)=>tr(state.settings.language,label);
  const location=regionLabel(state.settings);
  const outstanding=state.shopping.filter(x=>!x.bought).length;
