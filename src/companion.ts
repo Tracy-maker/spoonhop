@@ -1,5 +1,6 @@
 import {base,combinedNeeds,compatible,dayOffset,dimension,needIdentity,expired,fromBase,key,localDate,match,scaled,soon,type Log,type Meal,type Need,type Recipe,type State} from './model.ts';
-import {estimateShoppingItem,planDemand} from './business.ts';
+import {planDemand} from './business.ts';
+import {createPurchaseEstimator,householdDate} from './weeklyFinance.ts';
 import {avoidedNames,recipeEligible,knownRecipeMinutes} from './recommendationPolicy.ts';
 
 export type CompanionMode='tonight'|'quick'|'budget'|'stock'|'fresh'|'world'|'easy'|'replace';
@@ -39,14 +40,17 @@ export function passport(s:State,recipes:Recipe[]){
 
 /** The budget is for next purchases, not the historical value of food already
  * bought. Never add other currencies or treat missing historical prices as zero. */
-export function purchaseEstimate(s:State,missing:Need[]):PurchaseEstimate{
+function projectedPurchase(s:State,missing:Need[],estimate:ReturnType<typeof createPurchaseEstimator>):PurchaseEstimate{
  const currency=s.settings.groceryBudget?.currency||s.settings.currency;let amount=0,complete=true;
- for(const n of missing){
-  const est=estimateShoppingItem(s,{...n,id:'spoon-estimate',bought:false});
-  if(!est||!currency||est.currency!==currency){complete=false;continue;}
-  amount+=est.amount;
+ for(const n of combinedNeeds(missing)){
+  const line=estimate(n);
+  if(line.amount===null||currency!=='AUD'){complete=false;continue;}
+  amount+=line.amount;
  }
  return {amount:rounded(amount),currency,complete};
+}
+export function purchaseEstimate(s:State,missing:Need[]):PurchaseEstimate{
+ return projectedPurchase(s,missing,createPurchaseEstimator(s,householdDate(s.settings).date));
 }
 
 export function currentBudget(s:State){
@@ -88,14 +92,14 @@ export function companionSuggestions(s:State,recipes:Recipe[],mode:CompanionMode
  const regions=new Set(completed.flatMap(x=>x.recipe?[regionGroup(x.recipe.region)]:[]));
  const feedback=new Map<string,NonNullable<Log['feedback']>>();
  for(const {log,recipe} of completed)if(recipe&&log.feedback&&!feedback.has(recipe.id))feedback.set(recipe.id,log.feedback);
- const budget=currentBudget(s);
+ const budget=currentBudget(s),estimate=createPurchaseEstimator(s,householdDate(s.settings).date);
  const ranked=recipes.filter(r=>recipeEligible(r,avoid)&&!(mode==='replace'&&meal?.recipeId===r.id))
   .filter(r=>mode==='quick'?knownRecipeMinutes(r)!==undefined&&r.time<=15&&(feedback.get(r.id)?.minutes??0)<=15:mode==='easy'?knownRecipeMinutes(r)!==undefined&&r.time<=25&&r.steps.length<=4&&combinedNeeds(r.ingredients).length<=5:mode==='world'?!!r.region.trim()&&!['any cuisine','custom cuisine'].includes(key(r.region)):true)
   .map(recipe=>{
    const m=match(s.batches,recipe,servings);
    const missing=mode==='replace'&&meal?mealMissing(s,recipes,meal,recipe):m.missing;
    const needs=combinedNeeds(scaled(recipe,servings)),urgent=mode==='replace'?0:m.urgency;
-   const purchase=purchaseEstimate(s,missing),f=feedback.get(recipe.id);
+   const purchase=projectedPurchase(s,missing,estimate),f=feedback.get(recipe.id);
    const liked=f?.like==='like'||s.favorites.includes(recipe.id);
    const newCuisine=!regions.has(regionGroup(recipe.region));
    const preference=preferred&&preferred!=='Any cuisine'&&recipe.region.toLowerCase().includes(preferred.toLowerCase())?8:0;

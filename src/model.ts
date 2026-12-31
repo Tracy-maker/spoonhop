@@ -87,28 +87,37 @@ export function allocateInventory(batches:readonly Batch[],needs:readonly DatedN
  // A modern exact key has greater specificity than a legacy compatible key.
  const rank=(r:typeof requests[number])=>r.n.productKey?(r.resolved?0:1):2;
  requests.sort((a,b)=>rank(a)-rank(b)||(a.n.date||today).localeCompare(b.n.date||today)||needIdentity(a.n).localeCompare(needIdentity(b.n)));
- const candidates=[...batches].sort(orderedBatch),allocations:StockAllocation[]=[],missing:Need[]=[],totals:Record<string,number>={};
+ // Index the same sorted physical batches by exact/generic identity once.
+ // Matching order and legacy-spec resolution are unchanged, but a planner
+ // does not repeatedly scan unrelated stock for every ingredient.
+ const candidates=new Map<string,Batch[]>();
+ const index=(id:string,b:Batch)=>{const rows=candidates.get(id);if(rows)rows.push(b);else candidates.set(id,[b]);};
+ for(const b of [...batches].sort(orderedBatch)){
+  const productKey=foodProductKey(b);
+  if(productKey)index(needIdentity({...b,productKey}),b);
+  if(!['Heat and eat','Semi-prepared'].includes(b.food?.processing||''))index(needIdentity({...b,productKey:undefined}),b);
+ }
+ const allocations:StockAllocation[]=[],missing:Need[]=[],datedMissing:{date:string;need:Need}[]=[],totals:Record<string,number>={};
  let unknown=false;const urgent=new Set<string>();
  for(const {n,resolved} of requests){
    let left=base(n.qty,n.unit);const {date,...plain}=n;
-   if(resolved)for(const b of candidates){
+   if(resolved)for(const b of candidates.get(needIdentity(resolved))||[]){
       if(left<=stockEps)break;
       const free=remaining.get(b.id)||0;if(free<=stockEps||expired(b,date||today)||policy==='plan'&&b.label==='Best before'&&!!b.date&&b.date<(date||today)||!compatible(b.unit,resolved.unit))continue;
-      // Already resolved against the original universe; avoid reevaluating an
-      // old identity after reservations emptied some competing batches.
-      if(resolved.productKey?foodProductKey(b)!==resolved.productKey:!matchesNeed(b,resolved))continue;
+      // The index uses the resolved identity against the original universe;
+      // never re-resolve a legacy key after another demand empties a batch.
       const used=Math.min(left,free),cost=b.paid===null?null:b.paid*used/base(b.qty,b.unit);
       remaining.set(b.id,Math.max(0,free-used));left-=used;
       allocations.push({batchId:b.id,need:plain,quantity:fromBase(used,b.unit),unit:b.unit,cost,currency:b.currency});
       if(cost===null)unknown=true;else totals[b.currency]=(totals[b.currency]||0)+cost;
       if(soon(b,date||today))urgent.add(needIdentity(plain));
    }
-   if(left>stockEps){missing.push({...plain,qty:fromBase(left,n.unit)});unknown=true;}
+   if(left>stockEps){const need={...plain,qty:fromBase(left,n.unit)};missing.push(need);datedMissing.push({date:date||today,need});unknown=true;}
  }
  for(const b of next){const before=base(b.qty,b.unit),after=remaining.get(b.id)||0;if(after===before)continue;
    const ratio=before>0?after/before:0;b.qty=Math.max(0,Math.round(fromBase(after,b.unit)*100000)/100000);
    if(b.paid!==null)b.paid*=ratio;if(b.original!==null)b.original*=ratio;}
- return {batches:next.filter(b=>b.qty>0),missing:combinedNeeds(missing),costs:{totals,unknown},allocations,urgency:urgent.size};
+ return {batches:next.filter(b=>b.qty>0),missing:combinedNeeds(missing),datedMissing,costs:{totals,unknown},allocations,urgency:urgent.size};
 }
 export function match(batches:Batch[],r:Recipe,servings:number){const needs=combinedNeeds(scaled(r,servings)),allocated=allocateInventory(batches,needs,localDate(),'plan');return {missing:allocated.missing,available:needs.length-allocated.missing.length,total:needs.length,urgency:allocated.urgency};}
 export function assertAllocated(result:{missing:Need[]}){if(result.missing.length)throw Error('Not enough usable '+result.missing[0].name+' in your kitchen. Review the actual amount.');}
