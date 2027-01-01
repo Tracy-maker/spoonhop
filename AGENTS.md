@@ -100,3 +100,34 @@ link directly to these existing tools. No new global navigation, solver,
 database, paid provider or hidden stock/payment mutation. Keep public
 verified-account opt-in and CAS boundaries separate from private D1;
 synthetic browser and emulator evidence are not physical-device sync.
+
+## Editorial Living Kitchen review gate
+Follow [design review](docs/editorial-design-review.md). This is a distinct
+five-surface design gate. Owner approved Today/Plan on 1 Jan 2027 and authorized
+Fridge/Cook/Kitchen extension; formal release still requires separate owner
+confirmation. Approved layouts and all business/account/safety flows are protected. Review-only sample is
+explicit, memory-only and disabled in normal and public builds.
+
+## Independent brand and motion review (1 Jan 2027)
+Preserve all existing functions, data and engines. Editorial Living Kitchen is
+independent of WanderWhiz in composition, navigation, footer, task sheets and
+interaction language. Use original kitchen marks, reviewed food art, warm
+magazine spreads, accessible finite optional motion and reduced-motion fallback.
+The latest owner instruction supersedes prior V17 release approval; only the
+independent design branch and owner review may be updated until explicit new
+release approval.
+
+## V19 spatial design review gate
+The owner withdrew V18 approval. The procedural WebGL room is presentation and
+navigation only; existing stock/meal/finance engines and user confirmations
+remain unchanged. Never warp a complete dish into a second bowl. No new paid
+service, asset library, persistence, public deployment, or Main publication until
+separate owner approval of the new actual review.
+
+## Selected B immersive home review gate (1 Jan 2027)
+The owner selected B full-panorama, independently designed phone close-up swipe,
+and finite cat/three-bird motion. Keep the original meal and stock flows.
+Private-only illustration package, no new binary in GitHub or public hosting
+until verified zero-cost, non-destructive immutable gallery access and release
+ approval. Distinguish real perspective image layers from volumetric 3D. The
+existing production project and earlier real data are untouched.

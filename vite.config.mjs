@@ -6,6 +6,8 @@ const hash=createHash('sha256');
 function add(path){for(const entry of readdirSync(path,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name,'en'))){const p=join(path,entry.name);if(entry.isDirectory())add(p);else if(entry.isFile()){hash.update(p+'\0');hash.update(readFileSync(p));}}}
 for(const dir of ['src','public','worker'])add(dir);
 for(const p of ['index.html','package-lock.json','vite.config.mjs']){hash.update(p+'\0');hash.update(readFileSync(p));}
+// The explicitly preview-only sample capability receives a distinct cache/build identity.
+if(process.env.VITE_EDITORIAL_REVIEW==='1')hash.update('editorial-review-only');
 const id=hash.digest('hex').slice(0,16);
 const art=JSON.parse(readFileSync('src/catalogue-art-registry.json','utf8'));
 const origin=art.origin;

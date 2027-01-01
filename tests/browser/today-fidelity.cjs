@@ -13,7 +13,14 @@ const state=mode=>JSON.parse(cp.execFileSync(process.execPath,['--experimental-s
  const build=await p.locator('[data-build]').getAttribute('data-build');assert.equal((await (await c.request.get(root+'/build-info.json')).json()).build,build);
  assert(await p.evaluate(async id=>(await caches.keys()).includes('spoonhop-shell-'+id),build));
  const measures=await p.evaluate(()=>Object.fromEntries(['.workspace-header','.today-stage','.today-meal-workspace','.meal-week-cta','.meal-discovery','.meal-groceries','.workspace-navigation'].flatMap(k=>{const el=document.querySelector(k);if(!el)return [];const r=el.getBoundingClientRect();return [[k,[r.x,r.y,r.width,r.height]]]})));
- assert(measures['.workspace-header'][3]>=44);if(mode!=='text')assert(measures['.today-meal-workspace'][1]+measures['.today-meal-workspace'][3]<measures['.workspace-navigation'][1]);assert(measures['.today-stage'][1]>measures['.meal-discovery'][1]);assert(measures['.today-stage'][3]<250);
+ assert(measures['.workspace-header'][3]>=44);// Editorial lead art may extend the menu past the first viewport; ensure
+ // all three real meals are before the weekly/discovery sections, the first
+ // choice is usable above the bottom navigation, and no choice is covered
+ // after scrolling it into the working viewport.
+ assert.equal(await p.locator('.today-meal-slot').count(),3);
+ const first=await p.locator('.today-meal-slot').first().boundingBox();assert(first.y<measures['.workspace-navigation'][1]&&first.height>=44);
+ assert(measures['.meal-week-cta'][1]>=measures['.today-meal-workspace'][1]+measures['.today-meal-workspace'][3]-1);
+ await p.locator('.today-meal-slot').last().evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));assert(await p.locator('.today-meal-slot').last().evaluate(e=>{const r=e.getBoundingClientRect(),n=document.querySelector('.workspace-bottom').getBoundingClientRect();return r.top>=0&&r.bottom<=n.top+1}));await p.evaluate(()=>window.scrollTo(0,0));assert(measures['.today-stage'][1]>measures['.meal-discovery'][1]);assert(measures['.today-stage'][3]<250);
  const breakfast=p.locator('.today-meal-slot').filter({hasText:'Breakfast'});
  if(mode==='tabletop')assert(await breakfast.locator('.meal-dish-art img').isVisible());
  if(mode==='editorial')assert(await breakfast.locator('.meal-dish-art img').isVisible());
