@@ -6,7 +6,8 @@ import {chinese,recipeName,tr} from '../i18n.ts';
 import {householdDate} from '../weeklyFinance.ts';
 import {IngredientIllustration} from '../FoodIllustration.tsx';
 import type {KitchenScene,KitchenPlace,KitchenObject} from './kitchenScene.ts';
-import {localKitchenQuality} from './quality.ts';
+import {localKitchenQuality,type QualityPreference,type RenderTier} from './quality.ts';
+import type {KitchenProfile} from './profiling.ts';
 import {useOriginalKitchenArt} from './originalKitchenArt.tsx';
 import {householdLighting,type LightPhase} from './lighting.ts';
 import './immersive-kitchen.css';
@@ -23,8 +24,9 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
  const zh=chinese(state.settings.language),copy=(en:string,cn:string)=>zh?cn:en,t=(en:string)=>tr(state.settings.language,en);
  const mount=useRef<HTMLDivElement>(null),scene=useRef<KitchenScene|null>(null),root=useRef<HTMLElement>(null);
  const [selected,setSelected]=useState<KitchenPlace|null>(null),[ready,setReady]=useState(false),[error,setError]=useState(''),[animals,setAnimals]=useState(0);
- const [lighting,setLighting]=useState(()=>householdLighting(state.settings)),[paused,setPaused]=useState(false),[reduced,setReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
- const [quality,setQuality]=useState(localKitchenQuality),[renderQuality,setRenderQuality]=useState(quality);
+ const [lighting,setLighting]=useState(()=>householdLighting(state.settings)),[ambient,setAmbient]=useState(false),[reduced,setReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
+ const [quality,setQuality]=useState(localKitchenQuality),[renderQuality,setRenderQuality]=useState(quality),[illustrated,setIllustrated]=useState(false);
+ const [preference,setPreference]=useState<QualityPreference>('Auto'),[renderTier,setRenderTier]=useState<RenderTier>('Balanced'),[profile,setProfile]=useState<KitchenProfile|null>(null);
  const original=useOriginalKitchenArt();
  const [attempt,setAttempt]=useState(0),[windowOpen,setWindowOpen]=useState(false);
  const onSelectRef=useRef((p:KitchenObject)=>{if(p==='Window')setWindowOpen(v=>!v);else setSelected(old=>old===p?null:p)});
@@ -43,7 +45,7 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
   document.addEventListener('visibilitychange',update);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',update)}
  },[state.settings.city,state.settings.stateOrTerritory]);
  useEffect(()=>{
-  const element=mount.current;if(!element)return;
+  const element=mount.current;if(!element||illustrated)return;
   setReady(false);setError('');setAnimals(0);setWindowOpen(false);setRenderQuality(quality);
   let alive=true,runtime:KitchenScene|undefined;
   // The illustrated controls are rendered without importing Three.js. A
@@ -52,16 +54,17 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
    if(!alive)return;
    runtime=new KitchenScene(element,quality,{
     onReady:()=>{if(alive)setReady(true)},onError:reason=>{if(alive)setError(reason)},
-    onSelect:place=>onSelectRef.current(place),onAnimals:count=>{if(alive)setAnimals(count)},onQuality:actual=>{if(alive)setRenderQuality(actual)}
+    onSelect:place=>onSelectRef.current(place),onAnimals:count=>{if(alive)setAnimals(count)},onQuality:actual=>{if(alive)setRenderQuality(actual)},onTier:actual=>{if(alive)setRenderTier(actual)},onProfile:data=>{if(alive)setProfile(data)}
    });scene.current=runtime;runtime.setReduced(matchMedia('(prefers-reduced-motion: reduce)').matches);runtime.setLight(householdLighting(state.settings).phase)
   }).catch(()=>{if(alive)setError(copy('3D graphics are unavailable on this device.','此设备暂不支持 3D 图形。'))});
   return()=>{alive=false;runtime?.destroy();if(scene.current===runtime)scene.current=null}
 
- },[quality,attempt]);
- useEffect(()=>{if(error){scene.current?.destroy();scene.current=null;setReady(false)}},[error]);
+ },[quality,attempt,illustrated]);
+ useEffect(()=>{if(error||illustrated){scene.current?.destroy();scene.current=null;setReady(false)}},[error,illustrated]);
  useEffect(()=>{scene.current?.setReduced(reduced)},[reduced]);
+ useEffect(()=>{if(ready)scene.current?.setQualityPreference(preference)},[ready,preference]);
  useEffect(()=>{scene.current?.setLight(lighting.phase)},[lighting.phase]);
- useEffect(()=>{scene.current?.setAnimalsPaused(paused)},[paused]);
+ useEffect(()=>{if(ready)scene.current?.setAmbientLife(ambient)},[ambient,ready]);
  useEffect(()=>{if(ready)scene.current?.select(selected)},[selected,ready]);
  useEffect(()=>{if(ready)scene.current?.setWindow(windowOpen)},[windowOpen,ready]);
  useEffect(()=>{const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();if(selected)setSelected(null);else onClassic()}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[selected,onClassic]);
@@ -70,7 +73,7 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
  const count=(where:Storage)=>state.batches.filter(b=>b.storage===where&&b.qty>0).length;
  const select=(p:KitchenPlace)=>setSelected(old=>old===p?null:p);
  const reset=()=>{setSelected(null);setWindowOpen(false);scene.current?.reset()};
- return <main ref={root} tabIndex={-1} className="immersive-kitchen" aria-label={ready?copy('Immersive Living Kitchen','沉浸式生活厨房'):copy('Illustrated Living Kitchen','插画生活厨房')} data-render-mode={ready?'real-webgl':error?'original-illustration':'loading'} data-quality={renderQuality} data-light-zone={lighting.timeZone} data-light-source={lighting.source} data-ready={ready} data-selected={selected||''}>
+ return <main ref={root} tabIndex={-1} className="immersive-kitchen" aria-label={ready?copy('Immersive Living Kitchen','沉浸式生活厨房'):copy('Illustrated Living Kitchen','插画生活厨房')} data-render-mode={ready&&!illustrated?'real-webgl':error||illustrated?'original-illustration':'loading'} data-quality={renderQuality} data-render-tier={renderTier} data-light-zone={lighting.timeZone} data-light-source={lighting.source} data-ready={ready} data-selected={selected||''}>
   <div ref={mount} className="immersive-canvas" aria-hidden={!ready}/>
   <header className="immersive-head">
    <div className="immersive-identity"><strong>SpoonHop</strong><span>{copy('The Living Kitchen','生活厨房')}</span>{sample&&<small>{copy('Design sample · simulated records','设计示例 · 模拟数据')}</small>}</div>
@@ -85,18 +88,20 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
     {original.url&&<div className="immersive-original-frame"><img src={original.url} onError={original.markUnavailable} alt={copy('Sunlit Australian kitchen with a table, fridge and pantry','阳光下的澳大利亚家庭厨房，带餐桌、冰箱和储藏柜')}/>{locations.map(([place,Icon])=><button type="button" key={place} className="immersive-hotspot" style={{left:hotspots[place][0]+'%',top:hotspots[place][1]+'%'}} aria-label={copy('Explore '+labels[place][0]+' in illustration','从插画探索'+labels[place][1])} onClick={()=>select(place)}><Icon size={17}/></button>)}</div>}
    </div>
    <section className="immersive-illustration-status" aria-label={copy('Kitchen status','厨房状态')}>
-    <div><h1>{error?copy('Illustrated kitchen','插画厨房'):copy('Opening your 3D kitchen','正在打开 3D 厨房')}</h1><p role={error?'alert':'status'}>{error?copy('3D is unavailable on this device. Your kitchen controls still work.','此设备暂时无法显示 3D，厨房功能仍可使用。'):copy('You can explore the kitchen while the real model loads.','真实模型加载期间也可探索厨房。')}</p>{original.status==='unavailable'&&<small>{copy('The original illustration could not load. Use the controls below.','原始插画暂不可用，请使用下方功能。')}</small>}</div>
-    <div className="immersive-illustration-actions">{error&&<button className="immersive-primary" onClick={()=>{if(original.status==='unavailable')original.retry();if(quality==='desktop'&&/graphics|renderer|context|memory|webgl/i.test(error))setQuality('tablet');setAttempt(n=>n+1)}}>{copy('Retry 3D','重试 3D')}</button>}<button className="immersive-control" onClick={onClassic}>{copy('Open Classic View','打开经典界面')}</button></div>
+    <div><h1>{error||illustrated?copy('Illustrated kitchen','插画厨房'):copy('Opening your 3D kitchen','正在打开 3D 厨房')}</h1><p role={error?'alert':'status'}>{illustrated?copy('Faster illustrated view. Your kitchen controls still work.','更流畅的插画界面，厨房功能保持不变。'):error?copy('3D is unavailable on this device. Your kitchen controls still work.','此设备暂时无法显示 3D，厨房功能仍可使用。'):copy('You can explore the kitchen while the real model loads.','真实模型加载期间也可探索厨房。')}</p>{original.status==='unavailable'&&<small>{copy('The original illustration could not load. Use the controls below.','原始插画暂不可用，请使用下方功能。')}</small>}</div>
+    <div className="immersive-illustration-actions">{(error||illustrated)&&<button className="immersive-primary" onClick={()=>{setIllustrated(false);if(original.status==='unavailable')original.retry();if(quality==='desktop'&&/graphics|renderer|context|memory|webgl/i.test(error))setQuality('tablet');setAttempt(n=>n+1)}}>{illustrated?copy('Return to real 3D','返回真实 3D'):copy('Retry 3D','重试 3D')}</button>}<button className="immersive-control" onClick={onClassic}>{copy('Open Classic View','打开经典界面')}</button></div>
    </section>
   </>}
   {ready&&<>
    <div className="immersive-view-tools" aria-label={copy('Camera and animation controls','视角与动画')}>
+    <details className="immersive-quality-control"><summary className="immersive-control" aria-label={copy('Graphics quality','画质')}><span>{copy('Quality','画质')} · {copy(renderTier,renderTier==='High'?'高清':renderTier==='Balanced'?'均衡':'流畅')}</span><ChevronDown size={16}/></summary><div className="immersive-quality-options"><label htmlFor="immersive-quality">{copy('Graphics quality','画质设置')}</label><select id="immersive-quality" value={preference} onChange={e=>setPreference(e.target.value as QualityPreference)}><option value="Auto">{copy('Auto (recommended)','自动（推荐）')}</option><option value="High">{copy('High','高清')}</option><option value="Balanced">{copy('Balanced','均衡')}</option><option value="Performance">{copy('Performance','流畅')}</option></select><small>{copy('The scene rests between interactions. Ambient life is optional.','场景在操作间隙静息，可自选环境动画。')}</small><button type="button" className="immersive-control" onClick={()=>setIllustrated(true)}>{copy('Faster illustrated view','更流畅的插画界面')}</button></div></details>
     <button className="immersive-control" type="button" onClick={reset} aria-label={copy('Reset kitchen view','重置视角')}><RefreshCw size={19}/><span>{copy('Reset view','重置视角')}</span></button>
     <button className="immersive-control" type="button" onClick={()=>setWindowOpen(v=>!v)} aria-pressed={windowOpen} aria-label={windowOpen?copy('Close kitchen window','关闭厨房窗户'):copy('Open kitchen window','打开厨房窗户')}><DoorOpen size={19}/><span>{windowOpen?copy('Close window','关闭窗户'):copy('Open window','打开窗户')}</span></button>
-    {!reduced&&animals>0&&<button className="immersive-control" type="button" onClick={()=>setPaused(v=>!v)} aria-pressed={paused} aria-label={paused?copy('Resume animal motion','恢复动物动画'):copy('Pause animal motion','暂停动物动画')}>{paused?<Play size={18}/>:<Pause size={18}/>}<span>{paused?copy('Resume life','恢复动画'):copy('Pause life','暂停动画')}</span></button>}
-    {!reduced&&animals>0&&!paused&&<button className="immersive-control" type="button" onClick={()=>scene.current?.replayAnimals()} aria-label={copy('Replay real animal motion','播放动物动画')}><Sparkles size={18}/><span>{copy('A little life','小小生机')}</span></button>}
+    {!reduced&&animals>0&&<button className="immersive-control" type="button" onClick={()=>setAmbient(v=>!v)} aria-pressed={ambient} aria-label={ambient?copy('Pause ambient life','暂停环境动画'):copy('Enable ambient life','开启环境动画')}>{ambient?<Pause size={18}/>:<Play size={18}/>}<span>{ambient?copy('Pause ambient life','暂停环境动画'):copy('Ambient life','环境动画')}</span></button>}
+    {!reduced&&animals>0&&<button className="immersive-control" type="button" onClick={()=>scene.current?.replayAnimals()} aria-label={copy('Replay real animal motion','播放动物动画')}><Sparkles size={18}/><span>{copy('A little life','小小生机')}</span></button>}
    </div>
   </>}
+   {ready&&profile&&<details className="immersive-diagnostics"><summary>{copy('Local graphics diagnostics','本机图形诊断')} · {profile.tier}</summary><code>{profile.fps??'—'} FPS (active samples) · p50 {profile.frameP50??'—'} ms · p95 {profile.frameP95??'—'} ms<br/>CPU render p95 {profile.cpuP95??'—'} ms · GPU p95 {profile.gpuP95??'unavailable'} ms<br/>{profile.calls} calls · {profile.triangles} tris · {profile.textures} textures · {profile.geometries} geometries<br/>{profile.renderer}</code></details>}
    {ready&&!selected&&<div className="immersive-hint"><span>{copy('Drag to look around · choose a place to explore','拖动探索 · 选择厨房里的物品')}</span></div>}
    {selected&&<aside className={'immersive-panel '+(storagePlace(selected)?'immersive-panel-storage':'immersive-panel-dining')} aria-label={copy(...labels[selected])} aria-live="polite">
     <div className="immersive-panel-heading"><div><span>{copy('YOUR LIVING KITCHEN','你的生活厨房')}</span><h2>{copy(...labels[selected])}</h2></div><button className="immersive-close" type="button" aria-label={copy('Close kitchen detail','关闭详情')} onClick={()=>setSelected(null)}><X size={22}/></button></div>
