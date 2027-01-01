@@ -108,7 +108,8 @@ useEffect(()=>{document.documentElement.lang=chinese(s.settings.language)?'zh-Ha
 useEffect(()=>{if(ready)setPlanDay(householdDate(s.settings).date)},[ready]);
 useEffect(()=>{if(ready){setServings(s.settings.household);if(!s.settings.country)setModal('settings')}},[ready,s.settings.household]);
 useEffect(()=>{if(tab==='Plan'&&weeklyStart)setWeeklyStart(false);if(tab==='Plan'&&adaptiveStart)setAdaptiveStart(false)},[tab,weeklyStart,adaptiveStart]);
-useEffect(()=>{if(publicCloudEnabled&&ready&&mode==='available')setModal('backup')},[ready,mode]);
+const availablePrompted=useRef(false);
+useEffect(()=>{if(publicCloudEnabled&&ready&&mode==='available'){availablePrompted.current=true;setModal('backup')}else availablePrompted.current=false},[ready,mode]);
 useEffect(()=>{if(notice){const t=setTimeout(()=>setNotice(''),4200);return()=>clearTimeout(t)}},[notice]); 
 function commitWithUndo(next:State,message:string){setUndo({before:s,after:next});setS(next);setNotice(message)}function undoLast(){if(!undo)return;if(JSON.stringify(s)!==JSON.stringify(undo.after)){setNotice('New changes exist; this earlier action cannot be safely undone.');setUndo(null);return}if(confirm('Undo this last kitchen change?')){setS(undo.before);setUndo(null);setNotice('Last change undone')}}
 function go(t:Tab){setWeeklyStart(false);setAdaptiveStart(false);setPlanWorkspace('week');setQuickId(null);setShoppingOpen(false);setStartBasketOpen(false);setPreferencesOpen(false);setSpoonExpanded(false);setTab(t);setQ('');window.scrollTo({top:0,behavior:'instant'});}
@@ -147,7 +148,7 @@ const fridgeCategoryControl=<details className="living-category-filter"><summary
  const listedBatches=filteredBatches.filter(b=>(filter==='All'||filter===b.storage||filter==='Use soon'&&soon(b)||filter==='Expired'&&expired(b)||filter==='Date unknown'&&!b.date)&&foodSearch(b,q));
 function immersiveGo(dest:Tab){setSceneWanted(false);go(dest)}
 function immersiveStorage(zone:Batch['storage'],batch?:Batch){immersiveGo('Fridge');setFridgeView('interactive');setFridgeZone(zone);if(batch)openQuick(batch)}
-const sceneActive=immersiveEligible&&sceneWanted&&tab==='Today'&&!shoppingOpen&&!modal&&!fridgeSetupOpen&&!infoTopic&&!quickId&&!(publicCloudEnabled&&mode==='available');
+const sceneActive=immersiveEligible&&sceneWanted&&tab==='Today'&&!shoppingOpen&&!modal&&!fridgeSetupOpen&&!infoTopic&&!quickId&&(!(publicCloudEnabled&&mode==='available')||availablePrompted.current);
 if(sceneActive)return <LanguageContext.Provider value={s.settings.language}><React.Suspense fallback={<div className="empty" role="status" style={{minHeight:'100dvh',display:'grid',placeContent:'center'}}><h1>{chinese(s.settings.language)?'正在打开厨房':'Opening your kitchen'}</h1><button className="secondary" onClick={()=>setSceneWanted(false)}>{chinese(s.settings.language)?'经典界面':'Classic View'}</button></div>}>
  <ImmersiveKitchen state={s} recipes={all} sample={editorialSampleMode||s.demo} syncNotice={saveErr||((paused||mode==='available'||mode==='unavailable'||mode==='offline'||vaultExists&&!vaultUnlocked&&mode==='local')?t(syncStatus):'')} syncWarning={!!saveErr||paused||mode==='unavailable'||mode==='offline'} onClassic={()=>setSceneWanted(false)} onStorage={immersiveStorage} onAdd={zone=>{immersiveStorage(zone);add()}} onToday={()=>immersiveGo('Today')} onPlan={()=>immersiveGo('Plan')} onCook={()=>{immersiveGo('Cook');setCuisine('Any cuisine');setOnlyStock(false);setFavOnly(false);setCookScene(null);setDiet('Any preference')}} onShopping={()=>{immersiveGo('Plan');setShoppingOpen(true)}} onSettings={()=>{setSceneWanted(false);setModal('settings')}} onBackup={()=>{setSceneWanted(false);setModal('backup')}}/>
  </React.Suspense></LanguageContext.Provider>;

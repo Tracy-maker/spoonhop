@@ -17,9 +17,17 @@ export function immersiveAssetURL(name:ImmersiveAssetName):string|null{
  if(immersiveReview)return assetUrl(name==='mobile-home.webp'?'/art/scenes/living-kitchen-review/home.webp':'/immersive/'+name);
  return null;
 }
-export async function readImmersiveAsset(name:ImmersiveAssetName,signal?:AbortSignal):Promise<{bytes:ArrayBuffer;mime:string}>{
- const url=immersiveAssetURL(name),entry=manifest.assets[name];if(!url||!entry)throw Error('The verified 3D resource is unavailable.');
- const response=await fetch(url,{mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'force-cache',signal});
+// Keep only the two immutable public room models in a dedicated cache. Chromium
+// HTTP caching may evict the large GLB despite immutable headers. Never cache
+// authenticated requests, user data, decoded GPU resources or unverified bytes.
+const MODEL_CACHE='spoonhop-immersive-model-v1';
+const modelNames=['kitchen.glb','kitchen-tablet.glb'] as const;
+async function modelCache(name:ImmersiveAssetName):Promise<Cache|undefined>{
+ if(!immersiveProduction||!modelNames.some(n=>n===name)||typeof caches==='undefined')return;
+ try{const c=await caches.open(MODEL_CACHE),allowed=modelNames.map(n=>immersiveAssetURL(n));await Promise.all((await c.keys()).filter(r=>!allowed.includes(r.url)).map(r=>c.delete(r)));return c}catch{return undefined}
+}
+async function verifyResponse(response:Response,name:ImmersiveAssetName):Promise<{bytes:ArrayBuffer;mime:string}>{
+ const entry=manifest.assets[name];
  if(!response.ok||response.redirected||response.type==='opaque'||!response.body)throw Error('The verified 3D resource could not be loaded.');
  const actualType=response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();if(immersiveProduction&&actualType!==entry.mime)throw Error('The 3D resource type could not be verified.');
  // Bound streamed bytes to the immutable manifest before allocating/decoding.
@@ -29,5 +37,14 @@ export async function readImmersiveAsset(name:ImmersiveAssetName,signal?:AbortSi
  if(offset!==entry.bytes||!globalThis.crypto?.subtle)throw Error('The 3D resource could not be verified.');
  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!==entry.sha256)throw Error('The 3D resource checksum did not match.');
  return {bytes:data.buffer,mime:entry.mime};
+}
+export async function readImmersiveAsset(name:ImmersiveAssetName,signal?:AbortSignal):Promise<{bytes:ArrayBuffer;mime:string}>{
+ const url=immersiveAssetURL(name);if(!url||!manifest.assets[name])throw Error('The verified 3D resource is unavailable.');
+ const cache=await modelCache(name);signal?.throwIfAborted();
+ if(cache){try{const saved=await cache.match(url);if(saved){const checked=await verifyResponse(saved,name);signal?.throwIfAborted();return checked}}catch{await cache.delete(url).catch(()=>{});signal?.throwIfAborted()}}
+ const response=await fetch(url,{mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'force-cache',signal});
+ const checked=await verifyResponse(response,name);signal?.throwIfAborted();
+ if(cache){await cache.put(url,new Response(checked.bytes,{headers:{'Content-Type':checked.mime}})).catch(()=>{})}
+ return checked;
 }
 export async function immersiveBlobURL(name:ImmersiveAssetName,signal?:AbortSignal):Promise<string>{const asset=await readImmersiveAsset(name,signal);return URL.createObjectURL(new Blob([asset.bytes],{type:asset.mime}));}
