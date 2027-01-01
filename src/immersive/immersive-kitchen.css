@@ -68,3 +68,15 @@
 @media(prefers-reduced-motion:reduce){.immersive-kitchen *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .immersive-sync{position:absolute;z-index:5;top:90px;left:24px;max-width:min(480px,calc(100vw - 48px));display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff9efeb;border:1px solid #d4c3ab;border-radius:10px;font-size:12px}.immersive-sync-warning{border-color:#b65e45;color:#8f392c}.immersive-sync .immersive-control{min-height:34px;padding:5px 9px;font-size:11px}
+/* The original approved kitchen stays visible and interactive while WebGL loads
+   or fails. It is an illustration, never presented as a 3D render. */
+.immersive-original{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#e8d7bc;overflow:hidden}
+.immersive-original-frame{position:relative;width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;max-height:100dvh}
+.immersive-original-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.immersive-hotspot{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #fff7e6;background:#fff8e9e8;color:#77533d;box-shadow:0 3px 12px #39251855;cursor:pointer;opacity:.92}
+.immersive-hotspot:hover,.immersive-hotspot:focus-visible{opacity:1;background:#fffaf0;outline:3px solid #a63c30;outline-offset:2px}
+.immersive-illustration-status{position:absolute;z-index:3;top:96px;left:24px;right:auto;max-width:min(420px,calc(100vw - 48px));background:#fff9efed;border:1px solid #d4c3ab;padding:12px 15px;border-radius:12px;box-shadow:0 5px 20px #39251822}
+.immersive-illustration-status h1{font:600 17px/1.2 Georgia,serif;margin:0 0 5px}.immersive-illustration-status p{font-size:12px;line-height:1.4;margin:0}.immersive-illustration-status small{display:block;font-size:11px;margin-top:6px;color:#765f49}
+.immersive-illustration-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.immersive-illustration-actions .immersive-control,.immersive-illustration-actions .immersive-primary{min-height:34px;padding:5px 10px;font-size:11px}
+.immersive-kitchen:has(.immersive-sync) .immersive-illustration-status{top:148px}
+@media(max-width:1023px){.immersive-illustration-status{top:76px;left:16px;max-width:calc(100vw - 32px)}.immersive-kitchen:has(.immersive-sync) .immersive-illustration-status{top:132px}}
