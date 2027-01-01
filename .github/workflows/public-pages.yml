@@ -21,6 +21,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
+          VITE_IMMERSIVE_PUBLIC: '1'
           VITE_PUBLIC_SYNC_BACKEND: firestore
           VITE_PUBLIC_FIREBASE_PROJECT_ID: spoonhop-australia
           VITE_PUBLIC_FIREBASE_API_KEY: AIzaSyAyIQ5WLi2is9Ig7apKUdacvBnYsEqj2Bo

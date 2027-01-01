@@ -1,3 +1,4 @@
+import {validateImmersiveManifest} from './src/immersive/assetManifest.ts';
 import {defineConfig} from 'vite';
 import {createHash} from 'node:crypto';
 import {readdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
@@ -7,9 +8,13 @@ function add(path){for(const entry of readdirSync(path,{withFileTypes:true}).sor
 for(const dir of ['src','public','worker'])add(dir);
 for(const p of ['index.html','package-lock.json','vite.config.mjs']){hash.update(p+'\0');hash.update(readFileSync(p));}
 for(const name of ['VITE_PUBLIC_SYNC_BACKEND','VITE_PUBLIC_FIREBASE_PROJECT_ID','VITE_PUBLIC_FIREBASE_API_KEY','VITE_PUBLIC_FIREBASE_APP_ID'])hash.update(name+'\0'+(process.env[name]||''));
+if(process.env.VITE_IMMERSIVE_PUBLIC==='1')hash.update('immersive-public-release');
 const id=hash.digest('hex').slice(0,16);
 const art=JSON.parse(readFileSync('src/catalogue-art-registry.json','utf8'));
 const origin=art.origin;
+const immersiveManifest=JSON.parse(readFileSync('src/immersive/asset-manifest.json','utf8'));
+if(!validateImmersiveManifest(immersiveManifest,origin)||!immersiveManifest.verified)throw Error('Official Pages requires the verified immutable immersive asset manifest');
+if(process.env.VITE_IMMERSIVE_PUBLIC!=='1'||process.env.VITE_EDITORIAL_REVIEW==='1'||process.env.VITE_IMMERSIVE_REVIEW==='1')throw Error('Official Pages requires the explicit public immersive build, never the private review');
 const localFixture=process.env.SPOONHOP_ARTWORK_LOCAL_TEST==='1'&&typeof origin==='string'&&/^http:\/\/127\.0\.0\.1:[0-9]+$/.test(origin);
 if(origin!==null&&!localFixture&&(typeof origin!=='string'||!/^https:\/\/(?:[a-z0-9-]+\.web\.app|[a-z0-9-]+\.pages\.dev|[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev)$/.test(origin)))throw Error('Catalogue artwork origin must be the verified fixed HTTPS static hosting origin');
 if(!art.assets||typeof art.assets!=='object'||Array.isArray(art.assets))throw Error('Invalid catalogue artwork registry');

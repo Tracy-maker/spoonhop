@@ -1,0 +1,70 @@
+.immersive-kitchen{position:fixed;inset:0;z-index:100;isolation:isolate;background:#e5d6be;color:#342d25;font-family:inherit;overflow:hidden;height:100dvh;display:block;outline:none}
+.immersive-kitchen *, .immersive-kitchen *:before,.immersive-kitchen *:after{box-sizing:border-box}
+.immersive-canvas{position:absolute;inset:0;background:linear-gradient(135deg,#e7d8bf,#f7f0e5);overflow:hidden}
+.immersive-canvas canvas{display:block;width:100%!important;height:100%!important;touch-action:none;cursor:grab;outline:none}
+.immersive-canvas canvas:active{cursor:grabbing}
+.immersive-head{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:max(18px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 20px max(24px,env(safe-area-inset-left));pointer-events:none}
+.immersive-identity{display:flex;flex-direction:column;text-shadow:0 2px 18px #f8f0de,0 0 6px #f8f0de;line-height:1.05}
+.immersive-identity strong{font-family:Georgia,serif;font-size:clamp(24px,3.2vw,45px);letter-spacing:-.05em;color:#372c22}
+.immersive-identity small{font-size:10px;margin-top:8px;background:#fff9e9cc;padding:4px 7px;border-radius:6px;width:max-content}
+.immersive-identity span{font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:700;margin-top:6px}
+.immersive-header-tools{display:flex;align-items:center;gap:10px;pointer-events:auto}
+.immersive-control,.immersive-primary{font:inherit;font-size:13px;font-weight:650;border:1px solid #d4c3ab;background:#fff9efee;color:#4d3b2d;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:11px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 12px #3d2d2010}
+.immersive-control:hover{background:#fff9ef;box-shadow:0 5px 15px #3d2d2025}
+.immersive-control:focus-visible,.immersive-primary:focus-visible,.immersive-dock button:focus-visible,.immersive-stock-list button:focus-visible,.immersive-close:focus-visible,.immersive-credits summary:focus-visible{outline:3px solid #2e698c;outline-offset:3px}
+.immersive-primary{border-color:#a63c30;background:#a63c30;color:#fffaf0}
+.immersive-primary:hover{background:#8e3028}
+.immersive-phase{padding:9px 12px;background:#fff9efdc;border:1px solid #d4c3ab;border-radius:10px;font-size:12px;font-weight:650;display:flex;align-items:center;gap:7px}
+.immersive-light-dot{width:9px;height:9px;border-radius:50%;background:#d7a04b;box-shadow:0 0 0 3px #d7a04b25}
+.immersive-light-dot.light-night{background:#496f9f;box-shadow:0 0 0 3px #496f9f25}
+.immersive-light-dot.light-dusk{background:#b86a49}
+.immersive-view-tools{position:absolute;z-index:2;right:24px;top:88px;display:flex;gap:7px}
+.immersive-view-tools .immersive-control{min-height:39px;padding:8px 11px}
+.immersive-hint{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);bottom:102px;background:#fff9efcf;border:1px solid #d9cbb6;border-radius:20px;padding:6px 13px;box-shadow:0 4px 16px #2f241418;font-size:12px;color:#5b4b3d;white-space:nowrap}
+.immersive-dock{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:stretch;gap:4px;padding:9px;background:#fff9eff5;border:1px solid #ccbea8;border-radius:17px;box-shadow:0 12px 40px #38271f33;max-width:calc(100vw - 32px)}
+.immersive-dock button{min-width:78px;min-height:55px;padding:7px 10px;border:0;background:transparent;color:#4b3b2e;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;position:relative;font:inherit;font-size:11px;font-weight:650;white-space:nowrap}
+.immersive-dock button.selected,.immersive-dock button:hover{background:#efe0cd;color:#9f382d}
+.immersive-dock button small{position:absolute;top:4px;right:7px;background:#e9d7bc;border-radius:20px;padding:1px 5px;font-size:10px}
+.immersive-dock-divider{width:1px;background:#e1d4c1;margin:6px 4px}
+.immersive-panel{position:absolute;z-index:3;bottom:116px;width:min(355px,calc(100vw - 48px));padding:20px;max-height:calc(100dvh - 192px);overflow:auto;background:#fff9f1f7;border:1px solid #d1c1aa;border-radius:17px;box-shadow:0 14px 45px #32251944;overscroll-behavior:contain}
+.immersive-panel-storage{left:24px}.immersive-panel-dining{right:24px}
+.immersive-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.immersive-panel-heading span{font-size:10px;letter-spacing:.14em;color:#947d63;font-weight:700}
+.immersive-panel-heading h2{font-family:Georgia,serif;font-size:28px;letter-spacing:-.03em;margin:3px 0 0;line-height:1.1;color:#392c23}
+.immersive-close{height:38px;width:38px;display:grid;place-items:center;background:transparent;border:1px solid #ded0bf;border-radius:10px;color:#49372b;cursor:pointer}
+.immersive-panel-lead{font-size:13px;font-weight:650;margin:12px 0;color:#765f49}
+.immersive-stock-list{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.immersive-stock-list button{display:flex;align-items:center;gap:8px;min-height:48px;text-align:left;border:0;border-bottom:1px solid #e8dcca;background:transparent;color:#392e24;padding:6px 0;cursor:pointer;width:100%}
+.immersive-stock-list button>span{flex:1;display:flex;flex-direction:column;gap:2px}
+.immersive-stock-list b{font-size:13px}.immersive-stock-list small,.immersive-panel>small{font-size:11px;color:#806d5a}
+.immersive-food-thumb{height:36px;width:36px;object-fit:contain;flex:0 0 auto}
+.immersive-empty{font-size:14px;line-height:1.5;color:#645345;margin:10px 0 14px}
+.immersive-meals{display:grid;gap:8px}
+.immersive-meals>div{display:grid;grid-template-columns:76px 1fr;gap:7px;padding:7px 0;border-bottom:1px solid #e7d9c6;font-size:13px}
+.immersive-meals small{grid-column:2;color:#866e56}
+.immersive-actions{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin-top:12px}
+.immersive-actions>button{flex:1}
+.immersive-loading{position:absolute;z-index:1;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fffaf0,#e2d4bf);padding:24px}
+.immersive-loading-copy{max-width:460px;text-align:center;padding:35px;color:#49372b}
+.immersive-loading-copy>svg{margin:auto;color:#a63c30}
+.immersive-loading h1{font-family:Georgia,serif;font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:12px 0}
+.immersive-loading p{font-size:15px;line-height:1.6}
+.immersive-credits{position:absolute;z-index:4;bottom:10px;right:10px;color:#554437;font-size:10px;background:#fff9efdb;border:1px solid #dfd0bb;border-radius:8px;padding:4px 8px;max-width:min(340px,calc(100vw - 24px))}
+.immersive-credits summary{cursor:pointer}.immersive-credits[open]{padding:12px;box-shadow:0 5px 30px #37281944}.immersive-credits p{margin:5px 0;line-height:1.4}.immersive-credits a{color:#2d5d76;text-decoration:underline;font-size:10px}
+@media(max-width:1023px){
+ .immersive-head{padding:18px 16px}.immersive-view-tools{right:16px;top:72px}.immersive-view-tools .immersive-control>span{display:none}
+ .immersive-panel{bottom:112px;max-height:38dvh;width:min(420px,calc(100vw - 32px));padding:16px}
+ .immersive-panel-storage{left:16px}.immersive-panel-dining{right:16px}
+ .immersive-dock{gap:2px;padding:6px}.immersive-dock button{min-width:66px;padding:6px 7px}
+}
+@media(max-width:830px) and (orientation:portrait){
+ .immersive-panel{left:16px;right:16px;width:auto;max-height:40dvh;bottom:108px}
+ .immersive-header-tools{gap:5px}.immersive-phase{display:none}
+ .immersive-dock{overflow-x:auto;max-width:calc(100vw - 18px);justify-content:flex-start}
+ .immersive-dock button{min-width:60px}.immersive-dock button svg{width:20px}
+ .immersive-hint{bottom:100px;max-width:calc(100% - 32px);font-size:11px;padding:6px 10px}
+ .immersive-credits{bottom:1px;right:4px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.immersive-kitchen *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.immersive-sync{position:absolute;z-index:5;top:90px;left:24px;max-width:min(480px,calc(100vw - 48px));display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff9efeb;border:1px solid #d4c3ab;border-radius:10px;font-size:12px}.immersive-sync-warning{border-color:#b65e45;color:#8f392c}.immersive-sync .immersive-control{min-height:34px;padding:5px 9px;font-size:11px}

@@ -1,4 +1,5 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
+import {KitchenMark} from './KitchenMarks.tsx';
 import {Heart,CalendarDays,Coins,X,ChevronRight} from 'lucide-react';
 import {chinese,recipeName} from './i18n.ts';
 import {dayOffset,localDate,money,key,type CookingFeedback,type Recipe,type State,type Log} from './model.ts';
@@ -67,7 +68,7 @@ export default function KitchenStory({s,recipes,onRecipe,onClearFeedback,onFeedb
   </button>
   {preferencesOpen===undefined&&<button className="story-preferences-entry textbtn" onClick={()=>setSheet('preferences')} aria-haspopup="dialog"><Heart size={18} aria-hidden="true"/>{t('Saved recipes & preferences','收藏菜谱与偏好')}<ChevronRight size={17} aria-hidden="true"/></button>}
   <dialog className="story-sheet" ref={dialog} aria-labelledby={sheetTitle} onCancel={e=>{e.preventDefault();closeSheet()}}>
-   {sheet&&<><header className="story-sheet-head"><h2 id={sheetTitle}>{sheet==='passport'?t('Food Passport','全球美食护照'):sheet==='memories'?t('Cooking memories','厨房记忆'):t('Saved recipes & preferences','收藏菜谱与偏好')}</h2><button type="button" className="iconbtn" onClick={closeSheet} aria-label={t('Close kitchen story','关闭厨房故事')} autoFocus><X size={22}/></button></header>
+   {sheet&&<><header className="story-sheet-head"><div className="notebook-sheet-heading"><span className="notebook-sheet-kicker"><KitchenMark kind="Kitchen" width={18} height={18}/>{t('THE KITCHEN JOURNAL','厨房生活手账')}</span><h2 id={sheetTitle}>{sheet==='passport'?t('Food Passport','全球美食护照'):sheet==='memories'?t('Cooking memories','厨房记忆'):t('Saved recipes & preferences','收藏菜谱与偏好')}</h2></div><button type="button" className="iconbtn" onClick={closeSheet} aria-label={t('Close kitchen story','关闭厨房故事')} autoFocus><X size={22}/></button></header>
     {sheet==='passport'&&<>  <div className="story-pass-layout">
    <div className="story-pass-cover">
     <FoodIllustration asset={coverScene} className="passport-cover-art" decorative/>
