@@ -7,6 +7,8 @@ import {RGBELoader} from 'three/examples/jsm/loaders/RGBELoader.js';
 import {readImmersiveAsset,immersiveBlobURL,immersiveArtRevision,type ImmersiveAssetName} from './assets.ts';
 import {initialRenderTier,kitchenTiers,nextRenderTier,rendererKitchenQuality,type QualityPreference,type RenderTier} from './quality.ts';
 import {KitchenProfiler,type KitchenProfile} from './profiling.ts';
+import {physicalLightmapFragment,validPhysicalLightmaps,type PhysicalLightmapMetadata} from './physicalLightmap.ts';
+import {nativeArtCalibration,nativeLutExposure,nativeMoverIndirect,nativeShadowRadius} from './nativeArtCalibration.ts';
 
 export type KitchenPlace='Fridge'|'Freezer'|'Pantry'|'Table'|'Cooktop';
 export type KitchenObject=KitchenPlace|'Window';
@@ -20,8 +22,9 @@ const rootPlace:Record<string,KitchenObject>={fridge_body:'Fridge',fridge_door:'
 const focusRoots:Record<KitchenPlace,typeof roomRoots[number]>={Fridge:'fridge_body',Freezer:'freezer_door',Pantry:'pantry_body',Table:'dining_table',Cooktop:'cooktop'};
 const defaultPosition=new THREE.Vector3(0,1.43,0),defaultTarget=new THREE.Vector3(0,1.43,-4);
 const nativeWidth=1672,nativeHeight=941,nativeFocal=1100,shiftX=-49,shiftY=115.5;
+const artCalibration=nativeArtCalibration(immersiveArtRevision);
 const animalSpecs=[
- {name:'cat',file:'cat.glb',size:.42,at:[-1.75,.058,-2.9],rotation:.15,idle:'Sleep',replay:'Stretch'},
+ {name:'cat',file:'cat.glb',size:.42,at:[-1.75,.058,-2.9],rotation:artCalibration.catYaw,idle:'Sleep',replay:'Stretch'},
  {name:'cockatoo',file:'cockatoo.glb',size:.39,at:[-2.3673,1.092,-3.9786],rotation:1.5,idle:'Idle',replay:'Call'},
  {name:'dove',file:'dove.glb',size:.33,at:[-2.48,1.116,-3.67],rotation:.1,idle:'PerchLook_30fps',replay:'FlightFlap_30fps'},
  {name:'miner',file:'miner.glb',size:.25,at:[-3.05184,2.21832,-4.30461],rotation:.65,idle:'PerchLook_30fps',replay:'FlightFlap_30fps'},
@@ -29,13 +32,13 @@ const animalSpecs=[
 ] as const;
 type Animal={root:THREE.Group;mixer:THREE.AnimationMixer;idle:THREE.AnimationAction;replay:THREE.AnimationAction;name:string;origin:THREE.Vector3;elapsed:number;actions:THREE.AnimationAction[];sequence?:THREE.AnimationAction[];active?:THREE.AnimationAction;step?:number;folded?:{mesh:THREE.Mesh;index:number}[];flightDuration?:number};
 type DoorTrack={root:THREE.Object3D;action:THREE.AnimationAction;openTime:number;progress:number;target:number;initial:THREE.Quaternion};
-const isV6Art=immersiveArtRevision.startsWith('v6-');
-// V6 source uses AgX EV .15 instead of .22. Reuse the exact calibrated LUT
-// with one linear pre-LUT multiplier, not a second display curve.
-const nativeExposureScale=isV6Art?2**(-.07):1;
+const isV7Art=immersiveArtRevision.startsWith('v7-');
+// The original AgX LUT was authored at EV .22. Apply only the actual source
+// exposure delta in linear space, not a second display curve.
+const nativeExposureScale=nativeLutExposure(artCalibration);
 const phases:Record<LightPhase,{sky:string;ground:string;sun:string;hemisphere:number;sunIntensity:number;room:number;environment:number;exposure:number}>={
  Dawn:{sky:'#ffe8ce',ground:'#6c5749',sun:'#ffc994',hemisphere:1.4,sunIntensity:2.25,room:8,environment:.72,exposure:1.04},
- Day:{sky:'#fff0d3',ground:'#645241',sun:'#ffedc4',hemisphere:.72,sunIntensity:isV6Art?3.7:4.1,room:2,environment:.32,exposure:1},
+ Day:{sky:'#fff0d3',ground:'#645241',sun:'#ffedc4',hemisphere:.72,sunIntensity:artCalibration.sunEnergy,room:2,environment:.32,exposure:1},
  Dusk:{sky:'#f3bd90',ground:'#705249',sun:'#ffb47a',hemisphere:1.15,sunIntensity:1.65,room:13,environment:.6,exposure:1.02},
  Night:{sky:'#7c9bb9',ground:'#594d4a',sun:'#91b4d9',hemisphere:.42,sunIntensity:.22,room:22,environment:.37,exposure:1.03}
 };
@@ -84,6 +87,7 @@ export class KitchenScene{
  private nativeLooked=new WeakSet<THREE.Material>();
  private lightMaps:THREE.Texture[]=[];
  private lightMaterials:{material:THREE.MeshStandardMaterial;scale:number}[]=[];
+ private moverIndirectUniforms=new Map<Door,{value:number}>();
  private dynamicLight={value:0};
  private software=false;
  private pointer:{x:number;y:number;id:number}|null=null;
@@ -140,10 +144,10 @@ export class KitchenScene{
   this.controls.update();
   this.controls.addEventListener('change',this.onControlChange);
   // Exact corrected Blender source ray, transformed to Y-up.
-  this.sun.target.position.set(0,1.1,-3.5);this.sun.position.copy(this.sun.target.position).addScaledVector(new THREE.Vector3(.13693936,-.15650243,-.97813833).normalize(),-12);this.sun.castShadow=true;
+  this.sun.target.position.set(0,1.1,-3.5);this.sun.position.copy(this.sun.target.position).addScaledVector(new THREE.Vector3(...artCalibration.sunRay).normalize(),-12);this.sun.castShadow=true;
   const shadowSize=kitchenTiers[this.tier].shadowSize;this.sun.shadow.mapSize.set(shadowSize,shadowSize);this.renderer.domElement.dataset.shadowMapSize=String(shadowSize);
   Object.assign(this.sun.shadow.camera,{left:-5,right:5,top:4,bottom:-4,near:1,far:24});this.sun.shadow.camera.updateProjectionMatrix();
-  this.sun.shadow.normalBias=.015;this.sun.shadow.bias=-.00015;this.sun.shadow.radius=2;
+  this.sun.shadow.normalBias=.015;this.sun.shadow.bias=-.00015;this.sun.shadow.radius=nativeShadowRadius(immersiveArtRevision,shadowSize);
   this.fill.position.set(0,2.2,.3);this.fill.target.position.set(0,1.15,-3.9);
   this.lamp.position.set(.1,2.23,-3.8);
   this.scene.add(this.hemi,this.sun,this.sun.target,this.fill,this.fill.target,this.lamp);
@@ -164,7 +168,7 @@ export class KitchenScene{
   if(this.tier===tier)return;this.tier=tier;this.frameSamples=[];this.lastTierChange=performance.now();this.profiler.resetFrames();
   this.pixelRatio=this.tierPixelRatio(tier);this.renderer.setPixelRatio(this.pixelRatio);this.renderer.setSize(this.w,this.h,false);
   const size=kitchenTiers[tier].shadowSize;
-  if(this.sun.shadow.mapSize.x!==size){this.sun.shadow.mapSize.set(size,size);this.sun.shadow.map?.dispose();this.sun.shadow.map=null;this.renderer.shadowMap.needsUpdate=true;}
+  if(this.sun.shadow.mapSize.x!==size){this.sun.shadow.mapSize.set(size,size);this.sun.shadow.radius=nativeShadowRadius(immersiveArtRevision,size);this.sun.shadow.map?.dispose();this.sun.shadow.map=null;this.renderer.shadowMap.needsUpdate=true;}
   const canvas=this.renderer.domElement;canvas.dataset.pixelRatio=String(this.pixelRatio);canvas.dataset.renderTier=tier;canvas.dataset.shadowMapSize=String(size);
   this.callbacks.onTier?.(tier);this.invalidate();
  }
@@ -200,6 +204,7 @@ export class KitchenScene{
    for(const name of roomRoots){const node=model.scene.getObjectByName(name);if(!node)throw Error('The room is missing its verified '+name+' object.');this.roots.set(name,node);}
    this.room=model;
    await this.attachPhysicalLightmaps(model.scene);
+   this.calibrateNativeMovers(model.scene);
    await this.loadNativeLook();this.attachNativeLook(model.scene);
    if(this.destroyed){disposeObject(model.scene);return}
    this.mixer=new THREE.AnimationMixer(model.scene);
@@ -244,6 +249,39 @@ export class KitchenScene{
   }catch(e){if(!this.destroyed&&!this.controller.signal.aborted)this.callbacks.onError(e instanceof Error?e.message:'Unable to load the 3D kitchen.')}
  }
 
+ /** V7 daylight probe adaptation only on actual moving enamel/olive door
+  * primitives. Separate material uniforms by hinge so opening restores the
+  * uncalibrated pose response. Geometry, albedo, textures and specular remain. */
+ private calibrateNativeMovers(room:THREE.Object3D){
+  if(!isV7Art)return;
+  const replaced=new Set<THREE.Material>();let clonedCount=0;
+  for(const door of doors){
+   if(nativeMoverIndirect(immersiveArtRevision,door,'Day',0)===1)continue;
+   const root=this.roots.get(door),uniform={value:nativeMoverIndirect(immersiveArtRevision,door,this.phase,0)};
+   if(!root)continue;const cloned=new Map<THREE.Material,THREE.MeshStandardMaterial>();
+   const materialFor=(original:THREE.Material):THREE.Material=>{
+    if(!(original instanceof THREE.MeshStandardMaterial)||original.lightMap||!/retro cream enamel|olive painted cabinetry|olive shaker recessed field/.test(original.name))return original;
+    const old=cloned.get(original);if(old)return old;
+    const material=original.clone(),previous=original.onBeforeCompile.bind(original),key=original.customProgramCacheKey.bind(original);
+    material.onBeforeCompile=(shader,renderer)=>{
+     previous(shader,renderer);shader.uniforms.SpoonLocalIndirect=uniform;
+     shader.fragmentShader='uniform float SpoonLocalIndirect;\n'+shader.fragmentShader;
+     shader.fragmentShader=shader.fragmentShader.replace('#include <aomap_fragment>','#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= SpoonLocalIndirect;');
+    };
+    material.customProgramCacheKey=()=>key()+'-spoon-v7-native-mover-indirect';material.needsUpdate=true;
+    cloned.set(original,material);replaced.add(original);clonedCount++;return material;
+   };
+   root.traverse(o=>{const mesh=o as THREE.Mesh;if(mesh.isMesh)mesh.material=Array.isArray(mesh.material)?mesh.material.map(materialFor):materialFor(mesh.material)});
+   if(cloned.size)this.moverIndirectUniforms.set(door,uniform);
+  }
+  // An olive decoration may still share the original material; keep it intact.
+  room.traverse(o=>{const mesh=o as THREE.Mesh;if(mesh.isMesh)for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material])replaced.delete(m)});
+  replaced.forEach(m=>m.dispose());this.renderer.domElement.dataset.moverCalibrationMaterials=String(clonedCount);
+ }
+ private updateNativeMovers(){
+  for(const [door,uniform] of this.moverIndirectUniforms)uniform.value=nativeMoverIndirect(immersiveArtRevision,door,this.phase,this.doorTracks.get(door)?.progress??0);
+ }
+
  private async loadNativeLook(){
   try{const asset=await readImmersiveAsset('native-agx-lut.rgba',this.controller.signal);const data=new Uint8Array(asset.bytes),size=49;if(this.destroyed||data.length!==size*size*size*4)return;
    const lut=new THREE.Data3DTexture(data,size,size,size);lut.format=THREE.RGBAFormat;lut.type=THREE.UnsignedByteType;lut.minFilter=THREE.LinearFilter;lut.magFilter=THREE.LinearFilter;lut.unpackAlignment=1;lut.generateMipmaps=false;lut.colorSpace=THREE.NoColorSpace;lut.needsUpdate=true;this.nativeLook=lut;this.renderer.domElement.dataset.nativeLook='AgX Medium High Contrast';
@@ -274,9 +312,9 @@ export class KitchenScene{
 
  private async attachPhysicalLightmaps(root:THREE.Object3D){
   const data=await readImmersiveAsset('lightmaps/lightmap-pack.json',this.controller.signal);
-  const report=JSON.parse(new TextDecoder().decode(data.bytes)) as Record<string,{linear_scale:number}>;
+  const report=JSON.parse(new TextDecoder().decode(data.bytes)) as Record<string,PhysicalLightmapMetadata>;
   const groups=['floor','kitchen','fridge_body','pantry_body','envelope','dining_table','dining'];
-  if(Object.keys(report).length!==groups.length||groups.some(g=>!Number.isFinite(report[g]?.linear_scale)||report[g].linear_scale<=0))throw Error('Verified room lighting metadata is incomplete.');
+  if(!validPhysicalLightmaps(groups,report,isV7Art))throw Error('Verified room lighting metadata is incomplete.');
   const loader=new THREE.TextureLoader();const maps=new Map<string,THREE.Texture>();
   await Promise.all(groups.map(async group=>{
    const url=await immersiveBlobURL(('lightmaps/'+group+'-lightmap.webp') as ImmersiveAssetName,this.controller.signal);let texture:THREE.Texture;try{texture=await loader.loadAsync(url)}finally{URL.revokeObjectURL(url)};
@@ -306,15 +344,15 @@ export class KitchenScene{
    material.onBeforeCompile=shader=>{
     shader.uniforms.spoonDynamic=this.dynamicLight;
     shader.fragmentShader='uniform float spoonDynamic;\n'+shader.fragmentShader;
-    const chunk=THREE.ShaderChunk.lights_fragment_maps.replace('lightMapTexel.rgb * lightMapIntensity','lightMapTexel.rgb * lightMapTexel.a * lightMapIntensity');
-    shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_maps>',`irradiance *= spoonDynamic; reflectedLight.directDiffuse *= spoonDynamic;\n${chunk}\niblIrradiance *= spoonDynamic;`);
+    const chunk=physicalLightmapFragment(THREE.ShaderChunk.lights_fragment_maps,isV7Art);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_maps>',chunk);
    };
-   material.customProgramCacheKey=()=> 'SpoonHopPhysicalRGBM-v2-daynight';material.needsUpdate=true;mesh.material=material;
+   material.customProgramCacheKey=()=>isV7Art?'SpoonHopPhysicalRGBM-v3-validity':'SpoonHopPhysicalRGBM-v2-daynight';material.needsUpdate=true;mesh.material=material;
    this.lightMaterials.push({material,scale});assigned.set(group,(assigned.get(group)??0)+1);
   });
   root.traverse(o=>{const mesh=o as THREE.Mesh;if(mesh.isMesh)for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material])sourceMaterials.delete(m)});sourceMaterials.forEach(m=>m.dispose());
   if([...assigned.values()].some(n=>n<1))throw Error('The physical room lighting receivers were incomplete.');
-  this.renderer.domElement.dataset.lightmaps=String(maps.size);this.renderer.domElement.dataset.lightReceivers=String([...assigned.values()].reduce((a,b)=>a+b,0));this.renderer.domElement.dataset.lightMaterials=String(this.lightMaterials.length);
+  this.renderer.domElement.dataset.lightmapValidity=isV7Art?'native-validity-sentinel':'legacy-rgbm';this.renderer.domElement.dataset.lightmaps=String(maps.size);this.renderer.domElement.dataset.lightReceivers=String([...assigned.values()].reduce((a,b)=>a+b,0));this.renderer.domElement.dataset.lightMaterials=String(this.lightMaterials.length);
  }
  private addAnimal(gltf:GLTF,spec:typeof animalSpecs[number]){
   const idleClip=gltf.animations.find(a=>a.name===spec.idle),replayClip=gltf.animations.find(a=>a.name===spec.replay);
@@ -367,8 +405,8 @@ export class KitchenScene{
   this.dynamicLight.value=phase==='Day'?0:phase==='Dawn'?.32:phase==='Dusk'?.62:1;
   for(const entry of this.lightMaterials)entry.material.lightMapIntensity=entry.scale*daylight;
   if(phase==='Day'&&this.exterior){this.scene.background=this.exterior;this.scene.backgroundIntensity=1;this.scene.backgroundRotation.y=Math.PI/2;}else{this.scene.background=new THREE.Color(phase==='Night'?'#29465d':phase==='Dusk'?'#d3a78d':phase==='Dawn'?'#d7d5df':'#d4e4e5');this.scene.backgroundIntensity=1;}
-  this.hemi.color.set(l.sky);this.hemi.groundColor.set(l.ground);this.hemi.intensity=l.hemisphere;this.sun.color.set(l.sun);if(phase==='Day')this.sun.color.setRGB(1,.77,.48);this.sun.intensity=l.sunIntensity;this.lamp.intensity=l.room;this.scene.environmentIntensity=this.hasRoomReflection?(phase==='Day'?1:phase==='Dawn'?.55:phase==='Dusk'?.30:.05):l.environment;this.renderer.toneMappingExposure=l.exposure;this.renderer.shadowMap.needsUpdate=true;
-  this.renderer.domElement.dataset.light=phase;this.invalidate();
+  this.hemi.color.set(l.sky);this.hemi.groundColor.set(l.ground);this.hemi.intensity=l.hemisphere;this.sun.color.set(l.sun);if(phase==='Day')this.sun.color.setRGB(...artCalibration.sunColor);this.sun.intensity=l.sunIntensity;this.lamp.intensity=l.room;this.scene.environmentIntensity=this.hasRoomReflection?(phase==='Day'?1:phase==='Dawn'?.55:phase==='Dusk'?.30:.05):l.environment;this.renderer.toneMappingExposure=l.exposure;this.renderer.shadowMap.needsUpdate=true;
+  this.updateNativeMovers();this.renderer.domElement.dataset.light=phase;this.invalidate();
  }
  select(place:KitchenPlace|null){
   if(!this.room)return;this.selected=place;
@@ -424,7 +462,7 @@ export class KitchenScene{
     if(d.progress===d.target||now-this.lastShadowDraw>config.shadowInterval){this.renderer.shadowMap.needsUpdate=true;this.lastShadowDraw=now;}
    }
   }
-  this.mixer?.update(0);
+  this.updateNativeMovers();this.mixer?.update(0);
   for(const [name,d] of this.doorTracks){
    const angle=d.initial.angleTo(d.root.quaternion);
    this.renderer.domElement.setAttribute('data-door-'+name.replaceAll('_','-')+'-angle',angle.toFixed(4));
