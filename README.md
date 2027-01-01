@@ -52,3 +52,7 @@ The receipt tests use synthetic paper fixtures and device-local OCR. They do not
 See [project engineering rules](AGENTS.md) and [household data/price architecture](docs/household-food-architecture.md). The former mainland China/global release objective has been withdrawn by the owner. Optional trusted-device offline copies are passphrase-encrypted and account/revision-bound; the cloud remains primary. No passwords or private kitchen API responses in static caches. Public release still requires product, security, device and data regression acceptance.
 
 **Design source of truth:** [UI/UX Design System](docs/ui-ux-design-system.md). Historical design proposals are superseded for visual implementation.
+
+### Immersive Living Kitchen release
+
+The owner-reviewed 3D desktop/tablet kitchen uses the existing inventory and meal workflows. Its public release is gated on the verified immutable free gallery manifest and explicit `VITE_IMMERSIVE_PUBLIC=1` build setting; Classic View and phone remain usable with no 3D resources. See [production release gate](docs/immersive-production-release.md). The current manifest is staged pending verification; do not describe the 3D release as live until formal deployment and public checks succeed.

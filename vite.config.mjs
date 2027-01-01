@@ -1,3 +1,4 @@
+import {validateImmersiveManifest} from './src/immersive/assetManifest.ts';
 import {defineConfig} from 'vite';
 import {createHash} from 'node:crypto';
 import {readdirSync,readFileSync,writeFileSync} from 'node:fs';
@@ -8,9 +9,14 @@ for(const dir of ['src','public','worker'])add(dir);
 for(const p of ['index.html','package-lock.json','vite.config.mjs']){hash.update(p+'\0');hash.update(readFileSync(p));}
 // The explicitly preview-only sample capability receives a distinct cache/build identity.
 if(process.env.VITE_EDITORIAL_REVIEW==='1')hash.update('editorial-review-only');
+if(process.env.VITE_IMMERSIVE_REVIEW==='1')hash.update('immersive-owner-review-only');
+if(process.env.VITE_IMMERSIVE_PUBLIC==='1')hash.update('immersive-public-release');
 const id=hash.digest('hex').slice(0,16);
 const art=JSON.parse(readFileSync('src/catalogue-art-registry.json','utf8'));
 const origin=art.origin;
+const immersiveManifest=JSON.parse(readFileSync('src/immersive/asset-manifest.json','utf8'));
+if(!validateImmersiveManifest(immersiveManifest,origin))throw Error('Invalid immersive static asset manifest');
+if(process.env.VITE_IMMERSIVE_PUBLIC==='1'&&!immersiveManifest.verified)throw Error('Immersive public release requires a verified immutable gallery manifest');
 const localFixture=process.env.SPOONHOP_ARTWORK_LOCAL_TEST==='1'&&typeof origin==='string'&&/^http:\/\/127\.0\.0\.1:[0-9]+$/.test(origin);
 if(origin!==null&&!localFixture&&(typeof origin!=='string'||!/^https:\/\/(?:[a-z0-9-]+\.web\.app|[a-z0-9-]+\.pages\.dev|[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev)$/.test(origin)))throw Error('Catalogue artwork origin must be the verified fixed HTTPS static hosting origin');
 if(!art.assets||typeof art.assets!=='object'||Array.isArray(art.assets))throw Error('Invalid catalogue artwork registry');

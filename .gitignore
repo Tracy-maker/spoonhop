@@ -12,3 +12,7 @@ test-reports/
 
 # Explicit isolated public-account acceptance artifact (never deploy)
 dist-public-account-fixture/
+
+# Owner-only immersive assets are staged separately, not committed.
+public/immersive/
+public/art/scenes/living-kitchen-review/

@@ -1,0 +1,382 @@
+import * as THREE from 'three';
+import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+import {GLTFLoader,type GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {RGBELoader} from 'three/examples/jsm/loaders/RGBELoader.js';
+import {readImmersiveAsset,immersiveBlobURL,type ImmersiveAssetName} from './assets.ts';
+
+export type KitchenPlace='Fridge'|'Freezer'|'Pantry'|'Table'|'Cooktop';
+export type KitchenObject=KitchenPlace|'Window';
+import type {LightPhase} from './lighting.ts';
+export type SceneQuality='desktop'|'tablet';
+type Callbacks={onReady:()=>void;onError:(reason:string)=>void;onSelect:(place:KitchenObject)=>void;onAnimals:(loaded:number)=>void};
+const roomRoots=['fridge_body','fridge_door','freezer_door','pantry_body','pantry_left_door','pantry_right_door','dining_table','cooktop','window_sash'] as const;
+const doors=['fridge_door','freezer_door','pantry_left_door','pantry_right_door','window_sash'] as const;
+type Door=typeof doors[number];
+const rootPlace:Record<string,KitchenObject>={fridge_body:'Fridge',fridge_door:'Fridge',freezer_door:'Freezer',pantry_body:'Pantry',pantry_left_door:'Pantry',pantry_right_door:'Pantry',dining_table:'Table',cooktop:'Cooktop',window_sash:'Window'};
+const focusRoots:Record<KitchenPlace,typeof roomRoots[number]>={Fridge:'fridge_body',Freezer:'freezer_door',Pantry:'pantry_body',Table:'dining_table',Cooktop:'cooktop'};
+const defaultPosition=new THREE.Vector3(0,1.43,0),defaultTarget=new THREE.Vector3(0,1.43,-4);
+const nativeWidth=1672,nativeHeight=941,nativeFocal=1100,shiftX=-49,shiftY=115.5;
+const animalSpecs=[
+ {name:'cat',file:'cat.glb',size:.42,at:[-1.75,.058,-2.9],rotation:.15,idle:'Sleep',replay:'Stretch'},
+ {name:'cockatoo',file:'cockatoo.glb',size:.39,at:[-2.3673,1.092,-3.9786],rotation:1.5,idle:'Idle',replay:'Call'},
+ {name:'dove',file:'dove.glb',size:.33,at:[-2.48,1.116,-3.67],rotation:.1,idle:'PerchLook_30fps',replay:'FlightFlap_30fps'},
+ {name:'miner',file:'miner.glb',size:.25,at:[-3.05184,2.21832,-4.30461],rotation:.65,idle:'PerchLook_30fps',replay:'FlightFlap_30fps'},
+ {name:'lorikeet',file:'lorikeet.glb',size:.27,at:[-5.04239,2.42647,-7.65789],rotation:.45,idle:'Idle',replay:'Call'}
+] as const;
+type Animal={root:THREE.Group;mixer:THREE.AnimationMixer;idle:THREE.AnimationAction;replay:THREE.AnimationAction;name:string;origin:THREE.Vector3;elapsed:number;actions:THREE.AnimationAction[];sequence?:THREE.AnimationAction[];active?:THREE.AnimationAction;step?:number;folded?:{mesh:THREE.Mesh;index:number}[];flightDuration?:number};
+type DoorTrack={root:THREE.Object3D;action:THREE.AnimationAction;openTime:number;progress:number;target:number;initial:THREE.Quaternion};
+const phases:Record<LightPhase,{sky:string;ground:string;sun:string;hemisphere:number;sunIntensity:number;room:number;environment:number;exposure:number}>={
+ Dawn:{sky:'#ffe8ce',ground:'#6c5749',sun:'#ffc994',hemisphere:1.4,sunIntensity:2.25,room:8,environment:.72,exposure:1.04},
+ Day:{sky:'#fff0d3',ground:'#645241',sun:'#ffedc4',hemisphere:.72,sunIntensity:4.1,room:2,environment:.32,exposure:1},
+ Dusk:{sky:'#f3bd90',ground:'#705249',sun:'#ffb47a',hemisphere:1.15,sunIntensity:1.65,room:13,environment:.6,exposure:1.02},
+ Night:{sky:'#7c9bb9',ground:'#594d4a',sun:'#91b4d9',hemisphere:.42,sunIntensity:.22,room:22,environment:.37,exposure:1.03}
+};
+
+function disposeObject(root:THREE.Object3D){
+ const geometry=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>(),textures=new Set<THREE.Texture>();
+ root.traverse(obj=>{const mesh=obj as THREE.Mesh;if(mesh.geometry)geometry.add(mesh.geometry);const mm=mesh.material;if(!mm)return;for(const m of Array.isArray(mm)?mm:[mm]){materials.add(m);for(const v of Object.values(m))if(v instanceof THREE.Texture)textures.add(v)}});
+ textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometry.forEach(g=>g.dispose());
+}
+async function fetchModel(loader:GLTFLoader,file:ImmersiveAssetName,signal:AbortSignal):Promise<GLTF>{
+ const {bytes}=await readImmersiveAsset(file,signal);
+ if(bytes.byteLength<20||new DataView(bytes).getUint32(0,true)!==0x46546c67)throw Error('The 3D asset was not valid.');
+ return loader.parseAsync(bytes,new URL('/',location.href).href);
+}
+
+/** A private-review renderer: one genuine room model, four sampled source
+ * hinge clips, real mesh raycasts, bounded camera and independent skin mixers.
+ * No stock, account, prices or meal writes; only immutable verified gallery assets. */
+export class KitchenScene{
+ private renderer:THREE.WebGLRenderer;
+ private scene=new THREE.Scene();
+ private camera=new THREE.PerspectiveCamera(46.3,1,.06,60);
+ private controls:OrbitControls;
+ private room:GLTF|null=null;
+ private mixer:THREE.AnimationMixer|null=null;
+ private doorTracks=new Map<Door,DoorTrack>();
+ private roots=new Map<string,THREE.Object3D>();
+ private animals:Animal[]=[];
+ private controller=new AbortController();
+ private resizeObserver:ResizeObserver;
+ private frame=0;private previous=0;private lastDraw=0;private lastShadowDraw=0;private destroyed=false;
+ private reduced=false;private pausedAnimals=false;private phase:LightPhase='Day';
+ private dirty=true;private selected:KitchenPlace|null=null;
+ private cameraMove:{from:THREE.Vector3;to:THREE.Vector3;fromTarget:THREE.Vector3;toTarget:THREE.Vector3;fromShift:number;toShift:number;elapsed:number;length:number}|null=null;
+ private calibration=1;private w=1;private h=1;
+ private hemi=new THREE.HemisphereLight(0xfff3de,0x8f7a61,1.75);
+ private sun=new THREE.DirectionalLight(0xfff0d5,2.8);
+ private fill=new THREE.DirectionalLight(0xffe5c7,.25);
+ private lamp=new THREE.PointLight(0xffc88a,4,8,2);
+ private environment:THREE.WebGLRenderTarget|null=null;
+ private exterior:THREE.DataTexture|null=null;
+ private hasRoomReflection=false;
+ private nativeLook:THREE.Data3DTexture|null=null;
+ private nativeLooked=new WeakSet<THREE.Material>();
+ private lightMaps:THREE.Texture[]=[];
+ private lightMaterials:{material:THREE.MeshStandardMaterial;scale:number}[]=[];
+ private dynamicLight={value:0};
+ private software=false;
+ private pointer:{x:number;y:number;id:number}|null=null;
+ private raycaster=new THREE.Raycaster();
+ private onLost=(e:Event)=>{e.preventDefault();if(!this.destroyed)this.callbacks.onError('The 3D graphics context was interrupted. Classic View remains available.')};
+ private onPointerDown=(e:PointerEvent)=>{if(e.isPrimary)this.pointer={x:e.clientX,y:e.clientY,id:e.pointerId}};
+ private onPointerUp=(e:PointerEvent)=>{const p=this.pointer;this.pointer=null;if(!p||p.id!==e.pointerId||Math.hypot(e.clientX-p.x,e.clientY-p.y)>8||!this.room)return;
+  const rect=this.renderer.domElement.getBoundingClientRect();
+  this.raycaster.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),this.camera);
+  const hits=this.raycaster.intersectObject(this.room.scene,true);
+  for(const hit of hits){let cur:THREE.Object3D|null=hit.object;while(cur){const place=rootPlace[cur.name];if(place){this.callbacks.onSelect(place);return;}cur=cur.parent}
+   // A visible non-interactive surface can be in front of an appliance.
+   // Do not pick through it.
+   if((hit.object as THREE.Mesh).isMesh)return;
+  }
+ };
+ private onPointerCancel=()=>{this.pointer=null};
+ private onVisibility=()=>{this.previous=0;this.dirty=true};
+ private onControlChange=()=>{this.dirty=true};
+ constructor(private mount:HTMLElement,private quality:SceneQuality,private callbacks:Callbacks){
+  this.renderer=new THREE.WebGLRenderer({alpha:false,antialias:quality==='desktop',powerPreference:'low-power'});
+  const gl=this.renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
+  const graphics=debug?String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER));
+  this.software=/swiftshader|llvmpipe|software/i.test(graphics);
+  this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,this.software ? .85:quality==='tablet'?1.25:1.5));
+  this.renderer.outputColorSpace=THREE.SRGBColorSpace;
+  this.renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  // Static receivers already use physically baked direct+indirect diffuse.
+  // The runtime shadow map supplies real soft window/door shadows only to
+  // the unbaked moving surfaces and live specular/dynamic terms. Never bake twice.
+  this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFShadowMap;this.renderer.shadowMap.autoUpdate=false;this.renderer.shadowMap.needsUpdate=true;
+  this.scene.background=new THREE.Color('#e8d8bd');
+  this.camera.position.copy(defaultPosition);this.camera.lookAt(defaultTarget);
+  this.controls=new OrbitControls(this.camera,this.renderer.domElement);
+  this.controls.target.copy(defaultTarget);this.controls.enablePan=false;
+  this.controls.enableDamping=true;this.controls.dampingFactor=.12;this.controls.rotateSpeed=.5;
+  this.controls.zoomSpeed=.65;this.controls.minDistance=1.3;this.controls.maxDistance=4.7;
+  this.controls.minAzimuthAngle=-.42;this.controls.maxAzimuthAngle=.42;
+  this.controls.minPolarAngle=1.14;this.controls.maxPolarAngle=1.77;
+  this.controls.update();
+  this.controls.addEventListener('change',this.onControlChange);
+  // Exact corrected Blender source ray, transformed to Y-up.
+  this.sun.target.position.set(0,1.1,-3.5);this.sun.position.copy(this.sun.target.position).addScaledVector(new THREE.Vector3(.13693936,-.15650243,-.97813833).normalize(),-12);this.sun.castShadow=true;
+  const shadowSize=quality==='tablet'?1024:2048;this.sun.shadow.mapSize.set(shadowSize,shadowSize);
+  Object.assign(this.sun.shadow.camera,{left:-5,right:5,top:4,bottom:-4,near:1,far:24});this.sun.shadow.camera.updateProjectionMatrix();
+  this.sun.shadow.normalBias=.015;this.sun.shadow.bias=-.00015;this.sun.shadow.radius=2;
+  this.fill.position.set(0,2.2,.3);this.fill.target.position.set(0,1.15,-3.9);
+  this.lamp.position.set(.1,2.23,-3.8);
+  this.scene.add(this.hemi,this.sun,this.sun.target,this.fill,this.fill.target,this.lamp);
+  // Local lighting only. The procedural environment is a reflection map,
+  // not a displayed scene or a replacement for the real room model.
+  const pmrem=new THREE.PMREMGenerator(this.renderer),environment=new RoomEnvironment();
+  this.environment=pmrem.fromScene(environment,.04);this.scene.environment=this.environment.texture;
+  environment.dispose();pmrem.dispose();
+  const canvas=this.renderer.domElement;canvas.setAttribute('aria-label','Interactive three-dimensional kitchen');canvas.setAttribute('role','img');canvas.dataset.quality=quality;canvas.dataset.graphics=this.software?'software':'hardware-or-browser';canvas.dataset.modelReady='false';
+  canvas.addEventListener('webglcontextlost',this.onLost);canvas.addEventListener('pointerdown',this.onPointerDown);canvas.addEventListener('pointerup',this.onPointerUp);canvas.addEventListener('pointercancel',this.onPointerCancel);
+  mount.appendChild(canvas);this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(mount);this.resize();
+  document.addEventListener('visibilitychange',this.onVisibility);this.setLight('Day');
+  this.frame=requestAnimationFrame(this.tick);void this.load();
+ }
+ private resize(){
+  if(this.destroyed)return;this.w=Math.max(1,this.mount.clientWidth);this.h=Math.max(1,this.mount.clientHeight);
+  this.renderer.setSize(this.w,this.h,false);this.project();this.dirty=true;
+ }
+ private project(){
+  // Native calibrated frame is retained; on portrait iPad the complete
+  // horizontal composition fits rather than cutting off the appliances.
+  const scale=Math.min(this.w/nativeWidth,this.h/nativeHeight);
+  const f=nativeFocal*scale;this.camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(this.h/(2*f)));
+  this.camera.aspect=this.w/this.h;
+  this.camera.setViewOffset(this.w,this.h,shiftX*scale*this.calibration,shiftY*scale*this.calibration,this.w,this.h);
+  this.camera.updateProjectionMatrix();
+ }
+ private async load(){
+  const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+  try{
+   const model=await fetchModel(loader,this.quality==='tablet'?'kitchen-tablet.glb':'kitchen.glb',this.controller.signal);
+   if(this.destroyed){disposeObject(model.scene);return}
+   for(const name of roomRoots){const node=model.scene.getObjectByName(name);if(!node)throw Error('The room is missing its verified '+name+' object.');this.roots.set(name,node);}
+   this.room=model;
+   await this.attachPhysicalLightmaps(model.scene);
+   await this.loadNativeLook();this.attachNativeLook(model.scene);
+   if(this.destroyed){disposeObject(model.scene);return}
+   this.mixer=new THREE.AnimationMixer(model.scene);
+   for(const name of doors){
+    const clip=model.animations.find(c=>c.name===name+'_open_close');
+    if(!clip||clip.duration<2.4||clip.duration>2.6)throw Error('The room is missing its verified '+name+' animation.');
+    const root=this.roots.get(name)!;
+    const action=this.mixer.clipAction(clip);action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();action.paused=true;action.time=0;
+    this.doorTracks.set(name,{root,action,openTime:clip.duration/2,progress:0,target:0,initial:root.quaternion.clone()});
+   }
+   model.scene.traverse(o=>{const mesh=o as THREE.Mesh;if(mesh.isMesh){const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];mesh.castShadow=mats.every(m=>!m.transparent);mesh.receiveShadow=true}});
+   this.scene.add(model.scene);this.mixer.update(0);this.renderer.shadowMap.needsUpdate=true;
+   this.renderer.domElement.dataset.modelReady='true';
+   this.renderer.domElement.dataset.roots=String(this.roots.size);
+   this.renderer.domElement.dataset.doorClips=String(this.doorTracks.size);
+   this.setLight(this.phase);
+   this.dirty=true;this.callbacks.onReady();
+   void this.loadReflections();
+   // Independently exported true scanned-bark/3D-leaf grove. A failure
+   // leaves the original physical window/garden geometry intact.
+   try{const grove=await fetchModel(loader,'grove.glb',this.controller.signal);
+    if(this.destroyed){disposeObject(grove.scene);return}
+    const trees=Array.from({length:4},(_,i)=>grove.scene.getObjectByName('garden_sway_gum_'+i));
+    if(trees.every(Boolean)){this.attachNativeLook(grove.scene);this.scene.add(grove.scene);this.renderer.domElement.dataset.grove='4';this.dirty=true;this.renderer.shadowMap.needsUpdate=true;}else disposeObject(grove.scene);
+   }catch{/* room remains usable without optional outdoor geometry */}
+   // Animals are independently loaded after the room. A missing animal does
+   // not block the real kitchen or fabricate a sprite.
+   for(const spec of animalSpecs){
+    if(this.destroyed)break;
+    try{const gltf=await fetchModel(loader,spec.file,this.controller.signal);if(this.destroyed){disposeObject(gltf.scene);return}this.addAnimal(gltf,spec);}
+    catch{if(!this.destroyed)this.callbacks.onAnimals(this.animals.length);}
+   }
+  }catch(e){if(!this.destroyed&&!this.controller.signal.aborted)this.callbacks.onError(e instanceof Error?e.message:'Unable to load the 3D kitchen.')}
+ }
+
+ private async loadNativeLook(){
+  try{const asset=await readImmersiveAsset('native-agx-lut.rgba',this.controller.signal);const data=new Uint8Array(asset.bytes),size=49;if(this.destroyed||data.length!==size*size*size*4)return;
+   const lut=new THREE.Data3DTexture(data,size,size,size);lut.format=THREE.RGBAFormat;lut.type=THREE.UnsignedByteType;lut.minFilter=THREE.LinearFilter;lut.magFilter=THREE.LinearFilter;lut.unpackAlignment=1;lut.generateMipmaps=false;lut.colorSpace=THREE.NoColorSpace;lut.needsUpdate=true;this.nativeLook=lut;this.renderer.domElement.dataset.nativeLook='AgX Medium High Contrast';
+  }catch{/* retain existing safe ACES display transform */}
+ }
+ private attachNativeLook(root:THREE.Object3D){
+  const lut=this.nativeLook;if(!lut)return;
+  // Calibrated native AgX Medium High Contrast at EV .22, stored as a
+  // linear-HDR→sRGB lookup. Convert the LUT output back to linear so the
+  // existing Three output colorspace stage runs once. Do not mutate global
+  // shader chunks or apply a second ACES curve; the exterior retains ACES.
+  root.traverse(o=>{const mesh=o as THREE.Mesh;if(!mesh.isMesh)return;for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material]){if(this.nativeLooked.has(m))continue;this.nativeLooked.add(m);const previous=m.onBeforeCompile.bind(m),key=m.customProgramCacheKey.bind(m);
+   m.onBeforeCompile=(shader,renderer)=>{previous(shader,renderer);shader.uniforms.SpoonNativeLook={value:lut};shader.fragmentShader='uniform highp sampler3D SpoonNativeLook;\n'+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <tonemapping_fragment>',`vec3 coord=clamp(log2(1.0+max(vec3(0.0),gl_FragColor.rgb)*32.0)/11.0007042690,0.0,1.0); coord=(coord*48.0+0.5)/49.0;vec3 c=texture(SpoonNativeLook,coord).rgb;gl_FragColor.rgb=mix(pow((c+0.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(0.04045)));`);
+   };m.customProgramCacheKey=()=>key()+'-native-agx-lut49';m.needsUpdate=true;
+  }});
+ }
+
+ private async loadReflections(){
+  const loader=new RGBELoader();
+  // A distant verified exterior panorama is only a background. Indoor
+  // highlights use the actual local room probe rather than unoccluded sky IBL.
+  try{const url=await immersiveBlobURL('garden-world.hdr',this.controller.signal);let hdri:THREE.DataTexture;try{hdri=await loader.loadAsync(url)}finally{URL.revokeObjectURL(url)};if(this.destroyed){hdri.dispose();return;}hdri.mapping=THREE.EquirectangularReflectionMapping;this.exterior=hdri;this.setLight(this.phase);this.renderer.domElement.dataset.exteriorHdr='true';}catch{/* retain existing local color sky */}
+  try{const url=await immersiveBlobURL('room-reflection.hdr',this.controller.signal);let probe:THREE.DataTexture;try{probe=await loader.loadAsync(url)}finally{URL.revokeObjectURL(url)};if(this.destroyed){probe.dispose();return;}probe.mapping=THREE.EquirectangularReflectionMapping;const pmrem=new THREE.PMREMGenerator(this.renderer),env=pmrem.fromEquirectangular(probe);pmrem.dispose();probe.dispose();this.environment?.dispose();this.environment=env;this.scene.environment=env.texture;this.scene.environmentRotation.y=Math.PI/2;this.hasRoomReflection=true;this.setLight(this.phase);this.renderer.domElement.dataset.roomReflection='true';}catch{/* retain existing local RoomEnvironment */}
+ }
+
+ private async attachPhysicalLightmaps(root:THREE.Object3D){
+  const data=await readImmersiveAsset('lightmaps/lightmap-pack.json',this.controller.signal);
+  const report=JSON.parse(new TextDecoder().decode(data.bytes)) as Record<string,{linear_scale:number}>;
+  const groups=['floor','kitchen','fridge_body','pantry_body','envelope','dining_table','dining'];
+  if(Object.keys(report).length!==groups.length||groups.some(g=>!Number.isFinite(report[g]?.linear_scale)||report[g].linear_scale<=0))throw Error('Verified room lighting metadata is incomplete.');
+  const loader=new THREE.TextureLoader();const maps=new Map<string,THREE.Texture>();
+  await Promise.all(groups.map(async group=>{
+   const url=await immersiveBlobURL(('lightmaps/'+group+'-lightmap.webp') as ImmersiveAssetName,this.controller.signal);let texture:THREE.Texture;try{texture=await loader.loadAsync(url)}finally{URL.revokeObjectURL(url)};
+   if(this.destroyed){texture.dispose();return}
+   texture.flipY=false;texture.colorSpace=THREE.NoColorSpace;texture.channel=1;texture.generateMipmaps=false;texture.minFilter=THREE.LinearFilter;texture.magFilter=THREE.LinearFilter;
+   this.lightMaps.push(texture);maps.set(group,texture)
+  }));
+  if(this.destroyed)return;
+  const assigned=new Map(groups.map(group=>[group,0]));
+  root.traverse(o=>{
+   const mesh=o as THREE.Mesh;
+   if(!mesh.isMesh)return;
+   let parent:THREE.Object3D|null=o;while(parent&&!parent.userData.lightmap_group&&!parent.name.startsWith('Lightmapped_'))parent=parent.parent;
+   if(!parent)return;
+   const group=String(parent.userData.lightmap_group||parent.name.replace('Lightmapped_','')),map=maps.get(group);
+   if(!map)return;
+   if(!mesh.geometry.attributes.uv1)throw Error('A physical lightmap receiver is missing its UV coordinates.');
+   if(Array.isArray(mesh.material)||!(mesh.material instanceof THREE.MeshStandardMaterial))throw Error('Unexpected physical lightmap material.');
+   // The source RGBM atlas is baked direct+indirect irradiance. At daytime
+   // use the genuine bake, at dusk/night reduce it and reintroduce local
+   // dynamic lighting to simulate the selected Australian household illumination.
+   const material=mesh.material.clone(),scale=report[group].linear_scale*Math.PI;
+   material.lightMap=map;material.lightMapIntensity=scale;
+   material.onBeforeCompile=shader=>{
+    shader.uniforms.spoonDynamic=this.dynamicLight;
+    shader.fragmentShader='uniform float spoonDynamic;\n'+shader.fragmentShader;
+    const chunk=THREE.ShaderChunk.lights_fragment_maps.replace('lightMapTexel.rgb * lightMapIntensity','lightMapTexel.rgb * lightMapTexel.a * lightMapIntensity');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_maps>',`irradiance *= spoonDynamic; reflectedLight.directDiffuse *= spoonDynamic;\n${chunk}\niblIrradiance *= spoonDynamic;`);
+   };
+   material.customProgramCacheKey=()=> 'SpoonHopPhysicalRGBM-v2-daynight';material.needsUpdate=true;mesh.material=material;
+   this.lightMaterials.push({material,scale});assigned.set(group,(assigned.get(group)??0)+1);
+  });
+  if([...assigned.values()].some(n=>n<1))throw Error('The physical room lighting receivers were incomplete.');
+  this.renderer.domElement.dataset.lightmaps=String(maps.size);this.renderer.domElement.dataset.lightReceivers=String(this.lightMaterials.length);
+ }
+ private addAnimal(gltf:GLTF,spec:typeof animalSpecs[number]){
+  const idleClip=gltf.animations.find(a=>a.name===spec.idle),replayClip=gltf.animations.find(a=>a.name===spec.replay);
+  if(!idleClip||!replayClip){disposeObject(gltf.scene);return}
+  // Sample the actual rig before measuring. A skinned bind-pose box is
+  // not a reliable foot/ground reference (the cat would intersect furniture).
+  const mixer=new THREE.AnimationMixer(gltf.scene),idle=mixer.clipAction(idleClip),replay=mixer.clipAction(replayClip);
+  const getUp=gltf.animations.find(a=>a.name==='Get Up'),lieDown=gltf.animations.find(a=>a.name==='Lie Down');
+  const bird=spec.name==='dove'||spec.name==='miner',landing=gltf.animations.find(a=>a.name==='LandingPreparation_30fps');
+  const folded:{mesh:THREE.Mesh;index:number}[]=[];if(bird)gltf.scene.traverse(o=>{const mesh=o as THREE.Mesh,index=mesh.morphTargetDictionary?.FoldedPerch;if(mesh.isMesh&&index!==undefined&&mesh.morphTargetInfluences){mesh.morphTargetInfluences[index]=1;folded.push({mesh,index})}});
+  if(bird&&(!landing||!folded.length)){disposeObject(gltf.scene);return}
+  const sequence=spec.name==='cat'&&getUp&&lieDown?[mixer.clipAction(getUp),replay,mixer.clipAction(lieDown)]:bird&&landing?[replay,mixer.clipAction(landing)]:undefined;
+  if(spec.name==='cat'&&!sequence){disposeObject(gltf.scene);return}
+  const actions=[idle,...(sequence||[replay])];
+  for(const a of sequence||[]){a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;}
+  idle.setLoop(THREE.LoopRepeat,Infinity).play();replay.setLoop(bird?THREE.LoopRepeat:THREE.LoopOnce,bird?8:1);replay.clampWhenFinished=!!sequence;
+  mixer.update(0);gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse(o=>{if((o as THREE.SkinnedMesh).isSkinnedMesh)(o as THREE.SkinnedMesh).skeleton.update()});
+  const bounds=new THREE.Box3().setFromObject(gltf.scene,true),size=bounds.getSize(new THREE.Vector3()),centre=bounds.getCenter(new THREE.Vector3());
+  const longest=Math.max(size.x,size.z,size.y);if(!Number.isFinite(longest)||longest<=0){disposeObject(gltf.scene);return}
+  const scale=spec.size/longest,root=new THREE.Group(),pivot=new THREE.Group();root.name='animal-'+spec.name;
+  pivot.add(gltf.scene);pivot.scale.setScalar(scale);pivot.position.set(-centre.x*scale,-bounds.min.y*scale,-centre.z*scale);root.add(pivot);
+  root.position.set(spec.at[0],spec.at[1],spec.at[2]);root.rotation.y=spec.rotation;
+  gltf.scene.traverse(o=>{const m=o as THREE.Mesh;if(m.isMesh){m.castShadow=false;m.receiveShadow=true}});
+  this.attachNativeLook(root);this.scene.add(root);root.updateMatrixWorld(true);
+  const posed=new THREE.Box3().setFromObject(root,true);
+  this.renderer.domElement.setAttribute('data-animal-'+spec.name+'-bounds',[...posed.min.toArray(),...posed.max.toArray()].map(v=>v.toFixed(3)).join(','));
+  if(this.reduced||this.pausedAnimals)idle.paused=true;
+  const animal:Animal={root,mixer,idle,replay,name:spec.name,origin:root.position.clone(),elapsed:0,actions,sequence,active:idle,folded:bird?folded:undefined,flightDuration:bird&&landing?replayClip.duration*8+landing.duration:undefined};
+  mixer.addEventListener('finished',event=>{
+   if(animal.sequence&&event.action===animal.active){
+    const step=(animal.step??-1)+1,next=animal.sequence[step]??idle;
+    animal.step=next===idle?undefined:step;animal.active=next;
+    next.reset().play().crossFadeFrom(event.action,bird ? .15 : .8,false);next.paused=this.reduced||this.pausedAnimals;
+    if(bird&&next===idle){animal.root.position.copy(animal.origin);for(const {mesh,index} of folded)mesh.morphTargetInfluences![index]=1;this.renderer.domElement.setAttribute('data-animal-'+spec.name+'-perch','1');}
+   }else if(!animal.sequence&&event.action===replay){replay.stop();idle.reset().fadeIn(.2).play();idle.paused=this.reduced||this.pausedAnimals;animal.active=idle;}
+  });
+  this.animals.push(animal);
+  if(bird)this.renderer.domElement.setAttribute('data-animal-'+spec.name+'-perch','1');
+  this.renderer.domElement.dataset.animals=this.animals.map(a=>a.name).join(',');this.callbacks.onAnimals(this.animals.length);this.dirty=true;
+ }
+ setReduced(reduced:boolean){this.reduced=reduced;this.controls.enableDamping=!reduced;for(const animal of this.animals)for(const action of animal.actions)action.paused=reduced||this.pausedAnimals;if(reduced){for(const d of this.doorTracks.values())d.progress=d.target;this.finishCamera();}this.dirty=true;}
+ setAnimalsPaused(paused:boolean){this.pausedAnimals=paused;for(const animal of this.animals)for(const action of animal.actions)action.paused=paused||this.reduced;this.dirty=true;}
+ replayAnimals(){if(this.reduced||this.pausedAnimals)return;for(const animal of this.animals){if(animal.active!==animal.idle)continue;const first=animal.sequence?.[0]??animal.replay;animal.step=animal.sequence?0:undefined;animal.active=first;animal.elapsed=0;first.reset().play().crossFadeFrom(animal.idle,animal.folded ? .15 : animal.sequence ? .8 : .15,false);first.paused=false;}this.dirty=true;}
+ setLight(phase:LightPhase){
+  this.phase=phase;const l=phases[phase];
+  const daylight=phase==='Day'?1:phase==='Dawn'?.58:phase==='Dusk'?.32:.045;
+  this.dynamicLight.value=phase==='Day'?0:phase==='Dawn'?.32:phase==='Dusk'?.62:1;
+  for(const entry of this.lightMaterials)entry.material.lightMapIntensity=entry.scale*daylight;
+  if(phase==='Day'&&this.exterior){this.scene.background=this.exterior;this.scene.backgroundIntensity=1;this.scene.backgroundRotation.y=Math.PI/2;}else{this.scene.background=new THREE.Color(phase==='Night'?'#29465d':phase==='Dusk'?'#d3a78d':phase==='Dawn'?'#d7d5df':'#d4e4e5');this.scene.backgroundIntensity=1;}
+  this.hemi.color.set(l.sky);this.hemi.groundColor.set(l.ground);this.hemi.intensity=l.hemisphere;this.sun.color.set(l.sun);if(phase==='Day')this.sun.color.setRGB(1,.77,.48);this.sun.intensity=l.sunIntensity;this.lamp.intensity=l.room;this.scene.environmentIntensity=this.hasRoomReflection?(phase==='Day'?1:phase==='Dawn'?.55:phase==='Dusk'?.30:.05):l.environment;this.renderer.toneMappingExposure=l.exposure;this.renderer.shadowMap.needsUpdate=true;
+  this.renderer.domElement.dataset.light=phase;this.dirty=true;
+ }
+ select(place:KitchenPlace|null){
+  if(!this.room)return;this.selected=place;
+  for(const [name,d] of this.doorTracks)if(name!=='window_sash')d.target=place==='Fridge'&&name==='fridge_door'||place==='Freezer'&&name==='freezer_door'||place==='Pantry'&&name.startsWith('pantry_')?1:0;
+  let to=defaultPosition.clone(),target=defaultTarget.clone(),shift=1;
+  if(place){const root=this.roots.get(focusRoots[place])!,box=new THREE.Box3().setFromObject(root),size=box.getSize(new THREE.Vector3());target=box.getCenter(new THREE.Vector3());
+   const distance=place==='Table'?2.45:place==='Cooktop'?2.25:Math.max(2.7,size.y*1.55);
+   // Move from the calibrated entrance toward the selected real fixture,
+   // not through a wall. Default viewing vector points into the room.
+   const direction=defaultPosition.clone().sub(target).normalize();to=target.clone().addScaledVector(direction,distance);shift=0;
+  }
+  this.cameraMove={from:this.camera.position.clone(),to,fromTarget:this.controls.target.clone(),toTarget:target,fromShift:this.calibration,toShift:shift,elapsed:0,length:.65};
+  if(this.reduced)this.finishCamera();
+  this.dirty=true;
+ }
+ setWindow(open:boolean){const track=this.doorTracks.get('window_sash');if(track){track.target=open?1:0;this.dirty=true;}}
+ reset(){this.select(null);}
+ private finishCamera(){if(!this.cameraMove)return;const m=this.cameraMove;this.camera.position.copy(m.to);this.controls.target.copy(m.toTarget);this.calibration=m.toShift;this.cameraMove=null;this.camera.lookAt(this.controls.target);this.controls.update();this.project();}
+ private tick=(now:number)=>{
+  if(this.destroyed)return;this.frame=requestAnimationFrame(this.tick);
+  if(document.hidden){this.previous=0;return;}
+  if(!this.previous)this.previous=now;
+  // Bound update frequency and large post-background deltas, leaving the
+  // scene paused when the user switches away.
+  if(now-this.lastDraw<(this.software?90:this.quality==='tablet'?50:42)&&!this.dirty)return;
+  const dt=Math.min(.05,Math.max(0,(now-this.previous)/1000));this.previous=now;this.lastDraw=now;
+  let changing=false;
+  if(this.cameraMove){
+   const m=this.cameraMove;m.elapsed+=dt;const t=Math.min(1,m.elapsed/m.length),e=t*t*(3-2*t);
+   this.camera.position.lerpVectors(m.from,m.to,e);this.controls.target.lerpVectors(m.fromTarget,m.toTarget,e);this.calibration=THREE.MathUtils.lerp(m.fromShift,m.toShift,e);this.camera.lookAt(this.controls.target);this.project();changing=true;
+   if(t>=1)this.finishCamera();
+  }else changing=this.controls.update()||changing;
+  for(const [name,d] of this.doorTracks){
+   const prev=d.progress;
+   if(this.reduced)d.progress=d.target;else if(Math.abs(d.progress-d.target)>.001)d.progress=d.target>d.progress?Math.min(d.target,d.progress+dt/.75):Math.max(d.target,d.progress-dt/.75);
+   else d.progress=d.target;
+   d.action.time=d.openTime*d.progress;
+   if(prev!==d.progress){changing=true;
+    if(d.progress===d.target||now-this.lastShadowDraw>(this.software?180:this.quality==='tablet'?95:50)){this.renderer.shadowMap.needsUpdate=true;this.lastShadowDraw=now;}
+   }
+  }
+  this.mixer?.update(0);
+  for(const [name,d] of this.doorTracks){
+   const angle=d.initial.angleTo(d.root.quaternion);
+   this.renderer.domElement.setAttribute('data-door-'+name.replaceAll('_','-')+'-angle',angle.toFixed(4));
+  }
+  const animalMotion=!this.reduced&&!this.pausedAnimals&&this.animals.length>0;
+  if(animalMotion)for(const animal of this.animals){
+   animal.mixer.update(dt);animal.elapsed+=dt;
+   // True folded-perch geometry, skeletal flight/landing and a short
+   // outward arc. Never float at rest; return to the actual support point.
+   if(animal.folded&&animal.flightDuration&&animal.active!==animal.idle){
+    const p=THREE.MathUtils.clamp(animal.elapsed/animal.flightDuration,0,1),arc=Math.sin(Math.PI*p);
+    const fold=p<.15?1-p/.15:p>.78?(p-.78)/.22:0;
+    for(const {mesh,index} of animal.folded)mesh.morphTargetInfluences![index]=fold;
+    animal.root.position.copy(animal.origin).add(new THREE.Vector3(-.25*arc,.28*arc,.14*Math.sin(2*Math.PI*p)*arc));
+    this.renderer.domElement.setAttribute('data-animal-'+animal.name+'-perch',fold.toFixed(3));
+   }
+  }
+  if(this.dirty||changing||animalMotion){
+   this.renderer.render(this.scene,this.camera);this.dirty=false;
+   this.renderer.domElement.dataset.camera=[...this.camera.position.toArray(),...this.controls.target.toArray()].map(v=>v.toFixed(3)).join(',');
+   this.renderer.domElement.dataset.triangles=String(this.renderer.info.render.triangles);
+  }
+ };
+ destroy(){
+  if(this.destroyed)return;this.destroyed=true;this.controller.abort();cancelAnimationFrame(this.frame);this.resizeObserver.disconnect();document.removeEventListener('visibilitychange',this.onVisibility);
+  const canvas=this.renderer.domElement;canvas.removeEventListener('webglcontextlost',this.onLost);canvas.removeEventListener('pointerdown',this.onPointerDown);canvas.removeEventListener('pointerup',this.onPointerUp);canvas.removeEventListener('pointercancel',this.onPointerCancel);
+  this.controls.removeEventListener('change',this.onControlChange);this.controls.dispose();this.mixer?.stopAllAction();for(const a of this.animals)a.mixer.stopAllAction();if(this.room&&!this.room.scene.parent)disposeObject(this.room.scene);disposeObject(this.scene);this.environment?.dispose();this.exterior?.dispose();this.nativeLook?.dispose();this.lightMaps.forEach(t=>t.dispose());this.renderer.dispose();this.renderer.forceContextLoss();canvas.remove();
+ }
+}
