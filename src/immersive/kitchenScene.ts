@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {GLTFLoader,type GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
-import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {RGBELoader} from 'three/examples/jsm/loaders/RGBELoader.js';
@@ -46,33 +45,6 @@ function disposeObject(root:THREE.Object3D){
  root.traverse(obj=>{const mesh=obj as THREE.Mesh;if(mesh.geometry)geometry.add(mesh.geometry);const mm=mesh.material;if(!mm)return;for(const m of Array.isArray(mm)?mm:[mm]){materials.add(m);for(const v of Object.values(m))if(v instanceof THREE.Texture)textures.add(v)}});
  const images=new Set<ImageBitmap>();textures.forEach(t=>{const img=t.source?.data;if(typeof ImageBitmap!=='undefined'&&img instanceof ImageBitmap)images.add(img);t.dispose()});images.forEach(img=>img.close());materials.forEach(m=>m.dispose());geometry.forEach(g=>g.dispose());
 }
-/** Batch only sibling, rigid, exact-material meshes. This leaves every named
- * interactive root/hinge, glTF clip, UV atlas, morph and skinned animal alone.
- * Same parent means local raycast semantics and animation transforms survive.
- * Negative scale, multi-material/groups and disparate layouts are excluded. */
-function batchRigidSiblings(root:THREE.Object3D):number{
- const counts=new Map<THREE.BufferGeometry,number>();root.traverse(o=>{const m=o as THREE.Mesh;if(m.isMesh)counts.set(m.geometry,(counts.get(m.geometry)??0)+1)});
- const batches=new Map<string,THREE.Mesh[]>(),animated=new Set<string>([...roomRoots]);
- root.traverse(o=>{
-  const m=o as THREE.Mesh;if(!m.isMesh||(m as THREE.SkinnedMesh).isSkinnedMesh||m.morphTargetInfluences||!m.parent||Array.isArray(m.material)||m.material.transparent||animated.has(m.name)||!m.visible||m.geometry.groups.length>1||m.geometry.morphAttributes.position?.length)return;
-  m.updateMatrix();if(m.matrix.determinant()<=0)return;
-  const attributes=Object.entries(m.geometry.attributes).sort(([a],[b])=>a.localeCompare(b)).map(([name,attr])=>name+':'+attr.itemSize+':'+attr.normalized+':'+attr.array.constructor.name).join(',');
-  const key=[m.parent.uuid,m.material.uuid,!!m.geometry.index,attributes,m.castShadow,m.receiveShadow,m.renderOrder,m.layers.mask].join('|');
-  const group=batches.get(key)??[];group.push(m);batches.set(key,group);
- });
- let saved=0;
- for(const group of batches.values()){
-  if(group.length<2||group.reduce((n,m)=>n+(m.geometry.getAttribute('position')?.count??0),0)>180000)continue;
-  const transformed=group.map(m=>m.geometry.clone().applyMatrix4(m.matrix));
-  let merged:THREE.BufferGeometry|null=null;try{merged=mergeGeometries(transformed,false)}catch{/* incompatible source remains unchanged */}finally{transformed.forEach(g=>g.dispose())}
-  if(!merged)continue;
-  const first=group[0],parent=first.parent!;const mesh=new THREE.Mesh(merged,first.material);mesh.name='StaticBatch_'+first.name;mesh.castShadow=first.castShadow;mesh.receiveShadow=first.receiveShadow;mesh.renderOrder=first.renderOrder;mesh.layers.mask=first.layers.mask;parent.add(mesh);
-  for(const old of group){old.removeFromParent();const n=(counts.get(old.geometry)??1)-1;counts.set(old.geometry,n);if(n===0)old.geometry.dispose()}
-  saved+=group.length-1;
- }
- return saved;
-}
-
 async function fetchModel(loader:GLTFLoader,file:ImmersiveAssetName,signal:AbortSignal,visible?:()=>Promise<boolean>):Promise<GLTF>{
  const {bytes}=await readImmersiveAsset(file,signal);
  if(bytes.byteLength<20||new DataView(bytes).getUint32(0,true)!==0x46546c67)throw Error('The 3D asset was not valid.');
@@ -239,7 +211,9 @@ export class KitchenScene{
     this.doorTracks.set(name,{root,action,openTime:clip.duration/2,progress:0,target:0,initial:root.quaternion.clone()});
    }
    model.scene.traverse(o=>{const mesh=o as THREE.Mesh;if(mesh.isMesh){const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];mesh.castShadow=mats.every(m=>!m.transparent);mesh.receiveShadow=true}});
-   const savedCalls=batchRigidSiblings(model.scene);this.renderer.domElement.dataset.batchedMeshes=String(savedCalls);
+   // Preserve authored quantized geometry and transforms exactly. Runtime
+   // merging can change integer position ranges and produce visible artifacts.
+   this.renderer.domElement.dataset.batchedMeshes='0';
    this.scene.add(model.scene);this.mixer.update(0);this.renderer.shadowMap.needsUpdate=true;
    this.renderer.domElement.dataset.modelReady='true';
    this.renderer.domElement.dataset.roots=String(this.roots.size);
