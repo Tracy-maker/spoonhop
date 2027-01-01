@@ -24,6 +24,7 @@ import {foodCare,suggestedCheckDate} from './storage.ts';
 import {lookupPrices,categories,type Observation} from './prices.ts';
 import {OfflineAccess} from './OfflineAccess.tsx';
 import {useKitchen} from './useKitchen.ts';
+import {MorningOpening} from './MorningOpening.tsx';
 import {useEditorialSample} from './useEditorialSample.ts';
 import {publicCloudEnabled} from './publicCloudConfig.ts';
 import {publicAccount,usePublicAccount} from './publicAccount.ts';
@@ -134,7 +135,7 @@ function BatchRow({b}:{b:Batch}){return <div className="foodrow">{b.sketch?<Sket
 
 useKitchenMotion(tab,shoppingOpen,planWorkspace,modal);
 const spoon=<SpoonCompanion key={tab} s={s} recipes={all} page={tab} onRecipe={spoonRecipe} onNavigate={go} onReplaceMeal={spoonReplace}/>;
-if(!ready)return <div className="living-loading" role="status"><img src={assetUrl('/art/scenes/kitchen-counter.webp')} alt=""/><h1>{t("Opening your kitchen…")}</h1><span className="living-loading-indicator" aria-hidden="true"/></div>;
+if(!ready)return <MorningOpening language={s.settings.language}/>;
 if(mode==='locked')return <div className="empty" role="alert"><h1>{t('Kitchen locked')}</h1><p>{t('Sign in with the original account to recover this kitchen. Unsaved edits remain in this tab.')}</p><AccountPanel language={s.settings.language} beforeEnter={beforeAccountEnter} beforeExit={beforeAccountExit} locked/><button className="primary" onClick={retry}>{t('Verify original account')}</button></div>;
 function quickDetails(actual:Batch|undefined){return <>{quickError&&<p role="alert" className="note red">{quickError}</p>}{actual?<QuickBatchDetails key={actual.id+'|'+actual.qty+'|'+actual.storage} batch={actual} language={s.settings.language} desktop={fridgeSplit&&tab==='Fridge'&&fridgeView==='interactive'} onDetails={()=>openBatch(actual)} onCookIngredient={()=>{go('Cook');setQ(actual.name);setCookSearchOpen(true)}} onOpened={()=>{try{commitWithUndo(updateBatch(s,{...editPurchaseForm(s,actual),openedDate:localDate(),reminder:[actual.reminder,suggestedCheckDate(actual.name,actual.storage,actual.purchaseDate,actual.date,localDate())?.date].filter(Boolean).sort()[0]},all),'Opened date recorded');setQuickId(null)}catch(e){setQuickError(String(e))}}} onLevel={level=>{try{commitWithUndo(updateBatch(s,{...editPurchaseForm(s,actual),food:{...(actual.food||emptyFood()),stockLevel:level}},all),'Stock level updated');setQuickId(null)}catch(e){setQuickError(String(e))}}} onRestock={()=>{try{const p=actual.food?.package;const q=p?packageQuantity({...p,count:1}):{qty:1,unit:actual.unit};commitWithUndo(addManualShopping(s,{...q,name:actual.name,productKey:foodProductKey(actual)},all),'Added to shopping list');setQuickId(null)}catch(e){setQuickError(String(e))}}} onEmpty={()=>{if(confirm('Mark this batch as used up?')){try{commitWithUndo(adjustBatch(s,actual.id,actual.qty,'Used up',all,'Use'),'Inventory updated. Purchase history retained.');setQuickId(null)}catch(e){setQuickError(String(e))}}}} onSave={(qty,storage)=>{try{const next=updateBatch(s,{...editPurchaseForm(s,actual),qty,storage},all);commitWithUndo(next,inventoryUpdateMessage(actual.id,next));setQuickId(null)}catch(e){setQuickError(String(e))}}} onAdjust={(qty,type,reason)=>{try{commitWithUndo(adjustBatch(s,actual.id,qty,reason,all,type),'Inventory updated. Purchase history retained.');setQuickId(null)}catch(e){setQuickError(String(e))}}}/>:<p role="alert">{t("This batch is no longer available.")}</p>}</>}
 const fridgeCategoryControl=<details className="living-category-filter"><summary>{t("Food category")}</summary><div className="food-category-filter"><label htmlFor="fridge-category">{t('Food category')}</label><select id="fridge-category" value={categoryFilter} onChange={e=>setCategoryFilter(e.target.value)}><option value="All">{t('All categories')}</option>{allFoodCategories(s).map(c=><option key={c} value={c}>{t(c)}</option>)}</select></div></details>;
@@ -186,7 +187,7 @@ function PriceHistory({logs,settings}:{logs:State['logs'];settings:Settings}){co
 function AccountRoot(){
  const account=usePublicAccount();
  useEffect(()=>{void publicAccount.start()},[]);
- if(account.status==='opening')return <div className="living-loading" role="status"><h1>Opening your kitchen…</h1></div>;
+ if(account.status==='opening')return <MorningOpening/>;
  // Unmount every account-specific state, including open dialogs and undo
  // snapshots, at an explicit identity transition. Token expiry retains the
  // previous key so a paused kitchen can only be recovered by its owner.

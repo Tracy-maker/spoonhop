@@ -189,3 +189,6 @@ illustration and direct controls, not missing/assumed scene URLs. Formal release
 of the new visual requires verified zero-cost immutable asset hosting and a new
 owner approval. Actual desktop/tablet/phone browser and synthetic household
 verification does not establish physical device or live account sync.
+
+### Distinctive startup opening (January 2027)
+The initial HTML now contains the same original morning-window vector, wordmark and honest status used by the real account/kitchen opening boundary. The vector and scoped startup CSS are inline (<8 KB combined) and request no image, font, 3D, network or new service. CSS sunlight/dot motion is finite, and reduced-motion disables it. There is no fake percentage or minimum display delay; the actual account/storage readiness removes it, and the current unavailable/offline recovery UI remains unchanged. The fixed supportive line is translated for the six supported core interface languages once language selection is available; pre-JavaScript HTML uses English as a fallback. The local built-app Playwright test holds the actual script and kitchen GET separately before release, captures 390/768/1440, checks existing 503 recovery and zero scene requests while opening; the existing installed-shell offline reopen test remains in place.
