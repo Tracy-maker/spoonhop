@@ -10,9 +10,9 @@ import type {Meal,Recipe,State} from './model.ts';
 
 /** Only exact approved dish art, otherwise selected actual ingredient art
  * clearly identified as such. No generic dish or unreviewed photograph. */
-export function MealArtwork({recipe,language,spatial=false}:{recipe:Recipe;language:string;spatial?:boolean}){
+export function MealArtwork({recipe,language}:{recipe:Recipe;language:string}){
  const art=recipeDishIllustration(recipe),t=(en:string,cn:string)=>chinese(language)?cn:tr(language,en);
- if(art)return <span className={"meal-dish-art"+(spatial?" spatial-dish-art":"")}><FoodIllustration asset={art} decorative/></span>;
+ if(art)return <span className="meal-dish-art"><FoodIllustration asset={art} decorative/></span>;
  const ingredients=recipe.ingredients.map(n=>({n,a:ingredientIllustration(n.name)})).filter(x=>!!x.a).slice(0,2);
  if(!ingredients.length)return null;
  return <span className="meal-ingredient-art" title={t('Ingredient illustrations','食材插画')}><span className="meal-ingredient-pictures">{ingredients.map(({n,a},i)=><FoodIllustration key={i} asset={a} decorative/>)}</span><small>{t('Ingredients','食材')}</small></span>;
@@ -35,7 +35,7 @@ export function TodayMealPlan({s,recipes,ready,onPlan,onSaved,onIdea,onChoose}:{
    return <button type="button" className="today-meal-slot" key={slot} data-status={meal?'saved':suggested?'suggested':'empty'} data-basis={basis} onClick={()=>{if(meal&&recipe&&!intent)onSaved(recipe,meal);else if(meal)onPlan(today);else if(recipe&&suggested)onIdea(recipe,today,slot);else onChoose(today,slot)}}>
     <span className="today-slot-label">{tx(slot)}{meal?.completedAt&&<Check size={14} aria-hidden="true"/>}</span>
     <span className="today-slot-content"><strong>{title}</strong><small>{status}</small>{missingText&&<small className="today-slot-missing">{missingText}</small>}</span>
-    <span className="today-slot-visual">{recipe&&!intent&&<MealArtwork recipe={recipe} language={s.settings.language} spatial={slot==='Breakfast'}/>}<ChevronRight size={15} aria-hidden="true"/></span>
+    <span className="today-slot-visual">{recipe&&!intent&&<MealArtwork recipe={recipe} language={s.settings.language}/>}<ChevronRight size={15} aria-hidden="true"/></span>
    </button>
   })}</div>}
   {menu.some(m=>m.suggested)&&<p className="today-menu-note">{t('Ideas are not saved. Missing ingredients reflect recorded stock and existing plans; check the full recipe before adding.','建议不会自动保存。待准备食材参考已记录库存和现有餐单，请确认完整菜谱后再添加。')}</p>}

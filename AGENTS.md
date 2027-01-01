@@ -123,3 +123,11 @@ navigation only; existing stock/meal/finance engines and user confirmations
 remain unchanged. Never warp a complete dish into a second bowl. No new paid
 service, asset library, persistence, public deployment, or Main publication until
 separate owner approval of the new actual review.
+
+## Selected B immersive home review gate (1 Jan 2027)
+The owner selected B full-panorama, independently designed phone close-up swipe,
+and finite cat/three-bird motion. Keep the original meal and stock flows.
+Private-only illustration package, no new binary in GitHub or public hosting
+until verified zero-cost, non-destructive immutable gallery access and release
+ approval. Distinguish real perspective image layers from volumetric 3D. The
+existing production project and earlier real data are untouched.

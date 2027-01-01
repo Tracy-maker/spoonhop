@@ -156,3 +156,36 @@ soft 3×3 sampling and cached light projection (recomputed only for changing
 hinges/textures), warm ambient bounce, original plant/cushion details, and
 lighter distinct 3D-viewpoint accessible pins. The framebuffer is optional;
 lighting still works without it. No imported models or image-generation calls.
+
+## Selected B — immersive Living Kitchen (owner direction, not production)
+Rita selected the full-width immersive B arrangement, with a real-looking
+original warm Australian kitchen illustration rather than the rejected low-poly
+room or literal cookbook. Desktop and iPad share the full scene and ordinary
+menu; phone uses genuine native horizontal touch swipe of separate table,
+fridge and pantry close-ups, with direct existing navigation and meal choices.
+The camera uses separate CSS perspective layers and bounded pointer/touch/scroll
+translation. It is an illustration-based 2.5D experience, not a volumetric 3D
+model. A sleeping orange cat and three distinct birds are independent transparent
+layers: sulphur-crested cockatoo, spotted dove, and an Australian noisy miner
+(the selected yellow-legged bird). They stay on the rug/exterior sill, not in
+food preparation areas. Their finite gentle breathing, ear/perch and hop
+movements can be replayed; reduced motion leaves them static. The original
+background was cleaned of its two embedded animals to avoid duplicates.
+The assets are not inventory and never represent fictitious groceries.
+
+The daily supportive sentence uses 48 original six-language lines keyed by the
+existing household Australian civil date and does not call AI, network or alter
+meal/inventory data. The same date is stable through refresh; consecutive dates
+are distinct, including Australian local midnight.
+
+**Artwork delivery gate:** the existing Firebase Hosting Spark gallery previously
+held 511 immutable remote illustrations and the food/recipe registry remains
+unchanged. No safe credentialled non-destructive append capability was verified
+for the new scene and four layers. They are therefore private review artifacts
+only, packaged locally for the owner-only Site. No new binary enters GitHub;
+no R2, payment, billing, account, database, Hosting config or public gallery
+changes have been made. Public source uses the already-approved bundled kitchen
+illustration and direct controls, not missing/assumed scene URLs. Formal release
+of the new visual requires verified zero-cost immutable asset hosting and a new
+owner approval. Actual desktop/tablet/phone browser and synthetic household
+verification does not establish physical device or live account sync.

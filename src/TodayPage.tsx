@@ -1,9 +1,9 @@
-import {LivingKitchenSpace} from './LivingKitchenSpace.tsx';
+import {LivingKitchenHome} from './LivingKitchenHome.tsx';
 import {KitchenOrnament} from './KitchenMarks.tsx';
 import {regionLabel} from './locale.ts';
 import {adaptiveSignals} from './adaptivePlan.ts';
 import {householdDate,weeklyBudgetSnapshot} from './weeklyFinance.ts';
-import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {useEffect,useMemo,useState,type ReactNode} from 'react';
 import {Refrigerator,CookingPot,ChevronRight,MapPin,ChevronDown,CircleUserRound,ScanLine,ShoppingBasket,Plus,Archive,CalendarDays,Wallet,Utensils,Leaf,Clock,Globe2} from 'lucide-react';
 import {tr,recipeName,chinese} from './i18n.ts';
 import {money,type State,type Batch,type Recipe} from './model.ts';
@@ -40,9 +40,6 @@ export function TodayPage(p:Props){
  const reviewSignal=useMemo(()=>p.ready&&mealsOfWeek?adaptiveSignals(state,p.recipes,today,today):null,[state.batches,state.meals,state.logs,state.settings,state.customRecipes,p.recipes,today,p.ready,mealsOfWeek]);
  const scene=sceneIllustration('kitchen-counter');
  const themeInfo=themeDetail[theme];
- const cover=useRef<HTMLDivElement>(null);
- // Mask the cover typography using the exact same decoded dish already on the menu.
- useEffect(()=>{const root=cover.current,img=root?.querySelector<HTMLImageElement>('.today-meal-slot:first-child .meal-dish-art img');if(!root)return;const clear=()=>{root.style.removeProperty('--cover-art');delete root.dataset.coverArt};const apply=()=>{if(img?.complete&&img.naturalWidth){root.style.setProperty('--cover-art',`url("${img.currentSrc}")`);root.dataset.coverArt='true'}else clear()};clear();apply();img?.addEventListener('load',apply);img?.addEventListener('error',clear);return()=>{img?.removeEventListener('load',apply);img?.removeEventListener('error',clear)}},[p.dayPlan]);
  const weekly=<section className="meal-week-cta editorial-week" aria-labelledby="today-create-week"><KitchenOrnament/><div className="meal-week-cta-copy"><p className="meal-eyebrow">{copy('Plan ahead','提前安排')}</p><h2 id="today-create-week">{copy('Create My Weekly Menu','创建一周餐单')}</h2><p>{copy('Make a draft from your preferences, household size, budget and ingredients. Confirm before saving.','按喜好、家庭人数、预算和食材生成草稿，确认后才保存。')}</p></div><button className="meal-week-action" onClick={()=>p.onCreateWeek(today)}><CalendarDays size={19}/>{copy('Create My Weekly Menu','创建一周餐单')}<ChevronRight size={18}/></button>{mealsOfWeek>0&&<span className="meal-week-count">{copy(mealsOfWeek+' meals already planned',mealsOfWeek+' 餐已安排')}</span>}{reviewSignal&&reviewSignal.editable>0&&reviewSignal.why.length>0&&<button type="button" className="textbtn meal-review-link" onClick={()=>p.onReviewWeek(today)}>{copy('Review this week’s meals','核对本周餐食')}<ChevronRight size={15}/></button>}</section>;
  const explore=<section className="meal-discovery" aria-labelledby="today-discovery-title">
   <header className="meal-section-heading"><div><p className="meal-eyebrow">{copy('Find your next favourite','寻找下一道喜欢的菜')}</p><h2 id="today-discovery-title">{copy('What sounds good?','今天想吃什么？')}</h2></div><button className="textbtn" onClick={p.onCook}>{copy('All recipes','所有菜谱')}<ChevronRight size={16}/></button></header>
@@ -77,8 +74,7 @@ export function TodayPage(p:Props){
  </section>;
  return <article className="today-page workspace-today meal-home">
   <div className="meal-home-layout v19-living-edition">
-   <div className="living-edition-hero"><LivingKitchenSpace batches={state.batches} meal={p.recipes.find(r=>r.id===state.meals.find(m=>m.date===today&&m.recipeId&&!m.intent)?.recipeId)} zh={zh} onFridge={p.onFridge} onPantry={p.onPantry} onMenu={()=>cover.current?.scrollIntoView({block:'start'})}/>
-   <div className="v19-cover-composition" ref={cover}><header className="workspace-page-intro meal-home-intro"><div className="cover-issue"><span>{copy('THE DAILY TABLE','每日餐桌')}</span><span>{new Date(today+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'long'})} · {copy('AUSTRALIAN HOMES','澳洲家庭')}</span></div><div className="cover-typography"><h1 aria-label={copy('Eat well. Live well.','好好吃饭，好好生活。')}><span className="cover-mask">{copy('TODAY','今天')}</span><span className="editorial-accent">{copy('at the table','一起吃饭')}</span></h1><p>{copy('Eat well. Spend wisely. Waste less.','好好吃饭，理性采购，减少浪费。')}</p><KitchenOrnament/></div></header>{p.dayPlan}</div></div>
+   <LivingKitchenHome zh={zh} language={language} today={today} batches={state.batches} onFridge={p.onFridge} onPantry={p.onPantry}>{p.dayPlan}</LivingKitchenHome>
    <div className="editorial-menu-spread v19-week-spread">{weekly}</div>
    <div className="editorial-discovery-spread">{explore}<aside className="meal-home-secondary" aria-label={copy('Kitchen and grocery tools','厨房与采购工具')}>{budgetPanel}{actions}{kitchen}<div className="meal-home-prepared">{p.children}</div></aside></div>
   </div>

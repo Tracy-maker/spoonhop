@@ -73,6 +73,7 @@ import './design/editorial-living-kitchen.css';
 import './design/editorial-living-kitchen-rest.css';
 import './design/kitchen-editorial-identity.css';
 import './design/editorial-tabletop-v19.css';
+import './design/living-kitchen-home.css';
 import {changeMeal} from './mealChanges.ts';
 import {DeviceCapture,useWorkspaceLayout,useHandheldCapture} from './DeviceCapture.tsx';
 const units:Unit[]=['pcs','g','kg','ml','L','portion','pack'];
