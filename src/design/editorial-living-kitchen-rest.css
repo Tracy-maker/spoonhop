@@ -1,0 +1,265 @@
+/* Approved Editorial Living Kitchen, applied to the other three primary
+ * destinations. Today and Plan's reviewed composition lives in the original
+ * editorial stylesheet and is not restyled here. */
+.kitchen-workspace[data-editorial=true] .editorial-surface-title{min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-surface-title h1{font:400 clamp(34px,4.6vw,62px)/1.03 var(--editorial-serif);letter-spacing:-.055em;margin:6px 0 7px;color:var(--editorial-cocoa);overflow-wrap:anywhere}
+.kitchen-workspace[data-editorial=true] .editorial-surface-title>p:last-child:not(.meal-eyebrow){font:13px/1.4 var(--font-ui);color:var(--editorial-muted);margin:0}
+.kitchen-workspace[data-editorial=true] :is(.editorial-stock-list,.editorial-kitchen,.fridge-unified,.unified-cook) button:focus-visible{outline:3px solid var(--editorial-green);outline-offset:2px}
+
+/* FRIDGE / FREEZER / PANTRY - physical scene remains real and interactive.
+ * Controls edit the existing batches. Never paint unrecorded food into it. */
+.kitchen-workspace[data-editorial=true] .fridge-unified{--fridge-paper:var(--editorial-porcelain);--fridge-rule:var(--editorial-line);--fridge-selected:var(--editorial-terracotta);max-width:1320px;width:100%;margin:0 auto;min-width:0}
+.kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-heading,.kitchen-workspace[data-editorial=true] .editorial-list-heading{display:flex;justify-content:space-between;align-items:end;gap:14px;border-bottom:1px solid var(--editorial-cocoa);background:transparent;margin:0 0 14px;padding:0 0 15px;min-height:0}
+.kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-heading .editorial-surface-title{flex:1}
+.kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-heading h1{font:400 clamp(34px,4.6vw,62px)/1.03 var(--editorial-serif);letter-spacing:-.055em;margin:6px 0 7px}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-back{display:none} /* Today already in the same primary navigation; no repeated header. */
+.kitchen-workspace[data-editorial=true] .fridge-unified .page-icon-actions{display:flex;align-items:center;gap:7px;min-width:0}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-add-groceries,.kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-scan{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 13px;white-space:nowrap;border-radius:2px;font:650 13px/1.2 var(--font-ui);flex:none}
+.kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-scan{background:var(--editorial-paper)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-scene-toolbar{margin:0 0 8px!important}
+.kitchen-workspace[data-editorial=true] .editorial-storage-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-width:0}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-storage-switch{max-width:540px;width:100%;border:0!important;border-radius:0;background:none!important;gap:5px;padding:0!important;align-items:stretch;border-bottom:1px solid var(--editorial-line)!important}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-storage-switch button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;border:0;border-bottom:2px solid transparent;border-radius:0;min-height:46px;background:none;color:var(--editorial-cocoa);font:650 14px/1.2 var(--font-ui);padding:7px 6px}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-storage-switch button[aria-pressed=true]{background:var(--editorial-wheat);border-color:var(--editorial-terracotta);color:var(--editorial-terracotta)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-zone-count{font:650 12px/1.2 var(--font-ui);color:var(--editorial-muted);margin:0}
+.kitchen-workspace[data-editorial=true] .fridge-unified .editorial-list-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 10px;border:1px solid var(--editorial-line);border-radius:2px;background:var(--editorial-paper);font:650 13px/1.2 var(--font-ui);color:var(--editorial-cocoa);white-space:nowrap}
+.kitchen-workspace[data-editorial=true] .fridge-unified .shelf-search.search-visible{border-radius:2px;padding:0 8px;background:var(--editorial-paper);min-height:44px}
+.kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-category{display:flex;justify-content:flex-start;min-width:0}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-category-filter{margin:0}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-category-filter summary,.kitchen-workspace[data-editorial=true][data-surface=Fridge] .calm-disclosure summary{font:650 13px/1.2 var(--font-ui);min-height:44px;color:var(--editorial-muted);border:0}
+.kitchen-workspace[data-editorial=true] .editorial-storage-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0 12px;border-top:1px solid var(--editorial-line)}
+.kitchen-workspace[data-editorial=true] .editorial-storage-heading h2{font:400 clamp(26px,3vw,36px)/1.1 var(--editorial-serif);letter-spacing:-.04em;margin:0}
+.kitchen-workspace[data-editorial=true] .editorial-storage-heading p{font:12px/1.3 var(--font-ui);color:var(--editorial-muted);margin:0;text-align:right}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-storage-space{border-radius:2px;box-shadow:none}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-storage-background{border-radius:2px}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-stock-label{font-family:var(--font-ui);font-weight:650;border-radius:2px;background:#fffdf4eb;border:1px solid #d1bda3;box-shadow:0 1px 5px #33251a20}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-storage-controls{border-bottom:1px solid var(--editorial-line);padding:6px 0;gap:8px}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-storage-controls .fridge-list-switch{border-radius:2px;border-color:var(--editorial-line)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .storage-space-guide{background:transparent;border:0;border-radius:0;margin:6px 0;padding:7px 0;color:var(--editorial-muted)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .storage-space-guide strong{font:650 13px/1.3 var(--font-ui);color:var(--editorial-cocoa)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .storage-space-guide small{font:12px/1.4 var(--font-ui)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-mobile-dock{border-radius:2px;background:var(--editorial-paper);box-shadow:none;border:1px solid var(--editorial-line)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-dock-title h2{font:400 23px/1.12 var(--editorial-serif);letter-spacing:-.035em}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-mobile-dock button{border-radius:2px}
+.kitchen-workspace[data-editorial=true] .fridge-unified .fridge-selection{border-radius:2px;border:1px solid var(--editorial-line);border-top:3px solid var(--editorial-honey);background:var(--editorial-paper);box-shadow:none}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-food-directory{border:0;border-top:2px solid var(--editorial-cocoa);border-bottom:1px solid var(--editorial-line);border-radius:0;background:transparent}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-food-directory header{padding:12px 0 9px}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-food-directory h2{font:400 25px/1.1 var(--editorial-serif);letter-spacing:-.03em}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-directory-search{margin:0 0 5px;border-radius:2px;background:var(--editorial-paper);border-color:var(--editorial-line)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-directory-row{border-radius:0;border:0;border-bottom:1px solid var(--editorial-line);background:transparent;color:var(--editorial-cocoa);padding:8px 2px}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-directory-row[aria-pressed=true]{background:var(--editorial-wheat);box-shadow:inset 3px 0 var(--editorial-terracotta)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-directory-row b{font:400 17px/1.18 var(--editorial-serif)}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-food-detail .quick-batch-summary h2,.kitchen-workspace[data-editorial=true] .fridge-unified .studio-food-detail h3{font-family:var(--editorial-serif);font-weight:400}
+.kitchen-workspace[data-editorial=true] .fridge-unified .studio-food-detail button,.kitchen-workspace[data-editorial=true] .fridge-unified .studio-food-detail .secondary{border-radius:2px}
+.kitchen-workspace[data-editorial=true] .editorial-stock-list{display:grid;width:100%;min-width:0;margin:10px auto 22px;max-width:1120px;gap:0}
+.kitchen-workspace[data-editorial=true] .editorial-stock-list>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--editorial-cocoa);padding:15px 0 10px}
+.kitchen-workspace[data-editorial=true] .editorial-stock-list>header h2{font:400 27px/1.1 var(--editorial-serif);margin:0}
+.kitchen-workspace[data-editorial=true] .editorial-stock-list>header span{font-size:12px;color:var(--editorial-muted)}
+.kitchen-workspace[data-editorial=true] .editorial-stock-list .foodrow{background:transparent;border:0;border-bottom:1px solid var(--editorial-line);border-radius:0;padding:12px 0;gap:10px;margin:0;min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-stock-list .batch-name-action{min-height:44px;text-align:left}
+.kitchen-workspace[data-editorial=true] .editorial-stock-list .batch-name-action strong{font:400 20px/1.15 var(--editorial-serif)}
+.kitchen-workspace[data-editorial=true] .editorial-stock-list .ingredient-thumbnail{width:60px;height:60px;object-fit:contain;background:transparent}
+.kitchen-workspace[data-editorial=true] .editorial-stock-list .foodrow .chip{white-space:normal}
+.kitchen-workspace[data-editorial=true][data-surface=Fridge] .fridge-mode-switch .secondary,.kitchen-workspace[data-editorial=true][data-surface=Fridge] .controls input,.kitchen-workspace[data-editorial=true][data-surface=Fridge] .controls select{border-radius:2px}
+@media(max-width:767px){
+ .kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:10px;margin-bottom:10px}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .editorial-surface-title h1{font-size:clamp(32px,8.7vw,38px)}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-heading .page-icon-actions{justify-content:flex-start}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-heading .shelf-search-toggle{margin-left:auto;border:1px solid var(--editorial-line);border-radius:2px;min-width:44px;min-height:44px}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .studio-add-groceries{flex:1}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .editorial-fridge-scan{flex:1}
+ .kitchen-workspace[data-editorial=true] .editorial-storage-tools{gap:6px}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .fridge-storage-switch button{font-size:12.5px;gap:3px;min-height:44px;padding:5px 2px}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .fridge-zone-count{font-size:10px}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .editorial-list-toggle{padding:5px 7px}
+ .kitchen-workspace[data-editorial=true] .editorial-stock-list .foodrow .ingredient-thumbnail{width:46px;height:46px}
+ .kitchen-workspace[data-editorial=true] .editorial-stock-list .foodrow .chip{font-size:11px;max-width:70px}
+}
+@media(min-width:768px) and (max-width:1023px){
+ .kitchen-workspace[data-editorial=true] .fridge-unified .fridge-scene-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:18px;align-items:start}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .studio-food-directory{display:none}
+ .kitchen-workspace[data-editorial=true] .fridge-unified .fridge-selection{position:static;min-width:0}
+}
+@media(min-width:1024px){
+ .kitchen-workspace[data-editorial=true] .desktop-fridge-studio .fridge-scene-layout{display:grid;grid-template-columns:minmax(165px,.68fr) minmax(270px,1fr) minmax(250px,.93fr);gap:clamp(12px,2vw,28px);align-items:start}
+ .kitchen-workspace[data-editorial=true] .desktop-fridge-studio .studio-food-directory{grid-column:auto;display:flex}
+ .kitchen-workspace[data-editorial=true] .desktop-fridge-studio .studio-directory-items{display:block;max-height:none}
+ .kitchen-workspace[data-editorial=true] .desktop-fridge-studio .living-storage{max-width:450px;min-width:0;width:100%;justify-self:center}
+ .kitchen-workspace[data-editorial=true] .desktop-fridge-studio .fridge-selection{padding:16px}
+}
+
+/* COOK / DISCOVER - actual filtered recipe catalogue, with a visually dominant
+ * reviewed dish and descriptive title rather than repeated dashboard tiles. */
+.kitchen-workspace[data-editorial=true] .unified-cook{--studio-paper:var(--editorial-porcelain);--studio-line:var(--editorial-line);--studio-serif:var(--editorial-serif);max-width:1320px;width:100%;margin:0 auto;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0;padding:0 0 14px;min-height:0;border-bottom:1px solid var(--editorial-cocoa);background:none}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-header h1{font:400 clamp(34px,4.6vw,62px)/1.03 var(--editorial-serif);letter-spacing:-.055em;margin:6px 0 7px}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-header>.studio-icon:first-child{display:none}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-header .studio-icon{border:1px solid var(--editorial-line);background:var(--editorial-paper);border-radius:2px;flex:none}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-search{border:0;padding:0;margin:0}
+.kitchen-workspace[data-editorial=true] .unified-cook .recipe-search{background:var(--editorial-paper);border:1px solid var(--editorial-line);border-radius:2px;min-height:44px;margin:0}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-search input{min-height:44px;padding:9px 5px}
+.kitchen-workspace[data-editorial=true] .editorial-cook-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;align-items:start;border-bottom:1px solid var(--editorial-line);padding:0 0 10px}
+.kitchen-workspace[data-editorial=true] .editorial-cook-controls .cookbook-cuisine-select,.kitchen-workspace[data-editorial=true] .editorial-cook-controls .recipe-advanced{width:100%;max-width:none;margin:0;background:transparent;border:0;border-radius:0;padding:0;min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-cook-controls .cookbook-cuisine-select select{width:100%;border-radius:2px;border-color:var(--editorial-line);min-height:44px;background:var(--editorial-paper)}
+.kitchen-workspace[data-editorial=true] .editorial-cook-controls .recipe-advanced summary{min-height:44px;color:var(--editorial-muted);padding:8px 0}
+.kitchen-workspace[data-editorial=true] .editorial-cook-controls .cook-scenes{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0;padding:0;grid-column:1/-1}
+.kitchen-workspace[data-editorial=true] .editorial-cook-controls .cook-scenes button{display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;padding:8px 0;min-height:44px;max-width:100%;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--editorial-cocoa);font:650 13px/1.2 var(--font-ui);width:auto}
+.kitchen-workspace[data-editorial=true] .editorial-cook-controls .cook-scenes button svg{width:16px;height:16px;color:var(--editorial-green)}
+.kitchen-workspace[data-editorial=true] .editorial-cook-controls .cook-scenes button[aria-pressed=true]{background:transparent;color:var(--editorial-terracotta);border-bottom-color:var(--editorial-terracotta)}
+.kitchen-workspace[data-editorial=true] .editorial-cook-controls .cook-scenes button[aria-pressed=true] svg{color:var(--editorial-terracotta)}
+.kitchen-workspace[data-editorial=true] .unified-cook .culinary-feature-region{min-width:0}
+.kitchen-workspace[data-editorial=true] .unified-cook .culinary-feature-region>.studio-feature{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;display:block;min-width:0}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-feature .studio-dish-art{width:100%;height:auto;aspect-ratio:1.35;max-height:360px;object-fit:cover;object-position:center;border-radius:2px}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-feature-copy{min-width:0;padding:13px 0}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-kicker{font:700 11px/1.4 var(--font-ui);letter-spacing:.13em;text-transform:uppercase;color:var(--editorial-terracotta);margin:0 0 7px}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-kicker:after{display:none}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-feature h2{font:400 clamp(30px,4.1vw,48px)/1.02 var(--editorial-serif);letter-spacing:-.045em;margin:0 0 12px}
+.kitchen-workspace[data-editorial=true] .editorial-recipe-summary{font:14px/1.5 var(--font-ui);color:var(--editorial-muted);margin:4px 0 12px}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-metadata{gap:7px 13px;font:13px/1.3 var(--font-ui);color:var(--editorial-muted)}
+.kitchen-workspace[data-editorial=true] .editorial-recipe-cost{font-size:12px;color:var(--editorial-green);font-weight:650}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-feature-actions{display:flex;gap:8px;padding:0 0 12px}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-feature .studio-start{border-radius:2px;min-height:48px;font:650 14px/1.2 var(--font-ui);margin:0;background:var(--editorial-terracotta)}
+.kitchen-workspace[data-editorial=true] .unified-cook .quick-culinary-lead .studio-feature-copy{padding:16px 0}
+.kitchen-workspace[data-editorial=true] .unified-cook .quick-culinary-lead .studio-start{margin-top:15px}
+.kitchen-workspace[data-editorial=true] .unified-cook .culinary-catalogue-region{border-top:1px solid var(--editorial-cocoa);padding-top:14px;min-width:0}
+.kitchen-workspace[data-editorial=true] .unified-cook .culinary-catalogue-region>.sectionhead{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px}
+.kitchen-workspace[data-editorial=true] .editorial-gallery-title{font:400 clamp(26px,3vw,36px)/1.1 var(--editorial-serif);letter-spacing:-.035em;margin:0}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-recipe-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-width:0}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-recipe-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:5px;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--editorial-line);box-shadow:none;padding:12px 0!important;min-height:0;min-width:0;overflow:visible}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-row-open{display:grid;grid-template-columns:minmax(92px,.9fr) minmax(0,1.2fr) 16px;align-items:center;gap:11px;padding:0;border:0;background:none;min-height:85px;min-width:0}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-row-open:not(:has(.studio-row-art)){grid-template-columns:minmax(0,1fr) 16px}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-row-art{border-radius:2px;height:auto;aspect-ratio:1.2;min-height:0;max-height:135px;object-fit:cover}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-row-copy{padding:0;min-width:0}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-row-copy h3{font:400 clamp(19px,2.2vw,26px)/1.12 var(--editorial-serif);letter-spacing:-.025em;margin:0 0 6px}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-row-meta{font:12px/1.35 var(--font-ui);gap:5px}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-favorite{border-radius:2px;color:var(--editorial-terracotta)}
+.kitchen-workspace[data-editorial=true] .unified-cook .studio-catalogue-more{border-radius:2px;border-color:var(--editorial-line)}
+.kitchen-workspace[data-editorial=true] .editorial-dish-intro{border-top:1px solid var(--editorial-line);margin:8px 0;padding:12px 0 4px}
+.kitchen-workspace[data-editorial=true] .editorial-dish-intro h3{font:400 23px/1.1 var(--editorial-serif);margin:0 0 5px}
+.kitchen-workspace[data-editorial=true] .editorial-dish-intro p{font:14px/1.5 var(--font-ui);color:var(--editorial-muted)}
+@media(min-width:768px){
+ .kitchen-workspace[data-editorial=true] .editorial-cook-controls{grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:12px 20px;align-items:center}
+ .kitchen-workspace[data-editorial=true] .editorial-cook-controls .cuisine-primary{grid-column:1}
+ .kitchen-workspace[data-editorial=true] .editorial-cook-controls .recipe-advanced{grid-column:2}
+ .kitchen-workspace[data-editorial=true] .editorial-cook-controls .note{grid-column:1/-1}
+ .kitchen-workspace[data-editorial=true] .unified-cook .culinary-feature-region>.studio-feature:has(.studio-dish-art){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0 28px;align-items:center}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-feature-open{display:contents}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-feature .studio-dish-art{grid-column:1;grid-row:1/span 2;width:100%;height:auto;aspect-ratio:1.35;max-height:360px;align-self:center}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-feature-copy{grid-column:2;grid-row:1;padding:15px 0 12px;align-self:end}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-feature-actions,.kitchen-workspace[data-editorial=true] .unified-cook .studio-desktop-hero-actions{grid-column:2;grid-row:2;align-self:start;justify-content:start;padding:0;display:flex;gap:8px}
+ .kitchen-workspace[data-editorial=true] .unified-cook .quick-culinary-lead .studio-feature-copy{grid-row:1/span 2;align-self:center}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-recipe-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-recipe-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr);padding:0 0 12px!important;align-content:start}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-row-open{display:flex;flex-direction:column;align-items:stretch;align-content:start;gap:10px;padding:0;min-height:0}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-row-art{width:100%;height:auto;aspect-ratio:1.4;max-height:none}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-row-copy{padding:0 43px 0 0}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-chevron{display:none}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-recipe-row .studio-favorite{position:absolute;right:0;bottom:10px;background:var(--editorial-porcelain)}
+}
+@media(min-width:1024px){
+ .kitchen-workspace[data-editorial=true] .unified-cook .desktop-cook-header{display:flex;align-items:end}
+ .kitchen-workspace[data-editorial=true] .unified-cook .desktop-cook-header .studio-search{flex:0 1 400px}
+ .kitchen-workspace[data-editorial=true] .unified-cook .culinary-feature-region>.studio-feature:has(.studio-dish-art){grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0 clamp(28px,4vw,62px);align-items:center}
+ .kitchen-workspace[data-editorial=true] .unified-cook .studio-recipe-list{grid-template-columns:minmax(0,1.18fr) repeat(2,minmax(0,1fr));gap:clamp(17px,2.5vw,32px)}
+}
+
+/* KITCHEN - the recorded grocery ledger complements a personal, data-driven
+ * journal. No fictitious savings, passport stamps or zero-value placeholder. */
+.kitchen-workspace[data-editorial=true] .editorial-kitchen{width:100%;max-width:1320px;margin:0 auto;min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .editorial-kitchen-heading{display:block;margin:0 0 20px;padding:0 0 16px;min-height:0;border-bottom:1px solid var(--editorial-cocoa)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .editorial-kitchen-heading h1{font:400 clamp(34px,4.6vw,62px)/1.03 var(--editorial-serif);letter-spacing:-.055em;margin:6px 0 7px}
+.kitchen-workspace[data-editorial=true] .editorial-journal-spread{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"finance" "story" "tools";gap:24px;align-items:start}
+.kitchen-workspace[data-editorial=true] .editorial-journal-spread>*{min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .kitchen-overview{border-top:3px solid var(--editorial-honey);padding:18px 0 0;margin:0;display:grid;gap:12px}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .kitchen-overview h2{font:400 clamp(27px,3vw,39px)/1.1 var(--editorial-serif);letter-spacing:-.035em;margin:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-spending{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;padding:20px 16px;border:0;background:var(--editorial-wheat);border-radius:2px;min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-spending>svg{display:none}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-spending-copy{gap:7px;min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-spending-copy b{font:650 13px/1.3 var(--font-ui);color:var(--editorial-muted)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-spending-copy strong{font:400 clamp(25px,3.5vw,44px)/1.06 var(--editorial-serif);letter-spacing:-.045em;color:var(--editorial-green);overflow-wrap:anywhere}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-report-cta{color:var(--editorial-terracotta);border:0;padding:0;font:650 12px/1.2 var(--font-ui)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-spending-unknown{color:var(--editorial-muted)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-week-brief{display:grid;gap:7px;border-bottom:1px solid var(--editorial-line);padding:6px 0 12px;margin:0;font:13px/1.3 var(--font-ui);color:var(--editorial-muted)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-week-brief>div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-week-brief strong{font:650 14px/1.3 var(--font-ui);color:var(--editorial-cocoa)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-week-brief p{margin:0;font-size:12px}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-week-brief .editorial-budget-rail{margin:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-activity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:transparent;border:0;border-bottom:1px solid var(--editorial-line);margin:0;padding:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-activity>*{display:flex;align-items:center;gap:8px;padding:10px 7px;min-height:60px;min-width:0;border:0;border-radius:0;background:none;font:13px/1.3 var(--font-ui);text-align:left;color:var(--editorial-cocoa)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-activity>*:nth-child(2){border-left:1px solid var(--editorial-line)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-activity svg{color:var(--editorial-green);flex:none}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-activity strong{font:400 26px/1 var(--editorial-serif)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-activity small{font:12px/1.3 var(--font-ui);color:var(--editorial-muted);display:block;margin-top:3px}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .kitchen-journal{--journal-paper:var(--editorial-paper);--journal-line:var(--editorial-line);--journal-serif:var(--editorial-serif);border-top:1px solid var(--editorial-cocoa);padding:12px 0 0;min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-memory-head{justify-content:space-between;margin:3px 0 8px;gap:12px}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-memory-head h2{font:400 clamp(27px,3vw,39px)/1.1 var(--editorial-serif);letter-spacing:-.035em;color:var(--editorial-cocoa)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-memory-head:after{display:none}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-memory-head .textbtn{font:650 13px/1.25 var(--font-ui);color:var(--editorial-terracotta)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-cooked{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-memory-row:has(.story-memory-art){grid-template-columns:minmax(92px,.72fr) minmax(0,1.3fr) 18px;gap:13px}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-memory-row .story-memory-art{border-radius:2px;max-height:none;min-height:0;height:auto;aspect-ratio:1.28;object-fit:cover}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-memory-name{font:400 23px/1.1 var(--editorial-serif);letter-spacing:-.025em}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-memory-meta{font:12px/1.4 var(--font-ui);color:var(--editorial-muted)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-pass-entry{border:0;border-top:1px solid var(--editorial-line);border-radius:0;box-shadow:none;display:grid;grid-template-columns:104px minmax(0,1fr) 18px;gap:14px;align-items:center;background:transparent;padding:15px 0;margin:12px 0 0;min-width:0;text-align:left}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-pass-entry:not(:has(img)){grid-template-columns:minmax(0,1fr) 18px}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .passport-entry-art{width:104px;height:78px;object-fit:cover;border-radius:2px}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-pass-entry b{font:400 25px/1.1 var(--editorial-serif);letter-spacing:-.04em}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .story-pass-entry small{font:12px/1.4 var(--font-ui);color:var(--editorial-muted)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .kitchen-essentials{padding:12px 0 0;border-top:1px solid var(--editorial-cocoa);margin:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .journal-tools-heading{font:400 27px/1.1 var(--editorial-serif);letter-spacing:-.035em;margin:0 0 8px}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .utility-list button{display:flex;align-items:center;gap:10px;border-radius:0;background:none;min-height:52px;padding:7px 0;font:650 13px/1.2 var(--font-ui)}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .utility-list button span{flex:1;min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-kitchen .utility-list button svg{color:var(--editorial-green)}
+.kitchen-workspace[data-editorial=true] .editorial-sync-note{display:grid;gap:10px;background:var(--editorial-green);color:var(--editorial-paper);padding:18px;margin-top:18px;border-radius:2px;min-width:0}
+.kitchen-workspace[data-editorial=true] .editorial-sync-note .meal-eyebrow{color:var(--editorial-wheat)}
+.kitchen-workspace[data-editorial=true] .editorial-sync-note strong{font:400 21px/1.18 var(--editorial-serif);overflow-wrap:anywhere}
+.kitchen-workspace[data-editorial=true] .editorial-sync-note small{font:12px/1.4 var(--font-ui);color:var(--editorial-wheat)}
+.kitchen-workspace[data-editorial=true] .editorial-sync-note button{background:var(--editorial-paper);color:var(--editorial-green);border:0;border-radius:2px;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:8px;font:650 13px/1.3 var(--font-ui)}
+@media(min-width:768px){
+ .kitchen-workspace[data-editorial=true] .editorial-journal-spread{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"finance story" "tools story";gap:22px 25px}
+ .kitchen-workspace[data-editorial=true] .editorial-kitchen .story-cooked .story-entry:first-child:has(img) .story-memory-row{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:8px;align-content:start}
+ .kitchen-workspace[data-editorial=true] .editorial-kitchen .story-cooked .story-entry:first-child:has(img) .story-memory-art{grid-column:1/-1;width:100%;aspect-ratio:1.55}
+ .kitchen-workspace[data-editorial=true] .editorial-kitchen .story-cooked .story-entry:first-child .story-memory-name{font-size:29px}
+}
+@media(min-width:1024px){
+ .kitchen-workspace[data-editorial=true] .editorial-journal-spread{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:26px clamp(24px,4vw,62px)}
+ .kitchen-workspace[data-editorial=true] .editorial-kitchen .story-cooked{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px}
+ .kitchen-workspace[data-editorial=true] .editorial-kitchen .story-cooked .story-entry:first-child:has(img){grid-column:1/-1}
+ .kitchen-workspace[data-editorial=true] .editorial-kitchen .story-cooked .story-entry:first-child:has(img) .story-memory-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) 18px;align-items:center;gap:18px}
+ .kitchen-workspace[data-editorial=true] .editorial-kitchen .story-cooked .story-entry:first-child:has(img) .story-memory-art{grid-column:auto;aspect-ratio:1.4;max-height:235px}
+ .kitchen-workspace[data-editorial=true] .editorial-kitchen .story-pass-entry{grid-template-columns:155px minmax(0,1fr) 18px}
+ .kitchen-workspace[data-editorial=true] .editorial-kitchen .passport-entry-art{width:155px;height:110px}
+}
+
+/* Desktop editorial colophon. All existing product/trust/help/nutrition
+   destinations remain real. Compact mobile Settings/Help stays the entry. */
+@media(min-width:1024px){
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer{background:#40513b;color:var(--editorial-paper);border-top:4px solid var(--editorial-honey);padding:32px var(--editorial-gutter) 20px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer :is(.footer-brand-row,.footer-information-grid,.footer-bottom){max-width:1320px;margin-inline:auto}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-brand-row{align-items:end;border-color:#f6e7cf60;padding-bottom:22px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-brand-row .meal-eyebrow{color:#e1c48c;margin:0 0 8px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-wordmark{font:400 clamp(40px,4.4vw,58px)/1 var(--editorial-serif);letter-spacing:-.065em;color:var(--editorial-paper)}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-wordmark:after{background:var(--editorial-honey)}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-positioning{font:650 13px/1.4 var(--font-ui);color:var(--editorial-wheat);margin-top:8px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-brand-row p:last-child{color:#e8dec9;font:14px/1.4 var(--font-ui)}
+ .editorial-footer-location{display:grid;justify-items:end;gap:8px;text-align:right;min-width:0}
+ .kitchen-workspace[data-editorial=true] .editorial-footer-location>span{color:var(--editorial-wheat);font:12px/1.4 var(--font-ui)}
+ .kitchen-workspace[data-editorial=true] .editorial-footer-location>button{display:flex;align-items:center;gap:6px;min-height:44px;border:1px solid #e8dec96e;background:none;color:var(--editorial-paper);border-radius:2px;padding:7px 10px;font:650 13px/1.2 var(--font-ui)}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-information-grid{padding:25px 0;gap:clamp(14px,3vw,40px)}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-information-grid h3{color:#e1c48c;text-transform:uppercase;font:700 12px/1.4 var(--font-ui);letter-spacing:.09em;margin-bottom:10px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer :is(.footer-information-grid button,.footer-bottom button){color:var(--editorial-paper);font:14px/1.4 var(--font-ui);min-height:35px}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer :is(.footer-information-grid button,.footer-bottom button):hover{color:#f1d795}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-bottom{border-color:#f6e7cf60}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer .footer-bottom>span{color:#e8dec9}
+ .kitchen-workspace[data-editorial=true] .editorial-product-footer button:focus-visible{outline:2px solid var(--editorial-honey);outline-offset:3px}
+}
+.kitchen-workspace[data-editorial=true] .settings-information .settings-guide-entry{padding:11px 8px;min-height:48px;background:var(--editorial-wheat);border:0;border-left:3px solid var(--editorial-honey);border-radius:2px;color:var(--editorial-cocoa)}
+.kitchen-workspace[data-editorial=true] .settings-information.information-index details summary{color:var(--editorial-cocoa);font:650 14px/1.3 var(--font-ui)}
+@media(max-width:1023px){.kitchen-workspace[data-editorial=true] :is(.fridge-unified,.unified-cook,.editorial-kitchen,.editorial-stock-list) button{scroll-margin-block:78px 86px}}
+/* Reset former mobile toolbar grid placement after moving the list toggle
+ * beside the zone switch. Do not stretch/duplicate the navigation. */
+.kitchen-workspace[data-editorial=true] .editorial-storage-tools>.fridge-storage-switch{grid-column:auto!important;grid-row:auto!important}
+.kitchen-workspace[data-editorial=true] .editorial-storage-tools>.editorial-list-toggle{grid-column:auto!important;grid-row:auto!important;width:auto;min-width:44px;margin:0}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-storage-space.door-open{perspective:none}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-storage-space.door-open .living-storage-items{pointer-events:auto;z-index:2}
+.kitchen-workspace[data-editorial=true] .fridge-unified .living-storage-space.door-open .living-shelf-item{pointer-events:auto}

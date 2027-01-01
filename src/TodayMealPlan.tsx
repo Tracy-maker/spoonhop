@@ -25,7 +25,7 @@ export function TodayMealPlan({s,recipes,ready,onPlan,onSaved,onIdea,onChoose}:{
  const menu=useMemo(()=>ready?todayMeals(s,recipes,today):[],[s,recipes,ready,today]);
  const date=new Date(today+'T12:00:00').toLocaleDateString(appLocale(s.settings.language),{weekday:'short',day:'numeric',month:'short'});
  return <section className="today-meal-workspace" aria-labelledby="today-menu-title">
-  <header className="today-menu-head"><div><h2 id="today-menu-title">{t('Today’s menu','今日三餐')}</h2><small>{date} · {s.settings.household} {tx('servings')}</small></div><button className="textbtn" onClick={()=>onPlan(today)}>{t('My plan','我的餐单')}<ChevronRight size={16}/></button></header>
+  <header className="today-menu-head"><div><p className="meal-eyebrow">{t('At the table','此刻餐桌')}</p><h2 id="today-menu-title">{t('Today’s menu','今日三餐')}</h2><small>{date} · {s.settings.household} {tx('servings')}</small></div><button className="textbtn" onClick={()=>onPlan(today)}>{t('My plan','我的餐单')}<ChevronRight size={16}/></button></header>
   {!ready?<p className="muted">{t('Opening your kitchen…','正在打开厨房…')}</p>:<div className="today-meal-slots">{menu.map(({slot,meal,recipe,suggested,basis,missing})=>{
    const intent=meal?.intent==='dine-out'?t('Eating out','外出用餐'):meal?.intent==='skip'?t('Skipped','跳过'):null;
    const title=intent||(recipe?recipeName(s.settings.language,recipe):meal?t('Recipe unavailable','菜谱暂不可用'):t('Choose a meal','选择餐食'));

@@ -45,7 +45,7 @@ try{for(const [width,height,id] of [[390,844,'smartphone'],[768,1024,'smarttable
  await tab('Cook');await p.getByLabel('Cuisine',{exact:true}).selectOption('group:Chinese');
  assert(await p.getByLabel('Cuisine',{exact:true}).isVisible());assert.equal(await p.getByRole('button',{name:'Start cooking',exact:true}).count(),0);
  await p.locator('.recipe-card').filter({hasText:'Tomato & egg'}).first().getByRole('button',{name:'View recipe'}).first().click();
- assert(await m.getByRole('heading',{name:'About this dish'}).isVisible());assert.equal(await m.locator('ol.steps').count(),0);
+ await m.getByRole('heading',{name:'About this dish'}).waitFor({state:'visible'});assert(await m.getByRole('heading',{name:'About this dish'}).isVisible());assert.equal(await m.locator('ol.steps').count(),0);
  await p.screenshot({path:out+'/'+width+'-cook.png'});
  await m.getByRole('button',{name:'Record meal & ingredients used'}).click();assert(await m.getByText('Confirm actual amounts',{exact:true}).isVisible());assert.equal(await m.getByRole('button',{name:'Next step'}).count(),0);
  await m.getByRole('button',{name:'Close',exact:true}).click();
