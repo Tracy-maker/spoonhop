@@ -1,7 +1,7 @@
 {
   "origin": "https://spoonhop-australia.web.app",
-  "verified": true,
-  "revision": "v5-frozen-art-582d73ef52e6cb25",
+  "verified": false,
+  "revision": "v6-craft-quality-0996487a102eab29",
   "assets": {
     "cat.glb": {
       "key": "immersive/v5/cat/955fef4ea9d421b8.glb",
@@ -34,63 +34,63 @@
       "mime": "model/gltf-binary"
     },
     "kitchen-tablet.glb": {
-      "key": "immersive/v5/kitchen-tablet/df78c2b29c079cb6.glb",
-      "sha256": "df78c2b29c079cb6e1009db4cbb5f0101fe81ed1d1128d49acd9a40fac8e589f",
-      "bytes": 5805136,
+      "key": "immersive/v6/kitchen-tablet/5313750e5c0dff21.glb",
+      "sha256": "5313750e5c0dff211d4582edfec45531b1758acd51d44d0160b19840f79beb7d",
+      "bytes": 6429544,
       "mime": "model/gltf-binary"
     },
     "kitchen.glb": {
-      "key": "immersive/v5/kitchen/e47a399db47fb3a9.glb",
-      "sha256": "e47a399db47fb3a9d37fba6a1fce2a23b4f130cfc6750b3ffa2de6bdd1b61110",
-      "bytes": 9495124,
+      "key": "immersive/v6/kitchen/370dbe311c89e361.glb",
+      "sha256": "370dbe311c89e3614ef99b0d1a39d2bc31277703c8b03c501b69dd7c0ed5152d",
+      "bytes": 10830668,
       "mime": "model/gltf-binary"
     },
     "lightmaps/dining-lightmap.webp": {
-      "key": "immersive/v5/lightmaps/dining-lightmap/75cd2e0d188ba0ef.webp",
-      "sha256": "75cd2e0d188ba0ef79cad594600e65c6780909a16f1d8d384e4ecbba5b768f0f",
-      "bytes": 533958,
+      "key": "immersive/v6/lightmaps/dining-lightmap/78ba003c69e3905a.webp",
+      "sha256": "78ba003c69e3905a0dc689baff76295385f5544867d6d26e354d77c1c2a5aebb",
+      "bytes": 533906,
       "mime": "image/webp"
     },
     "lightmaps/dining_table-lightmap.webp": {
-      "key": "immersive/v5/lightmaps/dining_table-lightmap/a42c2fb2f7b72c70.webp",
-      "sha256": "a42c2fb2f7b72c7072a37bf78c2f90f858d6c759cab185445b274c59b3781d85",
-      "bytes": 380696,
+      "key": "immersive/v6/lightmaps/dining_table-lightmap/259798cf90524b40.webp",
+      "sha256": "259798cf90524b4021e17d91aabca0b3d9b0c917927e784260e673598ab732de",
+      "bytes": 382370,
       "mime": "image/webp"
     },
     "lightmaps/envelope-lightmap.webp": {
-      "key": "immersive/v5/lightmaps/envelope-lightmap/d29213373b10f788.webp",
-      "sha256": "d29213373b10f788ee9f67599e4c3ba44f83d7b861adc1afbef9033e843e7bfd",
-      "bytes": 656214,
+      "key": "immersive/v6/lightmaps/envelope-lightmap/dcc51dbb6c9be731.webp",
+      "sha256": "dcc51dbb6c9be731f54117ac3dd220922c26f73270f569a4ff173f07ab5a9f37",
+      "bytes": 670246,
       "mime": "image/webp"
     },
     "lightmaps/floor-lightmap.webp": {
-      "key": "immersive/v5/lightmaps/floor-lightmap/f33cf0adc7d0463a.webp",
-      "sha256": "f33cf0adc7d0463a1eed6ed1d73567c098c3ecb2b93e450e170a7790ae8d8801",
-      "bytes": 279966,
+      "key": "immersive/v6/lightmaps/floor-lightmap/b4b452b88e98c1c0.webp",
+      "sha256": "b4b452b88e98c1c0a480866acfddf4aa3e013427e8f8c4aaee263e623c1d196b",
+      "bytes": 283222,
       "mime": "image/webp"
     },
     "lightmaps/fridge_body-lightmap.webp": {
-      "key": "immersive/v5/lightmaps/fridge_body-lightmap/c32e279c0d3b75dd.webp",
-      "sha256": "c32e279c0d3b75dd3f14b643c9b76867dce72c4aa95f0ee5a32fad1747dd8dfa",
-      "bytes": 545430,
+      "key": "immersive/v6/lightmaps/fridge_body-lightmap/6f0d2e5c44c1e4c1.webp",
+      "sha256": "6f0d2e5c44c1e4c10fb98e68823e91266563cdd805371c8e9e0253e4853bb151",
+      "bytes": 559166,
       "mime": "image/webp"
     },
     "lightmaps/kitchen-lightmap.webp": {
-      "key": "immersive/v5/lightmaps/kitchen-lightmap/f6357be53373b81a.webp",
-      "sha256": "f6357be53373b81acaa37435988a25567f8e8a6ed23d5aaa6b5e9b3a2b9d725f",
-      "bytes": 951346,
+      "key": "immersive/v6/lightmaps/kitchen-lightmap/9bc63ff38d8eec22.webp",
+      "sha256": "9bc63ff38d8eec22e7e23ea829142cb8841cd2566dfd530d3e820010d6990f33",
+      "bytes": 965240,
       "mime": "image/webp"
     },
     "lightmaps/lightmap-pack.json": {
-      "key": "immersive/v5/lightmaps/lightmap-pack/d0d14074c33827f8.json",
-      "sha256": "d0d14074c33827f83f0d316c2cc96fa4ce1678aa2cc14c705120886205bff5c7",
-      "bytes": 5361,
+      "key": "immersive/v6/lightmaps/lightmap-pack/9050167c4e6eac34.json",
+      "sha256": "9050167c4e6eac346e4bc1a9bd0f274950526795047ab2591577c0c80a598594",
+      "bytes": 5366,
       "mime": "application/json"
     },
     "lightmaps/pantry_body-lightmap.webp": {
-      "key": "immersive/v5/lightmaps/pantry_body-lightmap/1dd8785ffa27e23c.webp",
-      "sha256": "1dd8785ffa27e23c5c47492d989a3404b3787649b208549031f96bd055c0a831",
-      "bytes": 418542,
+      "key": "immersive/v6/lightmaps/pantry_body-lightmap/c5e99d07f7f385c8.webp",
+      "sha256": "c5e99d07f7f385c8ccd0f0e94576567d206de53f7a6a2d30ff7c2762d31ca78f",
+      "bytes": 409930,
       "mime": "image/webp"
     },
     "lorikeet.glb": {
@@ -118,9 +118,9 @@
       "mime": "application/octet-stream"
     },
     "room-reflection.hdr": {
-      "key": "immersive/v5/room-reflection/c0b9c61b6e34f99d.hdr",
-      "sha256": "c0b9c61b6e34f99ddaa38c662a471db1cc1228630ec52ce1e5bba9d29db2170f",
-      "bytes": 476335,
+      "key": "immersive/v6/room-reflection/4ab1de8576904953.hdr",
+      "sha256": "4ab1de85769049535c57bda5ffd37bb869433e55c9a785fda0ffa0fe558d8ac1",
+      "bytes": 482671,
       "mime": "image/vnd.radiance"
     }
   }

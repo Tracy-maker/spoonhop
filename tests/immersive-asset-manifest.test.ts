@@ -10,3 +10,7 @@ test('3D gallery manifest is confined to reviewed origin and exact immutable key
   const changed=structuredClone(assets);mutate(changed);assert.equal(validateImmersiveManifest(changed,catalogue.origin),false);
  }
 });
+
+test('version-six immutable keys are accepted only with the V6 reviewed manifest identity; V5 unchanged assets remain valid',()=>{
+ const changed=structuredClone(assets);changed.verified=false;changed.revision='v6-private-art-proof';const model=changed.assets['kitchen.glb'];model.key=`immersive/v6/kitchen/${model.sha256.slice(0,16)}.glb`;assert.equal(validateImmersiveManifest(changed,catalogue.origin),true);changed.revision='v5-frozen-art-proof';assert.equal(validateImmersiveManifest(changed,catalogue.origin),false);changed.revision='v6-private-art-proof';model.key='immersive/v7/kitchen/'+model.sha256.slice(0,16)+'.glb';assert.equal(validateImmersiveManifest(changed,catalogue.origin),false);
+});

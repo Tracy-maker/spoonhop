@@ -6,6 +6,7 @@ import {publicCloudEnabled} from '../publicCloudConfig.ts';
 import {validateImmersiveManifest,type ImmersiveAssetName} from './assetManifest.ts';
 export type {ImmersiveAssetName} from './assetManifest.ts';
 const valid=validateImmersiveManifest(manifest,catalogue.origin);
+export const immersiveArtRevision=manifest.revision;
 // Only an explicit release build with a verified immutable CDN manifest can
 // enable the normal application. Historic owner review remains separate.
 export const immersiveProduction=import.meta.env?.VITE_IMMERSIVE_PUBLIC==='1'&&valid&&manifest.verified;
@@ -17,11 +18,11 @@ export function immersiveAssetURL(name:ImmersiveAssetName):string|null{
  if(immersiveReview)return assetUrl(name==='mobile-home.webp'?'/art/scenes/living-kitchen-review/home.webp':'/immersive/'+name);
  return null;
 }
-// Keep only the two immutable public room models in a dedicated cache. Chromium
+// Keep only the two immutable public room models and the original illustration in a dedicated cache. Chromium
 // HTTP caching may evict the large GLB despite immutable headers. Never cache
 // authenticated requests, user data, decoded GPU resources or unverified bytes.
 const MODEL_CACHE='spoonhop-immersive-model-v1';
-const modelNames=['kitchen.glb','kitchen-tablet.glb'] as const;
+const modelNames=['kitchen.glb','kitchen-tablet.glb','mobile-home.webp'] as const;
 async function modelCache(name:ImmersiveAssetName):Promise<Cache|undefined>{
  if(!immersiveProduction||!modelNames.some(n=>n===name)||typeof caches==='undefined')return;
  try{const c=await caches.open(MODEL_CACHE),allowed=modelNames.map(n=>immersiveAssetURL(n));await Promise.all((await c.keys()).filter(r=>!allowed.includes(r.url)).map(r=>c.delete(r)));return c}catch{return undefined}

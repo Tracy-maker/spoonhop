@@ -23,3 +23,6 @@
  * eucalyptus branch rather than accidentally appearing on the tap. */
 .lived-room-foreground{clip-path:polygon(0 0,9% 0,6% 15%,5% 26%,2% 34%,2% 48%,7% 58%,9% 75%,0 77%)}
 .lived-bird.dove{left:5.9%;bottom:57.4%;width:3.6%}.lived-bird.noisy-miner{left:8.9%;bottom:67.2%;width:2.9%}
+/* No unrelated old kitchen is substituted when the approved art is offline. */
+.lived-editorial-home[data-art-mode=original-unavailable] .lived-room-stage,.lived-editorial-home[data-art-mode=original-unavailable] .lived-mobile-scene{background:linear-gradient(150deg,#d8c4a1,#f1e5cf)}
+.lived-editorial-home img[hidden]{display:none!important}
