@@ -5,13 +5,13 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {RGBELoader} from 'three/examples/jsm/loaders/RGBELoader.js';
 import {readImmersiveAsset,immersiveBlobURL,immersiveArtRevision,type ImmersiveAssetName} from './assets.ts';
-import {nextKitchenPixelRatio} from './quality.ts';
+import {nextKitchenPixelRatio,rendererKitchenQuality} from './quality.ts';
 
 export type KitchenPlace='Fridge'|'Freezer'|'Pantry'|'Table'|'Cooktop';
 export type KitchenObject=KitchenPlace|'Window';
 import type {LightPhase} from './lighting.ts';
 export type SceneQuality='desktop'|'tablet';
-type Callbacks={onReady:()=>void;onError:(reason:string)=>void;onSelect:(place:KitchenObject)=>void;onAnimals:(loaded:number)=>void};
+type Callbacks={onReady:()=>void;onError:(reason:string)=>void;onSelect:(place:KitchenObject)=>void;onAnimals:(loaded:number)=>void;onQuality:(quality:SceneQuality)=>void};
 const roomRoots=['fridge_body','fridge_door','freezer_door','pantry_body','pantry_left_door','pantry_right_door','dining_table','cooktop','window_sash'] as const;
 const doors=['fridge_door','freezer_door','pantry_left_door','pantry_right_door','window_sash'] as const;
 type Door=typeof doors[number];
@@ -112,7 +112,14 @@ export class KitchenScene{
   const gl=this.renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
   const graphics=debug?String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER));
   this.software=/swiftshader|llvmpipe|software/i.test(graphics);
-  this.pixelRatio=Math.min(window.devicePixelRatio||1,this.software ? .85 : quality==='tablet'?1.05:1.5);this.renderer.setPixelRatio(this.pixelRatio);this.renderer.domElement.dataset.pixelRatio=String(this.pixelRatio);
+  // CPU/RAM hints can look capable even when WebGL is a software renderer.
+  // Detect the actual context BEFORE any model request; use the verified
+  // compact room and inexpensive non-MSAA context on software, never on a
+  // capable hardware desktop. The original illustration remains interactive.
+  const effective=rendererKitchenQuality(quality,this.software);
+  if(effective!==quality){this.renderer.dispose();this.renderer.forceContextLoss();this.renderer=new THREE.WebGLRenderer({alpha:false,antialias:false,powerPreference:'low-power'});this.quality=effective;}
+  this.callbacks.onQuality(this.quality);
+  this.pixelRatio=Math.min(window.devicePixelRatio||1,this.software ? .85 : this.quality==='tablet'?1.05:1.5);this.renderer.setPixelRatio(this.pixelRatio);this.renderer.domElement.dataset.pixelRatio=String(this.pixelRatio);
   this.renderer.outputColorSpace=THREE.SRGBColorSpace;
   this.renderer.toneMapping=THREE.ACESFilmicToneMapping;
   // Static receivers already use physically baked direct+indirect diffuse.
@@ -131,7 +138,7 @@ export class KitchenScene{
   this.controls.addEventListener('change',this.onControlChange);
   // Exact corrected Blender source ray, transformed to Y-up.
   this.sun.target.position.set(0,1.1,-3.5);this.sun.position.copy(this.sun.target.position).addScaledVector(new THREE.Vector3(.13693936,-.15650243,-.97813833).normalize(),-12);this.sun.castShadow=true;
-  const shadowSize=this.software||quality==='tablet'?1024:2048;this.sun.shadow.mapSize.set(shadowSize,shadowSize);
+  const shadowSize=this.software||this.quality==='tablet'?1024:2048;this.sun.shadow.mapSize.set(shadowSize,shadowSize);
   Object.assign(this.sun.shadow.camera,{left:-5,right:5,top:4,bottom:-4,near:1,far:24});this.sun.shadow.camera.updateProjectionMatrix();
   this.sun.shadow.normalBias=.015;this.sun.shadow.bias=-.00015;this.sun.shadow.radius=2;
   this.fill.position.set(0,2.2,.3);this.fill.target.position.set(0,1.15,-3.9);
@@ -142,7 +149,7 @@ export class KitchenScene{
   const pmrem=new THREE.PMREMGenerator(this.renderer),environment=new RoomEnvironment();
   this.environment=pmrem.fromScene(environment,.04);this.scene.environment=this.environment.texture;
   environment.dispose();pmrem.dispose();
-  const canvas=this.renderer.domElement;canvas.setAttribute('aria-label','Interactive three-dimensional kitchen');canvas.setAttribute('role','img');canvas.dataset.quality=quality;canvas.dataset.artRevision=immersiveArtRevision;canvas.dataset.graphics=this.software?'software':'hardware-or-browser';canvas.dataset.modelReady='false';
+  const canvas=this.renderer.domElement;canvas.setAttribute('aria-label','Interactive three-dimensional kitchen');canvas.setAttribute('role','img');canvas.dataset.quality=this.quality;canvas.dataset.artRevision=immersiveArtRevision;canvas.dataset.graphics=this.software?'software':'hardware-or-browser';canvas.dataset.modelReady='false';
   canvas.addEventListener('webglcontextlost',this.onLost);canvas.addEventListener('pointerdown',this.onPointerDown);canvas.addEventListener('pointerup',this.onPointerUp);canvas.addEventListener('pointercancel',this.onPointerCancel);
   mount.appendChild(canvas);this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(mount);this.resize();
   document.addEventListener('visibilitychange',this.onVisibility);this.setLight('Day');

@@ -24,7 +24,7 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
  const mount=useRef<HTMLDivElement>(null),scene=useRef<KitchenScene|null>(null),root=useRef<HTMLElement>(null);
  const [selected,setSelected]=useState<KitchenPlace|null>(null),[ready,setReady]=useState(false),[error,setError]=useState(''),[animals,setAnimals]=useState(0);
  const [lighting,setLighting]=useState(()=>householdLighting(state.settings)),[paused,setPaused]=useState(false),[reduced,setReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
- const [quality,setQuality]=useState(localKitchenQuality);
+ const [quality,setQuality]=useState(localKitchenQuality),[renderQuality,setRenderQuality]=useState(quality);
  const original=useOriginalKitchenArt();
  const [attempt,setAttempt]=useState(0),[windowOpen,setWindowOpen]=useState(false);
  const onSelectRef=useRef((p:KitchenObject)=>{if(p==='Window')setWindowOpen(v=>!v);else setSelected(old=>old===p?null:p)});
@@ -44,7 +44,7 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
  },[state.settings.city,state.settings.stateOrTerritory]);
  useEffect(()=>{
   const element=mount.current;if(!element)return;
-  setReady(false);setError('');setAnimals(0);setWindowOpen(false);
+  setReady(false);setError('');setAnimals(0);setWindowOpen(false);setRenderQuality(quality);
   let alive=true,runtime:KitchenScene|undefined;
   // The illustrated controls are rendered without importing Three.js. A
   // renderer-chunk failure, no WebGL, or a model error all stays usable here.
@@ -52,7 +52,7 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
    if(!alive)return;
    runtime=new KitchenScene(element,quality,{
     onReady:()=>{if(alive)setReady(true)},onError:reason=>{if(alive)setError(reason)},
-    onSelect:place=>onSelectRef.current(place),onAnimals:count=>{if(alive)setAnimals(count)}
+    onSelect:place=>onSelectRef.current(place),onAnimals:count=>{if(alive)setAnimals(count)},onQuality:actual=>{if(alive)setRenderQuality(actual)}
    });scene.current=runtime;runtime.setReduced(matchMedia('(prefers-reduced-motion: reduce)').matches);runtime.setLight(householdLighting(state.settings).phase)
   }).catch(()=>{if(alive)setError(copy('3D graphics are unavailable on this device.','此设备暂不支持 3D 图形。'))});
   return()=>{alive=false;runtime?.destroy();if(scene.current===runtime)scene.current=null}
@@ -70,7 +70,7 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
  const count=(where:Storage)=>state.batches.filter(b=>b.storage===where&&b.qty>0).length;
  const select=(p:KitchenPlace)=>setSelected(old=>old===p?null:p);
  const reset=()=>{setSelected(null);setWindowOpen(false);scene.current?.reset()};
- return <main ref={root} tabIndex={-1} className="immersive-kitchen" aria-label={ready?copy('Immersive Living Kitchen','沉浸式生活厨房'):copy('Illustrated Living Kitchen','插画生活厨房')} data-render-mode={ready?'real-webgl':error?'original-illustration':'loading'} data-quality={quality} data-light-zone={lighting.timeZone} data-light-source={lighting.source} data-ready={ready} data-selected={selected||''}>
+ return <main ref={root} tabIndex={-1} className="immersive-kitchen" aria-label={ready?copy('Immersive Living Kitchen','沉浸式生活厨房'):copy('Illustrated Living Kitchen','插画生活厨房')} data-render-mode={ready?'real-webgl':error?'original-illustration':'loading'} data-quality={renderQuality} data-light-zone={lighting.timeZone} data-light-source={lighting.source} data-ready={ready} data-selected={selected||''}>
   <div ref={mount} className="immersive-canvas" aria-hidden={!ready}/>
   <header className="immersive-head">
    <div className="immersive-identity"><strong>SpoonHop</strong><span>{copy('The Living Kitchen','生活厨房')}</span>{sample&&<small>{copy('Design sample · simulated records','设计示例 · 模拟数据')}</small>}</div>
