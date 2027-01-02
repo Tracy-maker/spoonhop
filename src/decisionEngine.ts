@@ -2,6 +2,9 @@ import {base,combinedNeeds,fromBase,key,needIdentity,scaled,expired,type Batch,t
 import {planAllocation} from './business.ts';
 import {avoidedNames,recipeEligible,knownRecipeMinutes} from './recommendationPolicy.ts';
 import {calendarWeek,civilAdd,createWeeklyBudgetEvaluator} from './weeklyFinance.ts';
+import {monthlyGoal,monthBudgetStatus} from './monthlyBudget.ts';
+import {estimateDatedNeeds,plannedDateInputs} from './datedFinance.ts';
+import {createPurchaseEstimator} from './weeklyFinance.ts';
 import {reviewedDefinition} from './reviewedRecipes.ts';
 import {nutritionEstimate} from './nutrition.ts';
 
@@ -60,16 +63,20 @@ export function createDecisionEngine(s:State,recipes:Recipe[],prefs:WeekPreferen
  for(const log of [...s.logs].reverse().sort((a,b)=>b.date.localeCompare(a.date)))if(log.type==='Cook'&&log.date<=today&&log.recipeId&&log.feedback&&!feedback.has(log.recipeId))feedback.set(log.recipeId,log.feedback);
  const preferred=s.settings.cuisine==='Custom cuisine'?s.settings.customCuisine:s.settings.cuisine;
  const hasPreference=!!preferred&&preferred!=='Any cuisine'&&preferred!=='My preferences';
- const monthly=s.settings.groceryBudget;
- // A weekly basket can be compared to a monthly limit only when the complete
- // week is in one month and the limit is AUD. Never convert legacy currencies.
- const month=week.start.slice(0,7),monthComparable=monthly?.currency==='AUD'&&week.end.startsWith(month);
- const monthRows=monthComparable?s.logs.filter(l=>l.type==='Purchase'&&l.date.startsWith(month)&&l.date<=today&&l.currency==='AUD'):[];
- const monthActual=monthRows.reduce((n,l)=>n+(l.amount??0),0),monthUnknown=monthRows.filter(l=>l.amount===null).length;
+ const legacyMonth=s.settings.groceryBudget,month=week.start.slice(0,7),legacyComparable=!s.monthlyGoals?.length&&legacyMonth?.currency==='AUD'&&week.end.startsWith(month);
+ const legacyRows=legacyComparable?s.logs.filter(l=>l.type==='Purchase'&&l.date.startsWith(month)&&l.date<=today&&l.currency==='AUD'):[];
+ const legacyActual=legacyRows.reduce((n,l)=>n+(l.amount??0),0),legacyUnknown=legacyRows.filter(l=>l.amount===null).length;
+ const monthlyContexts=[...new Set(week.days.map(d=>d.slice(0,7)))].filter(m=>monthlyGoal(s,m)?.amountCents!=null).map(m=>monthBudgetStatus(s,m,today));
+ const monthlyEstimate=createPurchaseEstimator(s,today,prefs.useSpecials,week.start>today?week.start:today);
+ const monthComparisons=(evaluation:Evaluation)=>{
+  if(!monthlyContexts.length)return legacyComparable?[{month,currency:'AUD' as const,limit:legacyMonth!.amount,knownActual:legacyActual,unknownActual:legacyUnknown,projectedKnown:legacyActual+evaluation.budget.knownPlanned,complete:legacyUnknown===0&&evaluation.budget.unknownPlanned===0}]:[];
+  const costs=estimateDatedNeeds(plannedDateInputs(s,evaluation.allocation,today),monthlyEstimate);
+  return monthlyContexts.map(m=>{const inMonth=costs.filter(x=>x.date.startsWith(m.month)),planned=inMonth.reduce((n,x)=>n+x.knownCents,0);return {month:m.month,currency:'AUD' as const,limit:m.targetCents!/100,knownActual:m.knownActualCents/100,unknownActual:m.unknownActual,projectedKnown:(m.knownActualCents+planned)/100,complete:m.unknownActual===0&&!inMonth.some(x=>x.unknown)}});
+ };
  let evaluations=0,work=0,limited=false;
  const evaluate=(meals:Meal[]):Evaluation=>{
   const allocation=planAllocation(meals,recipes,s.batches,today),missing=weekMissing(allocation,week.start,week.end);
-  return {allocation,missing,budget:forecast(missing),outsideMissing:combinedNeeds(allocation.datedMissing.filter(x=>x.date<week.start||x.date>week.end).map(x=>x.need))};
+  return {allocation,missing,budget:forecast(missing,s.monthlyGoals?.length?plannedDateInputs(s,allocation,today):undefined),outsideMissing:combinedNeeds(allocation.datedMissing.filter(x=>x.date<week.start||x.date>week.end).map(x=>x.need))};
  };
  const activeNeeds=(meals:Meal[])=>meals.reduce((n,m)=>n+(!m.completedAt&&!m.intent&&m.date>=today?(byId.get(m.recipeId)?.ingredients.length||0):0),0);
  // Deterministic admission before evaluating a whole slot's candidates, not
@@ -102,7 +109,7 @@ export function createDecisionEngine(s:State,recipes:Recipe[],prefs:WeekPreferen
    const urgency=Math.max(0,evaluation.allocation.urgency-current.allocation.urgency),n=info(r),groups=n?.groups||[];
    const variety=prefs.goal==='balanced'?groups.length*5+groups.filter(g=>!priorGroups.has(g)).length*3+(n?.complete?17:0):prefs.goal==='budget'?groups.length*3+(n?.complete?10:0):0;
    const repeat=used.has(r.id),newCuisine=!priorRegions.has(r.region),over=prefs.budget!==null&&finances.knownTotal>prefs.budget;
-   const monthOver=monthComparable&&monthActual+finances.knownPlanned>monthly!.amount;
+   const monthOver=monthComparisons(evaluation).some(m=>m.projectedKnown>m.limit);
    const f=feedback.get(r.id),favourite=favourites.has(r.id)||f?.like==='like';
    const preference=hasPreference&&(key(r.region)===key(preferred)||key(r.region).startsWith(key(preferred)+' · '))?8:0;
    const fitWeight=prefs.goal==='inventory'?220:125;
@@ -125,15 +132,16 @@ export function createDecisionEngine(s:State,recipes:Recipe[],prefs:WeekPreferen
   // Known overspend is not advertised as affordable. Already incurred
   // spending is not a reason to reject an additional stock-only meal.
   const feasible=candidates.filter(c=>!c.over||!c.added.length);
-  return feasible.find(c=>c.evaluation.budget.complete)||feasible.find(c=>!c.added.length)||feasible[0];
+  return feasible.find(c=>c.evaluation.budget.complete)||feasible.find(c=>!c.added.length)||feasible[0]|| (s.monthlyGoals?.length?candidates[0]:undefined);
  }
  function summarize(final:Evaluation,meals:Meal[]){
+  const months=monthComparisons(final);
   const planned=meals.filter(m=>m.date>=week.start&&m.date<=week.end&&!m.intent&&!!m.recipeId);
   const known=planned.flatMap(m=>byId.has(m.recipeId)?[byId.get(m.recipeId)!]:[]);
   const groups=[...new Set(known.flatMap(r=>info(r)?.groups||[]))].sort();
   return {algorithm:'bounded greedy v1' as const,candidateEvaluations:evaluations,workUnits:work,limitReached:limited,plannedMeals:planned.length,completeNutritionMeals:known.filter(r=>info(r)?.complete).length,groups,
    outsideWeekMissingGroups:final.outsideMissing.length,hasAllocatedStock:final.allocation.allocations.length>0,
-   monthly:monthComparable?{currency:'AUD' as const,limit:monthly!.amount,knownActual:monthActual,unknownActual:monthUnknown,projectedKnown:monthActual+final.budget.knownPlanned,complete:monthUnknown===0&&final.budget.unknownPlanned===0}:null};
+   monthly:months.length===1?months[0]:null,months};
  }
  return {week,evaluate,eligible,rank,choose,admit,summarize};
 }

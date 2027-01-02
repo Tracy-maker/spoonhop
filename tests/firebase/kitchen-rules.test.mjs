@@ -45,3 +45,16 @@ test('concurrent revision CAS, stale writes and malformed fields cannot overwrit
  assert.equal((await getDoc(a)).data().revision,3);
  await assertFails(deleteDoc(a)); // destructive deletion is not implemented by ordinary sync
 });
+
+test('monthly envelope upgrade, verified owner v2 CAS and existing v1 cannot remove marker',async()=>{
+ const a=kitchen('monthly-owner'),b=kitchen('monthly-owner');
+ await assertSucceeds(setDoc(a,row(1)));
+ await assertSucceeds(updateDoc(a,{...row(2,'{"version":2,"monthlyGoals":[]}'),schemaVersion:2}));
+ await assertFails(setDoc(b,row(3))); // exact revision, old client writes full replacement
+ await assertFails(setDoc(b,{...row(3),schemaVersion:1}));
+ await assertFails(setDoc(kitchen('monthly-other','monthly-owner'),{...row(3,'{"version":2}'),schemaVersion:2}));
+ await assertFails(setDoc(b,{...row(3,'a'.repeat(600001)),schemaVersion:2}));
+ await assertFails(setDoc(b,{...row(2,'{"version":2}'),schemaVersion:2}));
+ await assertSucceeds(setDoc(b,{...row(3,'{"version":2,"monthlyGoals":[{"month":"2027-01"}]}'),schemaVersion:2}));
+ assert.equal((await getDoc(a)).data().schemaVersion,2);
+});

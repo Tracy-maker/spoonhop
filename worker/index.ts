@@ -51,7 +51,7 @@ export async function kitchenApi(request:Request,env:Env):Promise<Response>{
   // An atomic compare-and-swap prevents simultaneous browsers from silently overwriting data.
   const result=expected===0?
    await env.DB.prepare('INSERT INTO kitchens(user_id,revision,state,updated_at) VALUES(?,1,?,?) ON CONFLICT(user_id) DO NOTHING').bind(user,raw,now).run():
-   await env.DB.prepare('UPDATE kitchens SET state=?, revision=revision+1, updated_at=? WHERE user_id=? AND revision=?').bind(raw,now,user,expected).run();
+   await env.DB.prepare("UPDATE kitchens SET state=?, revision=revision+1, updated_at=? WHERE user_id=? AND revision=? AND CAST(json_extract(state, '$.version') AS INTEGER)<=?").bind(raw,now,user,expected,data.state.version).run();
   if(!result.meta.changes)return safe({error:'This kitchen changed on another device. Review both copies before replacing anything.'},409);
   return safe({revision:expected+1,updatedAt:now,scope});
  }catch{return safe({error:'Cloud sync temporarily unavailable; keep or export your unsaved changes'},503)}

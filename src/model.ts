@@ -23,7 +23,16 @@ export const maxShoppingOffers=100;
 export const australianStates=['NSW','VIC','QLD','WA','SA','TAS','NT','ACT'] as const;
 export type AustralianState=typeof australianStates[number];
 export type Settings={country:string;city:string;stateOrTerritory?:AustralianState;currency:string;language:string;household:number;cuisine:string;customCuisine:string;allergens:string;groceryBudget?:{currency:string;amount:number};weeklyGroceryBudget?:{currency:'AUD';amount:number};fridgeProfile?:FridgeProfile;};
-export type State={version:1;batches:Batch[];logs:Log[];meals:Meal[];shopping:Shop[];favorites:string[];customRecipes:Recipe[];settings:Settings;demo:boolean;products?:ProductEntry[];offers?:ShoppingOffer[]};
+// Version 2 is opt-in on the first monthly goal/food expense. Existing v1
+// kitchens remain readable and writable. Old strict v1 cloud readers reject
+// v2 instead of replacing richer records with an older snapshot.
+export const foodSpendingKinds=['groceries','restaurant','takeaway','cafe','other'] as const;
+export type FoodSpendingKind=typeof foodSpendingKinds[number];
+export type FoodBudgetScope='groceries'|'all-food';
+export type MonthlyFoodGoal={month:string;amountCents:number|null;household:number;cuisine:string;scope:FoodBudgetScope;decision:'saved'|'skipped';updatedOn:string};
+export type WeeklyFoodOverride={start:string;amountCents:number|null};
+export type FoodExpense={id:string;date:string;kind:FoodSpendingKind;merchant:string;description:string;paidCents:number;nonFoodCents:number;discountCents?:number;receipt?:string;refundOf?:string};
+export type State={version:1|2;batches:Batch[];logs:Log[];meals:Meal[];shopping:Shop[];favorites:string[];customRecipes:Recipe[];settings:Settings;demo:boolean;products?:ProductEntry[];offers?:ShoppingOffer[];monthlyGoals?:MonthlyFoodGoal[];weeklyFoodOverrides?:WeeklyFoodOverride[];foodExpenses?:FoodExpense[]};
 export const uid=()=>crypto.randomUUID();
 export const localDate=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 export const dayOffset=(n:number)=>{const d=new Date();d.setDate(d.getDate()+n);return localDate(d)};
@@ -124,15 +133,17 @@ export function assertAllocated(result:{missing:Need[]}){if(result.missing.lengt
 export function deduct(batches:Batch[],needs:Need[]){const result=allocateInventory(batches,needs);assertAllocated(result);return result.batches;}
 export function estimatedCost(batches:Batch[],needs:Need[]){return allocateInventory(batches,needs).costs;}
 export const regions=[['Australia','AUD','English']] as const;
-export const initial=():State=>({version:1,batches:[],logs:[],meals:[],shopping:[],favorites:[],customRecipes:[],demo:false,settings:{country:'',city:'',currency:'',language:'Auto',household:2,cuisine:'Any cuisine',customCuisine:'',allergens:''}});
+export const initial=():State=>({version:1,batches:[],logs:[],meals:[],shopping:[],favorites:[],customRecipes:[],demo:false,settings:{country:'',city:'',currency:'',language:'English',household:2,cuisine:'Any cuisine',customCuisine:'',allergens:''}});
 /** History keeps the purchase evidence, not a duplicated instruction manual. */
 export function purchaseFoodSnapshot(f?:FoodProfile):FoodProfile|undefined{
  if(!f)return undefined;const {preparation,storageNote,stockLevel,...rest}=f;return {...rest,tags:[]};
 }
-export function addBatch(state:State,batch:Batch):State{if(!batch.name.trim()||!Number.isFinite(batch.qty)||batch.qty<=0||!batch.currency||batch.paid!==null&&(!Number.isFinite(batch.paid)||batch.paid<0))throw Error('Check the name, amount, currency and price.');if(state.batches.some(b=>b.id===batch.id)||state.logs.some(l=>l.id===batch.id))return state;return {...state,batches:[...state.batches,batch],logs:[...state.logs,{id:batch.id,date:batch.purchaseDate,type:'Purchase',name:batch.name,amount:batch.paid,currency:batch.currency,receipt:batch.receipt,store:batch.store,items:[{name:batch.name,qty:batch.qty,unit:batch.unit,productKey:foodProductKey(batch)}],food:purchaseFoodSnapshot(batch.food),savings:batch.paid!==null&&batch.original!==null?Math.max(0,batch.original-batch.paid):undefined}]}}
+export function addBatch(state:State,batch:Batch):State{if(!batch.name.trim()||!Number.isFinite(batch.qty)||batch.qty<=0||!batch.currency||batch.paid!==null&&(!Number.isFinite(batch.paid)||batch.paid<0))throw Error('Check the name, amount, currency and price.');if(state.batches.some(b=>b.id===batch.id)||state.logs.some(l=>l.id===batch.id)||state.foodExpenses?.some(e=>e.id===batch.id))return state;return {...state,batches:[...state.batches,batch],logs:[...state.logs,{id:batch.id,date:batch.purchaseDate,type:'Purchase',name:batch.name,amount:batch.paid,currency:batch.currency,receipt:batch.receipt,store:batch.store,items:[{name:batch.name,qty:batch.qty,unit:batch.unit,productKey:foodProductKey(batch)}],food:purchaseFoodSnapshot(batch.food),savings:batch.paid!==null&&batch.original!==null?Math.max(0,batch.original-batch.paid):undefined}]}}
 export async function openDB(){return await new Promise<IDBDatabase>((resolve,reject)=>{const req=indexedDB.open('spoonhop-pages-demo',1);req.onupgradeneeded=()=>req.result.createObjectStore('kitchen');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-export async function loadState():Promise<State>{const db=await openDB();return await new Promise((resolve,reject)=>{const r=db.transaction('kitchen').objectStore('kitchen').get('state');r.onsuccess=()=>{db.close();resolve(r.result||initial())};r.onerror=()=>{db.close();reject(r.error)}})}
-export async function saveState(state:State){const db=await openDB();await new Promise<void>((resolve,reject)=>{const tx=db.transaction('kitchen','readwrite');tx.objectStore('kitchen').put(state,'state');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+// Keep v2 device data on a separate key. An installed old v1 client only
+// knows "state", so it cannot accidentally replace newer monthly records.
+export async function loadState():Promise<State>{const db=await openDB();return await new Promise((resolve,reject)=>{const tx=db.transaction('kitchen'),store=tx.objectStore('kitchen'),r=store.get('state-v2');r.onsuccess=()=>{if(r.result!==undefined){db.close();if(r.result.version!==2||!validState(r.result)){reject(Error('Monthly kitchen requires recovery; export a backup before editing.'));return;}resolve(r.result);return;}const old=store.get('state');old.onsuccess=()=>{db.close();resolve(old.result||initial())};old.onerror=()=>{db.close();reject(old.error)}};r.onerror=()=>{db.close();reject(r.error)}})}
+export async function saveState(state:State){const db=await openDB();await new Promise<void>((resolve,reject)=>{const tx=db.transaction('kitchen','readwrite'),store=tx.objectStore('kitchen');if(state.version===2)store.put(state,'state-v2');else{const check=store.get('state-v2');check.onsuccess=()=>{if(check.result!==undefined){tx.abort();reject(Error('Update to the current kitchen version before saving.'));return;}store.put(state,'state')};check.onerror=()=>{tx.abort();reject(check.error)}}tx.oncomplete=()=>{db.close();resolve()};tx.onabort=()=>{db.close();reject(tx.error||Error('Kitchen save refused.'))};tx.onerror=()=>{db.close();reject(tx.error)}})}
 const text=(v:unknown,max=200):v is string=>typeof v==='string'&&v.length<=max;
 const finite=(v:unknown,min=0,max=1e9):v is number=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
 const date=(v:unknown)=>typeof v==='string'&&(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))||v==='');
@@ -168,7 +179,7 @@ export function validShoppingOffer(v:unknown):v is ShoppingOffer{
 }
 
 export function validState(v:unknown):v is State{
- if(!obj(v)||v.version!==1||typeof v.demo!=='boolean'||!obj(v.settings))return false;
+ if(!obj(v)||v.version!==1&&v.version!==2||typeof v.demo!=='boolean'||!obj(v.settings))return false;
  const q=v.settings;
  if(q.fridgeProfile!==undefined&&!validFridgeProfile(q.fridgeProfile))return false;
  if(!text(q.country)||!text(q.city)||(q.stateOrTerritory!==undefined&&!enumValue(australianStates,q.stateOrTerritory))||!(currency(q.currency)||q.currency==='')||!text(q.language)||!finite(q.household,1,20)||!Number.isInteger(q.household)||!text(q.cuisine)||!text(q.customCuisine)||!text(q.allergens,1000)||(q.groceryBudget!==undefined&&(!obj(q.groceryBudget)||!currency(q.groceryBudget.currency)||!finite(q.groceryBudget.amount)))||(q.weeklyGroceryBudget!==undefined&&(!obj(q.weeklyGroceryBudget)||q.weeklyGroceryBudget.currency!=='AUD'||!finite(q.weeklyGroceryBudget.amount))))return false;
@@ -177,6 +188,23 @@ export function validState(v:unknown):v is State{
  if(!list(v.meals,1500,m=>obj(m)&&id(m.id)&&date(m.date)&&enumValue(['Breakfast','Lunch','Dinner'],m.slot)&&(m.intent===undefined?id(m.recipeId):enumValue(['skip','dine-out'],m.intent)&&m.recipeId===''&&m.completedAt===undefined&&m.cookId===undefined)&&finite(m.servings,1,20)&&(m.completedAt===undefined||date(m.completedAt))&&(m.cookId===undefined||id(m.cookId))&&(m.locked===undefined||typeof m.locked==='boolean')))return false;
  if(!list(v.shopping,2000,m=>obj(m)&&id(m.id)&&need(m)&&typeof m.bought==='boolean'&&(m.source===undefined||m.source==='manual'||m.source==='plan')&&(m.purchasedQty===undefined||finite(m.purchasedQty))&&(m.productKey===undefined||text(m.productKey,600))))return false;
  if(v.offers!==undefined&&(!list(v.offers,maxShoppingOffers,validShoppingOffer)||!distinct(v.offers as unknown[])))return false;
+ const integerCents=(x:unknown)=>finite(x,0,100_000_000_000)&&Number.isSafeInteger(x);
+ const maybeCents=(x:unknown)=>x===null||integerCents(x);
+ const month=(x:unknown)=>typeof x==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x)&&validCalendarDate(x+'-01');
+ const actualDay=(x:unknown)=>validCalendarDate(x)&&x!=='';
+ const unique=(rows:unknown[],field:string)=>new Set(rows.map(r=>(r as Record<string,unknown>)[field])).size===rows.length;
+ if(v.version===1&&(v.monthlyGoals!==undefined||v.weeklyFoodOverrides!==undefined||v.foodExpenses!==undefined))return false;
+ if(v.monthlyGoals!==undefined&&(!list(v.monthlyGoals,240,m=>obj(m)&&only(m,'month amountCents household cuisine scope decision updatedOn')&&month(m.month)&&maybeCents(m.amountCents)&&Number.isInteger(m.household)&&finite(m.household,1,20)&&text(m.cuisine,200)&&enumValue(['groceries','all-food'],m.scope)&&enumValue(['saved','skipped'],m.decision)&&(m.decision!=='skipped'||m.amountCents===null)&&actualDay(m.updatedOn)&&String(m.updatedOn).slice(0,7)===m.month)||!unique(v.monthlyGoals as unknown[],'month')))return false;
+ if(v.weeklyFoodOverrides!==undefined&&(!list(v.weeklyFoodOverrides,1040,w=>obj(w)&&only(w,'start amountCents')&&actualDay(w.start)&&new Date(w.start+'T12:00:00Z').getUTCDay()===1&&maybeCents(w.amountCents))||!unique(v.weeklyFoodOverrides as unknown[],'start')))return false;
+ if(v.foodExpenses!==undefined&&(!list(v.foodExpenses,4000,e=>obj(e)&&only(e,'id date kind merchant description paidCents nonFoodCents discountCents receipt refundOf')&&id(e.id)&&actualDay(e.date)&&enumValue(foodSpendingKinds,e.kind)&&text(e.merchant,120)&&!!e.merchant.trim()&&text(e.description,200)&&integerCents(e.paidCents)&&integerCents(e.nonFoodCents)&&Number(e.nonFoodCents)<=Number(e.paidCents)&&(e.discountCents===undefined||integerCents(e.discountCents))&&(e.receipt===undefined||typeof e.receipt==='string'&&/^receipt-v2-[a-f0-9]{64}$/.test(e.receipt))&&(e.refundOf===undefined||id(e.refundOf)&&e.nonFoodCents===0&&e.discountCents===undefined&&Number(e.paidCents)>0&&e.receipt===undefined))||!distinct(v.foodExpenses as unknown[])))return false;
+ // Link refunds to actual AUD purchase evidence, never a forecast, and cap
+ // cumulative refunds at the original food-only paid amount.
+ if(v.foodExpenses!==undefined){const expenses=v.foodExpenses as FoodExpense[],logs=v.logs as Log[],originals=new Map<string,{cents:number;kind:FoodSpendingKind;date:string}>(),refunded=new Map<string,number>(),refs=new Set<string>(),logIds=new Set(logs.map(l=>l.id)),logReceipts=new Set(logs.filter(l=>l.type==='Purchase'&&l.receipt).map(l=>l.receipt));
+  for(const l of logs)if(l.type==='Purchase'&&l.currency==='AUD'&&l.amount!==null)originals.set(l.id,{cents:Math.round(l.amount*100),kind:'groceries',date:l.date});
+  for(const e of expenses){if(logIds.has(e.id))return false;if(e.receipt){if(refs.has(e.receipt)||logReceipts.has(e.receipt))return false;refs.add(e.receipt);}if(!e.refundOf)originals.set(e.id,{cents:e.paidCents-e.nonFoodCents,kind:e.kind,date:e.date});}
+  for(const e of expenses)if(e.refundOf){const prior=originals.get(e.refundOf);if(!prior||prior.kind!==e.kind||prior.date>e.date)return false;const sum=(refunded.get(e.refundOf)||0)+e.paidCents;if(sum>prior.cents)return false;refunded.set(e.refundOf,sum);}
+ }
+
  if(!list(v.favorites,1000,x=>id(x)))return false;
  if(!list(v.customRecipes,500,r=>obj(r)&&id(r.id)&&text(r.name)&&text(r.region)&&finite(r.time,r.quick?0:1,1440)&&(r.quick===undefined||obj(r.quick)&&method(r.quick.method)&&text(r.quick.instructions,2000)&&enumValue(['Confirmed package','Confirmed ready-to-eat'],r.quick.source))&&finite(r.servings,1,20)&&text(r.emoji,40)&&list(r.ingredients,100,need)&&list(r.steps,100,x=>text(x,2000))))return false;
  if(v.products!==undefined&&(!list(v.products,1000,p=>obj(p)&&text(p.key,600)&&text(p.name)&&foodValid(p.food)&&enumValue(['Fridge','Freezer','Pantry'],p.storage)&&unit(p.unit)&&date(p.confirmedAt))||new Set((v.products as ProductEntry[]).map(p=>p.key)).size!==(v.products as ProductEntry[]).length))return false;
@@ -195,7 +223,7 @@ const foodFields=(f:FoodProfile)=>only(f,'category tags processing source priceS
  (!f.preparation||only(f.preparation,'method instructions confirmed'))&&
  (!f.reference||only(f.reference,'low high count currency country checkedAt newest source basis spec productKey')&&validCalendarDate(f.reference.checkedAt)&&validCalendarDate(f.reference.newest));
 export function validWritableState(v:unknown):v is State{
- if(!validState(v)||!only(v,'version batches logs meals shopping favorites customRecipes settings demo products offers')||
+ if(!validState(v)||!only(v,'version batches logs meals shopping favorites customRecipes settings demo products offers monthlyGoals weeklyFoodOverrides foodExpenses')||
  !only(v.settings,'country city stateOrTerritory currency language household cuisine customCuisine allergens groceryBudget weeklyGroceryBudget fridgeProfile')||
  (v.settings.groceryBudget&&!only(v.settings.groceryBudget,'currency amount'))||(v.settings.weeklyGroceryBudget&&!only(v.settings.weeklyGroceryBudget,'currency amount')))return false;
  const dates=(...values:(string|undefined)[])=>values.every(x=>x===undefined||validCalendarDate(x));

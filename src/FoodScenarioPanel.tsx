@@ -1,3 +1,4 @@
+import {plannedWeekAdvice} from './monthlyFinance.ts';
 import {KitchenOrnament} from './KitchenMarks.tsx';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {chinese,recipeName,tr} from './i18n.ts';
@@ -11,7 +12,7 @@ import './design/food-scenario.css';
 export function FoodScenarioPanel({state,recipes,date,onApply,onUndo,onWeek}:{state:State;recipes:Recipe[];date:string;onApply:(next:State)=>void;onUndo:()=>void;onWeek:()=>void}){
  const zh=chinese(state.settings.language),t=(en:string,cn:string)=>zh?cn:en,txt=(en:string)=>tr(state.settings.language,en);
  const today=householdDate(state.settings).date,week=calendarWeek(date),first=week.days.find(d=>d>=today)||week.start;
- const groups=useMemo(()=>scenarioCuisineGroups(recipes),[recipes]),[kind,setKind]=useState<ScenarioKind>('budget'),[amount,setAmount]=useState(String(state.settings.weeklyGroceryBudget?.amount??'')),[saveBudget,setSaveBudget]=useState(false),[cuisine,setCuisine]=useState(groups[0]?.name||''),[people,setPeople]=useState(String(state.settings.household)),[day,setDay]=useState(date>=today?date:first),[slot,setSlot]=useState<Slot>('Dinner'),[action,setAction]=useState<'dine-out'|'skip'|'home'|'quick'>('dine-out'),[minutes,setMinutes]=useState('20'),[start,setStart]=useState(first),[end,setEnd]=useState(week.end),[fillPantry,setFillPantry]=useState(false);
+ const groups=useMemo(()=>scenarioCuisineGroups(recipes),[recipes]),[kind,setKind]=useState<ScenarioKind>('budget'),[amount,setAmount]=useState(String(plannedWeekAdvice(state,recipes,date,householdDate(state.settings).date).limit??'')),[saveBudget,setSaveBudget]=useState(false),[cuisine,setCuisine]=useState(groups[0]?.name||''),[people,setPeople]=useState(String(state.settings.household)),[day,setDay]=useState(date>=today?date:first),[slot,setSlot]=useState<Slot>('Dinner'),[action,setAction]=useState<'dine-out'|'skip'|'home'|'quick'>('dine-out'),[minutes,setMinutes]=useState('20'),[start,setStart]=useState(first),[end,setEnd]=useState(week.end),[fillPantry,setFillPantry]=useState(false);
  const [draft,setDraft]=useState<ScenarioDraft|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[showAll,setShowAll]=useState(false),[applied,setApplied]=useState<State|null>(null),serial=useRef(0),heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>()=>{serial.current++},[]);
  useEffect(()=>{if(draft){heading.current?.focus({preventScroll:true});heading.current?.scrollIntoView({block:'start',behavior:'instant'});}},[!!draft]);

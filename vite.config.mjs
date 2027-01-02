@@ -8,6 +8,10 @@ function add(path){for(const entry of readdirSync(path,{withFileTypes:true}).sor
 for(const dir of ['src','public','worker'])add(dir);
 for(const p of ['index.html','package-lock.json','vite.config.mjs']){hash.update(p+'\0');hash.update(readFileSync(p));}
 for(const name of ['VITE_PUBLIC_SYNC_BACKEND','VITE_PUBLIC_FIREBASE_PROJECT_ID','VITE_PUBLIC_FIREBASE_API_KEY','VITE_PUBLIC_FIREBASE_APP_ID'])hash.update(name+'\0'+(process.env[name]||''));
+// The explicitly preview-only sample capability receives a distinct cache/build identity.
+if(process.env.VITE_EDITORIAL_REVIEW==='1')hash.update('editorial-review-only');
+if(process.env.VITE_MONTHLY_REVIEW==='1'){if(process.env.VITE_EDITORIAL_REVIEW!=='1'||process.env.VITE_PUBLIC_SYNC_BACKEND||process.env.VITE_PUBLIC_FIREBASE_PROJECT_ID||process.env.VITE_IMMERSIVE_PUBLIC==='1')throw Error('Monthly private review must be isolated from public cloud and immersive release.');hash.update('monthly-review-only');}
+if(process.env.VITE_IMMERSIVE_REVIEW==='1')hash.update('immersive-owner-review-only');
 if(process.env.VITE_IMMERSIVE_PUBLIC==='1')hash.update('immersive-public-release');
 const id=hash.digest('hex').slice(0,16);
 const art=JSON.parse(readFileSync('src/catalogue-art-registry.json','utf8'));

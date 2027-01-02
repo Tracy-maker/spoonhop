@@ -2,8 +2,9 @@
 import {initial,addBatch,validWritableState,scaled,type State} from './model.ts';
 import {recipes} from './recipes.ts';
 import {addManualShopping,reconcileShopping,finishMeal,adjustBatch} from './business.ts';
+import {monthBounds,monthOffset} from './calendarFinance.ts';
 import {calendarWeek,householdDate,civilAdd} from './weeklyFinance.ts';
-export function editorialSample():State{
+export function editorialSample(monthlyReview=false):State{
 let s:State=initial();
 s.settings={...s.settings,city:'Melbourne',country:'Australia',currency:'AUD',language:'English',household:2,weeklyGroceryBudget:{amount:120,currency:'AUD'}};
 const today=householdDate(s.settings).date,week=calendarWeek(today);
@@ -27,6 +28,7 @@ for(const [i,date] of week.days.entries()){
  }
 }
 s=addManualShopping(s,{name:'tea',qty:1,unit:'pack'},recipes);s=reconcileShopping(s,recipes);s.demo=true;
+if(monthlyReview){const month=monthOffset(today.slice(0,7),-1),p=monthBounds(month);s={...s,version:2,monthlyGoals:[{month,amountCents:50000,household:2,cuisine:'Any cuisine',scope:'all-food',decision:'saved',updatedOn:p.start}],foodExpenses:[{id:'private-sample-previous-market',date:p.start,kind:'groceries',merchant:'Fictional market',description:'Sample family groceries',paidCents:8525,nonFoodCents:0},{id:'private-sample-previous-dinner',date:civilAdd(p.start,4),kind:'restaurant',merchant:'Fictional bistro',description:'Sample dinner',paidCents:3400,nonFoodCents:0},{id:'private-sample-coffee',date:today,kind:'cafe',merchant:'Fictional café',description:'Sample coffee',paidCents:650,nonFoodCents:0}]};}
 if(!validWritableState(s))throw Error('Invalid fixture');
 return s;
 }
