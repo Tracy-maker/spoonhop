@@ -1,3 +1,5 @@
+import {effectiveWeekBudget} from './monthlyBudget.ts';
+import {plannedWeekAdvice} from './monthlyFinance.ts';
 import {base,fromBase,needIdentity,type Meal,type Need,type Recipe,type State} from './model.ts';
 import {createDecisionEngine,reservationSnapshot,mealSlots,type WeekPreferences} from './decisionEngine.ts';
 import {applyWeekDraft,createWeekDraft} from './weeklyPlanner.ts';
@@ -8,15 +10,15 @@ export const decisionStateSnapshot=(s:State,recipes:Recipe[],today:string)=>JSON
 export const samePlannedMeal=(a:Meal|undefined,b:Meal|undefined)=>a?.recipeId===b?.recipeId&&a?.servings===b?.servings&&a?.intent===b?.intent;
 export type AdaptiveReason='stock'|'budget'|'household'|'preference'|'schedule'|'general';
 export type AdaptivePrefs=Pick<WeekPreferences,'goal'|'maxMinutes'|'avoid'|'cuisines'|'allowRepeats'|'preserveCells'|'forcedRecipes'|'retainMealServings'|'useSpecials'|'basketPolicy'>&{fillOpen?:boolean};
-export function adaptivePreferences(s:State,date:string,opts:AdaptivePrefs):WeekPreferences{
+export function adaptivePreferences(s:State,date:string,opts:AdaptivePrefs,recipes?:Recipe[],today=householdDate(s.settings).date):WeekPreferences{
  const {fillOpen,...choices}=opts,existing=new Set(s.meals.map(cellKey));
  const blanks=fillOpen?[]:calendarWeek(date).days.flatMap(day=>mealSlots.map(slot=>cellKey({date:day,slot}))).filter(k=>!existing.has(k));
- return {...choices,preserveCells:[...new Set([...(choices.preserveCells||[]),...blanks])],date,servings:s.settings.household,budget:s.settings.weeklyGroceryBudget?.amount??null,replaceUnlocked:true};
+ return {...choices,preserveCells:[...new Set([...(choices.preserveCells||[]),...blanks])],date,servings:s.settings.household,budget:recipes?plannedWeekAdvice(s,recipes,date,today).limit:effectiveWeekBudget(s,date,today),replaceUnlocked:true};
 }
 /** Cheap current-state signals, not a claim of causality. Only the explicit
  * review action runs candidate generation. No background writes or requests. */
 export function adaptiveSignals(s:State,recipes:Recipe[],date:string,today=householdDate(s.settings).date){
- const prefs=adaptivePreferences(s,date,{goal:'inventory'}),engine=createDecisionEngine(s,recipes,prefs,today);
+ const prefs=adaptivePreferences(s,date,{goal:'inventory'},recipes,today),engine=createDecisionEngine(s,recipes,prefs,today);
  const active=s.meals.filter(m=>m.date>=today&&m.date>=engine.week.start&&m.date<=engine.week.end&&!m.completedAt&&!m.intent);
  const editable=active.filter(m=>!m.locked),byId=new Map(recipes.map(r=>[r.id,r]));
  const assessment=engine.evaluate(s.meals),missing=assessment.missing.length,why:AdaptiveReason[]=[];
@@ -36,7 +38,7 @@ export function needDelta(before:Need[],after:Need[]){
  });
 }
 export function createAdaptiveDraft(s:State,recipes:Recipe[],date:string,opts:AdaptivePrefs,today=householdDate(s.settings).date){
- const prefs=adaptivePreferences(s,date,opts),engine=createDecisionEngine(s,recipes,prefs,today);
+ const prefs=adaptivePreferences(s,date,opts,recipes,today),engine=createDecisionEngine(s,recipes,prefs,today);
  const original=engine.evaluate(s.meals);
  const draft=createWeekDraft(s,recipes,prefs,today);
  const originalDecision=engine.summarize(original,s.meals);
@@ -61,5 +63,5 @@ export function applyAdaptiveDraft(s:State,recipes:Recipe[],d:AdaptiveDraft,toda
  if(JSON.stringify(reviewed.draft.cells)!==JSON.stringify(d.draft.cells)||JSON.stringify(reviewed.changes)!==JSON.stringify(d.changes)||!reviewed.changes.length)throw Error('Nothing to apply or the preview changed. Review it again.');
  const next=applyWeekDraft(s,recipes,reviewed.draft,today);
  const original=new Map(s.meals.map(m=>[cellKey(m),m]));
- return {...next,settings:s.settings,meals:next.meals.map(m=>{const old=original.get(cellKey(m));return old&&samePlannedMeal(old,m)?old:m;})};
+ return {...next,version:s.version,settings:s.settings,weeklyFoodOverrides:s.weeklyFoodOverrides,meals:next.meals.map(m=>{const old=original.get(cellKey(m));return old&&samePlannedMeal(old,m)?old:m;})};
 }

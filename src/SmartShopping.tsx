@@ -1,3 +1,4 @@
+import {plannedWeekAdvice,weeklyPlanFinancials} from './monthlyFinance.ts';
 import {useId,useState} from 'react';
 import {ArrowUpRight,Tag,Plus,Pencil,Trash2,BookOpen,CalendarDays,ChevronDown} from 'lucide-react';
 import {chinese,tr} from './i18n.ts';
@@ -19,7 +20,7 @@ export function SmartShopping({state,recipes,selectedDate,startBasketOpen,onBask
  const zh=chinese(state.settings.language),t=(en:string,cn:string)=>zh?cn:tr(state.settings.language,en);
  const today=householdDate(state.settings).date,week=calendarWeek(today);
  const hasWeekPlan=state.meals.some(m=>m.date>=week.start&&m.date<=week.end&&!m.intent);
- const forecast=weeklyBudgetSnapshot(state,today,missingForWeek(state,state.meals,recipes,week.start,week.end,today),state.settings.weeklyGroceryBudget?.amount??null,today);
+ const forecast=weeklyPlanFinancials(state,recipes,today,plannedWeekAdvice(state,recipes,today,today).limit,today);
  const headingId=useId(),storesId=useId(),notesId=useId(),formId=useId();
  const [draft,setDraft]=useState<NoteDraft|null>(null),[expected,setExpected]=useState<OfferExpectation>(null),[remove,setRemove]=useState<string|null>(null),[error,setError]=useState('');
  const all=[...(state.offers||[])].sort((a,b)=>b.observedOn.localeCompare(a.observedOn));

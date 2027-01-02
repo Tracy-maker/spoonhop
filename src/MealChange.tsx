@@ -1,3 +1,4 @@
+import {plannedWeekAdvice,weeklyPlanFinancials} from './monthlyFinance.ts';
 import {recipeName,tr,chinese} from './i18n.ts';
 import {useMemo,useState} from 'react';
 import {changeMeal,demandDelta,alternatives} from './mealChanges.ts';
@@ -66,8 +67,8 @@ export default function MealChange({s,meal,recipes,onConfirm,suggestedRecipeId}:
   if(!result.next)return [];
   const today=householdDate(s.settings).date, dates=[...new Set([calendarWeek(meal.date).start,calendarWeek(draft.date).start])];
   return dates.map(date=>{
-   const week=calendarWeek(date),limit=s.settings.weeklyGroceryBudget?.amount??null;
-   const snapshot=(state:State)=>weeklyBudgetSnapshot(state,date,missingForWeek(state,state.meals,recipes,week.start,week.end,today),limit,today);
+   const week=calendarWeek(date),limit=plannedWeekAdvice(s,recipes,date,today).limit;
+   const snapshot=(state:State)=>weeklyPlanFinancials(state,recipes,date,limit,today);
    return {week,before:snapshot(s),after:snapshot(result.next!)};
   });
  },[s,result.next,meal.date,draft.date,recipes]);

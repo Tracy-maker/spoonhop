@@ -47,11 +47,11 @@ async function db(){
  if(!connection)connection=Promise.all([publicAccount.app(),import('firebase/firestore')]).then(([app,sdk])=>({db:sdk.initializeFirestore(app,{localCache:sdk.memoryLocalCache()}),sdk}));
  return connection;
 }
-type Row={revision:unknown;state:unknown;updatedAt:unknown};
+type Row={revision:unknown;state:unknown;updatedAt:unknown;schemaVersion?:unknown};
 export function parsePublicRow(data:Row):{revision:number;state:State;updatedAt:number}{
  if(!Number.isSafeInteger(data.revision)||Number(data.revision)<1||typeof data.state!=='string'||enc.encode(data.state).length>MAX_BYTES)throw new SyncError(409,'Saved kitchen requires recovery; no changes made.');
  let state:unknown;try{state=JSON.parse(data.state)}catch{throw new SyncError(409,'Saved kitchen requires recovery; no changes made.');}
- if(!validState(state))throw new SyncError(409,'Saved kitchen requires recovery; no changes made.');
+ if(!validState(state)||state.version===2&&data.schemaVersion!==2||data.schemaVersion!==undefined&&data.schemaVersion!==state.version)throw new SyncError(409,'Saved kitchen requires recovery or a newer app; no changes made.');
  const stamp=data.updatedAt as {toMillis?:()=>number}|null;
  const updatedAt=typeof stamp?.toMillis==='function'?stamp.toMillis():NaN;
  if(!Number.isSafeInteger(updatedAt)||updatedAt<0)throw new SyncError(409,'Saved kitchen requires recovery; no changes made.');
@@ -85,11 +85,13 @@ export async function writePublicKitchen(state:State,expectedRevision:number,exp
   await deadline(sdk.runTransaction(firestore,async txn=>{
    assertIdentity(uid);
    const prior=await txn.get(ref);assertIdentity(uid);
-   const actual=prior.exists()?parsePublicRow(prior.data() as Row).revision:0;
+   const previous=prior.exists()?parsePublicRow(prior.data() as Row):null;
+   const actual=previous?.revision??0;
+   if(previous&&previous.state.version>state.version)throw new SyncError(409,'A newer kitchen version exists. Update the app before replacing records.');
    // Firestore may retry contention. The original expected revision never
    // changes, so a retry cannot silently replace another device's edits.
    assertPublicRevision(actual,expectedRevision);
-   txn.set(ref,{revision:expectedRevision+1,state:serialized,updatedAt:sdk.serverTimestamp()});
+   txn.set(ref,{revision:expectedRevision+1,state:serialized,updatedAt:sdk.serverTimestamp(),...(state.version===2?{schemaVersion:2}:{})});
   },{maxAttempts:3}));
   assertIdentity(uid);
   return expectedRevision+1;

@@ -1,3 +1,4 @@
+import {groceriesMatchExpense} from './foodExpenses.ts';
 import {duplicateReceipt} from './receiptIdentity.ts';
 import {countryCode,marketCountryCode,marketCurrency} from './locale.ts';
 import {addBatch,base,compatible,fromBase,key,localDate,foodProductKey,needIdentity,resolveProductNeed,purchaseFoodSnapshot,scaled,uid,allocateInventory,assertAllocated,validCalendarDate,type Batch,type Log,type CookingFeedback,type Meal,type Need,type Recipe,type Shop,type State} from './model.ts';
@@ -56,6 +57,7 @@ export function purchaseGroceries(s:State,rows:Batch[],recipes:Recipe[],linkedSh
  // Domain-level duplicate protection also covers callers outside the receipt
  // UI. Retrying the exact same operation IDs stays idempotent.
  const fresh=rows.filter(row=>!s.logs.some(l=>l.id===row.id)&&!s.batches.some(b=>b.id===row.id));
+ if(fresh.length&&groceriesMatchExpense(s,fresh))throw Error('This grocery spending is already recorded as a food expense. Remove that expense before adding inventory from the same purchase.');
  const receipts=new Map<string,Batch[]>();for(const row of fresh)if(row.receipt){const group=receipts.get(row.receipt)||[];group.push(row);receipts.set(row.receipt,group);}
  if(!allowDuplicateReceipt&&[...receipts.values()].some(group=>duplicateReceipt(s.logs,group)))throw Error('This receipt may already be recorded. Confirm a separate purchase before adding it again.');
  let next=s;
@@ -126,6 +128,8 @@ export function updateBatch(s:State,b:Batch,recipes:Recipe[]):State{
   const next={...b,paid:cap(old.paid),original:cap(old.original),frozenDate};
   return reconcileShopping(rememberProduct({...s,batches:s.batches.map(x=>x.id===b.id?next:x),logs:correction?[...s.logs,correction]:s.logs},next),recipes);
  }
+ const linkedRefunds=(s.foodExpenses||[]).filter(e=>e.refundOf===purchase.id);
+ if(linkedRefunds.length&&(b.currency!=='AUD'||b.paid===null||Math.round(b.paid*100)<linkedRefunds.reduce((n,e)=>n+e.paidCents,0)||linkedRefunds.some(e=>e.date<b.purchaseDate)))throw Error('This purchase has a linked refund. Review the refund before changing its paid price, currency or date.');
  const purchasedOriginal=purchase.amount===null||purchase.savings===undefined?null:purchase.amount+purchase.savings;
  const currencyChanged=purchase.currency!==b.currency, basis=purchase.items?.[0];
  // Different currencies are not comparable without an explicit, trustworthy

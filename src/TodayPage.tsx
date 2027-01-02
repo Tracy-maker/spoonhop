@@ -1,3 +1,5 @@
+import {MonthlyEntryNotice,MonthlyFoodSummary} from './MonthlyFood.tsx';
+import {plannedWeekAdvice} from './monthlyFinance.ts';
 import {LivingKitchenHome} from './LivingKitchenHome.tsx';
 import {KitchenOrnament} from './KitchenMarks.tsx';
 import {regionLabel} from './locale.ts';
@@ -16,7 +18,7 @@ import './design/today.css';
 import './design/meal-home.css';
 import {useHandheldCapture} from './DeviceCapture.tsx';
 
-type Props={state:State;recipes:Recipe[];ready:boolean;attention:Batch[];outstanding:number;onFridge:()=>void;onPantry:()=>void;onCook:()=>void;onRecipe:(r:Recipe)=>void;onCreateWeek:(date:string)=>void;onReviewWeek:(date:string)=>void;onCuisine:(group:string)=>void;onBudget:()=>void;onScan:()=>void;onShopping:()=>void;onAdd:()=>void;onViewFridge:()=>void;onDemo:()=>void;dayPlan:ReactNode;children:ReactNode};
+type Props={state:State;recipes:Recipe[];ready:boolean;attention:Batch[];outstanding:number;onFridge:()=>void;onPantry:()=>void;onCook:()=>void;onRecipe:(r:Recipe)=>void;onCreateWeek:(date:string)=>void;onReviewWeek:(date:string)=>void;onCuisine:(group:string)=>void;onBudget:()=>void;onMonthlyEdit:()=>void;onMonthlySkip:()=>void;onScan:()=>void;onShopping:()=>void;onAdd:()=>void;onViewFridge:()=>void;onDemo:()=>void;dayPlan:ReactNode;children:ReactNode};
 export function TodayHeader({state,onSettings}:{state:State;onSettings:()=>void}){
  const t=(x:string)=>tr(state.settings.language,x);
  return <header className="today-header"><div className="today-wordmark" aria-label="SpoonHop">SpoonHop<svg viewBox="0 0 51 9" aria-hidden="true"><path d="M2 3 Q12 8 24 5 L49 1 Q48 4 44 4 L24 8 Q11 10 2 5Z" fill="currentColor"/></svg></div><button className="today-region" onClick={onSettings} aria-label={[regionLabel(state.settings),state.settings.currency].filter(Boolean).join(' · ')}><MapPin size={17}/><span>{regionLabel(state.settings)}</span><ChevronDown size={15}/></button><button className="today-profile" onClick={onSettings} aria-label={t('Settings')}><CircleUserRound size={27} strokeWidth={1.6}/></button></header>
@@ -32,7 +34,7 @@ export function TodayPage(p:Props){
  const capture=useHandheldCapture(),{state}=p,language=state.settings.language,zh=chinese(language),copy=(en:string,cn:string)=>zh?cn:tr(language,en),t=(x:string)=>tr(language,x);
  const [today,setToday]=useState(()=>householdDate(state.settings).date),[theme,setTheme]=useState<MealTheme>('everyday'),[group,setGroup]=useState('');
  useEffect(()=>{const refresh=()=>setToday(householdDate(state.settings).date);refresh();const timer=setInterval(refresh,60_000);document.addEventListener('visibilitychange',refresh);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh)}},[state.settings.city,state.settings.stateOrTerritory]);
- const budget=useMemo(()=>weeklyBudgetSnapshot(state,today,[],state.settings.weeklyGroceryBudget?.amount??null,today),[state,today]);
+ const budget=useMemo(()=>weeklyBudgetSnapshot(state,today,[],plannedWeekAdvice(state,p.recipes,today,today).limit,today),[state,today]);
  const picks=useMemo(()=>p.ready?discoveryRecipes(state,p.recipes,today,theme,group||undefined).slice(0,3):[],[state,p.recipes,today,theme,group,p.ready]);
  const groups=useMemo(()=>cookbookGroups(p.recipes).filter(([g])=>g!=='Any cuisine'),[p.recipes]);
  const cuisineOfWeek=useMemo(()=>weeklyCuisine(p.recipes,today),[p.recipes,today]);
@@ -74,9 +76,10 @@ export function TodayPage(p:Props){
  </section>;
  return <article className="today-page workspace-today meal-home">
   <div className="meal-home-layout v19-living-edition">
+   <MonthlyEntryNotice s={state} onOpen={p.onMonthlyEdit} onSkip={p.onMonthlySkip}/>
    <LivingKitchenHome zh={zh} language={language} today={today} batches={state.batches} onFridge={p.onFridge} onPantry={p.onPantry}>{p.dayPlan}</LivingKitchenHome>
    <div className="editorial-menu-spread v19-week-spread">{weekly}</div>
-   <div className="editorial-discovery-spread">{explore}<aside className="meal-home-secondary" aria-label={copy('Kitchen and grocery tools','厨房与采购工具')}>{budgetPanel}{actions}{kitchen}<div className="meal-home-prepared">{p.children}</div></aside></div>
+   <div className="editorial-discovery-spread">{explore}<aside className="meal-home-secondary" aria-label={copy('Kitchen and grocery tools','厨房与采购工具')}>{state.monthlyGoals?.length?<MonthlyFoodSummary s={state} recipes={p.recipes} today={today} onReport={p.onBudget} onEdit={p.onMonthlyEdit}/>:budgetPanel}{actions}{kitchen}<div className="meal-home-prepared">{p.children}</div></aside></div>
   </div>
  </article>;
 }

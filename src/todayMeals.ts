@@ -1,3 +1,4 @@
+import {plannedWeekAdvice} from './monthlyFinance.ts';
 import {allocateInventory,combinedNeeds,scaled,type Meal,type Recipe,type Need,type State} from './model.ts';
 import {planAllocation} from './business.ts';
 import {calendarWeek,householdDate} from './weeklyFinance.ts';
@@ -18,7 +19,7 @@ export function todayMeals(s:State,recipes:Recipe[],today=householdDate(s.settin
    const working=[...s.meals]; const remaining=planAllocation(working,recipes,s.batches,today).batches;
    const pref=s.settings.cuisine==='Custom cuisine'?s.settings.customCuisine:s.settings.cuisine;
    const goal=remaining.length?'inventory':'balanced';
-   const prefs:WeekPreferences={date:today,servings:s.settings.household,goal,budget:s.settings.weeklyGroceryBudget?.amount??null,preserveCells,replaceUnlocked:false};
+   const prefs:WeekPreferences={date:today,servings:s.settings.household,goal,budget:plannedWeekAdvice(s,recipes,today,today).limit,preserveCells,replaceUnlocked:false};
    const matchingCuisine=pref&&pref!=='Any cuisine'&&pref!=='My preferences'?pref:undefined;
    // Prefer the household cuisine if a suitable recipe exists; an unfilled
    // slot may use a different cuisine. The full catalogue is always supplied

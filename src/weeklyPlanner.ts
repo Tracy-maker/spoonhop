@@ -1,4 +1,6 @@
 import {localDate,uid,type Batch,type Meal,type Need,type Recipe,type State} from './model.ts';
+import {setWeekBudget} from './monthlyBudget.ts';
+import {plannedWeekAdvice} from './monthlyFinance.ts';
 import {planAllocation,reconcileShopping} from './business.ts';
 import {avoidedNames} from './recommendationPolicy.ts';
 import {householdDate,weeklyBudgetSnapshot} from './weeklyFinance.ts';
@@ -57,6 +59,7 @@ export function applyWeekDraft(s:State,recipes:Recipe[],draft:WeekDraft,today=ho
  if(JSON.stringify(recomputed.cells)!==JSON.stringify(draft.cells))throw Error('The week draft changed. Review it again.');
  for(const cell of recomputed.cells){if(cell.status!=='suggested'||!cell.meal)continue;const old=original.get(cellKey(cell.meal));if(old&&(old.locked||old.completedAt||old.intent||!draft.preferences.replaceUnlocked))throw Error('A protected meal cannot be replaced.');
   next=next.filter(m=>cellKey(m)!==cellKey(cell.meal!));next.push({...cell.meal,id:old?.id||uid()});}
- const settings={...s.settings,...(draft.preferences.budget===null?{}:{weeklyGroceryBudget:{currency:'AUD' as const,amount:draft.preferences.budget}})};
- return reconcileShopping({...s,settings,meals:next},recipes,today);
+ const baseline=plannedWeekAdvice(s,recipes,draft.preferences.date,today).limit;
+ const budgeted=draft.preferences.budget!==baseline&&(draft.preferences.budget!==null||s.monthlyGoals?.length)?setWeekBudget(s,draft.preferences.date,draft.preferences.budget,today):s;
+ return reconcileShopping({...budgeted,meals:next},recipes,today);
 }
