@@ -1,6 +1,9 @@
 import {base,compatible,fromBase,key,needIdentity,validCalendarDate,validShoppingOffer,type Need,type State,type Settings} from './model.ts';
 import {createShoppingPurchaseEvidence} from './business.ts';
 import {finance} from './finance.ts';
+import {calendarWeek} from './calendarFinance.ts';
+import {datedWeekLines,estimateDatedNeeds,type DatedFoodNeed} from './datedFinance.ts';
+import {actualForWeek} from './monthlyBudget.ts';
 const cents=(n:number)=>Math.round(n*100)/100;
 const zones:Record<string,string>={melbourne:'Australia/Melbourne',sydney:'Australia/Sydney',canberra:'Australia/Sydney',hobart:'Australia/Hobart',brisbane:'Australia/Brisbane',adelaide:'Australia/Adelaide',perth:'Australia/Perth',darwin:'Australia/Darwin','broken hill':'Australia/Broken_Hill','lord howe island':'Australia/Lord_Howe','lord howe':'Australia/Lord_Howe',eucla:'Australia/Eucla'};
 const ordinaryStateZones={WA:'Australia/Perth',NSW:'Australia/Sydney',VIC:'Australia/Melbourne',QLD:'Australia/Brisbane',SA:'Australia/Adelaide',TAS:'Australia/Hobart',NT:'Australia/Darwin',ACT:'Australia/Sydney'} as const;
@@ -19,8 +22,7 @@ export function householdDate(settings:Pick<Settings,'city'|'stateOrTerritory'>,
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
  return {date:`${parts.year}-${parts.month}-${parts.day}`,timeZone};
 }
-export function civilAdd(date:string,days:number){if(!date||!validCalendarDate(date)||!Number.isInteger(days))throw Error('Choose a valid calendar day.');const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
-export function calendarWeek(selected:string){if(!selected||!validCalendarDate(selected))throw Error('Choose a valid week.');const day=new Date(selected+'T12:00:00Z').getUTCDay(),first=civilAdd(selected,-((day+6)%7));const days=Array.from({length:7},(_,i)=>civilAdd(first,i));return {start:days[0],end:days[6],days};}
+export {civilAdd,calendarWeek} from './calendarFinance.ts';
 export type PlannedPurchaseLine={need:Need;buyQty:number;amount:number|null;basis:'whole pack'|'recorded rate'|'unknown';store?:string;date?:string;sourceType?:'historical'|'user-confirmed-special';region?:string;packageQty?:number;expiresOn?:string;source?:string};
 /** Only a compatible confirmed package on a recorded Australian receipt
  * justifies a whole-pack forecast. Other comparable history can support a
@@ -54,16 +56,16 @@ export function estimatePlannedPurchase(s:State,need:Need,today=householdDate(s.
 /** Keep one actual-spending snapshot and compatible price index per
  * immutable decision context. Estimates never create purchase history. */
 export function createWeeklyBudgetEvaluator(s:State,date:string,limit:number|null,today=householdDate(s.settings).date,useSpecials=false){
- const week=calendarWeek(date);const end=week.end<today?week.end:today;const recorded=finance(s.logs,week.start,end);
- const rows=s.logs.filter(l=>l.type==='Purchase'&&l.date>=week.start&&l.date<=end&&l.currency==='AUD');
- const actual=cents(rows.reduce((n,l)=>n+(l.amount??0),0));const unknownActual=rows.filter(l=>l.amount===null).length;
+ const week=calendarWeek(date);const end=week.end<today?week.end:today;const recorded=finance(s.logs,week.start,end,s.foodExpenses||[]);
+ const scoped=actualForWeek(s,date,today);
+ const actual=scoped.cents/100;const unknownActual=scoped.unknown;
  const estimate=createPurchaseEstimator(s,today,useSpecials,week.start>today?week.start:today);
- return (planned:readonly Need[])=>{
-  const lines=planned.map(estimate);const unknownPlanned=lines.filter(x=>x.amount===null).length;
+ return (planned:readonly Need[],dated?:readonly DatedFoodNeed[])=>{
+  const lines=dated?datedWeekLines(estimateDatedNeeds(dated,estimate),week.start,week.end):planned.map(estimate);const unknownPlanned=lines.filter(x=>x.amount===null).length;
   const knownPlanned=cents(lines.reduce((n,l)=>n+(l.amount??0),0));const knownTotal=cents(actual+knownPlanned);
   return {week,limit,actual,unknownActual,knownPlanned,unknownPlanned,knownTotal,remainingKnown:limit===null?null:cents(limit-actual),projectedRemainingKnown:limit===null?null:cents(limit-knownTotal),complete:unknownActual===0&&unknownPlanned===0,lines,recorded};
  };
 }
-export function weeklyBudgetSnapshot(s:State,date:string,planned:readonly Need[],limit:number|null,today=householdDate(s.settings).date){
- return createWeeklyBudgetEvaluator(s,date,limit,today)(planned);
+export function weeklyBudgetSnapshot(s:State,date:string,planned:readonly Need[],limit:number|null,today=householdDate(s.settings).date,dated?:readonly DatedFoodNeed[]){
+ return createWeeklyBudgetEvaluator(s,date,limit,today)(planned,dated);
 }

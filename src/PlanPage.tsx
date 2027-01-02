@@ -1,3 +1,5 @@
+import {MonthlyPlanAdvice} from './MonthlyFood.tsx';
+import {plannedWeekAdvice,weeklyPlanFinancials} from './monthlyFinance.ts';
 import {ChevronLeft,ChevronRight,RefreshCw,X,ShoppingBasket,Plus,LockKeyhole,LockKeyholeOpen} from 'lucide-react';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {appLocale,tr,recipeName,chinese} from './i18n.ts';
@@ -23,6 +25,7 @@ type Props={
  workspace:Exclude<PlanWorkspace,'basket'>;
  onWorkspace:(workspace:PlanWorkspace)=>void;
  onDate:(date:string)=>void;
+ onMonthlyCommit:(next:State,base:State)=>boolean;
  onOpen:(recipe:Recipe,meal:Meal)=>void;
  onChange:(meal:Meal)=>void;
  onRemove:(meal:Meal)=>void;
@@ -38,7 +41,7 @@ type Props={
 };
 const mealSlots=['Breakfast','Lunch','Dinner'] as const;
 
-export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=false,initialAdaptiveOpen=false,workspace,onWorkspace,onDate,onOpen,onChange,onRemove,onMove,onChoose,onShopping,onScenarioApply,onWeeklyApply,onAdaptiveApply,onUndo,onLock,onDisposition}:Props){
+export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=false,initialAdaptiveOpen=false,workspace,onWorkspace,onDate,onMonthlyCommit,onOpen,onChange,onRemove,onMove,onChoose,onShopping,onScenarioApply,onWeeklyApply,onAdaptiveApply,onUndo,onLock,onDisposition}:Props){
  const scenarioOpen=workspace==='alternatives';
  const [dragging,setDragging]=useState<string|null>(null);
  const language=state.settings.language,wide=useWorkspaceLayout(),tablet=useWorkspaceLayout(768),[dayDetails,setDayDetails]=useState(false),[weeklyOpen,setWeeklyOpen]=useState(initialWeeklyOpen);
@@ -47,7 +50,7 @@ export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=f
  const dateText=(date:string,options:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(locale,options);
  const week=calendarWeek(selectedDate),today=householdDate(state.settings).date;
  const gridDays=wide?week.days:week.days.slice(Math.max(0,Math.min(week.days.indexOf(selectedDate),4)),Math.max(0,Math.min(week.days.indexOf(selectedDate),4))+3);
- const budget=useMemo(()=>weeklyBudgetSnapshot(state,selectedDate,missingForWeek(state,state.meals,recipes,week.start,week.end,today),state.settings.weeklyGroceryBudget?.amount??null,today),[state,recipes,selectedDate,week.start,week.end,today]);
+ const budget=useMemo(()=>weeklyPlanFinancials(state,recipes,selectedDate,plannedWeekAdvice(state,recipes,selectedDate,today).limit,today),[state,recipes,selectedDate,week.start,week.end,today]);
  const zh=chinese(language),copy=(en:string,cn:string)=>zh?cn:en;
  const planned=state.meals.filter(m=>m.date>=week.start&&m.date<=week.end&&!!m.recipeId&&!m.intent).length;
  const intentLabel=(m:Meal)=>m.intent==='skip'?(chinese(language)?'跳过':'Skipped'):(chinese(language)?'外出用餐':'Eating out');
@@ -78,6 +81,7 @@ export default function PlanPage({state,recipes,selectedDate,initialWeeklyOpen=f
     <span><ShoppingBasket size={23} strokeWidth={1.7}/><strong>{countLabel}</strong></span>
     <button type="button" onClick={onShopping} aria-label={t('Shopping list')}>{t('Shopping list')}<ChevronRight size={16} strokeWidth={1.8}/></button>
   </section>
+  <MonthlyPlanAdvice s={state} recipes={recipes} date={selectedDate} onCommit={onMonthlyCommit}/>
   <WeeklyPlannerPanel key={"weekly-"+week.start} initiallyOpen={initialWeeklyOpen} s={state} recipes={recipes} selected={selectedDate} onApply={onWeeklyApply} onOpenChange={setWeeklyOpen}/>
   {!weeklyOpen&&initialAdaptiveOpen&&<AdaptivePlanPanel key={"adaptive-"+week.start} state={state} recipes={recipes} date={selectedDate} initiallyOpen={initialAdaptiveOpen} onApply={onAdaptiveApply} onUndo={onUndo}/>}
   <div className="editorial-plan-workspace"><section className="editorial-plan-calendar" aria-label={copy("Your menu","我的菜单")}><div className="editorial-calendar-heading"><h2>{copy("On the menu","餐食安排")}</h2><span>{copy("Choose a day to edit","选择日期编辑")}</span></div>

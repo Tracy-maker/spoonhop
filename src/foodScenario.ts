@@ -1,3 +1,5 @@
+import {plannedWeekAdvice} from './monthlyFinance.ts';
+import {setWeekBudget} from './monthlyBudget.ts';
 import {type State,type Recipe,type Meal,uid,key,validCalendarDate} from './model.ts';
 import {calendarWeek,householdDate} from './weeklyFinance.ts';
 import {createDecisionEngine,mealSlots,reservationSnapshot,type DecisionExplanation,type Slot} from './decisionEngine.ts';
@@ -31,7 +33,7 @@ export function createScenarioDraft(s:State,recipes:Recipe[],date:string,input:S
  const week=calendarWeek(date);if(week.end<today)throw Error('Choose a current or future week.');
  const editable=s.meals.filter(m=>scope(m,week,today)&&!protectedMeal(m)),allCells=week.days.flatMap(day=>mealSlots.map(slot=>cellKey({date:day,slot})));
  const keep=[...new Set(input.keepCells||[])];if(keep.some(k=>!allCells.includes(k)))throw Error('Review retained meal cells for this week.');
- const originalEngine=createDecisionEngine(s,recipes,adaptivePreferences(s,date,{goal:'inventory'}),today),origEval=originalEngine.evaluate(s.meals);
+ const originalEngine=createDecisionEngine(s,recipes,adaptivePreferences(s,date,{goal:'inventory'},recipes,today),today),origEval=originalEngine.evaluate(s.meals);
  const original={budget:origEval.budget,missing:origEval.missing,decision:originalEngine.summarize(origEval,s.meals),reservations:reservationSnapshot(s.batches,origEval.allocation,today)};
  let hypothetical:State=s,opts:AdaptivePrefs={goal:'inventory',fillOpen:false,retainMealServings:true,allowRepeats:false,preserveCells:keep},candidate:Meal[]=s.meals,runPlanner=true,reason:ChangeReason='planner',targetKey:string|undefined,unresolved:string[]=[],limited=false;
  let explicitTarget:Meal|undefined;
@@ -39,7 +41,7 @@ export function createScenarioDraft(s:State,recipes:Recipe[],date:string,input:S
  switch(input.kind){
   case 'budget':{
    if(!Number.isFinite(input.amount)||input.amount<0||input.amount>1e9||typeof input.saveBudget!=='boolean')throw Error('Enter a valid AUD weekly budget.');
-   hypothetical={...s,settings:{...s.settings,weeklyGroceryBudget:{currency:'AUD',amount:input.amount}}};opts={...opts,goal:'budget',basketPolicy:'budget'};break;
+   hypothetical=setWeekBudget(s,date,input.amount,today);opts={...opts,goal:'budget',basketPolicy:'budget'};break;
   }
   case 'cuisine':{
    if(!Array.isArray(input.cuisines)||!input.cuisines.length||!input.cuisines.every(c=>typeof c==='string'&&c.trim().length>0)||!recipes.some(r=>cuisineMatch(r,input.cuisines)))throw Error('Choose a cuisine available in the recipe library.');
@@ -100,7 +102,7 @@ export function createScenarioDraft(s:State,recipes:Recipe[],date:string,input:S
   const old=beforeMap.get(k),next=afterMap.get(k);if(samePlannedMeal(old,next))return [];
   const m=next||old!;return [{key:k,date:m.date,slot:m.slot,before:old,after:next,reason:reason==='portion'||targetKey===k?reason:'planner',why:explanation.get(k)}];
  });
- const engine=createDecisionEngine(hypothetical,recipes,adaptivePreferences(hypothetical,date,opts),today),evalAfter=engine.evaluate(candidate);
+ const engine=createDecisionEngine(hypothetical,recipes,adaptivePreferences(hypothetical,date,opts,recipes,today),today),evalAfter=engine.evaluate(candidate);
  const proposed={budget:evalAfter.budget,missing:evalAfter.missing,decision:engine.summarize(evalAfter,candidate),reservations:reservationSnapshot(s.batches,evalAfter.allocation,today)};
  const sameCoverage=comparableCoverage(s.meals,candidate,date,today),knownDelta=original.budget.unknownPlanned===0&&proposed.budget.unknownPlanned===0&&sameCoverage?Math.round((proposed.budget.knownPlanned-original.budget.knownPlanned)*100)/100:null;
  const nextStock=new Map(proposed.reservations.map(r=>[r.batchId,r]));
@@ -108,7 +110,7 @@ export function createScenarioDraft(s:State,recipes:Recipe[],date:string,input:S
  const retainedProtected=s.meals.filter(m=>m.date>=week.start&&m.date<=week.end&&(m.locked||m.completedAt||m.intent||m.date<today)&&JSON.stringify(candidate.find(n=>cellKey(n)===cellKey(m)))===JSON.stringify(m)).length;
  const budgetTooHigh=proposed.budget.limit!==null&&proposed.budget.knownTotal>proposed.budget.limit;
  const budgetUncertain=!proposed.budget.complete;
- return {snapshot:decisionStateSnapshot(s,recipes,today),date,today,input:structuredClone(input),week,original,proposed,candidate,changes,stockChanges,missingChanges:needDelta(original.missing,proposed.missing),sameCoverage,knownDelta,limited,unresolved,retainedProtected,budgetTooHigh,budgetUncertain,mayApply:changes.length>0||input.kind==='budget'&&input.saveBudget&&s.settings.weeklyGroceryBudget?.amount!==input.amount};
+ return {snapshot:decisionStateSnapshot(s,recipes,today),date,today,input:structuredClone(input),week,original,proposed,candidate,changes,stockChanges,missingChanges:needDelta(original.missing,proposed.missing),sameCoverage,knownDelta,limited,unresolved,retainedProtected,budgetTooHigh,budgetUncertain,mayApply:changes.length>0||input.kind==='budget'&&input.saveBudget&&plannedWeekAdvice(s,recipes,date,today).limit!==input.amount};
 }
 export type ScenarioDraft=ReturnType<typeof createScenarioDraft>;
 export function isScenarioCurrent(s:State,recipes:Recipe[],review:ScenarioDraft,today=householdDate(s.settings).date){return review.snapshot===decisionStateSnapshot(s,recipes,today);}
@@ -123,6 +125,6 @@ export function applyScenarioDraft(s:State,recipes:Recipe[],review:ScenarioDraft
  for(const old of s.meals){const now=next.find(m=>cellKey(m)===cellKey(old));const allowedIntent=review.input.kind==='schedule'&&old.date===review.input.day&&old.slot===review.input.slot&&!old.locked&&!old.completedAt;
   if((old.locked||old.completedAt||!scope(old,verified.week,today)||old.intent&&!allowedIntent)&&JSON.stringify(now)!==JSON.stringify(old))throw Error('Protected meal changed; apply refused.');
  }
- const settings=verified.input.kind==='budget'&&verified.input.saveBudget?{...s.settings,weeklyGroceryBudget:{currency:'AUD' as const,amount:verified.input.amount}}:s.settings;
- return reconcileShopping({...s,meals:next,settings},recipes,today);
+ const budgeted=verified.input.kind==='budget'&&verified.input.saveBudget?setWeekBudget(s,review.date,verified.input.amount,today):s;
+ return reconcileShopping({...budgeted,meals:next},recipes,today);
 }

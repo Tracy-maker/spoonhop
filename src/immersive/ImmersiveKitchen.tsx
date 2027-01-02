@@ -13,14 +13,14 @@ import {householdLighting,type LightPhase} from './lighting.ts';
 import './immersive-kitchen.css';
 
 type Storage=Batch['storage'];
-type Props={state:State;recipes:Recipe[];sample:boolean;syncNotice?:string;syncWarning:boolean;onBackup:()=>void;onClassic:()=>void;onStorage:(storage:Storage,batch?:Batch)=>void;onAdd:(storage:Storage)=>void;onToday:()=>void;onPlan:()=>void;onCook:()=>void;onShopping:()=>void;onSettings:()=>void};
+type Props={state:State;recipes:Recipe[];sample:boolean;syncNotice?:string;syncWarning:boolean;onBackup:()=>void;onClassic:()=>void;onStorage:(storage:Storage,batch?:Batch)=>void;onAdd:(storage:Storage)=>void;onToday:()=>void;onPlan:()=>void;onCook:()=>void;onShopping:()=>void;onSettings:()=>void;onMonthly?:()=>void;monthlyLabel?:string};
 const locations=[['Fridge',Refrigerator],['Freezer',Snowflake],['Pantry',Archive],['Table',Utensils],['Cooktop',ChefHat]] as const;
 const storagePlace=(p:KitchenPlace|null):p is Storage=>p==='Fridge'||p==='Freezer'||p==='Pantry';
 const labels:Record<KitchenPlace,[string,string]>={Fridge:['Fridge','冷藏室'],Freezer:['Freezer','冷冻室'],Pantry:['Pantry','储藏柜'],Table:['Dining table','餐桌'],Cooktop:['Cooktop','炉灶']};
 const phases:Record<LightPhase,[string,string]>={Dawn:['Dawn','清晨'],Day:['Daylight','白天'],Dusk:['Dusk','黄昏'],Night:['Evening light','夜晚']};
 const hotspots:Record<KitchenPlace,[number,number]>={Fridge:[80,34],Freezer:[80,65],Pantry:[93,38],Table:[52,63],Cooktop:[45,47]};
 
-export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWarning,onBackup,onClassic,onStorage,onAdd,onToday,onPlan,onCook,onShopping,onSettings}:Props){
+export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWarning,onBackup,onClassic,onStorage,onAdd,onToday,onPlan,onCook,onShopping,onSettings,onMonthly,monthlyLabel}:Props){
  const zh=chinese(state.settings.language),copy=(en:string,cn:string)=>zh?cn:en,t=(en:string)=>tr(state.settings.language,en);
  const mount=useRef<HTMLDivElement>(null),scene=useRef<KitchenScene|null>(null),root=useRef<HTMLElement>(null);
  const [selected,setSelected]=useState<KitchenPlace|null>(null),[ready,setReady]=useState(false),[error,setError]=useState(''),[animals,setAnimals]=useState(0);
@@ -79,6 +79,7 @@ export default function ImmersiveKitchen({state,recipes,sample,syncNotice,syncWa
    <div className="immersive-identity"><strong>SpoonHop</strong><span>{copy('The Living Kitchen','生活厨房')}</span>{sample&&<small>{copy('Design sample · simulated records','设计示例 · 模拟数据')}</small>}</div>
    <div className="immersive-header-tools">
     <span className="immersive-phase" role="status"><span aria-hidden="true" className={'immersive-light-dot light-'+lighting.phase.toLowerCase()}/>{lighting.source==='city'?lighting.label:lighting.source==='state'?copy(lighting.label+' local time',lighting.label+' 当地时间'):lighting.source==='device'?copy('Australia · device time','澳洲 · 设备时间'):copy('Australia · eastern fallback','澳洲 · 东部时间备用')} · {copy(...phases[lighting.phase])}</span>
+    {onMonthly&&<button className="immersive-control immersive-monthly" onClick={onMonthly}>{monthlyLabel||copy("Monthly goal","月度目标")}</button>}
     <button className="immersive-control immersive-classic" type="button" onClick={onClassic}><BookOpen size={18}/>{copy('Classic View','经典界面')}</button>
    </div>
   </header>

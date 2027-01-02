@@ -42,6 +42,7 @@ export default function AdaptivePlanPanel({state,recipes,date,onApply,onUndo,ini
    <span>{t('Complete nutrition estimates','营养估算完整')}</span><b>{draft.original.decision.completeNutritionMeals}/{draft.original.decision.plannedMeals}</b><b>{draft.draft.decision.completeNutritionMeals}/{draft.draft.decision.plannedMeals}</b>
    <span>{t('Food groups represented','涵盖食物组')}</span><b>{draft.original.decision.groups.length}</b><b>{draft.draft.decision.groups.length}</b></div>
    <p className="note">{draft.knownCostDelta===null?t('Prices are incomplete. Known subtotals are not comparable savings.','价格不完整，已知小计不能作为节省金额。'):t('Difference in estimated extra groceries: ','预计补购费用差额：')+money(draft.knownCostDelta,'AUD')} {t('Actual spending stays unchanged.','实际消费记录不变。')}</p>
+   {draft.draft.decision.months.map(m=>{const before=draft.original.decision.months.find(x=>x.month===m.month);return <p key={m.month}>{m.month} · {t('Known projected month: ','月度已知预测：')}{before?money(before.projectedKnown,'AUD')+' → ':''}{money(m.projectedKnown,'AUD')} / {money(m.limit,'AUD')}{!m.complete||!before?.complete?' · '+t('Incomplete, not verified savings','估算不完整，不代表已核实节省'):''}</p>})}
    {draft.draft.budget.limit!==null&&<p>{t('Weekly budget: ','本周预算：')}{money(draft.draft.budget.limit,'AUD')} · {t('Actual known spending: ','实际已知消费：')}{money(draft.original.budget.actual,'AUD')}</p>}
    <p>{t('Food groups are general guidance; nutrition coverage is not a health or allergy guarantee.','食物组仅供一般参考，不保证营养或过敏安全。')}</p>
    <h3>{draft.changes.length} {t('meal changes','餐食调整')}</h3>

@@ -1,4 +1,5 @@
 import {base,combinedNeeds,compatible,dayOffset,dimension,needIdentity,expired,fromBase,key,localDate,match,scaled,soon,type Log,type Meal,type Need,type Recipe,type State} from './model.ts';
+import {monthBudgetStatus,monthlyGoal} from './monthlyBudget.ts';
 import {planDemand} from './business.ts';
 import {createPurchaseEstimator,householdDate} from './weeklyFinance.ts';
 import {avoidedNames,recipeEligible,knownRecipeMinutes} from './recommendationPolicy.ts';
@@ -54,6 +55,9 @@ export function purchaseEstimate(s:State,missing:Need[]):PurchaseEstimate{
 }
 
 export function currentBudget(s:State){
+ const date=householdDate(s.settings).date,goal=monthlyGoal(s,date.slice(0,7));
+ if(goal){if(goal.amountCents===null)return null;const m=monthBudgetStatus(s,goal.month,date);return {currency:'AUD',remaining:m.remainingCents!/100,complete:m.unknownActual===0};}
+ if(s.monthlyGoals?.length)return null;
  const b=s.settings.groceryBudget;if(!b)return null;
  const today=localDate(),rows=s.logs.filter(l=>l.type==='Purchase'&&l.date>=today.slice(0,7)+'-01'&&l.date<=today&&l.currency===b.currency);
  const known=rows.reduce((v,l)=>v+(l.amount??0),0);

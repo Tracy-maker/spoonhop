@@ -6,7 +6,7 @@ import {publicAccount} from './publicAccount.ts';
 import {createVault,deleteVault,saveVault,unlockVault,vaultAvailable,type VaultSession} from './offlineVault.ts';
 type Mode='opening'|'local'|'available'|'cloud'|'offline'|'unavailable'|'locked';
 const identityFailure=(e:unknown)=>e instanceof SyncError&&(e.status===401||e.status===403||e.code==='account_changed');
-const hasKitchen=(s:State)=>s.batches.length+s.logs.length+s.meals.length+s.shopping.length+s.favorites.length+s.customRecipes.length+(s.offers?.length||0)>0;
+const hasKitchen=(s:State)=>s.batches.length+s.logs.length+s.meals.length+s.shopping.length+s.favorites.length+s.customRecipes.length+(s.offers?.length||0)+(s.monthlyGoals?.length||0)+(s.foodExpenses?.length||0)+(s.weeklyFoodOverrides?.length||0)>0;
 const hasLegacyKitchen=(s:State,empty:State)=>hasKitchen(s)||(publicCloudEnabled&&JSON.stringify(s.settings)!==JSON.stringify(initial().settings)&&JSON.stringify(s.settings)!==JSON.stringify(empty.settings));
 export function useKitchen(prepare:(s:State)=>State){
  const [s,setS]=useState<State>(initial);const [ready,setReady]=useState(false);

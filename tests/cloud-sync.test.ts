@@ -25,3 +25,15 @@ test('bad content type, oversize and cross-site inputs are rejected before datab
 test('private API no-store and safe minimal static policy preserve upstream security headers',async()=>{const {req,db,env}=setup();const r=await req('headers');assert.match(r.headers.get('cache-control')||'',/no-store/);assert.equal(r.headers.get('access-control-allow-origin'),null);assert.equal(r.headers.get('x-content-type-options'),'nosniff');const asset=await worker.fetch(new Request('https://test.local/'),{...env,ASSETS:{fetch:async()=>new Response('fixture')}});assert.equal(asset.headers.get('Content-Security-Policy'),"base-uri 'self'; object-src 'none'");const upstream=await worker.fetch(new Request('https://test.local/'),{...env,ASSETS:{fetch:async()=>new Response('fixture',{headers:{'Content-Security-Policy':"default-src 'self'"}})}});assert.equal(upstream.headers.get('Content-Security-Policy'),"default-src 'self'");db.close()});
 
 test('malformed enum object is 400, not a worker exception, and cannot mutate records',async()=>{const {req,db}=setup();const s=initial();s.meals.push({id:'malformed',date:'2026-12-26',slot:'Breakfast',recipeId:'recipe',servings:1});const bad={...s,meals:s.meals.map(m=>({...m,slot:{toString:null,valueOf:null}}))};assert.equal((await req('malformed-enum','PUT',{state:bad,expectedRevision:0})).status,400);assert.equal((await(await req('malformed-enum')).json()).state,null);db.close()});
+
+test('v2 monthly CAS accepts richer snapshot; old v1 current/stale revisions cannot downgrade',async()=>{
+ const {req,db}=setup(),key='monthly-v2-cas',v1=initial(),v2={...v1,version:2,monthlyGoals:[{month:'2027-01',amountCents:50000,household:2,cuisine:'Any cuisine',scope:'all-food',decision:'saved',updatedOn:'2027-01-02'}]};
+ assert.equal((await req(key,'PUT',{state:v1,expectedRevision:0})).status,200);
+ assert.equal((await req(key,'PUT',{state:v2,expectedRevision:1})).status,200);
+ assert.equal((await req(key,'PUT',{state:v1,expectedRevision:1})).status,409);
+ assert.equal((await req(key,'PUT',{state:v1,expectedRevision:2})).status,409);
+ assert.deepEqual((await(await req(key)).json()).state,v2);
+ assert.equal((await(await req('monthly-other')).json()).state,null);
+ assert.equal((await req(key,'PUT',{state:{...v2,monthlyGoals:[{...v2.monthlyGoals[0],amountCents:60000}]},expectedRevision:2})).status,200);
+ db.close();
+});
