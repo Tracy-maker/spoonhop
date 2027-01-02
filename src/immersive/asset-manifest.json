@@ -1,6 +1,6 @@
 {
   "origin": "https://spoonhop-australia.web.app",
-  "verified": false,
+  "verified": true,
   "revision": "v7-native-craft-0498004e3d79381a",
   "assets": {
     "cat.glb": {
