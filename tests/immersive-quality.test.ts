@@ -11,7 +11,7 @@ test('render resolution adaptation is bounded and never raises a slow device tie
 
 test('measured software WebGL uses compact before a fetch, capable hardware desktop retains the full model',()=>{assert.equal(rendererKitchenQuality('desktop',true),'tablet');assert.equal(rendererKitchenQuality('desktop',false),'desktop');assert.equal(rendererKitchenQuality('tablet',false),'tablet')});
 
-import {initialRenderTier,kitchenTiers,nextRenderTier} from '../src/immersive/quality.ts';
+import {initialRenderTier,kitchenTiers,nextRenderTier,canPrepareOptionalAsset} from '../src/immersive/quality.ts';
 import {KitchenProfiler,quantile} from '../src/immersive/profiling.ts';
 test('Auto tiers use measured sustained active delivery with hysteresis and caps',()=>{
  assert.equal(initialRenderTier('desktop',false),'High');assert.equal(initialRenderTier('tablet',false),'Balanced');assert.equal(initialRenderTier('desktop',true),'Performance');
@@ -26,4 +26,8 @@ test('local profiler excludes sleeping frames from active percentile and does no
  const s=p.snapshot('Balanced','local renderer',{calls:55,triangles:2000,textures:9,geometries:7,programs:6});
  assert.equal(s.firstRoomMs,2000);assert.equal(s.prewarmMs,120);assert.equal(s.frameP50,20);assert.equal(s.frameP95,32);assert.equal(s.gpuP95,null);assert.equal(s.cpuP95,3);p.resetFrames();assert.equal(p.snapshot('Balanced','local renderer',{calls:1,triangles:1,textures:1,geometries:1,programs:1}).fps,null);
  assert.equal(quantile([],0.5),null);
+});
+
+test('optional scene decode yields to interaction and true playback, then resumes in a quiet gap',()=>{
+ assert.equal(canPrepareOptionalAsset(true,false,10000),false);assert.equal(canPrepareOptionalAsset(false,true,10000),false);assert.equal(canPrepareOptionalAsset(false,false,350),false);assert.equal(canPrepareOptionalAsset(false,false,351),true);
 });

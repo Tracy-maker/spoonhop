@@ -5,7 +5,7 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {RGBELoader} from 'three/examples/jsm/loaders/RGBELoader.js';
 import {readImmersiveAsset,immersiveBlobURL,immersiveArtRevision,type ImmersiveAssetName} from './assets.ts';
-import {initialRenderTier,kitchenTiers,nextRenderTier,rendererKitchenQuality,type QualityPreference,type RenderTier} from './quality.ts';
+import {initialRenderTier,kitchenTiers,nextRenderTier,rendererKitchenQuality,canPrepareOptionalAsset,type QualityPreference,type RenderTier} from './quality.ts';
 import {KitchenProfiler,type KitchenProfile} from './profiling.ts';
 import {physicalLightmapFragment,validPhysicalLightmaps,type PhysicalLightmapMetadata} from './physicalLightmap.ts';
 import {nativeArtCalibration,nativeLutExposure,nativeMoverIndirect,nativeShadowRadius} from './nativeArtCalibration.ts';
@@ -75,7 +75,7 @@ export class KitchenScene{
  private dirty=true;private firstRoomDraw=false;private pendingRoomDraw=false;private renderedFrames=0;private pixelRatio=1;private selected:KitchenPlace|null=null;
  private preference:QualityPreference='Auto';private tier:RenderTier='Balanced';private maxTier:RenderTier='Balanced';private frameSamples:number[]=[];private lastTierChange=0;private idleEpoch=0;private animationTailUntil=0;private wakeTimer=0;private graphicsName='Unknown';private profiler=new KitchenProfiler();private diagnostics=false;private gpuTimer:WebGLQuery|null=null;private gpuExt:{TIME_ELAPSED_EXT:number;GPU_DISJOINT_EXT:number}|null=null;
  private cameraMove:{from:THREE.Vector3;to:THREE.Vector3;fromTarget:THREE.Vector3;toTarget:THREE.Vector3;fromShift:number;toShift:number;elapsed:number;length:number}|null=null;
- private calibration=1;private w=1;private h=1;
+ private calibration=1;private w=1;private h=1;private lastInteraction=0;private controlActive=false;
  private hemi=new THREE.HemisphereLight(0xfff3de,0x8f7a61,1.75);
  private sun=new THREE.DirectionalLight(0xfff0d5,2.8);
  private fill=new THREE.DirectionalLight(0xffe5c7,.25);
@@ -89,7 +89,7 @@ export class KitchenScene{
  private lightMaterials:{material:THREE.MeshStandardMaterial;scale:number}[]=[];
  private moverIndirectUniforms=new Map<Door,{value:number}>();
  private dynamicLight={value:0};
- private software=false;
+ private software=false;private softwareFence:WebGLSync|null=null;
  private pointer:{x:number;y:number;id:number}|null=null;
  private raycaster=new THREE.Raycaster();
  private onLost=(e:Event)=>{e.preventDefault();if(!this.destroyed)this.callbacks.onError('The 3D graphics context was interrupted. Classic View remains available.')};
@@ -105,10 +105,35 @@ export class KitchenScene{
   }
  };
  private onPointerCancel=()=>{this.pointer=null};
- private onVisibility=()=>{this.previous=0;this.lastDraw=0;this.profiler.resetFrames();this.frameSamples=[];if(this.wakeTimer)clearTimeout(this.wakeTimer);this.wakeTimer=0;if(document.hidden){if(this.frame)cancelAnimationFrame(this.frame);this.frame=0;this.renderer.domElement.dataset.renderScheduled='false';return}this.invalidate()};
- private onControlChange=()=>this.invalidate();
+ private onVisibility=()=>{this.previous=0;this.lastDraw=0;this.profiler.resetFrames();this.frameSamples=[];if(this.wakeTimer)clearTimeout(this.wakeTimer);this.wakeTimer=0;if(document.hidden){this.controlActive=false;if(this.frame)cancelAnimationFrame(this.frame);this.frame=0;this.renderer.domElement.dataset.renderScheduled='false';return}this.invalidate()};
+ private onControlChange=()=>{if(this.controlActive)this.lastInteraction=performance.now();this.invalidate()};
+ private onControlStart=()=>{this.controlActive=true;this.lastInteraction=performance.now();if(this.cameraMove){this.cameraMove=null;this.invalidate()}};
+ private onControlEnd=()=>{this.controlActive=false;this.lastInteraction=performance.now()};
  private schedule(){if(this.wakeTimer)clearTimeout(this.wakeTimer);this.wakeTimer=0;if(this.destroyed||document.hidden||this.frame)return;this.frame=requestAnimationFrame(this.tick);this.renderer.domElement.dataset.renderScheduled='true'}
  private invalidate(){this.dirty=true;this.schedule()}
+ /** The actual SwiftShader/llvmpipe context may accept many submissions
+  * before displaying any of them. Keep one completed-frame fence on that
+  * software path only; hardware retains its existing quality and cadence.
+  * Poll only when there is pending user/asset/animation work, never idle. */
+ private softwareFrameReady(){
+  if(!this.softwareFence)return true;
+  const gl=this.renderer.getContext() as WebGL2RenderingContext;
+  const status=gl.clientWaitSync(this.softwareFence,0,0);
+  if(status===gl.TIMEOUT_EXPIRED){
+   if(!this.wakeTimer){this.renderer.domElement.dataset.renderScheduled='true';this.wakeTimer=window.setTimeout(()=>{this.wakeTimer=0;this.schedule()},16);}
+   return false;
+  }
+  gl.deleteSync(this.softwareFence);this.softwareFence=null;return true;
+ }
+ private markSoftwareFrame(){
+  if(!this.software||!this.renderer.capabilities.isWebGL2)return;
+  const gl=this.renderer.getContext() as WebGL2RenderingContext;
+  if(this.softwareFence)gl.deleteSync(this.softwareFence);
+  this.softwareFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+  if(this.softwareFence)gl.flush();
+  this.renderer.domElement.dataset.softwareBackpressure=this.softwareFence?'one-in-flight':'unavailable';
+ }
+
  private async visibleForOptionalAssets(){
   if(this.destroyed||this.controller.signal.aborted)return false;
   if(!document.hidden)return true;
@@ -142,7 +167,7 @@ export class KitchenScene{
   this.controls.minAzimuthAngle=-.42;this.controls.maxAzimuthAngle=.42;
   this.controls.minPolarAngle=1.14;this.controls.maxPolarAngle=1.77;
   this.controls.update();
-  this.controls.addEventListener('change',this.onControlChange);
+  this.controls.addEventListener('change',this.onControlChange);this.controls.addEventListener('start',this.onControlStart);this.controls.addEventListener('end',this.onControlEnd);
   // Exact corrected Blender source ray, transformed to Y-up.
   this.sun.target.position.set(0,1.1,-3.5);this.sun.position.copy(this.sun.target.position).addScaledVector(new THREE.Vector3(...artCalibration.sunRay).normalize(),-12);this.sun.castShadow=true;
   const shadowSize=kitchenTiers[this.tier].shadowSize;this.sun.shadow.mapSize.set(shadowSize,shadowSize);this.renderer.domElement.dataset.shadowMapSize=String(shadowSize);
@@ -182,6 +207,15 @@ export class KitchenScene{
   return new Promise(resolve=>{const signal=this.controller.signal;if(signal.aborted||this.destroyed){resolve(false);return}
    let id=0;const finish=()=>{signal.removeEventListener('abort',abort);resolve(!signal.aborted&&!this.destroyed)};const abort=()=>{clearTimeout(id);finish()};signal.addEventListener('abort',abort,{once:true});id=window.setTimeout(finish,250);
   });
+ }
+ private async optionalAssetWindow(){
+  while(await this.visibleForOptionalAssets()){
+   const moving=this.controlActive||!!this.cameraMove||[...this.doorTracks.values()].some(d=>Math.abs(d.progress-d.target)>.001);
+   const replaying=!this.reduced&&!this.pausedAnimals&&this.animals.some(a=>a.active!==a.idle);
+   if(canPrepareOptionalAsset(moving,replaying,performance.now()-this.lastInteraction))return true;
+   if(!await this.optionalAssetIdle())return false;
+  }
+  return false;
  }
  private resize(){
   if(this.destroyed)return;this.w=Math.max(1,this.mount.clientWidth);this.h=Math.max(1,this.mount.clientHeight);
@@ -230,20 +264,21 @@ export class KitchenScene{
    // Give the actual room its first draw before optional probes and wildlife
    // can consume CPU, texture upload or shader compilation time.
    while(!this.firstRoomDraw){if(!await this.visibleForOptionalAssets()||!await this.optionalAssetIdle())return;}
-   void this.loadReflections();
+   if(!await this.optionalAssetIdle())return;
+   await this.loadReflections();
    // Independently exported true scanned-bark/3D-leaf grove. A failure
    // leaves the original physical window/garden geometry intact.
-   if(!await this.visibleForOptionalAssets())return;
-   try{const grove=await fetchModel(loader,'grove.glb',this.controller.signal,()=>this.visibleForOptionalAssets());
-    if(!await this.visibleForOptionalAssets()){disposeObject(grove.scene);return}
+   if(!await this.optionalAssetWindow())return;
+   try{const grove=await fetchModel(loader,'grove.glb',this.controller.signal,()=>this.optionalAssetWindow());
+    if(!await this.optionalAssetWindow()){disposeObject(grove.scene);return}
     const trees=Array.from({length:4},(_,i)=>grove.scene.getObjectByName('garden_sway_gum_'+i));
-    if(trees.every(Boolean)){this.attachNativeLook(grove.scene);this.scene.add(grove.scene);this.renderer.domElement.dataset.grove='4';this.invalidate();this.renderer.shadowMap.needsUpdate=true;}else disposeObject(grove.scene);
+    if(trees.every(Boolean)){this.attachNativeLook(grove.scene);this.scene.add(grove.scene);this.renderer.domElement.dataset.grove='4';this.invalidate();}else disposeObject(grove.scene);
    }catch{/* room remains usable without optional outdoor geometry */}
    // Animals are independently loaded after the room. A missing animal does
    // not block the real kitchen or fabricate a sprite.
    for(const spec of animalSpecs){
-    if(!await this.optionalAssetIdle()||!await this.visibleForOptionalAssets())break;
-    try{const gltf=await fetchModel(loader,spec.file,this.controller.signal,()=>this.visibleForOptionalAssets());if(!await this.visibleForOptionalAssets()){disposeObject(gltf.scene);return}this.addAnimal(gltf,spec);}
+    if(!await this.optionalAssetIdle()||!await this.optionalAssetWindow())break;
+    try{const gltf=await fetchModel(loader,spec.file,this.controller.signal,()=>this.optionalAssetWindow());if(!await this.optionalAssetWindow()){disposeObject(gltf.scene);return}this.addAnimal(gltf,spec);}
     catch{if(!this.destroyed)this.callbacks.onAnimals(this.animals.length);}
    }
   }catch(e){if(!this.destroyed&&!this.controller.signal.aborted)this.callbacks.onError(e instanceof Error?e.message:'Unable to load the 3D kitchen.')}
@@ -290,24 +325,26 @@ export class KitchenScene{
  private attachNativeLook(root:THREE.Object3D){
   const lut=this.nativeLook;if(!lut)return;
   // Calibrated native AgX Medium High Contrast at EV .22, stored as a
-  // linear-HDR→sRGB lookup. Convert the LUT output back to linear so the
-  // existing Three output colorspace stage runs once. Do not mutate global
-  // shader chunks or apply a second ACES curve; the exterior retains ACES.
+  // linear-HDR→sRGB lookup. The direct canvas path writes the already calibrated sRGB LUT once.
+  // A linear/offscreen target retains the original inverse conversion.
+  // No global shader mutation or second display curve; exterior retains ACES.
   root.traverse(o=>{const mesh=o as THREE.Mesh;if(!mesh.isMesh)return;for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material]){if(this.nativeLooked.has(m))continue;this.nativeLooked.add(m);const previous=m.onBeforeCompile.bind(m),key=m.customProgramCacheKey.bind(m);
    m.onBeforeCompile=(shader,renderer)=>{previous(shader,renderer);shader.uniforms.SpoonNativeLook={value:lut};shader.uniforms.SpoonNativeExposure={value:nativeExposureScale};shader.fragmentShader='uniform highp sampler3D SpoonNativeLook;\nuniform float SpoonNativeExposure;\n'+shader.fragmentShader;
-    shader.fragmentShader=shader.fragmentShader.replace('#include <tonemapping_fragment>',`vec3 coord=clamp(log2(1.0+max(vec3(0.0),gl_FragColor.rgb)*SpoonNativeExposure*32.0)/11.0007042690,0.0,1.0); coord=(coord*48.0+0.5)/49.0;vec3 c=texture(SpoonNativeLook,coord).rgb;gl_FragColor.rgb=mix(pow((c+0.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(0.04045)));`);
-   };m.customProgramCacheKey=()=>key()+'-native-agx-lut49-'+nativeExposureScale;m.needsUpdate=true;
+    const direct=renderer.getRenderTarget()===null&&renderer.outputColorSpace===THREE.SRGBColorSpace;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <tonemapping_fragment>',`vec3 coord=clamp(log2(1.0+max(vec3(0.0),gl_FragColor.rgb)*SpoonNativeExposure*32.0)/11.0007042690,0.0,1.0); coord=(coord*48.0+0.5)/49.0;vec3 c=texture(SpoonNativeLook,coord).rgb;${direct?'gl_FragColor.rgb=c;':'gl_FragColor.rgb=mix(pow((c+0.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(0.04045)));'}`);
+    if(direct)shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>','');
+   };m.customProgramCacheKey=()=>key()+'-native-agx-lut49-direct-'+nativeExposureScale;m.needsUpdate=true;
   }});
  }
 
  private async loadReflections(){
-  if(!await this.visibleForOptionalAssets())return;
+  if(!await this.optionalAssetWindow())return;
   const loader=new RGBELoader();
   // A distant verified exterior panorama is only a background. Indoor
   // highlights use the actual local room probe rather than unoccluded sky IBL.
-  try{const url=await immersiveBlobURL('garden-world.hdr',this.controller.signal);let hdri:THREE.DataTexture;try{if(!await this.visibleForOptionalAssets())return;hdri=await loader.loadAsync(url)}finally{URL.revokeObjectURL(url)};if(!await this.visibleForOptionalAssets()){hdri.dispose();return;}hdri.mapping=THREE.EquirectangularReflectionMapping;this.exterior=hdri;this.setLight(this.phase);this.renderer.domElement.dataset.exteriorHdr='true';}catch{/* retain existing local color sky */}
-  if(!await this.visibleForOptionalAssets())return;
-  try{const url=await immersiveBlobURL('room-reflection.hdr',this.controller.signal);let probe:THREE.DataTexture;try{if(!await this.visibleForOptionalAssets())return;probe=await loader.loadAsync(url)}finally{URL.revokeObjectURL(url)};if(!await this.visibleForOptionalAssets()){probe.dispose();return;}probe.mapping=THREE.EquirectangularReflectionMapping;const pmrem=new THREE.PMREMGenerator(this.renderer),env=pmrem.fromEquirectangular(probe);pmrem.dispose();probe.dispose();this.environment?.dispose();this.environment=env;this.scene.environment=env.texture;this.scene.environmentRotation.y=Math.PI/2;this.hasRoomReflection=true;this.setLight(this.phase);this.renderer.domElement.dataset.roomReflection='true';}catch{/* retain existing local RoomEnvironment */}
+  try{const url=await immersiveBlobURL('garden-world.hdr',this.controller.signal);let hdri:THREE.DataTexture;try{if(!await this.optionalAssetWindow())return;hdri=await loader.loadAsync(url)}finally{URL.revokeObjectURL(url)};if(!await this.optionalAssetWindow()){hdri.dispose();return;}hdri.mapping=THREE.EquirectangularReflectionMapping;this.exterior=hdri;this.setLight(this.phase);this.renderer.domElement.dataset.exteriorHdr='true';}catch{/* retain existing local color sky */}
+  if(!await this.optionalAssetWindow())return;
+  try{const url=await immersiveBlobURL('room-reflection.hdr',this.controller.signal);let probe:THREE.DataTexture;try{if(!await this.optionalAssetWindow())return;probe=await loader.loadAsync(url)}finally{URL.revokeObjectURL(url)};if(!await this.optionalAssetWindow()){probe.dispose();return;}probe.mapping=THREE.EquirectangularReflectionMapping;const pmrem=new THREE.PMREMGenerator(this.renderer),env=pmrem.fromEquirectangular(probe);pmrem.dispose();probe.dispose();this.environment?.dispose();this.environment=env;this.scene.environment=env.texture;this.scene.environmentRotation.y=Math.PI/2;this.hasRoomReflection=true;this.setLight(this.phase);this.renderer.domElement.dataset.roomReflection='true';}catch{/* retain existing local RoomEnvironment */}
  }
 
  private async attachPhysicalLightmaps(root:THREE.Object3D){
@@ -395,21 +432,23 @@ export class KitchenScene{
   if(bird)this.renderer.domElement.setAttribute('data-animal-'+spec.name+'-perch','1');
   this.renderer.domElement.dataset.animals=this.animals.map(a=>a.name).join(',');this.callbacks.onAnimals(this.animals.length);this.invalidate();
  }
- setReduced(reduced:boolean){this.reduced=reduced;this.controls.enableDamping=!reduced;for(const animal of this.animals)for(const action of animal.actions)action.paused=reduced||this.pausedAnimals;if(reduced){for(const d of this.doorTracks.values())d.progress=d.target;this.finishCamera();}this.invalidate();}
+ setReduced(reduced:boolean){this.reduced=reduced;this.controls.enableDamping=!reduced;for(const animal of this.animals)for(const action of animal.actions)action.paused=reduced||this.pausedAnimals;if(reduced){this.finishCamera();/* tick samples the final hinges and invalidates the shadow map */}this.invalidate();}
  setAmbientLife(enabled:boolean){this.ambientLife=enabled;this.idleEpoch=performance.now();this.invalidate();}
  setAnimalsPaused(paused:boolean){this.pausedAnimals=paused;this.idleEpoch=performance.now();for(const animal of this.animals)for(const action of animal.actions)action.paused=paused||this.reduced;this.invalidate();}
- replayAnimals(){if(this.reduced||this.pausedAnimals)return;this.idleEpoch=performance.now();for(const animal of this.animals){if(animal.active!==animal.idle)continue;const first=animal.sequence?.[0]??animal.replay;animal.step=animal.sequence?0:undefined;animal.active=first;animal.elapsed=0;first.reset().play().crossFadeFrom(animal.idle,animal.folded ? .15 : animal.sequence ? .8 : .15,false);first.paused=false;}this.invalidate();}
+ replayAnimals(){if(this.reduced||this.pausedAnimals)return;this.lastInteraction=performance.now();this.idleEpoch=performance.now();for(const animal of this.animals){if(animal.active!==animal.idle)continue;const first=animal.sequence?.[0]??animal.replay;animal.step=animal.sequence?0:undefined;animal.active=first;animal.elapsed=0;first.reset().play().crossFadeFrom(animal.idle,animal.folded ? .15 : animal.sequence ? .8 : .15,false);first.paused=false;}this.invalidate();}
  setLight(phase:LightPhase){
   this.phase=phase;const l=phases[phase];
   const daylight=phase==='Day'?1:phase==='Dawn'?.58:phase==='Dusk'?.32:.045;
   this.dynamicLight.value=phase==='Day'?0:phase==='Dawn'?.32:phase==='Dusk'?.62:1;
   for(const entry of this.lightMaterials)entry.material.lightMapIntensity=entry.scale*daylight;
   if(phase==='Day'&&this.exterior){this.scene.background=this.exterior;this.scene.backgroundIntensity=1;this.scene.backgroundRotation.y=Math.PI/2;}else{this.scene.background=new THREE.Color(phase==='Night'?'#29465d':phase==='Dusk'?'#d3a78d':phase==='Dawn'?'#d7d5df':'#d4e4e5');this.scene.backgroundIntensity=1;}
-  this.hemi.color.set(l.sky);this.hemi.groundColor.set(l.ground);this.hemi.intensity=l.hemisphere;this.sun.color.set(l.sun);if(phase==='Day')this.sun.color.setRGB(...artCalibration.sunColor);this.sun.intensity=l.sunIntensity;this.lamp.intensity=l.room;this.scene.environmentIntensity=this.hasRoomReflection?(phase==='Day'?1:phase==='Dawn'?.55:phase==='Dusk'?.30:.05):l.environment;this.renderer.toneMappingExposure=l.exposure;this.renderer.shadowMap.needsUpdate=true;
+  this.hemi.color.set(l.sky);this.hemi.groundColor.set(l.ground);this.hemi.intensity=l.hemisphere;this.sun.color.set(l.sun);if(phase==='Day')this.sun.color.setRGB(...artCalibration.sunColor);this.sun.intensity=l.sunIntensity;this.lamp.intensity=l.room;this.scene.environmentIntensity=this.hasRoomReflection?(phase==='Day'?1:phase==='Dawn'?.55:phase==='Dusk'?.30:.05):l.environment;this.renderer.toneMappingExposure=l.exposure;
+  // The native sun direction and caster geometry did not change.
+  // Preserve the existing shadow map for colour/intensity/probe changes.
   this.updateNativeMovers();this.renderer.domElement.dataset.light=phase;this.invalidate();
  }
  select(place:KitchenPlace|null){
-  if(!this.room)return;this.selected=place;
+  if(!this.room)return;this.lastInteraction=performance.now();this.selected=place;
   for(const [name,d] of this.doorTracks)if(name!=='window_sash')d.target=place==='Fridge'&&name==='fridge_door'||place==='Freezer'&&name==='freezer_door'||place==='Pantry'&&name.startsWith('pantry_')?1:0;
   let to=defaultPosition.clone(),target=defaultTarget.clone(),shift=1;
   if(place){const root=this.roots.get(focusRoots[place])!,box=new THREE.Box3().setFromObject(root),size=box.getSize(new THREE.Vector3());target=box.getCenter(new THREE.Vector3());
@@ -422,7 +461,7 @@ export class KitchenScene{
   if(this.reduced)this.finishCamera();
   this.invalidate();
  }
- setWindow(open:boolean){const track=this.doorTracks.get('window_sash');if(track){track.target=open?1:0;this.invalidate();}}
+ setWindow(open:boolean){const track=this.doorTracks.get('window_sash');if(track){this.lastInteraction=performance.now();track.target=open?1:0;this.invalidate();}}
  reset(){this.select(null);}
  private finishCamera(){if(!this.cameraMove)return;const m=this.cameraMove;this.camera.position.copy(m.to);this.controls.target.copy(m.toTarget);this.calibration=m.toShift;this.cameraMove=null;this.camera.lookAt(this.controls.target);this.controls.update();this.project();}
  private tick=(now:number)=>{
@@ -431,11 +470,14 @@ export class KitchenScene{
   // No GPU work before a complete room, or after the tab is hidden. The
   // verified illustration remains visible until the first actual room frame.
   if(!this.pendingRoomDraw&&!this.firstRoomDraw)return;
+  if(!this.softwareFrameReady())return;
   const replaying=!this.reduced&&!this.pausedAnimals&&this.animals.some(a=>a.active!==a.idle);
   const moving=!!this.cameraMove||[...this.doorTracks.values()].some(d=>Math.abs(d.progress-d.target)>.001);
   const config=kitchenTiers[this.tier];
   const idleWindow=this.ambientLife&&config.liveIdleMs>0&&(now-this.idleEpoch)%(config.liveIdleMs+config.quietIdleMs)<config.liveIdleMs;
-  const motion=!this.reduced&&!this.pausedAnimals&&this.animals.length>0&&(replaying||moving||idleWindow||now<this.animationTailUntil);
+  // Default scene stays still during appliance/camera activity. Explicit
+  // wildlife replay/ambient life retains the genuine clips and poses.
+  const motion=!this.reduced&&!this.pausedAnimals&&this.animals.length>0&&(replaying||idleWindow||now<this.animationTailUntil);
   const active=moving||replaying||this.dirty;
   const interval=active?config.frameInterval:config.idleInterval;
   if(this.lastDraw&&now-this.lastDraw<interval*.9){this.schedule();return;}
@@ -443,7 +485,7 @@ export class KitchenScene{
   // Use actual elapsed visible time: a slow software frame must not make
   // a .75s hinge take ten seconds. Hidden-tab periods reset the clock.
   const dt=Math.min(1,Math.max(0,elapsed/1000));this.previous=now;
-  if(this.firstRoomDraw&&this.preference==='Auto'&&(moving||replaying)&&elapsed>0&&elapsed<1000){
+  if(this.firstRoomDraw&&this.preference==='Auto'&&(moving||replaying)&&elapsed>0&&elapsed<5000){
    this.frameSamples.push(elapsed);if(this.frameSamples.length>96)this.frameSamples.shift();
    if(now-this.lastTierChange>12000){const next=nextRenderTier(this.tier,this.frameSamples,this.maxTier);if(next!==this.tier)this.applyTier(next);}
   }
@@ -453,20 +495,22 @@ export class KitchenScene{
    this.camera.position.lerpVectors(m.from,m.to,e);this.controls.target.lerpVectors(m.fromTarget,m.toTarget,e);this.calibration=THREE.MathUtils.lerp(m.fromShift,m.toShift,e);this.camera.lookAt(this.controls.target);this.project();changing=true;
    if(t>=1)this.finishCamera();
   }else changing=this.controls.update(dt)||changing;
+  let doorsChanged=false;
   for(const [name,d] of this.doorTracks){
    const prev=d.progress;
    if(this.reduced)d.progress=d.target;else if(Math.abs(d.progress-d.target)>.001)d.progress=d.target>d.progress?Math.min(d.target,d.progress+dt/.75):Math.max(d.target,d.progress-dt/.75);
    else d.progress=d.target;
    d.action.time=d.openTime*d.progress;
-   if(prev!==d.progress){changing=true;
+   if(prev!==d.progress){changing=true;doorsChanged=true;
     if(d.progress===d.target||now-this.lastShadowDraw>config.shadowInterval){this.renderer.shadowMap.needsUpdate=true;this.lastShadowDraw=now;}
    }
   }
-  this.updateNativeMovers();this.mixer?.update(0);
+  // A still hinge never needs five redundant mixer/DOM updates during orbit.
+  if(doorsChanged||!this.firstRoomDraw){this.updateNativeMovers();this.mixer?.update(0);
   for(const [name,d] of this.doorTracks){
    const angle=d.initial.angleTo(d.root.quaternion);
    this.renderer.domElement.setAttribute('data-door-'+name.replaceAll('_','-')+'-angle',angle.toFixed(4));
-  }
+  }}
   const animalMotion=motion;
   if(animalMotion)for(const animal of this.animals){
    animal.mixer.update(dt);animal.elapsed+=dt;
@@ -486,7 +530,7 @@ export class KitchenScene{
    let timing=false;if(ext&&!this.gpuTimer){const q=gl.createQuery();if(q){this.gpuTimer=q;gl.beginQuery(ext.TIME_ELAPSED_EXT,q);timing=true}}
    const cpuStart=performance.now();
    try{this.renderer.render(this.scene,this.camera)}catch{this.callbacks.onError('The 3D graphics renderer could not continue. The illustrated kitchen remains available.');return}finally{if(timing&&ext)gl.endQuery(ext.TIME_ELAPSED_EXT)}
-   const cpuMs=performance.now()-cpuStart;this.profiler.record(elapsed,cpuMs,gpuMs,moving||replaying);
+   const cpuMs=performance.now()-cpuStart;this.markSoftwareFrame();this.profiler.record(elapsed,cpuMs,gpuMs,moving||replaying);
    this.dirty=false;this.lastDraw=now;this.renderer.domElement.dataset.frameActive=String(moving||replaying||changing);this.renderer.domElement.dataset.renderCount=String(++this.renderedFrames);
    if(this.pendingRoomDraw){this.pendingRoomDraw=false;this.firstRoomDraw=true;this.profiler.markReady();this.callbacks.onReady()}
    this.renderer.domElement.dataset.camera=[...this.camera.position.toArray(),...this.controls.target.toArray()].map(v=>v.toFixed(3)).join(',');
@@ -498,8 +542,8 @@ export class KitchenScene{
   if(this.dirty||changing||animalMotion||this.cameraMove)this.schedule();else{this.previous=0;this.scheduleIdle(now);}
  };
  destroy(){
-  if(this.destroyed)return;this.destroyed=true;this.controller.abort();cancelAnimationFrame(this.frame);if(this.wakeTimer)clearTimeout(this.wakeTimer);if(this.gpuTimer)(this.renderer.getContext() as WebGL2RenderingContext).deleteQuery(this.gpuTimer);this.resizeObserver.disconnect();document.removeEventListener('visibilitychange',this.onVisibility);
+  if(this.destroyed)return;this.destroyed=true;this.controller.abort();if(this.softwareFence){(this.renderer.getContext() as WebGL2RenderingContext).deleteSync(this.softwareFence);this.softwareFence=null;}cancelAnimationFrame(this.frame);if(this.wakeTimer)clearTimeout(this.wakeTimer);if(this.gpuTimer)(this.renderer.getContext() as WebGL2RenderingContext).deleteQuery(this.gpuTimer);this.resizeObserver.disconnect();document.removeEventListener('visibilitychange',this.onVisibility);
   const canvas=this.renderer.domElement;canvas.removeEventListener('webglcontextlost',this.onLost);canvas.removeEventListener('pointerdown',this.onPointerDown);canvas.removeEventListener('pointerup',this.onPointerUp);canvas.removeEventListener('pointercancel',this.onPointerCancel);
-  this.controls.removeEventListener('change',this.onControlChange);this.controls.dispose();this.mixer?.stopAllAction();for(const a of this.animals)a.mixer.stopAllAction();if(this.room&&!this.room.scene.parent)disposeObject(this.room.scene);disposeObject(this.scene);this.environment?.dispose();this.exterior?.dispose();this.nativeLook?.dispose();this.lightMaps.forEach(t=>t.dispose());this.renderer.renderLists.dispose();this.renderer.dispose();this.renderer.forceContextLoss();canvas.remove();
+  this.controls.removeEventListener('change',this.onControlChange);this.controls.removeEventListener('start',this.onControlStart);this.controls.removeEventListener('end',this.onControlEnd);this.controls.dispose();this.mixer?.stopAllAction();for(const a of this.animals)a.mixer.stopAllAction();if(this.room&&!this.room.scene.parent)disposeObject(this.room.scene);disposeObject(this.scene);this.environment?.dispose();this.exterior?.dispose();this.nativeLook?.dispose();this.lightMaps.forEach(t=>t.dispose());this.renderer.renderLists.dispose();this.renderer.dispose();this.renderer.forceContextLoss();canvas.remove();
  }
 }

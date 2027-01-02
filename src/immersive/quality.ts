@@ -36,3 +36,7 @@ export function nextRenderTier(tier:RenderTier,activeFrameMs:readonly number[],m
  if(activeFrameMs.length>=96&&p95<24&&p50<18&&i<max)return (['Performance','Balanced','High'] as const)[i+1];
  return tier;
 }
+
+/** Give active user input and real pose playback priority over optional
+ * environment/wildlife decode. Idle scenes continue incremental loading. */
+export function canPrepareOptionalAsset(moving:boolean,replaying:boolean,sinceInputMs:number):boolean{return !moving&&!replaying&&sinceInputMs>350;}
